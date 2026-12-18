@@ -2,7 +2,8 @@ import 'dart:convert';
 import 'dart:math' as math;
 
 import 'package:flutter/foundation.dart' show kIsWeb;
-import 'package:flutter/services.dart' show SystemNavigator;
+import 'package:flutter/services.dart'
+    show KeyDownEvent, KeyEvent, LogicalKeyboardKey, SystemNavigator;
 import 'package:material_ui/material_ui.dart';
 
 import 'exit_app.dart';
@@ -1201,6 +1202,334 @@ List<SearchResult> semanticSearch(List<PrizeEvent> events, String query) {
 }
 
 // ─────────────────────────────────────────────────────────────
+// 검색 추천어 (구글처럼 입력 중 작은 박스로 자동완성)
+// 상품명·검색 태그·카테고리·인기 키워드에서 뽑고, 고르거나
+// 엔터를 눌러야 검색이 실행된다. 입력 중에는 결과/Grid를
+// 전부 다시 보여주지 않는다.
+// ─────────────────────────────────────────────────────────────
+const popularSearchKeywords = [
+  '상품권', '치킨', '아이패드', '에어팟', '커피', '숙박', '스마트폰', '마감 임박',
+];
+
+List<String> searchSuggestions(
+  List<PrizeEvent> events,
+  String query, {
+  List<String> extra = const [],
+}) {
+  // norm -> (표시 이름, 가중치, 빈도)
+  final pool = <String, (String, double, int)>{};
+  void add(String? raw, double weight) {
+    final label = raw?.trim() ?? '';
+    if (label.isEmpty || label.length > 30) return;
+    if (label == '추적중' || label == '직접 확인 필요' || label == '미정') return;
+    final key = _norm(label);
+    if (key.isEmpty) return;
+    final prev = pool[key];
+    pool[key] = prev == null
+        ? (label, weight, 1)
+        : (prev.$1, math.max(prev.$2, weight), prev.$3 + 1);
+  }
+
+  for (final e in events) {
+    if (e.hasActualPrize) {
+      for (final part in e.prizeName!.split(',')) {
+        add(part, 5);
+      }
+    }
+    for (final tag in e.searchTags) {
+      add(tag, 6);
+    }
+    add(e.category, 4);
+    if (e.displayName.length <= 24) add(e.displayName, 2);
+  }
+  for (final k in popularSearchKeywords) {
+    add(k, 3);
+  }
+  for (final k in extra) {
+    add(k, 3);
+  }
+
+  final q = _norm(query);
+  if (q.isEmpty) {
+    // 빈 입력에서는 인기 키워드·카테고리만 작게 보여준다.
+    final first = <String>[];
+    for (final k in [...popularSearchKeywords, ...extra]) {
+      if (!first.contains(k)) first.add(k);
+      if (first.length >= 6) break;
+    }
+    return first;
+  }
+
+  final terms = _expand(_tokens(query).isEmpty ? query : _tokens(query).last);
+  final scored = <(String, double)>[];
+  for (final entry in pool.entries) {
+    final key = entry.key;
+    if (key == q) continue; // 이미 다 친 단어는 추천에서 제외
+    final (label, weight, freq) = entry.value;
+    double score;
+    if (key.startsWith(q)) {
+      score = 80;
+    } else if (key.contains(q)) {
+      score = 60;
+    } else if (terms.any((t) => _norm(t).isNotEmpty && key.contains(_norm(t)))) {
+      score = 40; // 동의어 일치 (예: 폰 -> 스마트폰)
+    } else {
+      final sim = _similarity(q, key);
+      if (sim < 0.35) continue;
+      score = sim * 30;
+    }
+    scored.add((label, score + weight + math.min(freq, 5)));
+  }
+  scored.sort((a, b) {
+    final c = b.$2.compareTo(a.$2);
+    return c != 0 ? c : a.$1.length.compareTo(b.$1.length);
+  });
+  return scored.take(6).map((s) => s.$1).toList();
+}
+
+/// 검색창 + 추천어 작은 박스. 추천을 누르거나 엔터를 눌러야
+/// [onSubmitted]로 검색이 실행된다.
+class SearchAutocompleteField extends StatefulWidget {
+  const SearchAutocompleteField({
+    super.key,
+    required this.controller,
+    required this.events,
+    required this.hintText,
+    required this.onSubmitted,
+    required this.onTextChanged,
+    this.extraSuggestions = const [],
+    this.pill = false,
+  });
+
+  final TextEditingController controller;
+  final List<PrizeEvent> events;
+  final String hintText;
+  final ValueChanged<String> onSubmitted;
+  final ValueChanged<String> onTextChanged;
+  final List<String> extraSuggestions;
+  final bool pill; // 검색 홈의 큰 둥근 검색창 스타일
+
+  @override
+  State<SearchAutocompleteField> createState() =>
+      _SearchAutocompleteFieldState();
+}
+
+class _SearchAutocompleteFieldState extends State<SearchAutocompleteField> {
+  final _focus = FocusNode();
+  bool _dismissed = false;
+  int _highlight = -1;
+
+  @override
+  void initState() {
+    super.initState();
+    _focus.addListener(() {
+      if (mounted) setState(() {});
+    });
+  }
+
+  @override
+  void dispose() {
+    _focus.dispose();
+    super.dispose();
+  }
+
+  void _select(String value) {
+    widget.controller.text = value;
+    widget.controller.selection =
+        TextSelection.collapsed(offset: value.length);
+    setState(() {
+      _dismissed = true;
+      _highlight = -1;
+    });
+    widget.onTextChanged(value);
+    widget.onSubmitted(value);
+    _focus.unfocus();
+  }
+
+  void _submitTyped() {
+    final value = widget.controller.text.trim();
+    setState(() {
+      _dismissed = true;
+      _highlight = -1;
+    });
+    widget.onSubmitted(value);
+    _focus.unfocus();
+  }
+
+  KeyEventResult _onKey(FocusNode node, KeyEvent event) {
+    if (event is! KeyDownEvent) return KeyEventResult.ignored;
+    final suggestions = searchSuggestions(
+      widget.events,
+      widget.controller.text,
+      extra: widget.extraSuggestions,
+    );
+    if (suggestions.isEmpty || _dismissed) return KeyEventResult.ignored;
+    if (event.logicalKey == LogicalKeyboardKey.arrowDown) {
+      setState(() => _highlight =
+          _highlight + 1 >= suggestions.length ? 0 : _highlight + 1);
+      return KeyEventResult.handled;
+    }
+    if (event.logicalKey == LogicalKeyboardKey.arrowUp) {
+      setState(() => _highlight =
+          _highlight <= 0 ? suggestions.length - 1 : _highlight - 1);
+      return KeyEventResult.handled;
+    }
+    if (event.logicalKey == LogicalKeyboardKey.escape) {
+      setState(() {
+        _dismissed = true;
+        _highlight = -1;
+      });
+      return KeyEventResult.handled;
+    }
+    return KeyEventResult.ignored;
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final text = widget.controller.text;
+    final suggestions = searchSuggestions(
+      widget.events,
+      text,
+      extra: widget.extraSuggestions,
+    );
+    final showBox = _focus.hasFocus && !_dismissed && suggestions.isNotEmpty;
+
+    final field = TextField(
+      controller: widget.controller,
+      focusNode: _focus,
+      textInputAction: TextInputAction.search,
+      style: TextStyle(fontSize: widget.pill ? 17 : 15),
+      decoration: InputDecoration(
+        hintText: widget.hintText,
+        prefixIcon: Icon(Icons.search, size: widget.pill ? 24 : 20),
+        suffixIcon: text.isEmpty
+            ? null
+            : IconButton(
+                icon: const Icon(Icons.close),
+                tooltip: '지우기',
+                onPressed: () {
+                  widget.controller.clear();
+                  setState(() {
+                    _dismissed = false;
+                    _highlight = -1;
+                  });
+                  widget.onTextChanged('');
+                  widget.onSubmitted('');
+                },
+              ),
+        border: widget.pill ? InputBorder.none : const OutlineInputBorder(),
+        isDense: !widget.pill,
+        contentPadding: widget.pill
+            ? const EdgeInsets.symmetric(horizontal: 8, vertical: 18)
+            : null,
+      ),
+      onChanged: (v) {
+        setState(() {
+          _dismissed = false;
+          _highlight = -1;
+        });
+        widget.onTextChanged(v);
+        if (v.trim().isEmpty) widget.onSubmitted('');
+      },
+      onSubmitted: (_) {
+        if (_highlight >= 0 && _highlight < suggestions.length) {
+          _select(suggestions[_highlight]);
+        } else {
+          _submitTyped();
+        }
+      },
+    );
+
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      mainAxisSize: MainAxisSize.min,
+      children: [
+        Focus(
+          onKeyEvent: _onKey,
+          child: widget.pill
+              ? Container(
+                  decoration: BoxDecoration(
+                    color: Colors.white,
+                    borderRadius: BorderRadius.circular(999),
+                    boxShadow: [
+                      BoxShadow(
+                        color: Colors.black.withValues(alpha: 0.08),
+                        blurRadius: 18,
+                        offset: const Offset(0, 4),
+                      ),
+                    ],
+                  ),
+                  child: field,
+                )
+              : field,
+        ),
+        if (showBox)
+          Container(
+            margin: const EdgeInsets.only(top: 6),
+            decoration: BoxDecoration(
+              color: Colors.white,
+              borderRadius: BorderRadius.circular(14),
+              border: Border.all(color: const Color(0xFFE3E3E6)),
+              boxShadow: [
+                BoxShadow(
+                  color: Colors.black.withValues(alpha: 0.08),
+                  blurRadius: 14,
+                  offset: const Offset(0, 4),
+                ),
+              ],
+            ),
+            child: Column(
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                for (var i = 0; i < suggestions.length; i++)
+                  InkWell(
+                    borderRadius: BorderRadius.circular(14),
+                    onTap: () => _select(suggestions[i]),
+                    onHover: (hovering) {
+                      if (hovering) setState(() => _highlight = i);
+                    },
+                    child: Container(
+                      padding: const EdgeInsets.symmetric(
+                          horizontal: 16, vertical: 11),
+                      decoration: BoxDecoration(
+                        color: i == _highlight
+                            ? const Color(0xFFEFF8F2)
+                            : Colors.transparent,
+                        borderRadius: BorderRadius.circular(14),
+                      ),
+                      child: Row(
+                        children: [
+                          Icon(
+                            text.trim().isEmpty
+                                ? Icons.trending_up
+                                : Icons.search,
+                            size: 17,
+                            color: Colors.grey.shade500,
+                          ),
+                          const SizedBox(width: 10),
+                          Expanded(
+                            child: Text(
+                              suggestions[i],
+                              maxLines: 1,
+                              overflow: TextOverflow.ellipsis,
+                              style: const TextStyle(fontSize: 14.5),
+                            ),
+                          ),
+                          Icon(Icons.north_west,
+                              size: 14, color: Colors.grey.shade400),
+                        ],
+                      ),
+                    ),
+                  ),
+              ],
+            ),
+          ),
+      ],
+    );
+  }
+}
+
+// ─────────────────────────────────────────────────────────────
 // 검색 홈: 구글 느낌 (가운데 로고 + 큰 검색창)
 // ─────────────────────────────────────────────────────────────
 class SearchHomeView extends StatefulWidget {
@@ -1221,11 +1550,10 @@ class SearchHomeView extends StatefulWidget {
 
 class _SearchHomeViewState extends State<SearchHomeView> {
   final _ctrl = TextEditingController();
-  String _query = '';
+  String _query = ''; // 확정된 검색어 (추천 선택/엔터/칩)
+  String _typed = ''; // 입력 중인 글자 (추천 박스용, 결과는 안 바꿈)
 
-  static const _suggestions = [
-    '상품권', '치킨', '아이패드', '에어팟', '커피', '숙박', '스마트폰', '마감 임박',
-  ];
+  static const _suggestions = popularSearchKeywords;
 
   @override
   void dispose() {
@@ -1236,7 +1564,10 @@ class _SearchHomeViewState extends State<SearchHomeView> {
   void _setQuery(String q) {
     _ctrl.text = q;
     _ctrl.selection = TextSelection.collapsed(offset: q.length);
-    setState(() => _query = q);
+    setState(() {
+      _query = q;
+      _typed = q;
+    });
   }
 
   /// 인기 키워드와 카테고리 칩을 한 목록으로 합쳐 한 줄에 4개씩 배치한다.
@@ -1301,7 +1632,12 @@ class _SearchHomeViewState extends State<SearchHomeView> {
   @override
   Widget build(BuildContext context) {
     final q = _query.trim();
-    final results = q.isEmpty ? const <SearchResult>[] : semanticSearch(widget.events, q);
+    // 입력 중에는 추천 박스만 보여주고, 확정된 검색어의 결과만
+    // 상위 10건까지 보여준다 (전부 나열하지 않음).
+    final typing = _typed.trim().isNotEmpty && _typed.trim() != q;
+    final allResults =
+        q.isEmpty ? const <SearchResult>[] : semanticSearch(widget.events, q);
+    final results = allResults.take(10).toList();
     final categories = categoriesOf(widget.events);
 
     return Center(
@@ -1329,42 +1665,22 @@ class _SearchHomeViewState extends State<SearchHomeView> {
                   style: TextStyle(fontSize: 15, color: Colors.grey.shade600)),
             ),
             const SizedBox(height: 28),
-            Container(
-              decoration: BoxDecoration(
-                color: Colors.white,
-                borderRadius: BorderRadius.circular(999),
-                boxShadow: [
-                  BoxShadow(
-                    color: Colors.black.withValues(alpha: 0.08),
-                    blurRadius: 18,
-                    offset: const Offset(0, 4),
-                  ),
-                ],
-              ),
-              child: TextField(
-                controller: _ctrl,
-                autofocus: false,
-                textInputAction: TextInputAction.search,
-                style: const TextStyle(fontSize: 17),
-                decoration: InputDecoration(
-                  hintText: '상품명·이벤트·카테고리 검색 (예: 폰, 상품권)',
-                  prefixIcon: const Icon(Icons.search, size: 24),
-                  suffixIcon: q.isEmpty
-                      ? null
-                      : IconButton(
-                          icon: const Icon(Icons.close),
-                          tooltip: '지우기',
-                          onPressed: () => _setQuery(''),
-                        ),
-                  border: InputBorder.none,
-                  contentPadding:
-                      const EdgeInsets.symmetric(horizontal: 8, vertical: 18),
-                ),
-                onChanged: (v) => setState(() => _query = v),
-              ),
+            SearchAutocompleteField(
+              controller: _ctrl,
+              events: widget.events,
+              hintText: '상품명·이벤트·카테고리 검색 (예: 폰, 상품권)',
+              extraSuggestions: categories,
+              pill: true,
+              onTextChanged: (v) => setState(() => _typed = v),
+              onSubmitted: (v) => setState(() {
+                _query = v;
+                _typed = v;
+              }),
             ),
             const SizedBox(height: 20),
-            if (q.isEmpty) ...[
+            if (typing) ...[
+              // 입력 중에는 추천 박스만, 결과는 확정 후 표시
+            ] else if (q.isEmpty) ...[
               _patternChips([
                 for (final s in _suggestions)
                   (label: s, icon: Icons.trending_up),
@@ -1375,7 +1691,7 @@ class _SearchHomeViewState extends State<SearchHomeView> {
               Text(
                 results.isEmpty
                     ? '"$q" 관련 이벤트가 없습니다. 다른 단어로 검색해보세요.'
-                    : '"$q" 관련 ${results.length}건 · 관련도 순',
+                    : '"$q" 관련 ${allResults.length}건 · 관련도 순 상위 ${results.length}건',
                 style: TextStyle(fontSize: 13.5, color: Colors.grey.shade600),
               ),
               const SizedBox(height: 12),
@@ -1482,8 +1798,8 @@ class HelpPage extends StatelessWidget {
           ]),
           _section('Grid 사용법', Icons.table_chart, const [
             '표 형태로 경품명/이벤트명과 기간을 한눈에 봅니다. 마감 임박 순으로 정렬됩니다.',
-            '검색 홈에서는 상품명·이벤트명·카테고리·설명을 의미분석해 관련도 순으로 찾습니다. 예를 들어 "폰"으로 검색하면 스마트폰 경품도, "상품권"으로 검색하면 쿠폰·기프트카드도 함께 나옵니다. Grid 검색도 같은 방식이며, 카테고리 칩과 "즐겨찾기만" 토글로 좁힐 수 있습니다.',
-            '아래 페이지 번호로 넘기며 봅니다(페이지당 10개). 행을 누르면 이동 확인 후 원본 이벤트 페이지가 열립니다.',
+            '검색창에 입력하면 구글처럼 아래 작은 박스에 추천 검색어가 뜹니다. 추천을 누르거나 엔터를 눌러야 검색이 실행되고, 입력 중에는 결과가 전부 다시 나열되지 않습니다. 검색은 상품명·이벤트명·카테고리·설명을 의미분석해 관련도 순 상위 10건까지 보여줍니다. 예를 들어 "폰"으로 검색하면 스마트폰 경품도, "상품권"으로 검색하면 쿠폰·기프트카드도 함께 나옵니다. Grid 검색도 같은 방식이며, 카테고리 칩과 "즐겨찾기만" 토글로 좁힐 수 있습니다.',
+            '아래 페이지 번호로 넘기며 봅니다(페이지당 8개). 행을 누르면 이동 확인 후 원본 이벤트 페이지가 열립니다.',
           ]),
           _section('캘린더 사용법', Icons.calendar_month, const [
             '주간/월간으로 전환할 수 있습니다.',
@@ -1741,7 +2057,7 @@ class EventCard extends StatelessWidget {
 }
 
 // ─────────────────────────────────────────────────────────────
-// 1) Grid 뷰: 엑셀 표 느낌 격자 + 페이징 (페이지당 10개)
+// 1) Grid 뷰: 엑셀 표 느낌 격자 + 페이징 (페이지당 8개)
 //    컬럼: ★ | 경품명/이벤트명 | 기간(■ 시작/마감/발표 3줄)
 // ─────────────────────────────────────────────────────────────
 class PrizeGridView extends StatefulWidget {
@@ -1769,11 +2085,18 @@ class PrizeGridView extends StatefulWidget {
 }
 
 class _PrizeGridViewState extends State<PrizeGridView> {
-  static const _pageSize = 10;
-  String _query = '';
+  static const _pageSize = 8;
+  final _searchCtrl = TextEditingController();
+  String _query = ''; // 확정된 검색어만 Grid에 반영 (입력 중엔 추천 박스만)
   String? _category;
   bool _favoritesOnly = false;
   int _page = 0;
+
+  @override
+  void dispose() {
+    _searchCtrl.dispose();
+    super.dispose();
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -1804,14 +2127,14 @@ class _PrizeGridViewState extends State<PrizeGridView> {
           children: [
             Padding(
               padding: const EdgeInsets.fromLTRB(16, 16, 16, 12),
-              child: TextField(
-                decoration: const InputDecoration(
-                  hintText: '이벤트명·경품 검색',
-                  prefixIcon: Icon(Icons.search),
-                  border: OutlineInputBorder(),
-                  isDense: true,
-                ),
-                onChanged: (v) => setState(() {
+              child: SearchAutocompleteField(
+                controller: _searchCtrl,
+                events: widget.events
+                    .where((e) => e.hasActualPrize)
+                    .toList(),
+                hintText: '이벤트명·경품 검색',
+                onTextChanged: (_) {},
+                onSubmitted: (v) => setState(() {
                   _query = v;
                   _page = 0;
                 }),
