@@ -65,6 +65,7 @@
   .feeds a:hover, .feeds a:focus-visible { background: #03c75a; transform: translateY(-1px); }
   .feeds a.rss { background: #03c75a; }
   .feeds a.rss:hover, .feeds a.rss:focus-visible { background: #02a94d; }
+  .feeds .count { opacity: .75; font-weight: 500; }
   .footer {
     margin-top: 1.75rem;
     padding-top: 1.25rem;
@@ -81,18 +82,37 @@
   <h1><a class="logo-link" href="app/" aria-label="DropRadar 경품 이벤트 레이더 앱으로 이동"><img class="logo" src="logo.svg" alt="DropRadar - 경품 이벤트 레이더"></a></h1>
   <p class="tagline">사람들이 좋아할 만한 <strong>경품 응모 이벤트</strong>를 모아 RSS로 제공합니다.<br>위 그림을 누르면 앱으로 이동합니다.</p>
   <ul class="feeds">
-    <li><a class="rss" href="rss.xml">통합 RSS</a></li>
-    <li><a href="feeds/pc-it.xml">PC/IT</a></li>
-    <li><a href="feeds/home-digital.xml">가전·디지털</a></li>
-    <li><a href="feeds/life-food.xml">생활·식품</a></li>
-    <li><a href="feeds/travel.xml">여행·숙박</a></li>
-    <li><a href="feeds/auto.xml">자동차·모빌리티</a></li>
-    <li><a href="feeds/culture.xml">문화·티켓</a></li>
-    <li><a href="feeds/beauty-fashion.xml">뷰티·패션</a></li>
-    <li><a href="feeds/etc.xml">기타</a></li>
+    <li><a class="rss" href="rss.xml" data-feed>통합 RSS</a></li>
+    <li><a href="feeds/pc-it.xml" data-feed>PC/IT</a></li>
+    <li><a href="feeds/home-digital.xml" data-feed>가전·디지털</a></li>
+    <li><a href="feeds/life-food.xml" data-feed>생활·식품</a></li>
+    <li><a href="feeds/travel.xml" data-feed>여행·숙박</a></li>
+    <li><a href="feeds/auto.xml" data-feed>자동차·모빌리티</a></li>
+    <li><a href="feeds/culture.xml" data-feed>문화·티켓</a></li>
+    <li><a href="feeds/beauty-fashion.xml" data-feed>뷰티·패션</a></li>
+    <li><a href="feeds/etc.xml" data-feed>기타</a></li>
     <li><a href="data.json">전체 데이터</a></li>
   </ul>
   <p class="footer"><a href="privacy.html">개인정보처리방침</a></p>
 </main>
+<script>
+  // 항목이 있는 피드만 건수와 함께 표시한다. 0건 카테고리는 숨긴다.
+  document.querySelectorAll('a[data-feed]').forEach(function (a) {
+    fetch(a.getAttribute('href'))
+      .then(function (r) { return r.ok ? r.text() : ''; })
+      .then(function (xml) {
+        var count = (xml.match(/<item>/g) || []).length;
+        if (count === 0) {
+          a.closest('li').style.display = 'none';
+        } else {
+          var span = document.createElement('span');
+          span.className = 'count';
+          span.textContent = ' ' + count + '건';
+          a.appendChild(span);
+        }
+      })
+      .catch(function () { /* 못 읽으면 링크는 그대로 둔다 */ });
+  });
+</script>
 </body>
 </html>
