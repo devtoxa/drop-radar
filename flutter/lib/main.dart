@@ -513,7 +513,7 @@ const startColor = Color(0xFF03C75A); // 시작일 초록
 const endColor = Color(0xFFE5484D); // 마감일 빨강
 const announceColor = Color(0xFF2F6FED); // 발표일 파랑
 const headerGreen = Color(0xFFDFF5E7); // Search 헤더 연녹색
-const expiredColor = Color(0xFF9AA0A6); // 지난 이벤트 회색 X (전 뷰 공통)
+const expiredColor = Color(0xFF9AA0A6); // 지난 이벤트 회색 (Search·캘린더·즐겨찾기)
 const statusColor = Color(0xFFFFC107); // ? 추적중 / ! 직접 확인 필요 노란색 (전 뷰 공통)
 
 /// 지난 이벤트인지: 마감일이 지났거나 피드에서 사라진 경우.
@@ -1488,9 +1488,7 @@ class _HomePageState extends State<HomePage> {
             children: [
               RadarView(
                 key: ValueKey('radar-$_resetCounter'),
-                // 피드에서 사라진 즐겨찾기도 회색 점으로 보이게 병합본 전달
                 events: searchEvents,
-                feedIds: feedIds,
                 favoriteIds: expandedFavoriteIds,
                 isLoggedIn: _user != null,
                 onToggleFavorite: _toggleFavorite,
@@ -2661,7 +2659,7 @@ class HelpPage extends StatelessWidget {
             const Padding(
               padding: EdgeInsets.only(bottom: 8),
               child: Text(
-                  '전 뷰 공통 규칙입니다. 마감일이 지났거나 피드에서 사라진 이벤트는 레이더·Search·캘린더·즐겨찾기 모두 회색으로 표시되고, 목록에서는 아래쪽에 취소선과 "만료됨" 배지가 붙습니다.',
+                  'Search·캘린더·즐겨찾기 공통 규칙입니다. 마감일이 지났거나 피드에서 사라진 이벤트는 회색으로 표시되고, 목록에서는 아래쪽에 취소선과 "만료됨" 배지가 붙습니다. 레이더에는 지난 이벤트를 표시하지 않습니다.',
                   style: TextStyle(height: 1.45)),
             ),
           ],
@@ -2696,9 +2694,9 @@ class HelpPage extends StatelessWidget {
             '로그인하면 나타나는 "즐겨찾기만" 토글을 켜면 즐겨찾기 이벤트만 칸과 목록에 표시됩니다.',
           ]),
           _section('레이더 사용법', Icons.radar, const [
-            '레이더는 화면 전체를 채우는 직사각형 패널로 표시됩니다. 점 하나가 이벤트 하나입니다. 날짜가 속한 링 구간이 가까울수록 날짜가 가깝고, 같은 구간 안에서는 점들이 구간 전체에 골고루 퍼져 표시됩니다. 왼쪽 위 범례(시작·마감·발표·? 추적중/미확인·! 직접 확인 필요·X 지난)를 눌러 토글 필터로 거를 수 있습니다.',
-            '레이더 배경은 검은색이고, 점 색상은 상태 색상(시작 초록·마감 빨강·발표 파랑·지난 회색·?/! 노란색)을 따릅니다. 레이더에는 점만 표시됩니다. 상품명·이벤트명은 점을 눌렀을 때 모달에서 확인하세요.',
-            '레이더는 검은 배경에 녹색 스캔이 돕니다. 왼쪽 범례(시작/마감/발표/? 추적중/미확인/! 직접 확인 필요/X 지난)를 누르면 그 상태만 걸러 보고 다시 누르면 해제됩니다. 지난 이벤트는 회색 X로 표시됩니다. 왼쪽 위 아이콘에서는 카테고리·즐겨찾기·탐지 범위(7일/한달/전체)·확대를 바꿀 수 있습니다.',
+            '레이더는 화면 전체를 채우는 직사각형 패널로 표시됩니다. 점 하나가 이벤트 하나입니다. 날짜가 속한 링 구간이 가까울수록 날짜가 가깝고, 같은 구간 안에서는 점들이 구간 전체에 골고루 퍼져 표시됩니다. 왼쪽 위 범례(시작·마감·발표·? 추적중/미확인·! 직접 확인 필요)를 눌러 토글 필터로 거를 수 있습니다.',
+            '레이더 배경은 검은색이고, 점 색상은 상태 색상(시작 초록·마감 빨강·발표 파랑·?/! 노란색)을 따르고, 지난 이벤트는 레이더에 표시하지 않습니다. 레이더에는 점만 표시됩니다. 상품명·이벤트명은 점을 눌렀을 때 모달에서 확인하세요.',
+            '레이더는 검은 배경에 녹색 스캔이 돕니다. 왼쪽 범례(시작/마감/발표/? 추적중/미확인/! 직접 확인 필요)를 누르면 그 상태만 걸러 보고 다시 누르면 해제됩니다. 지난 이벤트는 레이더에 표시하지 않습니다. 왼쪽 위 아이콘에서는 카테고리·즐겨찾기·탐지 범위(7일/한달/전체)·확대를 바꿀 수 있습니다.',
             '핀치·마우스 휠로 확대/축소하고 드래그로 이동할 수 있습니다. 확대·이동 중에도 패널 배경색이 화면 전체를 채워 흰 여백이 드러나지 않습니다.',
             '점을 누르면 모달로 이벤트 상세가 열립니다. 오른쪽 위 X 버튼이나 바깥 영역을 눌러 닫을 수 있고, 모달에서 즐겨찾기와 이벤트 페이지 이동도 할 수 있습니다.',
           ]),
@@ -5275,7 +5273,7 @@ class _CalendarViewState extends State<CalendarView> {
 
 // ─────────────────────────────────────────────────────────────
 // 1) 레이더 뷰 (메인): 화면 전체를 꽉 채우는 각진 직사각형 패널 + 동심 사각형 링
-//    필터는 왼쪽 범례 토글(시작/마감/발표/?/!/X 지난)로 거르고,
+//    필터는 왼쪽 범례 토글(시작/마감/발표/?/!)로 거르고, 지난 이벤트는 표시하지 않는다.
 //    펼치고, 범례·탐지 상태만 위쪽 오버레이로 남긴다. 탐지 범위 기본값은
 //    7일이며, 핀치/휠/패널 버튼으로 확대·이동할 수 있다. 날짜가 없는 이벤트는
 //    "전체" 범위에서 ?(추적중)/!(robots 차단, 직접 확인 필요) 마커로 표시한다.
@@ -5401,7 +5399,6 @@ class _RadarMarker {
     required this.fraction,
     required this.x,
     required this.y,
-    this.expired = false,
   });
 
   final PrizeEvent event;
@@ -5411,21 +5408,18 @@ class _RadarMarker {
   final double fraction; // 중심에서 사각형 경계까지의 비율 0~1
   final double x; // 정규화 좌표 -1~1 (직사각형 패널에 맞춰 가로로 늘어난다)
   final double y; // 정규화 좌표 -1~1
-  final bool expired; // 지난 이벤트: 회색 점으로 표시
 
-  bool get isTracking => kind == null && !expired;
+  bool get isTracking => kind == null;
 
   /// 날짜 없음: robots 차단이면 !, 아니면 ? (추적중)
   String get markerChar => event.statusMarker ?? '?';
 
-  Color get color => expired
-      ? expiredColor
-      : switch (kind) {
-          _RadarKind.start => startColor,
-          _RadarKind.end => endColor,
-          _RadarKind.announce => announceColor,
-          null => statusColor, // 추적중 ? / 직접 확인 필요 !
-        };
+  Color get color => switch (kind) {
+        _RadarKind.start => startColor,
+        _RadarKind.end => endColor,
+        _RadarKind.announce => announceColor,
+        null => statusColor, // 추적중 ? / 직접 확인 필요 !
+      };
 
   String get kindLabel => switch (kind) {
         _RadarKind.start => '시작일',
@@ -5454,7 +5448,6 @@ class _RadarCandidate {
     required this.outer,
     required this.dateUnit,
     required this.originalIndex,
-    this.expired = false,
   });
 
   final PrizeEvent event;
@@ -5465,7 +5458,6 @@ class _RadarCandidate {
   final double outer;
   final double dateUnit;
   final int originalIndex;
-  final bool expired;
 }
 
 class _RadarPlacement {
@@ -5506,10 +5498,8 @@ class _RadarPlacement {
 List<_RadarMarker> buildRadarMarkers(
   List<PrizeEvent> events,
   _RadarRange range, {
-  required Set<String> feedIds, // 삭제(피드에서 사라짐) 판정용
   _RadarKind? kindFilter, // null = 전체(가장 가까운 날짜 기준)
   _RadarStatus statusFilter = _RadarStatus.all,
-  bool pastOnly = false, // 지난(X)만 보기
   double aspect = 1, // 점 영역 가로/세로 비율 (직사각형 패널 간격 보정용)
 }) {
   // 화면에서 실제로 벌어지는 만큼 간격을 재도록 좌표 축을 늘려서 본다.
@@ -5545,8 +5535,6 @@ List<_RadarMarker> buildRadarMarkers(
           ];
     _RadarKind? bestKind;
     int? bestDays;
-    _RadarKind? pastKind;
-    int? pastDays;
     var hasAnyDate = false;
     for (final (kind, date) in dates) {
       if (date == null) continue;
@@ -5556,21 +5544,22 @@ List<_RadarMarker> buildRadarMarkers(
         date.month,
         date.day,
       ).difference(today).inDays;
-      if (days < 0) {
-        // 지난 날짜는 회색 점 후보로 기억한다 (가장 최근에 지난 날짜 기준).
-        if (pastDays == null || days > pastDays) {
-          pastKind = kind;
-          pastDays = days;
-        }
-        continue;
-      }
+      if (days < 0) continue; // 지난 날짜는 레이더에 표시하지 않는다
       if (bestDays == null || days < bestDays) {
         bestKind = kind;
         bestDays = days;
       }
     }
-    final expired = isExpiredEvent(e, feedIds, today);
-    if (pastOnly && !expired) continue;
+    // 시작·마감·발표가 전부 지난 이벤트는 레이더에 표시하지 않는다.
+    // (마감은 지났지만 발표가 남은 경우처럼 남은 날짜가 있으면 그 날짜로 표시)
+    final allDates = [e.startDate, e.endDate, e.announceDate]
+        .whereType<DateTime>()
+        .toList();
+    if (allDates.isNotEmpty &&
+        allDates.every(
+            (d) => DateTime(d.year, d.month, d.day).isBefore(today))) {
+      continue;
+    }
     if (statusFilter != _RadarStatus.all) {
       // 상태 필터를 고르면 선택한 ?(추적중) 또는 !(직접 확인 필요)만 남긴다.
       // 둘 다 isTrackingOrBlocked라 상태 기호까지 비교해야 즉시 구분된다.
@@ -5595,7 +5584,7 @@ List<_RadarMarker> buildRadarMarkers(
       }
       continue;
     }
-    if (e.isUnverified && !expired) {
+    if (e.isUnverified) {
       // 미확인(?)은 날짜가 있어도 점 대신 ? 마커로 표시한다.
       final (band, inner, outer, _) = range.bandFor(null);
       candidates.add(
@@ -5613,24 +5602,6 @@ List<_RadarMarker> buildRadarMarkers(
       continue;
     }
     if (bestDays == null) {
-      // 지난 이벤트는 "전체" 범위의 바깥 구간에 회색 점으로 표시한다.
-      if (expired && (range == _RadarRange.all || pastOnly)) {
-        final (band, inner, outer, _) = _RadarRange.all.bandFor(null);
-        candidates.add(
-          _RadarCandidate(
-            event: e,
-            kind: pastKind,
-            daysLeft: pastDays,
-            band: band,
-            inner: inner,
-            outer: outer,
-            dateUnit: hash01(e.id, 'expired-radius'),
-            originalIndex: index,
-            expired: true,
-          ),
-        );
-        continue;
-      }
       // 날짜가 전혀 없으면 추적중(?)/직접 확인 필요(!)로 표시한다.
       // 날짜 종류 필터 중에는 그 날짜가 없는 항목을 추적중으로 보여주지 않는다.
       // ?/! 마커는 기간·날짜 종류 필터와 무관하게 항상 표시한다.
@@ -5662,8 +5633,6 @@ List<_RadarMarker> buildRadarMarkers(
         outer: outer,
         dateUnit: dateUnit,
         originalIndex: index,
-        // 마감은 지났지만 발표가 남았거나 피드에서 사라진 경우도 회색 점
-        expired: expired,
       ),
     );
   }
@@ -5789,20 +5758,18 @@ List<_RadarMarker> buildRadarMarkers(
         fraction: math.max(placement.x.abs(), placement.y.abs()),
         x: placement.x,
         y: placement.y,
-        expired: placement.candidate.expired,
       ),
   ];
 }
 
 /// 레이더 패널 배경색(검은색). 확대·이동 중 드러나는 영역도 같은 색으로 채운다.
-/// 점 색상은 상태 색상(시작 초록·마감 빨강·발표 파랑·지난 회색·?/! 노란색)을 따른다.
+/// 점 색상은 상태 색상(시작 초록·마감 빨강·발표 파랑·?/! 노란색)을 따른다. 지난 이벤트는 표시하지 않는다.
 const radarPanelColor = Color(0xFF000000);
 
 class RadarView extends StatefulWidget {
   const RadarView({
     super.key,
     required this.events,
-    required this.feedIds,
     required this.favoriteIds,
     required this.isLoggedIn,
     required this.onToggleFavorite,
@@ -5810,8 +5777,7 @@ class RadarView extends StatefulWidget {
     required this.active,
   });
 
-  final List<PrizeEvent> events; // 피드 + 피드에서 사라진 즐겨찾기 병합본
-  final Set<String> feedIds; // 삭제(피드에서 사라짐) 판정용
+  final List<PrizeEvent> events;
   final Set<String> favoriteIds;
   final bool isLoggedIn;
   final void Function(PrizeEvent) onToggleFavorite;
@@ -5832,7 +5798,6 @@ class _RadarViewState extends State<RadarView>
   _RadarRange _range = _RadarRange.week;
   _RadarKind? _kindFilter; // null = 전체 날짜 종류
   _RadarStatus _statusFilter = _RadarStatus.all;
-  bool _pastOnly = false; // 범례 X 지난 토글
 
   void _zoomBy(double factor, Size size) {
     final current = _zoom.value.getMaxScaleOnAxis();
@@ -5953,16 +5918,14 @@ class _RadarViewState extends State<RadarView>
       builder: (dialogContext) {
         final size = MediaQuery.sizeOf(dialogContext);
         final wide = size.width >= 700;
-        final statusText = marker.expired
-            ? '지난 이벤트 · X 회색 표시'
-            : marker.isTracking
-                ? (e.isUnverified
-                    ? '? 미확인 · 응모 방법·기간·경품 근거 부족'
-                    : e.robotsBlocked
-                        ? '! 직접 확인 필요 · robots.txt로 수집 제한'
-                        : '추적중 · 날짜 확인 중')
-                : '${marker.kindLabel} · '
-                    '${marker.daysLeft == 0 ? '오늘' : 'D-${marker.daysLeft}'}';
+        final statusText = marker.isTracking
+            ? (e.isUnverified
+                ? '? 미확인 · 응모 방법·기간·경품 근거 부족'
+                : e.robotsBlocked
+                    ? '! 직접 확인 필요 · robots.txt로 수집 제한'
+                    : '추적중 · 날짜 확인 중')
+            : '${marker.kindLabel} · '
+                '${marker.daysLeft == 0 ? '오늘' : 'D-${marker.daysLeft}'}';
         return Dialog(
           insetPadding: EdgeInsets.symmetric(
             horizontal: wide ? 32 : 16,
@@ -5992,12 +5955,6 @@ class _RadarViewState extends State<RadarView>
                                 color: marker.color,
                               ),
                             )
-                          else if (marker.expired)
-                            const Text('X',
-                                style: TextStyle(
-                                    fontSize: 16,
-                                    fontWeight: FontWeight.w900,
-                                    color: expiredColor))
                           else
                             SquareDot(color: marker.color, size: 11),
                           const SizedBox(width: 7),
@@ -6013,11 +5970,7 @@ class _RadarViewState extends State<RadarView>
                           IconButton(
                             icon: Icon(
                               isFavorite ? Icons.star : Icons.star_border,
-                              color: marker.expired
-                                  ? Colors.grey.shade400
-                                  : isFavorite
-                                      ? Colors.amber
-                                      : Colors.grey,
+                              color: isFavorite ? Colors.amber : Colors.grey,
                             ),
                             tooltip: isFavorite ? '즐겨찾기 삭제' : '즐겨찾기 추가',
                             onPressed: () {
@@ -6044,16 +5997,10 @@ class _RadarViewState extends State<RadarView>
                           children: [
                             Text(
                               prizeLabel(e),
-                              style: TextStyle(
+                              style: const TextStyle(
                                 fontSize: 20,
                                 height: 1.35,
                                 fontWeight: FontWeight.w800,
-                                color: marker.expired
-                                    ? Colors.grey.shade500
-                                    : null,
-                                decoration: marker.expired
-                                    ? TextDecoration.lineThrough
-                                    : null,
                               ),
                             ),
                             if (e.displayName != prizeLabel(e)) ...[
@@ -6063,12 +6010,7 @@ class _RadarViewState extends State<RadarView>
                                 style: TextStyle(
                                   fontSize: 15,
                                   height: 1.4,
-                                  color: marker.expired
-                                      ? Colors.grey.shade500
-                                      : Colors.grey.shade700,
-                                  decoration: marker.expired
-                                      ? TextDecoration.lineThrough
-                                      : null,
+                                  color: Colors.grey.shade700,
                                 ),
                               ),
                             ],
@@ -6082,11 +6024,7 @@ class _RadarViewState extends State<RadarView>
                               ),
                             ),
                             const SizedBox(height: 10),
-                            PeriodLines(
-                              event: e,
-                              fontSize: 14,
-                              dimmed: marker.expired,
-                            ),
+                            PeriodLines(event: e, fontSize: 14),
                             const SizedBox(height: 20),
                             Row(
                               mainAxisAlignment: MainAxisAlignment.end,
@@ -6203,10 +6141,8 @@ class _RadarViewState extends State<RadarView>
         final markers = buildRadarMarkers(
           filtered,
           _range,
-          feedIds: widget.feedIds,
           kindFilter: _kindFilter,
           statusFilter: _statusFilter,
-          pastOnly: _pastOnly,
           aspect: plotRect.width / plotRect.height,
         );
         final statusText = markers.isEmpty
@@ -6282,7 +6218,7 @@ class _RadarViewState extends State<RadarView>
                             crossAxisAlignment: WrapCrossAlignment.center,
                             children: [
                               // 왼쪽 범례 자체가 토글 필터다.
-                              // 시작/마감/발표=날짜 종류, ?/!=상태, X=지난
+                              // 시작/마감/발표=날짜 종류, ?/!=상태
                               for (final k in _RadarKind.values)
                                 _legendToggle(
                                   marker: SquareDot(color: k.color, size: 9),
@@ -6292,7 +6228,6 @@ class _RadarViewState extends State<RadarView>
                                   onTap: () => setState(() {
                                     _kindFilter = _kindFilter == k ? null : k;
                                     _statusFilter = _RadarStatus.all;
-                                    _pastOnly = false;
                                     _selected = null;
                                   }),
                                 ),
@@ -6316,7 +6251,6 @@ class _RadarViewState extends State<RadarView>
                                     _range = _RadarRange.all;
                                     _kindFilter = null;
                                   }
-                                  _pastOnly = false;
                                   _selected = null;
                                 }),
                               ),
@@ -6338,26 +6272,6 @@ class _RadarViewState extends State<RadarView>
                                   if (on) {
                                     _range = _RadarRange.all;
                                     _kindFilter = null;
-                                  }
-                                  _pastOnly = false;
-                                  _selected = null;
-                                }),
-                              ),
-                              _legendToggle(
-                                marker: const Text('X',
-                                    style: TextStyle(
-                                        fontSize: 13,
-                                        fontWeight: FontWeight.w900,
-                                        color: expiredColor)),
-                                label: '지난',
-                                selected: _pastOnly,
-                                color: expiredColor,
-                                onTap: () => setState(() {
-                                  _pastOnly = !_pastOnly;
-                                  if (_pastOnly) {
-                                    _range = _RadarRange.all;
-                                    _kindFilter = null;
-                                    _statusFilter = _RadarStatus.all;
                                   }
                                   _selected = null;
                                 }),
@@ -6536,9 +6450,7 @@ class _RadarPainter extends CustomPainter {
       if (diff < 0) diff += 2 * math.pi;
       final glow = math.exp(-diff * 1.1); // 스윕 직후 1, 멀어지면 0
       final isSelected = selected != null && m.event.id == selected!.event.id;
-      final alpha = m.expired
-          ? (0.55 + 0.30 * glow).clamp(0.0, 1.0)
-          : (0.65 + 0.35 * glow).clamp(0.0, 1.0);
+      final alpha = (0.65 + 0.35 * glow).clamp(0.0, 1.0);
       final markerSize = 10.0 + 5.0 * glow; // 즐겨찾기 강조 없음
 
       if (isSelected) {
@@ -6569,15 +6481,6 @@ class _RadarPainter extends CustomPainter {
           textDirection: TextDirection.ltr,
         )..layout();
         qtp.paint(canvas, pos - Offset(qtp.width / 2, qtp.height / 2));
-      } else if (m.expired) {
-        // 지난 이벤트는 회색 X로 표시한다 (전 뷰 공통).
-        final xPaint = Paint()
-          ..color = expiredColor.withValues(alpha: alpha)
-          ..strokeWidth = 2.4
-          ..strokeCap = StrokeCap.round;
-        final r = markerSize * 0.62;
-        canvas.drawLine(pos + Offset(-r, -r), pos + Offset(r, r), xPaint);
-        canvas.drawLine(pos + Offset(r, -r), pos + Offset(-r, r), xPaint);
       } else {
         canvas.drawRect(
           Rect.fromCenter(center: pos, width: markerSize, height: markerSize),
