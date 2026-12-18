@@ -151,6 +151,10 @@ bool _isRobotsBlocked(String? v) {
       t.contains('직접');
 }
 
+/// 상품명 필터 전 전체 피드 guid. 즐겨찾기 관리에서 "피드에서 사라짐"을
+/// 상품명 없는 항목과 구분하기 위해 보관한다.
+Set<String> allFeedIds = {};
+
 Future<List<PrizeEvent>> fetchEvents() async {
   final res = await http.get(Uri.parse(rssUrl));
   if (res.statusCode != 200) {
@@ -190,6 +194,11 @@ Future<List<PrizeEvent>> fetchEvents() async {
             textOf(item, 'status'),
       },
   ];
+
+  allFeedIds = {
+    for (final j in jsonList)
+      if (j['guid'] != null) j['guid']!,
+  };
 
   // 2) JSON 구조 → 모델
   final events = jsonList
@@ -326,10 +335,18 @@ class DateLegend extends StatelessWidget {
 
 /// 기간 한 칸: ■ 시작: 날짜 / ■ 마감: 날짜 / ■ 발표: 날짜 3줄
 class PeriodLines extends StatelessWidget {
-  const PeriodLines({super.key, required this.event, this.fontSize = 13});
+  const PeriodLines({
+    super.key,
+    required this.event,
+    this.fontSize = 13,
+    this.dimmed = false,
+  });
 
   final PrizeEvent event;
   final double fontSize;
+
+  /// 지난 이벤트: 회색 + 취소선으로 표시
+  final bool dimmed;
 
   @override
   Widget build(BuildContext context) {
@@ -338,14 +355,19 @@ class PeriodLines extends StatelessWidget {
       child: Row(
         mainAxisSize: MainAxisSize.min,
         children: [
-          SquareDot(color: c, size: 8),
+          SquareDot(color: dimmed ? Colors.grey.shade400 : c, size: 8),
           const SizedBox(width: 5),
           Flexible(
             child: Text(
               '$label: ${fmtDate(d, robotsBlocked: event.robotsBlocked)}',
               maxLines: 1,
               overflow: TextOverflow.ellipsis,
-              style: TextStyle(fontSize: fontSize, height: 1.3, color: c),
+              style: TextStyle(
+                fontSize: fontSize,
+                height: 1.3,
+                color: dimmed ? Colors.grey.shade500 : c,
+                decoration: dimmed ? TextDecoration.lineThrough : null,
+              ),
             ),
           ),
         ],
@@ -879,24 +901,53 @@ class _HomePageState extends State<HomePage> {
               MaterialPageRoute(builder: (_) => const HelpPage()),
             ),
           ),
-          if (_user == null)
-            TextButton.icon(
-              onPressed: _showAuthDialog,
-              icon: const Icon(Icons.login),
-              label: const Text('로그인'),
-            )
-          else
-            PopupMenuButton<String>(
-              icon: const Icon(Icons.account_circle),
-              tooltip: _user!.email ?? '',
-              onSelected: (v) async {
-                if (v == 'logout') await supabase.auth.signOut();
-              },
-              itemBuilder: (_) => [
+          PopupMenuButton<String>(
+            icon: const Icon(Icons.account_circle),
+            tooltip: _user?.email ?? '회원정보',
+            onSelected: (v) async {
+              if (v == 'login') {
+                await _showAuthDialog();
+              } else if (v == 'favorites') {
+                if (_user == null) {
+                  await _showAuthDialog();
+                } else {
+                  setState(() {
+                    _tab = 3;
+                    _showSearchHome = false;
+                  });
+                }
+              } else if (v == 'logout') {
+                await supabase.auth.signOut();
+              }
+            },
+            itemBuilder: (_) => [
+              if (_user != null)
                 PopupMenuItem(enabled: false, child: Text(_user!.email ?? '')),
+              const PopupMenuItem(
+                value: 'favorites',
+                child: Row(
+                  children: [
+                    Icon(Icons.star, size: 18, color: Colors.amber),
+                    SizedBox(width: 8),
+                    Text('즐겨찾기 관리'),
+                  ],
+                ),
+              ),
+              if (_user == null)
+                const PopupMenuItem(
+                  value: 'login',
+                  child: Row(
+                    children: [
+                      Icon(Icons.login, size: 18),
+                      SizedBox(width: 8),
+                      Text('로그인'),
+                    ],
+                  ),
+                )
+              else
                 const PopupMenuItem(value: 'logout', child: Text('로그아웃')),
-              ],
-            ),
+            ],
+          ),
           IconButton(
             icon: const Icon(Icons.power_settings_new),
             tooltip: '종료',
@@ -969,6 +1020,16 @@ class _HomePageState extends State<HomePage> {
                 onLogin: _showAuthDialog,
                 active: _tab == 2,
               ),
+              FavoritesView(
+                key: ValueKey('fav-$_resetCounter'),
+                events: gridEvents,
+                feedIds: allFeedIds,
+                favoriteIds: _favoriteIds,
+                isLoggedIn: _user != null,
+                onToggleFavorite: _toggleFavorite,
+                onRefresh: _refresh,
+                onLogin: _showAuthDialog,
+              ),
             ],
           );
         },
@@ -983,6 +1044,7 @@ class _HomePageState extends State<HomePage> {
           NavigationDestination(icon: Icon(Icons.table_chart), label: 'Grid'),
           NavigationDestination(icon: Icon(Icons.calendar_month), label: '캘린더'),
           NavigationDestination(icon: Icon(Icons.radar), label: '레이더'),
+          NavigationDestination(icon: Icon(Icons.star), label: '즐겨찾기'),
         ],
       ),
     );
@@ -1416,7 +1478,7 @@ class HelpPage extends StatelessWidget {
           _section('DropRadar 소개', Icons.radar, const [
             '경품 응모 이벤트 소식을 모아 보여주는 앱입니다.',
             '이벤트 정보는 RSS 피드로 수집·갱신되며, 앱을 열 때마다 최신 피드를 가져와 표시합니다.',
-            '앱을 열면 검색 홈이 먼저 나옵니다. 상단 DropRadar 로고를 누르면 검색 홈으로 돌아가고, 하단 탭으로 Grid·캘린더·레이더로 이동합니다. 오른쪽 위 전원 버튼으로 종료할 수 있습니다.',
+            '앱을 열면 검색 홈이 먼저 나옵니다. 상단 DropRadar 로고를 누르면 검색 홈으로 돌아가고, 하단 탭으로 Grid·캘린더·레이더·즐겨찾기로 이동합니다. 오른쪽 위 전원 버튼으로 종료할 수 있습니다.',
           ]),
           _section('Grid 사용법', Icons.table_chart, const [
             '표 형태로 경품명/이벤트명과 기간을 한눈에 봅니다. 마감 임박 순으로 정렬됩니다.',
@@ -1445,8 +1507,9 @@ class HelpPage extends StatelessWidget {
           _section('즐겨찾기와 로그인', Icons.star, const [
             '별 아이콘을 누르면 즐겨찾기에 추가/해제됩니다. 로그인이 필요합니다.',
             '로그인은 이메일/비밀번호 직접 입력 또는 Google 로그인을 쓸 수 있습니다.',
+            '하단 즐겨찾기 탭이나 오른쪽 위 회원정보 메뉴의 "즐겨찾기 관리"에서 즐겨찾기 목록을 모아 보고 별을 눌러 해제할 수 있습니다.',
+            '이미 지난 즐겨찾기는 목록 아래쪽에 취소선과 회색, "만료됨" 배지로 표시됩니다.',
             'Grid·캘린더·레이더에서 "즐겨찾기만" 토글을 켜면 즐겨찾기한 이벤트만 보입니다.',
-            '피드에서 사라진 즐겨찾기는 Grid에서 회색 "만료됨" 배지로 표시됩니다.',
           ]),
           Card(
             child: Padding(
@@ -2054,6 +2117,314 @@ class _PrizeGridViewState extends State<PrizeGridView> {
             style: TextStyle(fontSize: 12.5, color: Colors.grey.shade600),
           ),
         ],
+      ),
+    );
+  }
+}
+
+// ─────────────────────────────────────────────────────────────
+// 즐겨찾기 관리 뷰: Grid 형태 목록, 지난 것은 취소선+회색+만료됨 배지
+// ─────────────────────────────────────────────────────────────
+class FavoritesView extends StatelessWidget {
+  const FavoritesView({
+    super.key,
+    required this.events,
+    required this.feedIds,
+    required this.favoriteIds,
+    required this.isLoggedIn,
+    required this.onToggleFavorite,
+    required this.onRefresh,
+    required this.onLogin,
+  });
+
+  final List<PrizeEvent> events; // 피드 + 만료 즐겨찾기 병합본
+  final Set<String> feedIds; // 상품명 필터 전 전체 피드 guid
+  final Set<String> favoriteIds;
+  final bool isLoggedIn;
+  final void Function(PrizeEvent) onToggleFavorite;
+  final Future<void> Function() onRefresh;
+  final VoidCallback onLogin;
+
+  bool _isPast(PrizeEvent e, DateTime today) =>
+      !feedIds.contains(e.id) ||
+      (e.endDate != null && e.endDate!.isBefore(today));
+
+  @override
+  Widget build(BuildContext context) {
+    if (!isLoggedIn) {
+      return Center(
+        child: Padding(
+          padding: const EdgeInsets.all(32),
+          child: Column(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              Icon(Icons.star_border, size: 56, color: Colors.grey.shade400),
+              const SizedBox(height: 16),
+              const Text(
+                '즐겨찾기 관리는 로그인이 필요합니다.',
+                style: TextStyle(fontSize: 16, fontWeight: FontWeight.w600),
+                textAlign: TextAlign.center,
+              ),
+              const SizedBox(height: 8),
+              Text(
+                '로그인하면 즐겨찾기한 경품을 모아 보고\n별을 눌러 해제할 수 있습니다.',
+                textAlign: TextAlign.center,
+                style: TextStyle(color: Colors.grey.shade600, height: 1.4),
+              ),
+              const SizedBox(height: 20),
+              FilledButton.icon(
+                onPressed: onLogin,
+                icon: const Icon(Icons.login, size: 18),
+                label: const Text('로그인'),
+              ),
+            ],
+          ),
+        ),
+      );
+    }
+
+    final now = DateTime.now();
+    final today = DateTime(now.year, now.month, now.day);
+    // 상품명이 없는 즐겨찾기도 여기서 볼 수 있게 병합본에서 고른다.
+    final favorites = events.where((e) => favoriteIds.contains(e.id)).toList()
+      ..sort((a, b) {
+        final ap = _isPast(a, today), bp = _isPast(b, today);
+        if (ap != bp) return ap ? 1 : -1; // 지난 것은 아래로
+        if (ap) {
+          // 지난 것끼리는 최근에 끝난 것부터
+          final ae = a.endDate, be = b.endDate;
+          if (ae == null && be == null) return 0;
+          if (ae == null) return 1;
+          if (be == null) return -1;
+          return be.compareTo(ae);
+        }
+        return compareByEnd(a, b); // 마감 임박순
+      });
+    final pastCount = favorites.where((e) => _isPast(e, today)).length;
+
+    return Center(
+      child: ConstrainedBox(
+        constraints: const BoxConstraints(maxWidth: 900),
+        child: Column(
+          children: [
+            Padding(
+              padding: const EdgeInsets.fromLTRB(16, 16, 16, 12),
+              child: Row(
+                children: [
+                  const Icon(Icons.star, color: Colors.amber, size: 22),
+                  const SizedBox(width: 8),
+                  const Text(
+                    '즐겨찾기 관리',
+                    style: TextStyle(fontSize: 17, fontWeight: FontWeight.bold),
+                  ),
+                  const SizedBox(width: 10),
+                  Text(
+                    '전체 ${favorites.length}건 · 진행 중 '
+                    '${favorites.length - pastCount}건 · 지난 것 $pastCount건',
+                    style: TextStyle(fontSize: 13, color: Colors.grey.shade600),
+                  ),
+                ],
+              ),
+            ),
+            Padding(
+              padding: const EdgeInsets.symmetric(horizontal: 16),
+              child: _header(),
+            ),
+            Expanded(
+              child: RefreshIndicator(
+                onRefresh: onRefresh,
+                child: favorites.isEmpty
+                    ? ListView(
+                        children: [
+                          Padding(
+                            padding: const EdgeInsets.all(32),
+                            child: Center(
+                              child: Text(
+                                '즐겨찾기가 없습니다.\n별을 눌러 추가해보세요.',
+                                textAlign: TextAlign.center,
+                                style: TextStyle(color: Colors.grey.shade600),
+                              ),
+                            ),
+                          ),
+                        ],
+                      )
+                    : ListView.builder(
+                        padding: const EdgeInsets.fromLTRB(16, 0, 16, 16),
+                        itemCount: favorites.length,
+                        itemBuilder: (_, i) =>
+                            _row(context, favorites[i], today),
+                      ),
+              ),
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+
+  Widget _headerCell(String text, {int flex = 1}) {
+    return Expanded(
+      flex: flex,
+      child: Container(
+        padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 9),
+        decoration: const BoxDecoration(
+          color: headerGreen,
+          border: Border(right: BorderSide(color: Color(0xFFBFE6CF))),
+        ),
+        child: Text(
+          text,
+          style: const TextStyle(fontWeight: FontWeight.bold, fontSize: 13.5),
+        ),
+      ),
+    );
+  }
+
+  Widget _header() {
+    return Container(
+      decoration: BoxDecoration(
+        color: headerGreen,
+        border: Border.all(color: const Color(0xFFBFE6CF)),
+      ),
+      child: Row(
+        children: [
+          SizedBox(
+            width: 46,
+            child: Container(
+              padding: const EdgeInsets.symmetric(vertical: 9),
+              decoration: const BoxDecoration(
+                color: headerGreen,
+                border: Border(right: BorderSide(color: Color(0xFFBFE6CF))),
+              ),
+              child: const Icon(Icons.star, size: 17, color: Color(0xFF0B7A3E)),
+            ),
+          ),
+          _headerCell('경품명 / 이벤트명', flex: 5),
+          _headerCell('기간', flex: 4),
+        ],
+      ),
+    );
+  }
+
+  Widget _row(BuildContext context, PrizeEvent e, DateTime today) {
+    final past = _isPast(e, today);
+    final name = prizeLabel(e);
+    final sub = e.displayName != name ? e.displayName : e.category;
+    final nameStyle = TextStyle(
+      fontSize: 15,
+      height: 1.3,
+      fontWeight: FontWeight.w600,
+      color: past ? Colors.grey.shade500 : null,
+      decoration: past ? TextDecoration.lineThrough : null,
+    );
+    final subStyle = TextStyle(
+      fontSize: 12.5,
+      height: 1.3,
+      color: Colors.grey.shade500,
+      decoration: past ? TextDecoration.lineThrough : null,
+    );
+    return Container(
+      decoration: BoxDecoration(
+        color: past ? Colors.grey.shade100 : Colors.white,
+        border: const Border(
+          left: BorderSide(color: Color(0xFFE3E3E6)),
+          right: BorderSide(color: Color(0xFFE3E3E6)),
+          bottom: BorderSide(color: Color(0xFFE3E3E6)),
+        ),
+      ),
+      child: InkWell(
+        onTap: () => openEventLink(context, e),
+        child: IntrinsicHeight(
+          child: Row(
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            children: [
+              SizedBox(
+                width: 46,
+                child: Container(
+                  alignment: Alignment.center,
+                  decoration: const BoxDecoration(
+                    border: Border(right: BorderSide(color: Color(0xFFE3E3E6))),
+                  ),
+                  child: IconButton(
+                    icon: Icon(
+                      Icons.star,
+                      color: past ? Colors.grey.shade400 : Colors.amber,
+                    ),
+                    tooltip: '즐겨찾기 해제',
+                    onPressed: () => onToggleFavorite(e),
+                  ),
+                ),
+              ),
+              Expanded(
+                flex: 5,
+                child: Container(
+                  padding: const EdgeInsets.symmetric(
+                    horizontal: 12,
+                    vertical: 12,
+                  ),
+                  decoration: const BoxDecoration(
+                    border: Border(right: BorderSide(color: Color(0xFFE3E3E6))),
+                  ),
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    mainAxisAlignment: MainAxisAlignment.center,
+                    children: [
+                      Row(
+                        children: [
+                          Flexible(
+                            child: Text(
+                              name,
+                              maxLines: 2,
+                              overflow: TextOverflow.ellipsis,
+                              style: nameStyle,
+                            ),
+                          ),
+                          if (past) ...[
+                            const SizedBox(width: 6),
+                            Container(
+                              padding: const EdgeInsets.symmetric(
+                                horizontal: 7,
+                                vertical: 2,
+                              ),
+                              decoration: BoxDecoration(
+                                color: Colors.grey.shade200,
+                                borderRadius: BorderRadius.circular(999),
+                              ),
+                              child: Text(
+                                '만료됨',
+                                style: TextStyle(
+                                  fontSize: 11,
+                                  fontWeight: FontWeight.w600,
+                                  color: Colors.grey.shade600,
+                                ),
+                              ),
+                            ),
+                          ],
+                        ],
+                      ),
+                      const SizedBox(height: 5),
+                      Text(
+                        sub,
+                        maxLines: 2,
+                        overflow: TextOverflow.ellipsis,
+                        style: subStyle,
+                      ),
+                    ],
+                  ),
+                ),
+              ),
+              Expanded(
+                flex: 4,
+                child: Padding(
+                  padding: const EdgeInsets.symmetric(
+                    horizontal: 12,
+                    vertical: 12,
+                  ),
+                  child: PeriodLines(event: e, dimmed: past),
+                ),
+              ),
+            ],
+          ),
+        ),
       ),
     );
   }
