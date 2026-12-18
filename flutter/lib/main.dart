@@ -487,9 +487,9 @@ const startColor = Color(0xFF03C75A); // 시작일 초록
 const endColor = Color(0xFFE5484D); // 마감일 빨강
 const announceColor = Color(0xFF2F6FED); // 발표일 파랑
 const headerGreen = Color(0xFFDFF5E7); // Search 헤더 연녹색
-const expiredColor = Color(0xFF9AA0A6); // 지난/삭제된 이벤트 회색 (전 뷰 공통)
+const expiredColor = Color(0xFF9AA0A6); // 지난 이벤트 회색 (전 뷰 공통)
 
-/// 지난/삭제된 이벤트인지: 마감일이 지났거나 피드에서 사라진 경우.
+/// 지난 이벤트인지: 마감일이 지났거나 피드에서 사라진 경우.
 /// 레이더·Search·캘린더·즐겨찾기 모두 이 판정으로 회색 표시한다.
 bool isExpiredEvent(PrizeEvent e, Set<String> feedIds, [DateTime? today]) {
   final now = DateTime.now();
@@ -499,7 +499,7 @@ bool isExpiredEvent(PrizeEvent e, Set<String> feedIds, [DateTime? today]) {
       (end != null && DateTime(end.year, end.month, end.day).isBefore(t));
 }
 
-/// 지난/삭제된 이벤트 배지 (Search·캘린더 모달·즐겨찾기 공용)
+/// 지난 이벤트 배지 (Search·캘린더 모달·즐겨찾기 공용)
 class ExpiredBadge extends StatelessWidget {
   const ExpiredBadge({super.key});
 
@@ -579,7 +579,7 @@ class DateLegend extends StatelessWidget {
         item(startColor, compact ? '시작' : '시작일'),
         item(endColor, compact ? '마감' : '마감일'),
         item(announceColor, compact ? '발표' : '발표일'),
-        item(expiredColor, compact ? '지난' : '지난/삭제'),
+        item(expiredColor, '지난'),
       ],
     );
   }
@@ -628,7 +628,7 @@ class StatusLegend extends StatelessWidget {
             const SquareDot(color: expiredColor, size: 9),
             const SizedBox(width: 4),
             Text(
-              compact ? '지난' : '지난/삭제',
+              '지난',
               style: TextStyle(
                 fontSize: compact ? 12 : 13,
                 color: dark ? const Color(0xFFD9F7E5) : null,
@@ -2435,7 +2435,7 @@ class HelpPage extends StatelessWidget {
             rule(startColor, '초록: 시작일'),
             rule(endColor, '빨강: 마감일'),
             rule(announceColor, '파랑: 발표일'),
-            rule(expiredColor, '회색: 지난/삭제된 이벤트'),
+            rule(expiredColor, '회색: 지난 이벤트'),
             const Padding(
               padding: EdgeInsets.only(bottom: 8),
               child: Text('전 뷰 공통 규칙입니다. 마감일이 지났거나 피드에서 사라진 이벤트는 레이더·Search·캘린더·즐겨찾기 모두 회색으로 표시되고, 목록에서는 아래쪽에 취소선과 "만료됨" 배지가 붙습니다.',
@@ -2473,7 +2473,7 @@ class HelpPage extends StatelessWidget {
           _section('레이더 사용법', Icons.radar, const [
             '레이더는 화면 전체를 채우는 직사각형 패널로 표시됩니다. 점 하나가 이벤트 하나입니다. 날짜가 속한 링 구간이 가까울수록 날짜가 가깝고, 같은 구간 안에서는 점들이 구간 전체에 골고루 퍼져 표시됩니다. 필터는 오른쪽 위 아이콘 하나로 합쳐져 있어, 누르면 카테고리·즐겨찾기·상태·날짜 종류·탐지 범위·확대를 한 패널에서 바꿀 수 있고 평소에는 접혀 있어 점을 가리지 않습니다. 기본값과 다른 필터가 있으면 아이콘에 개수가 표시됩니다.',
             '레이더에는 점만 표시됩니다. 상품명·이벤트명은 점을 눌렀을 때 모달에서 확인하세요.',
-            '탐지 범위를 "전체"로 두면 지난/삭제된 이벤트도 바깥 구간에 회색 점으로 표시됩니다. 오른쪽 위 필터 아이콘을 눌러 날짜 종류(전체/시작/마감/발표), 탐지 범위(7일/한달/전체), 상태(전체/?/!)를 함께 바꿀 수 있습니다. 화면 위쪽 범례에 ?는 추적중, !는 직접 확인 필요라고 표시됩니다. 날짜 종류를 고르면 그 날짜 기준으로 점이 표시되고, ?를 고르면 추적중 마커만, !를 고르면 직접 확인 필요 마커만 보여줍니다(?/!를 고르면 범위는 전체로 맞춰집니다).',
+            '탐지 범위를 "전체"로 두면 지난 이벤트도 바깥 구간에 회색 점으로 표시됩니다. 오른쪽 위 필터 아이콘을 눌러 날짜 종류(전체/시작/마감/발표), 탐지 범위(7일/한달/전체), 상태(전체/?/!)를 함께 바꿀 수 있습니다. 화면 위쪽 범례에 ?는 추적중, !는 직접 확인 필요라고 표시됩니다. 날짜 종류를 고르면 그 날짜 기준으로 점이 표시되고, ?를 고르면 추적중 마커만, !를 고르면 직접 확인 필요 마커만 보여줍니다(?/!를 고르면 범위는 전체로 맞춰집니다).',
             '핀치·마우스 휠로 확대/축소하고 드래그로 이동하며, 필터 패널 안의 +/-·초기화 버튼으로도 확대를 조절할 수 있습니다. 확대·이동 중에도 패널 배경색이 화면 전체를 채워 흰 여백이 드러나지 않습니다.',
             '점을 누르면 모달로 이벤트 상세가 열립니다. 오른쪽 위 X 버튼이나 바깥 영역을 눌러 닫을 수 있고, 모달에서 즐겨찾기와 이벤트 페이지 이동도 할 수 있습니다.',
           ]),
@@ -2831,7 +2831,7 @@ class _SearchViewState extends State<SearchView> {
       return true;
     }).toList();
     // 검색어가 있으면 의미분석 관련도 순, 없으면 마감 임박순.
-    // 지난/삭제된 이벤트는 회색으로 표시하고 목록 아래쪽으로 보낸다.
+    // 지난 이벤트는 회색으로 표시하고 목록 아래쪽으로 보낸다.
     final filtered = q.isEmpty
         ? (base
             ..sort((a, b) {
@@ -5100,7 +5100,7 @@ class _RadarMarker {
   final double fraction; // 중심에서 사각형 경계까지의 비율 0~1
   final double x; // 정규화 좌표 -1~1 (직사각형 패널에 맞춰 가로로 늘어난다)
   final double y; // 정규화 좌표 -1~1
-  final bool expired; // 지난/삭제된 이벤트: 회색 점으로 표시
+  final bool expired; // 지난 이벤트: 회색 점으로 표시
 
   bool get isTracking => kind == null && !expired;
 
@@ -5280,7 +5280,7 @@ List<_RadarMarker> buildRadarMarkers(
       continue;
     }
     if (bestDays == null) {
-      // 지난/삭제된 이벤트는 "전체" 범위의 바깥 구간에 회색 점으로 표시한다.
+      // 지난 이벤트는 "전체" 범위의 바깥 구간에 회색 점으로 표시한다.
       if (expired && range == _RadarRange.all) {
         final (band, inner, outer, _) = _RadarRange.all.bandFor(null);
         candidates.add(
@@ -5628,7 +5628,7 @@ class _RadarViewState extends State<RadarView>
         final size = MediaQuery.sizeOf(dialogContext);
         final wide = size.width >= 700;
         final statusText = marker.expired
-            ? '지난/삭제된 이벤트 · 회색 표시'
+            ? '지난 이벤트 · 회색 표시'
             : marker.isTracking
             ? (e.robotsBlocked
                   ? '직접 확인 필요 · robots.txt로 수집 제한'
