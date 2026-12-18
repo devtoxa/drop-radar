@@ -1,0 +1,39 @@
+{
+  "base_url": "https://devtoxa.github.io/drop-radar/",
+  "sources": {
+    "compuzone": {
+      "delay": 0.4,
+      "enabled": true,
+      "list_url": "https://www.compuzone.co.kr/event_zone/eventzone_main.htm",
+      "max_posts": 90
+    },
+    "danawa": {
+      "delay": 0.4,
+      "enabled": true,
+      "max_pages": 10
+    },
+    "google_news": {
+      "delay": 1.0,
+      "enabled": true,
+      "queries": [
+        "\"경품 이벤트\" 응모 when:7d",
+        "\"경품 추첨\" 이벤트 when:7d",
+        "그래픽카드 OR 키보드 OR 모니터 OR SSD 경품 이벤트 when:7d",
+        "가전 OR 스마트폰 OR 노트북 경품 추첨 when:7d",
+        "항공권 OR 호텔 OR 숙박 경품 이벤트 when:7d",
+        "자동차 경품 이벤트 응모 when:7d",
+        "상품권 OR 기프티콘 경품 이벤트 when:7d",
+        "화장품 OR 뷰티 경품 이벤트 when:7d",
+        "영화 OR 공연 티켓 경품 이벤트 when:7d",
+        "컴퓨존 OR 다나와 OR 퀘이사존 경품 이벤트 when:7d"
+      ]
+    },
+    "quasarzone": {
+      "delay": 0.4,
+      "enabled": true,
+      "list_url": "https://quasarzone.com/bbs/qe_event",
+      "max_posts": 30
+    }
+  },
+  "title": "DropRadar"
+}

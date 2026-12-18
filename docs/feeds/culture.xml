@@ -1,0 +1,19 @@
+<?xml version='1.0' encoding='utf-8'?>
+<rss version="2.0">
+  <channel>
+    <title>DropRadar - 문화·티켓</title>
+    <link>https://devtoxa.github.io/drop-radar/feeds/culture.xml</link>
+    <description>문화·티켓 경품 응모 이벤트</description>
+    <language>ko-KR</language>
+    <lastBuildDate>Fri, 18 Dec 2026 10:42:39 +0900</lastBuildDate>
+    <item>
+      <title>[영화로운 30년]CGV 창립 30주년, 영화 추억 되살릴 특별 이벤트 쏟아진다</title>
+      <link>https://news.google.com/rss/articles/CBMicEFVX3lxTE15b0E4NDBtX183N05RT01nRjd5djFTUkFEc0g3dUoyMDBHTkhPT2R1dV9iTG9LWE1BcUkwOHZqNE9EUDVoVVpYQWRoRS1PLVh5a2MtdUlkYWVRTGV1OVBVQy1YbUpuWmpENnZyYVFwRzc</link>
+      <guid isPermaLink="false">google_news:7ac938ebdde11d46</guid>
+      <pubDate>Fri, 18 Dec 2026 09:00:00 +0900</pubDate>
+      <description>출처: 구글 뉴스(전국뉴스)
+https://news.google.com/rss/articles/CBMicEFVX3lxTE15b0E4NDBtX183N05RT01nRjd5djFTUkFEc0g3dUoyMDBHTkhPT2R1dV9iTG9LWE1BcUkwOHZqNE9EUDVoVVpYQWRoRS1PLVh5a2MtdUlkYWVRTGV1OVBVQy1YbUpuWmpENnZyYVFwRzc</description>
+      <category>문화·티켓</category>
+    </item>
+  </channel>
+</rss>
