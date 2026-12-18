@@ -3,7 +3,7 @@ name: DropRadar 의미분석 보강
 on:
   schedule:
     # 6시간 간격 (UTC). 수집 워크플로(17 */3)와 겹치지 않게 47분으로 둔다.
-    - cron: "47 */6 * * *"
+    - cron: "47 20 * * *"
   workflow_dispatch:
 
 permissions:
