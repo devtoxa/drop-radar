@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-19T07:52:23.881625+09:00",
+  "generated_at": "2026-12-19T08:56:53.109721+09:00",
   "count": 136,
   "items": [
     {
@@ -12,8 +12,8 @@
       "start_date": null,
       "end_date": "2026-12-20",
       "announce_date": null,
-      "prize": "",
-      "prize_name": "",
+      "prize": "모바일 상품권",
+      "prize_name": "모바일 상품권",
       "category": "etc",
       "tags": [
         "설문"
@@ -22,16 +22,31 @@
       "content": "",
       "merged_guids": [],
       "merged_titles": [],
-      "search_tags": [],
-      "is_event": null,
-      "event_signals": [],
+      "search_tags": [
+        "설문",
+        "조사",
+        "온라인",
+        "여론조사",
+        "패널",
+        "신규"
+      ],
+      "is_event": true,
+      "event_signals": [
+        "entry_method",
+        "entry_period"
+      ],
       "unverified": false,
       "unverified_reasons": [],
       "robots_blocked": true,
       "updated_at": "2026-12-19",
       "status": "robots_blocked",
       "first_seen": "2026-12-19",
-      "last_seen": "2026-12-19"
+      "last_seen": "2026-12-19",
+      "link_checked_at": "2026-12-19",
+      "semantic_hash": "684fe83ebc285954",
+      "search_tags_hash": "684fe83ebc285954",
+      "event_judged_hash": "684fe83ebc285954",
+      "semantic_checked_at": "2026-12-19"
     },
     {
       "guid": "bing_news:bf2f1f67fd2951ab",
@@ -1006,8 +1021,8 @@
       "start_date": null,
       "end_date": null,
       "announce_date": null,
-      "prize": "",
-      "prize_name": "",
+      "prize": "대박 경품",
+      "prize_name": "대박 경품",
       "category": "etc",
       "tags": [],
       "description": "동행축제 우수제품 구매하면 ‘대박 경품’ 행운도 서울Pn",
@@ -1016,16 +1031,27 @@
         "google_news:32bbb88f6c7cca09"
       ],
       "merged_titles": [],
-      "search_tags": [],
-      "is_event": null,
-      "event_signals": [],
+      "search_tags": [
+        "동행축제",
+        "우수제품",
+        "행운도"
+      ],
+      "is_event": true,
+      "event_signals": [
+        "entry_method"
+      ],
       "unverified": false,
       "unverified_reasons": [],
       "robots_blocked": true,
       "updated_at": "2026-12-19",
       "status": "robots_blocked",
       "first_seen": "2026-12-19",
-      "last_seen": "2026-12-19"
+      "last_seen": "2026-12-19",
+      "link_checked_at": "2026-12-19",
+      "semantic_hash": "a3ea3754ef58ebd7",
+      "search_tags_hash": "a3ea3754ef58ebd7",
+      "event_judged_hash": "a3ea3754ef58ebd7",
+      "semantic_checked_at": "2026-12-19"
     },
     {
       "guid": "bing_news:19421523b47f4233",
@@ -1042,7 +1068,7 @@
       "category": "life-food",
       "tags": [],
       "description": "갑작스러운 대량 주문을 수상하게 여긴 A씨는 배달 앱을 통해 주문해 달라고 요청했다. A씨가 10만원이라도 선입금해 달라고 요구하자 남성은 \"나 나쁜 사람 아니다\"라며 \"인근 홀덤펍에서 게임으로 돈을 많이 따서 사람들에게 한턱내는 것\"이라고 설명했다.",
-      "content": "오 유니콘팩토리 글자크기 가 가 가 가 가 로그인 | 회원가입 닫기 새벽 '치킨·피자 100만원' 주문하고 연락 뚝...\"소리 나는데 문 안 열어\" 홈 > 사회 2026.12.18(금) 새벽 '치킨·피자 100만원' 주문하고 연락 뚝...\"소리 나는데 문 안 열어\" 이소은 기자 수정 2026.12.18 14:52 입력 2026.12.18 14:32 구글 검색선호 출처로 추가↗ 새벽 시간대 치킨, 피자 등 음식 100만원어치를 주문한 고객이 배달지에 도착할 무렵 연락을 끊었다는 사연이 전해졌다. … 프로필 제보 알림 주소 서울특별시 종로구 청계천로 11 청계한국빌딩 (서린동) 대표번호 02-724-7700 제호 머니투데이 등록번호 서울 아 01084 등록일 2009.12.24 사업자등록번호 762-86-02890 발행일 2000.01.01 ISSN 2636-0055 대표이사/발행인/편집인 강호병 공식 SNS 유튜브 채널 [인증범위]온라인 뉴스 서비스 운영(머니투데이) [유효기간]2023.11.04~2026.11.03 회사소개 인재채용 개인정보처리방침 청소년보호정책(책임자:신택균) 이용약관 광고안내 제휴안내 콘텐츠구매/저작권규약 고충처리 보도윤리강령 머니투데이의 모든 기사(콘",
+      "content": "오 유니콘팩토리 글자크기 가 가 가 가 가 로그인 | 회원가입 닫기 새벽 '치킨·피자 100만원' 주문하고 연락 뚝...\"소리 나는데 문 안 열어\" 홈 > 사회 2026.12.18(금) 새벽 '치킨·피자 100만원' 주문하고 연락 뚝...\"소리 나는데 문 안 열어\" 이소은 기자 수정 2026.12.18 14:52 입력 2026.12.18 14:32 구글 검색선호 출처로 추가↗ 새벽 시간대 치킨, 피자 등 음식 100만원어치를 주문한 고객이 배달지에 도착할 무렵 연락을 끊었다는 사연이 전해졌다. … 프로필 제보 알림 주소 서울특별시 종로구 청계천로 11 청계한국빌딩 (서린동) 대표번호 02-724-7700 제호 머니투데이 등록번호 서울 아 01084 등록일 2009.12.24 사업자등록번호 762-86-02890 발행일 2000.01.01 ISSN 2636-0055 대표이사/발행인/편집인 강호병 공식 SNS 유튜브 채널 [인증범위]온라인 뉴스 서비스 운영(머니투데이) [유효기간]2023.11.04~2026.11.03 회사소개 인재채용 개인정보처리방침 청소년보호정책(책임자:신택균) 이용약관 광고안내 제휴안내 콘텐츠구매/저작권규약 고충처리 보도윤리강령 머니투데이의 모든 기사(콘 … 오 유니콘팩토리 글자크기 가 가 가 가 가 로그인 | 회원가입 닫기 새벽 '치킨·피자 1",
       "merged_guids": [],
       "merged_titles": [],
       "search_tags": [],
@@ -1054,7 +1080,8 @@
       "first_seen": "2026-12-18",
       "last_seen": "2026-12-18",
       "unverified_reasons": [],
-      "unverified": false
+      "unverified": false,
+      "link_checked_at": "2026-12-19"
     },
     {
       "guid": "bing_news:a62e7bcee138c44b",
@@ -1071,7 +1098,7 @@
       "category": "life-food",
       "tags": [],
       "description": "BBQ가 미국 대학 캠퍼스와 대학가에서 K치킨을 비롯한 다양한 한식 메뉴로 현지 대학생들의 입맛을 사로잡으며 젊은 소비자층과의 접점을 확대하고 있다. 실제 산호세주립대 매장은 일평균 약 3000달러의 매출을 기록하고 있으며, 캘리포니아주립대 도밍게즈힐스 매장에서는 하루 200건 이상의 치킨 주문이 이뤄지는 등 현지 대학생들의 꾸준한 수요가 이어지고 있다.",
-      "content": "e바이오 유니콘팩토리 글자크기 가 가 가 가 가 로그인 | 회원가입 닫기 해외 캠퍼스에 스며든 K치킨...BBQ, 美대학가 매장 11곳으로 확대 홈 > 생활경제 2026.12.18(금) 해외 캠퍼스에 스며든 K치킨...BBQ, 美대학가 매장 11곳으로 확대 정진우 기자 입력 2026.12.18 13:52 수정 2026.12.18 13:52 구글 검색선호 출처로 추가↗ BBQ가 미국 대학 캠퍼스와 대학가에서 K치킨을 앞세워 젊은 소비자층과의 접점을 넓히고 있다. 미국 캘리포니아주 캘리포니 … 프로필 제보 알림 주소 서울특별시 종로구 청계천로 11 청계한국빌딩 (서린동) 대표번호 02-724-7700 제호 머니투데이 등록번호 서울 아 01084 등록일 2009.12.24 사업자등록번호 762-86-02890 발행일 2000.01.01 ISSN 2636-0055 대표이사/발행인/편집인 강호병 공식 SNS 유튜브 채널 [인증범위]온라인 뉴스 서비스 운영(머니투데이) [유효기간]2023.11.04~2026.11.03 회사소개 인재채용 개인정보처리방침 청소년보호정책(책임자:신택균) 이용약관 광고안내 제휴안내 콘텐츠구매/저작권규약 고충처리 보도윤리강령 머니투데이의 모든 기",
+      "content": "e바이오 유니콘팩토리 글자크기 가 가 가 가 가 로그인 | 회원가입 닫기 해외 캠퍼스에 스며든 K치킨...BBQ, 美대학가 매장 11곳으로 확대 홈 > 생활경제 2026.12.18(금) 해외 캠퍼스에 스며든 K치킨...BBQ, 美대학가 매장 11곳으로 확대 정진우 기자 입력 2026.12.18 13:52 수정 2026.12.18 13:52 구글 검색선호 출처로 추가↗ BBQ가 미국 대학 캠퍼스와 대학가에서 K치킨을 앞세워 젊은 소비자층과의 접점을 넓히고 있다. 미국 캘리포니아주 캘리포니 … e바이오 유니콘팩토리 글자크기 가 가 가 가 가 로그인 | 회원가입 닫기 해외 캠퍼스에 스며든 K치킨...BBQ, 美대학가 매장 11곳으로 확대 홈 > 생활경제 2026.12.19(토) 해외 캠퍼스에 스며든 K치킨...BBQ, 美대학가 매장 11곳으로 확대 정진우 기자 입력 2026.12.18 13:52 수정 2026.12.18 13:52 구글 검색선호 출처로 추가↗ BBQ가 미국 대학 캠퍼스와 대학가에서 K치킨을 앞세워 젊은 소비자층과의 접점을 넓히고 있다. 미국 캘리포니아주 캘리포니 … 프로필 제보 알림 주소 서울특별시 종로구 청계천로 11 청계한국빌딩 (서린동) 대표번",
       "merged_guids": [],
       "merged_titles": [],
       "search_tags": [],
@@ -1083,7 +1110,8 @@
       "first_seen": "2026-12-18",
       "last_seen": "2026-12-18",
       "unverified_reasons": [],
-      "unverified": false
+      "unverified": false,
+      "link_checked_at": "2026-12-19"
     },
     {
       "guid": "danawa:danawa2_261102",
@@ -1224,15 +1252,22 @@
       "merged_guids": [],
       "merged_titles": [],
       "search_tags": [],
-      "is_event": null,
-      "event_signals": [],
+      "is_event": false,
+      "event_signals": [
+        "entry_period"
+      ],
       "robots_blocked": false,
-      "updated_at": "2026-12-18",
+      "updated_at": "2026-12-19",
       "status": "tracking",
       "first_seen": "2026-12-18",
       "last_seen": "2026-12-19",
       "unverified_reasons": [],
-      "unverified": false
+      "unverified": false,
+      "link_checked_at": "2026-12-19",
+      "semantic_hash": "9c29f7b33f9cb2f4",
+      "search_tags_hash": "9c29f7b33f9cb2f4",
+      "event_judged_hash": "9c29f7b33f9cb2f4",
+      "semantic_checked_at": "2026-12-19"
     },
     {
       "guid": "danawa:pineinfoa_261215",
@@ -2295,7 +2330,8 @@
       "first_seen": "2026-12-18",
       "last_seen": "2026-12-19",
       "unverified_reasons": [],
-      "unverified": false
+      "unverified": false,
+      "link_checked_at": "2026-12-19"
     },
     {
       "guid": "bing_news:215556fe4dc6ce61",
@@ -2505,7 +2541,8 @@
       "first_seen": "2026-12-18",
       "last_seen": "2026-12-19",
       "unverified_reasons": [],
-      "unverified": false
+      "unverified": false,
+      "link_checked_at": "2026-12-19"
     },
     {
       "guid": "bing_news:0ed582e88da010f3",
@@ -2685,22 +2722,27 @@
       "content": "",
       "merged_guids": [],
       "merged_titles": [],
-      "updated_at": "2026-12-18",
+      "updated_at": "2026-12-19",
       "first_seen": "2026-12-18",
       "last_seen": "2026-12-19",
       "search_tags": [
+        "국민 의견",
         "AI",
+        "공공기관",
+        "설문조사",
         "세금"
       ],
       "robots_blocked": true,
       "status": "robots_blocked",
       "is_event": false,
-      "event_signals": [],
+      "event_signals": [
+        "entry_method"
+      ],
       "link_checked_at": "2026-12-18",
-      "semantic_hash": "800cfbd0a2b5ae7c",
-      "search_tags_hash": "800cfbd0a2b5ae7c",
-      "event_judged_hash": "800cfbd0a2b5ae7c",
-      "semantic_checked_at": "2026-12-18",
+      "semantic_hash": "5cc43af214c9c04d",
+      "search_tags_hash": "5cc43af214c9c04d",
+      "event_judged_hash": "5cc43af214c9c04d",
+      "semantic_checked_at": "2026-12-19",
       "unverified_reasons": [],
       "unverified": false
     },
@@ -3157,7 +3199,7 @@
         "google_news:6e9bba42007c5bdc"
       ],
       "merged_titles": [],
-      "updated_at": "2026-12-18",
+      "updated_at": "2026-12-19",
       "first_seen": "2026-12-18",
       "last_seen": "2026-12-19",
       "search_tags": [
@@ -3169,12 +3211,14 @@
       "robots_blocked": true,
       "status": "robots_blocked",
       "is_event": false,
-      "event_signals": [],
+      "event_signals": [
+        "entry_method"
+      ],
       "link_checked_at": "2026-12-18",
-      "semantic_hash": "39b003b841bd0168",
-      "search_tags_hash": "39b003b841bd0168",
-      "event_judged_hash": "39b003b841bd0168",
-      "semantic_checked_at": "2026-12-18",
+      "semantic_hash": "a9c792f2265207a8",
+      "search_tags_hash": "a9c792f2265207a8",
+      "event_judged_hash": "a9c792f2265207a8",
+      "semantic_checked_at": "2026-12-19",
       "unverified_reasons": [],
       "unverified": false
     },
