@@ -67,6 +67,7 @@ class PrizeEvent {
     this.description,
     this.searchTags = const [],
     this.robotsBlocked = false,
+    this.isEvent,
   });
 
   final String id; // RSS guid (고정 ID, 즐겨찾기 키)
@@ -82,6 +83,7 @@ class PrizeEvent {
   final String? description;
   final List<String> searchTags; // 사전 분석 태그 (없으면 빈 목록)
   final bool robotsBlocked; // robots.txt로 수집이 막혀 직접 확인 필요
+  final bool? isEvent; // 실제 응모 이벤트 판정 (null이면 판정 전)
 
   String get displayName =>
       (eventName != null && eventName!.isNotEmpty) ? eventName! : title;
@@ -189,6 +191,7 @@ Future<List<PrizeEvent>> fetchEvents() async {
         'pubDate': textOf(item, 'pubDate'),
         'description': textOf(item, 'description'),
         'searchTags': textOf(item, 'searchTags') ?? textOf(item, 'search_tags'),
+        'isEvent': textOf(item, 'isEvent') ?? textOf(item, 'is_event'),
         'robotsBlocked':
             textOf(item, 'robotsBlocked') ??
             textOf(item, 'robots_blocked') ??
@@ -224,6 +227,11 @@ Future<List<PrizeEvent>> fetchEvents() async {
           pubDate: _parseRfc822(j['pubDate']),
           description: j['description'],
           robotsBlocked: _isRobotsBlocked(j['robotsBlocked']),
+          isEvent: switch (j['isEvent']?.trim().toLowerCase()) {
+            'true' => true,
+            'false' => false,
+            _ => null,
+          },
           searchTags: (j['searchTags'] ?? '')
               .split(RegExp(r'[,|]'))
               .map((t) => t.trim())
@@ -233,7 +241,9 @@ Future<List<PrizeEvent>> fetchEvents() async {
       )
       // 실제 경품이 확인된 이벤트만 앱에 표시한다. 상품명이 비어 있는
       // 항목은 의미분석으로 채워진 뒤에야 Grid/캘린더/레이더/검색에 나온다.
-      .where((e) => e.hasActualPrize)
+      // 실제 응모 이벤트가 아니라고 판정된(is_event=false) 항목도 숨긴다.
+      // 판정 전(null) 항목은 상품명 기준만으로 표시한다.
+      .where((e) => e.hasActualPrize && e.isEvent != false)
       .toList();
 
   // 표시 단계 중복 제거: 같은 링크이거나, 이벤트명+상품명+마감일이
@@ -2143,10 +2153,10 @@ class HelpPage extends StatelessWidget {
           ]),
           _section('레이더 사용법', Icons.radar, const [
             '점 하나가 이벤트 하나입니다. 날짜가 속한 링 구간이 가까울수록 날짜가 가깝고, 같은 구간 안에서는 점들이 구간 전체에 골고루 퍼져 표시됩니다.',
-            '레이더에는 점만 표시됩니다. 상품명·이벤트명은 점을 눌렀을 때 아래 상세에서 확인하세요.',
+            '레이더에는 점만 표시됩니다. 상품명·이벤트명은 점을 눌렀을 때 모달에서 확인하세요.',
             '오른쪽 아래 날짜 필터로 탐지 범위를 7일 / 한달 / 전체로 바꿀 수 있습니다.',
             '핀치·마우스 휠·+/- 버튼으로 확대/축소하고, 드래그로 이동, 초기화 버튼으로 원래대로 돌립니다.',
-            '점을 누르면 아래에 이벤트 상세가 나옵니다.',
+            '점을 누르면 모달로 이벤트 상세가 열립니다. 오른쪽 위 X 버튼이나 바깥 영역을 눌러 닫을 수 있고, 모달에서 즐겨찾기와 이벤트 페이지 이동도 할 수 있습니다.',
           ]),
           _dateColorSection(),
           _section('추적중(?)과 직접 확인 필요(!)', Icons.help_outline, const [
@@ -4251,6 +4261,154 @@ class _RadarViewState extends State<RadarView>
     super.dispose();
   }
 
+  /// 레이더 점을 누르면 이벤트 상세를 모달로 띄운다.
+  /// 오른쪽 위 X 버튼과 바깥 영역 탭으로 닫을 수 있다.
+  void _openMarkerModal(_RadarMarker marker) {
+    final e = marker.event;
+    var isFavorite = widget.favoriteIds.contains(e.id);
+    showDialog<void>(
+      context: context,
+      barrierDismissible: true,
+      builder: (dialogContext) {
+        final size = MediaQuery.sizeOf(dialogContext);
+        final wide = size.width >= 700;
+        final statusText = marker.isTracking
+            ? (e.robotsBlocked
+                  ? '직접 확인 필요 · robots.txt로 수집 제한'
+                  : '추적중 · 날짜 확인 중')
+            : '${marker.kindLabel} · '
+                  '${marker.daysLeft == 0 ? '오늘' : 'D-${marker.daysLeft}'}';
+        return Dialog(
+          insetPadding: EdgeInsets.symmetric(
+            horizontal: wide ? 32 : 16,
+            vertical: wide ? 28 : 20,
+          ),
+          child: ConstrainedBox(
+            constraints: BoxConstraints(
+              maxWidth: 520,
+              maxHeight: size.height * 0.88,
+            ),
+            child: StatefulBuilder(
+              builder: (context, setModalState) => SingleChildScrollView(
+                child: Padding(
+                  padding: const EdgeInsets.fromLTRB(20, 12, 8, 20),
+                  child: Column(
+                    mainAxisSize: MainAxisSize.min,
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Row(
+                        children: [
+                          if (marker.isTracking)
+                            Text(
+                              marker.markerChar,
+                              style: TextStyle(
+                                fontSize: 18,
+                                fontWeight: FontWeight.w900,
+                                color: marker.color,
+                              ),
+                            )
+                          else
+                            SquareDot(color: marker.color, size: 11),
+                          const SizedBox(width: 7),
+                          Expanded(
+                            child: Text(
+                              statusText,
+                              style: TextStyle(
+                                fontWeight: FontWeight.w700,
+                                color: marker.color,
+                              ),
+                            ),
+                          ),
+                          IconButton(
+                            icon: Icon(
+                              isFavorite ? Icons.star : Icons.star_border,
+                              color: isFavorite ? Colors.amber : Colors.grey,
+                            ),
+                            tooltip: isFavorite ? '즐겨찾기 삭제' : '즐겨찾기 추가',
+                            onPressed: () {
+                              widget.onToggleFavorite(e);
+                              if (widget.isLoggedIn) {
+                                setModalState(
+                                  () => isFavorite = !isFavorite,
+                                );
+                              }
+                            },
+                          ),
+                          IconButton(
+                            icon: const Icon(Icons.close),
+                            tooltip: '닫기',
+                            onPressed: () => Navigator.of(context).pop(),
+                          ),
+                        ],
+                      ),
+                      const SizedBox(height: 8),
+                      Padding(
+                        padding: const EdgeInsets.only(right: 12),
+                        child: Column(
+                          crossAxisAlignment: CrossAxisAlignment.start,
+                          children: [
+                            Text(
+                              prizeLabel(e),
+                              style: const TextStyle(
+                                fontSize: 20,
+                                height: 1.35,
+                                fontWeight: FontWeight.w800,
+                              ),
+                            ),
+                            if (e.displayName != prizeLabel(e)) ...[
+                              const SizedBox(height: 6),
+                              Text(
+                                e.displayName,
+                                style: TextStyle(
+                                  fontSize: 15,
+                                  height: 1.4,
+                                  color: Colors.grey.shade700,
+                                ),
+                              ),
+                            ],
+                            const SizedBox(height: 10),
+                            Text(
+                              e.category,
+                              style: TextStyle(
+                                fontSize: 13,
+                                fontWeight: FontWeight.w600,
+                                color: Colors.grey.shade600,
+                              ),
+                            ),
+                            const SizedBox(height: 10),
+                            PeriodLines(event: e, fontSize: 14),
+                            const SizedBox(height: 20),
+                            Row(
+                              mainAxisAlignment: MainAxisAlignment.end,
+                              children: [
+                                TextButton(
+                                  onPressed: () =>
+                                      Navigator.of(context).pop(),
+                                  child: const Text('닫기'),
+                                ),
+                                const SizedBox(width: 8),
+                                FilledButton.icon(
+                                  onPressed: () =>
+                                      openEventLink(context, e),
+                                  icon: const Icon(Icons.open_in_new, size: 18),
+                                  label: const Text('이벤트 페이지로 이동'),
+                                ),
+                              ],
+                            ),
+                          ],
+                        ),
+                      ),
+                    ],
+                  ),
+                ),
+              ),
+            ),
+          ),
+        );
+      },
+    );
+  }
+
   @override
   Widget build(BuildContext context) {
     final filtered = widget.events.where((e) {
@@ -4315,7 +4473,7 @@ class _RadarViewState extends State<RadarView>
                                 child: GestureDetector(
                                   onTapDown: (details) {
                                     _RadarMarker? nearest;
-                                    var best = 28.0;
+                                    var best = 38.0; // 넉넉한 클릭 판정 영역
                                     for (final m in markers) {
                                       final d =
                                           (m.position(center, half) -
@@ -4327,6 +4485,9 @@ class _RadarViewState extends State<RadarView>
                                       }
                                     }
                                     setState(() => _selected = nearest);
+                                    if (nearest != null) {
+                                      _openMarkerModal(nearest);
+                                    }
                                   },
                                   child: AnimatedBuilder(
                                     animation: _scan,
@@ -4425,62 +4586,17 @@ class _RadarViewState extends State<RadarView>
                 ),
               ),
             ),
-            const SizedBox(height: 12),
-            SizedBox(
-              height: 156,
-              child: _selected == null
-                  ? Center(
-                      child: Text(
-                        markers.isEmpty
-                            ? (_favoritesOnly
-                                  ? '${_range.label} 범위 즐겨찾기 이벤트가 없습니다.'
-                                  : '${_range.label} 범위 탐지된 이벤트가 없습니다.')
-                            : '${_range.label} 범위 이벤트 ${markers.length}개 탐지 중 · 점을 눌러보세요.',
-                        style: TextStyle(color: Colors.grey.shade600),
-                      ),
-                    )
-                  : ListView(
-                      children: [
-                        Padding(
-                          padding: const EdgeInsets.fromLTRB(16, 6, 16, 2),
-                          child: Row(
-                            children: [
-                              if (_selected!.isTracking)
-                                Text(
-                                  _selected!.markerChar,
-                                  style: TextStyle(
-                                    fontWeight: FontWeight.w900,
-                                    color: _selected!.color,
-                                  ),
-                                )
-                              else
-                                SquareDot(color: _selected!.color),
-                              const SizedBox(width: 6),
-                              Text(
-                                _selected!.isTracking
-                                    ? (_selected!.event.robotsBlocked
-                                          ? '직접 확인 필요 · robots.txt로 수집 제한'
-                                          : '추적중 · 날짜 확인 중')
-                                    : '${_selected!.kindLabel} · '
-                                          '${_selected!.daysLeft == 0 ? '오늘' : 'D-${_selected!.daysLeft}'}',
-                                style: TextStyle(
-                                  fontWeight: FontWeight.w600,
-                                  color: _selected!.color,
-                                ),
-                              ),
-                            ],
-                          ),
-                        ),
-                        EventCard(
-                          event: _selected!.event,
-                          isFavorite: widget.favoriteIds.contains(
-                            _selected!.event.id,
-                          ),
-                          onToggleFavorite: () =>
-                              widget.onToggleFavorite(_selected!.event),
-                        ),
-                      ],
-                    ),
+            Padding(
+              padding: const EdgeInsets.fromLTRB(16, 10, 16, 14),
+              child: Text(
+                markers.isEmpty
+                    ? (_favoritesOnly
+                          ? '${_range.label} 범위 즐겨찾기 이벤트가 없습니다.'
+                          : '${_range.label} 범위 탐지된 이벤트가 없습니다.')
+                    : '${_range.label} 범위 이벤트 ${markers.length}개 탐지 중 · 점을 눌러 상세를 보세요.',
+                textAlign: TextAlign.center,
+                style: TextStyle(color: Colors.grey.shade600),
+              ),
             ),
           ],
     );
@@ -4608,7 +4724,7 @@ class _RadarPainter extends CustomPainter {
 
     // 중심 마커 (오늘)
     canvas.drawRect(
-      Rect.fromCenter(center: center, width: 9, height: 9),
+      Rect.fromCenter(center: center, width: 11, height: 11),
       Paint()..color = const Color(0xFF4DFF9D),
     );
 
@@ -4620,14 +4736,14 @@ class _RadarPainter extends CustomPainter {
       final glow = math.exp(-diff * 1.1); // 스윕 직후 1, 멀어지면 0
       final isSelected = identical(m, selected);
       final alpha = (0.30 + 0.70 * glow).clamp(0.0, 1.0);
-      final markerSize = 7.0 + 4.0 * glow; // 즐겨찾기 강조 없음
+      final markerSize = 10.0 + 5.0 * glow; // 즐겨찾기 강조 없음
 
       if (isSelected) {
         canvas.drawRect(
           Rect.fromCenter(
             center: pos,
-            width: markerSize + 10,
-            height: markerSize + 10,
+            width: markerSize + 12,
+            height: markerSize + 12,
           ),
           Paint()
             ..color = Colors.white
@@ -4642,7 +4758,7 @@ class _RadarPainter extends CustomPainter {
             text: m.markerChar,
             style: TextStyle(
               color: m.color.withValues(alpha: alpha),
-              fontSize: 15 + 5 * glow,
+              fontSize: 19 + 6 * glow,
               fontWeight: FontWeight.w900,
               height: 1,
             ),
