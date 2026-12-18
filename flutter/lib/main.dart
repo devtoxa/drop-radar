@@ -638,6 +638,7 @@ class EventFilterBar extends StatelessWidget {
     required this.favoritesOnly,
     required this.onCategory,
     required this.onFavoritesOnly,
+    this.showFavorites = true,
     this.dark = false,
   });
 
@@ -646,6 +647,9 @@ class EventFilterBar extends StatelessWidget {
   final bool favoritesOnly;
   final void Function(String?) onCategory;
   final void Function(bool) onFavoritesOnly;
+
+  /// "즐겨찾기만" 칩 표시 여부 (로그인 상태에서만 true)
+  final bool showFavorites;
 
   /// 레이더 오버레이처럼 어두운 배경 위에 올릴 때의 색상
   final bool dark;
@@ -691,9 +695,10 @@ class EventFilterBar extends StatelessWidget {
         scrollDirection: Axis.horizontal,
         padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 4),
         children: [
-          chip('즐겨찾기만', favoritesOnly,
-              () => onFavoritesOnly(!favoritesOnly),
-              icon: favoritesOnly ? Icons.star : Icons.star_border),
+          if (showFavorites)
+            chip('즐겨찾기만', favoritesOnly,
+                () => onFavoritesOnly(!favoritesOnly),
+                icon: favoritesOnly ? Icons.star : Icons.star_border),
           chip('전체', category == null, () => onCategory(null)),
           for (final c in categories)
             chip(c, category == c, () => onCategory(c),
@@ -808,7 +813,12 @@ class _HomePageState extends State<HomePage> {
       _user = supabase.auth.currentUser;
       supabase.auth.onAuthStateChange.listen((state) {
         if (!mounted) return;
-        setState(() => _user = state.session?.user);
+        setState(() {
+          _user = state.session?.user;
+          // 즐겨찾기 탭은 로그인 상태에서만 보이므로,
+          // 로그아웃하면 레이더 메인으로 돌아간다.
+          if (_user == null && _tab == 3) _tab = 0;
+        });
         _loadFavoriteIds();
       });
       _loadFavoriteIds();
@@ -966,7 +976,7 @@ class _HomePageState extends State<HomePage> {
     ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(msg)));
   }
 
-  Future<void> _showAuthDialog() async {
+  Future<void> _showAuthDialog({String? notice}) async {
     if (!supabaseConfigured) {
       _snack('main.dart 상단에 Supabase URL과 publishable key를 먼저 넣어주세요.');
       return;
@@ -985,6 +995,10 @@ class _HomePageState extends State<HomePage> {
           content: Column(
             mainAxisSize: MainAxisSize.min,
             children: [
+              if (notice != null) ...[
+                Text(notice),
+                const SizedBox(height: 12),
+              ],
               TextField(
                 controller: emailCtrl,
                 keyboardType: TextInputType.emailAddress,
@@ -1207,16 +1221,17 @@ class _HomePageState extends State<HomePage> {
                     ),
                   ),
                 ),
-              const PopupMenuItem(
-                value: 'favorites',
-                child: Row(
-                  children: [
-                    Icon(Icons.star, size: 18, color: Colors.amber),
-                    SizedBox(width: 8),
-                    Text('즐겨찾기 관리'),
-                  ],
+              if (_user != null)
+                const PopupMenuItem(
+                  value: 'favorites',
+                  child: Row(
+                    children: [
+                      Icon(Icons.star, size: 18, color: Colors.amber),
+                      SizedBox(width: 8),
+                      Text('즐겨찾기 관리'),
+                    ],
+                  ),
                 ),
-              ),
               if (_user == null)
                 const PopupMenuItem(
                   value: 'login',
@@ -1320,13 +1335,39 @@ class _HomePageState extends State<HomePage> {
         },
       ),
       bottomNavigationBar: NavigationBar(
-        selectedIndex: _tab,
-        onDestinationSelected: (i) => setState(() => _tab = i),
-        destinations: const [
-          NavigationDestination(icon: Icon(Icons.radar), label: '레이더'),
-          NavigationDestination(icon: Icon(Icons.search), label: 'Search'),
-          NavigationDestination(icon: Icon(Icons.calendar_month), label: '캘린더'),
-          NavigationDestination(icon: Icon(Icons.star), label: '즐겨찾기'),
+        selectedIndex: _user == null && _tab == 3 ? 0 : _tab,
+        onDestinationSelected: (i) {
+          // 비로그인에서 즐겨찾기 탭을 누르면 로그인 안내를 띄운다.
+          if (i == 3 && _user == null) {
+            _showAuthDialog(
+              notice: '즐겨찾기는 로그인이 필요합니다. '
+                  '로그인하면 즐겨찾기 탭과 필터를 사용할 수 있어요.',
+            );
+            return;
+          }
+          setState(() => _tab = i);
+        },
+        destinations: [
+          const NavigationDestination(icon: Icon(Icons.radar), label: '레이더'),
+          const NavigationDestination(icon: Icon(Icons.search), label: 'Search'),
+          const NavigationDestination(
+              icon: Icon(Icons.calendar_month), label: '캘린더'),
+          // 즐겨찾기 탭은 비로그인에서 희미하게, 로그인하면 선명하게.
+          NavigationDestination(
+            icon: Icon(
+              Icons.star,
+              color: _user == null
+                  ? Colors.grey.withValues(alpha: 0.4)
+                  : null,
+            ),
+            selectedIcon: Icon(
+              Icons.star,
+              color: _user == null
+                  ? Colors.grey.withValues(alpha: 0.4)
+                  : null,
+            ),
+            label: '즐겨찾기',
+          ),
         ],
       ),
     );
@@ -2192,18 +2233,18 @@ class HelpPage extends StatelessWidget {
           _section('DropRadar 소개', Icons.radar, const [
             '경품 응모 이벤트 소식을 모아 보여주는 앱입니다.',
             '이벤트 정보는 RSS 피드로 수집·갱신되며, 앱을 열 때마다 최신 피드를 가져와 표시합니다.',
-            '앱을 열면 레이더가 메인으로 먼저 나옵니다. 하단 탭은 레이더·Search·캘린더·즐겨찾기이고, Search는 상단 검색 영역 아래에 이벤트 목록이 바로 이어지는 한 화면입니다. 상단 DropRadar 로고를 누르면 레이더 메인으로 돌아가 검색·필터가 초기화됩니다. 오른쪽 위 전원 버튼으로 종료할 수 있습니다.',
+            '앱을 열면 레이더가 메인으로 먼저 나옵니다. 하단 탭은 레이더·Search·캘린더·즐겨찾기이고, 즐겨찾기 탭은 로그인 전에는 희미하게 표시되며 누르면 로그인 안내가 뜹니다. Search는 상단 검색 영역 아래에 이벤트 목록이 바로 이어지는 한 화면입니다. 상단 DropRadar 로고를 누르면 레이더 메인으로 돌아가 검색·필터가 초기화됩니다. 오른쪽 위 전원 버튼으로 종료할 수 있습니다.',
           ]),
           _section('Search 사용법', Icons.search, const [
             '상단에서 검색하고, 바로 아래 표에서 경품명/이벤트명과 기간을 한눈에 봅니다. 검색 전에는 마감 임박 순 전체 목록, 검색하면 같은 화면에서 관련도 순 결과로 바뀝니다. 검색창 아래 인기 키워드 칩은 한 줄로 이어져 있어 옆으로 밀거나 마우스 휠을 굴려 넘겨볼 수 있습니다.',
-            '검색창에 입력하면 구글처럼 아래 작은 박스에 추천 검색어가 뜹니다. 추천을 누르거나 엔터를 눌러야 검색이 실행되고, 입력 중에는 결과가 전부 다시 나열되지 않습니다. 검색은 상품명·이벤트명·카테고리·설명을 의미분석해 관련도 순으로 보여줍니다. 추천 박스에는 비슷한 검색어와 실제 관련 이벤트가 함께 뜨고, 초성(ㅇㅇㅍㄷ)으로 입력해도 아이패드 같은 단어를 추천합니다. 예를 들어 "아이패드"를 입력하면 태블릿·에어팟이, "치킨"을 입력하면 음식·상품권이 추천되고, "폰"으로 검색하면 스마트폰 경품도, "상품권"으로 검색하면 쿠폰·기프트카드도 함께 나옵니다. 검색 태그가 없는 이벤트도 상품명·이벤트명·설명에서 뽑은 단어로 추천됩니다. 카테고리 칩과 "즐겨찾기만" 토글로 더 좁힐 수 있고, "검색 지우기"를 누르면 전체 목록으로 돌아갑니다.',
+            '검색창에 입력하면 구글처럼 아래 작은 박스에 추천 검색어가 뜹니다. 추천을 누르거나 엔터를 눌러야 검색이 실행되고, 입력 중에는 결과가 전부 다시 나열되지 않습니다. 검색은 상품명·이벤트명·카테고리·설명을 의미분석해 관련도 순으로 보여줍니다. 추천 박스에는 비슷한 검색어와 실제 관련 이벤트가 함께 뜨고, 초성(ㅇㅇㅍㄷ)으로 입력해도 아이패드 같은 단어를 추천합니다. 예를 들어 "아이패드"를 입력하면 태블릿·에어팟이, "치킨"을 입력하면 음식·상품권이 추천되고, "폰"으로 검색하면 스마트폰 경품도, "상품권"으로 검색하면 쿠폰·기프트카드도 함께 나옵니다. 검색 태그가 없는 이벤트도 상품명·이벤트명·설명에서 뽑은 단어로 추천됩니다. 카테고리 칩으로 더 좁힐 수 있고, 로그인하면 "즐겨찾기만" 토글도 나타납니다. "검색 지우기"를 누르면 전체 목록으로 돌아갑니다.',
             '아래 페이지 번호로 넘기며 봅니다(페이지당 8개). 행을 누르면 이동 확인 후 원본 이벤트 페이지가 열립니다. 모바일에서는 기간이 범례 색(■ 시작 ■ 마감 ■ 발표)과 짧은 날짜(예: 12.18)로 표시됩니다.',
           ]),
           _section('캘린더 사용법', Icons.calendar_month, const [
             '주간/월간으로 전환할 수 있습니다.',
             '날짜 칸 안에 그날 이벤트가 리스트 형식으로 표시됩니다. 행마다 색 사각형 아이콘과 짧게 줄인 이벤트명(주최/상품 핵심 단어)이 왼쪽 정렬로 나오고, 초록은 시작, 빨강은 마감, 파랑은 발표입니다. 모바일 월간에서는 칸이 좁아 색 점만 표시되고 이름은 주간 보기와 날짜 모달에서 확인할 수 있습니다. 칸에 다 안 들어가면 "+N건"으로 축약됩니다.',
             '날짜를 누르면 그날의 이벤트가 표 형태 모달로 열립니다. 오른쪽 위 X 버튼이나 바깥 영역을 눌러 닫을 수 있습니다.',
-            '"즐겨찾기만" 토글을 켜면 즐겨찾기 이벤트만 칸과 목록에 표시됩니다.',
+            '로그인하면 나타나는 "즐겨찾기만" 토글을 켜면 즐겨찾기 이벤트만 칸과 목록에 표시됩니다.',
           ]),
           _section('레이더 사용법', Icons.radar, const [
             '레이더는 화면 전체를 채우는 직사각형 패널로 표시됩니다. 점 하나가 이벤트 하나입니다. 날짜가 속한 링 구간이 가까울수록 날짜가 가깝고, 같은 구간 안에서는 점들이 구간 전체에 골고루 퍼져 표시됩니다. 카테고리·날짜 필터와 확대 버튼은 패널 가장자리 오버레이로 떠 있어 점을 가리지 않습니다.',
@@ -2221,9 +2262,9 @@ class HelpPage extends StatelessWidget {
           _section('즐겨찾기와 로그인', Icons.star, const [
             '별 아이콘을 누르면 즐겨찾기에 추가/해제됩니다. 로그인이 필요합니다. 같은 이벤트가 여러 건으로 나뉘어 있어도 하나를 즐겨찾기하면 동일 이벤트 전체가 함께 즐겨찾기되고, 해제할 때도 함께 해제됩니다. 여러 개가 한 번에 처리되면 "동일한 이벤트 N개가 함께 즐겨찾기 처리됐어요" 안내가 뜹니다. 즐겨찾기 목록에는 동일 이벤트가 한 건만 표시됩니다.',
             '로그인은 이메일/비밀번호 직접 입력 또는 Google 로그인을 쓸 수 있습니다.',
-            '하단 즐겨찾기 탭이나 오른쪽 위 회원정보 메뉴의 "즐겨찾기 관리"에서 즐겨찾기 목록을 모아 보고 별을 눌러 해제할 수 있습니다.',
+            '하단 즐겨찾기 탭은 로그인 전에는 희미하게 표시되고 누르면 로그인 안내가 뜹니다. 로그인하면 선명해지고, 오른쪽 위 회원정보 메뉴의 "즐겨찾기 관리"와 함께 거기서 즐겨찾기 목록을 모아 보고 별을 눌러 해제할 수 있습니다.',
             '이미 지난 즐겨찾기는 목록 아래쪽에 취소선과 회색, "만료됨" 배지로 표시됩니다.',
-            '레이더·Search·캘린더에서 "즐겨찾기만" 토글을 켜면 즐겨찾기한 이벤트만 보입니다.',
+            '레이더·Search·캘린더의 "즐겨찾기만" 토글은 로그인 상태에서만 보이며, 켜면 즐겨찾기한 이벤트만 보입니다.',
           ]),
           Card(
             child: Padding(
@@ -2325,6 +2366,13 @@ class SearchView extends StatefulWidget {
 
 class _SearchViewState extends State<SearchView> {
   static const _pageSize = 8;
+
+  @override
+  void didUpdateWidget(SearchView oldWidget) {
+    super.didUpdateWidget(oldWidget);
+    // 로그아웃하면 숨겨지는 "즐겨찾기만" 필터도 함께 끈다.
+    if (!widget.isLoggedIn && _favoritesOnly) _favoritesOnly = false;
+  }
   final _searchCtrl = TextEditingController();
   final _keywordScrollCtrl = ScrollController();
   String _query = ''; // 확정된 검색어만 목록에 반영 (입력 중엔 추천 박스만)
@@ -2597,6 +2645,7 @@ class _SearchViewState extends State<SearchView> {
                             ),
                             category: _category,
                             favoritesOnly: _favoritesOnly,
+                            showFavorites: widget.isLoggedIn,
                             onCategory: (c) => setState(() {
                               _category = c;
                               _page = 0;
@@ -3276,6 +3325,13 @@ class _CalendarViewState extends State<CalendarView> {
     _selected = DateTime(now.year, now.month, now.day);
   }
 
+  @override
+  void didUpdateWidget(CalendarView oldWidget) {
+    super.didUpdateWidget(oldWidget);
+    // 로그아웃하면 숨겨지는 "즐겨찾기만" 필터도 함께 끈다.
+    if (!widget.isLoggedIn && _favoritesOnly) _favoritesOnly = false;
+  }
+
   bool _sameDay(DateTime? a, DateTime b) =>
       a != null && a.year == b.year && a.month == b.month && a.day == b.day;
 
@@ -3510,6 +3566,8 @@ class _CalendarViewState extends State<CalendarView> {
   }
 
   Widget _favoritesButton() {
+    // "즐겨찾기만" 토글은 로그인 상태에서만 표시한다.
+    if (!widget.isLoggedIn) return const SizedBox.shrink();
     // Search/레이더와 같은 "즐겨찾기만" 토글
     if (_favoritesOnly) {
       return FilledButton.icon(
@@ -4565,6 +4623,8 @@ class _RadarViewState extends State<RadarView>
   @override
   void didUpdateWidget(RadarView oldWidget) {
     super.didUpdateWidget(oldWidget);
+    // 로그아웃하면 숨겨지는 "즐겨찾기만" 필터도 함께 끈다.
+    if (!widget.isLoggedIn && _favoritesOnly) _favoritesOnly = false;
     if (widget.active && !_scan.isAnimating) {
       _scan.repeat();
     } else if (!widget.active && _scan.isAnimating) {
@@ -4962,6 +5022,7 @@ class _RadarViewState extends State<RadarView>
                   categories: categoriesOf(widget.events),
                   category: _category,
                   favoritesOnly: _favoritesOnly,
+                  showFavorites: widget.isLoggedIn,
                   onCategory: (c) => setState(() {
                     _category = c;
                     _selected = null;
