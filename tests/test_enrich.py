@@ -394,7 +394,7 @@ class LinkLimitAndTimeBudgetTest(unittest.TestCase):
             return now[0]
 
         def fake_fetch(url):
-            now[0] += 10  # 링크 fetch마다 10초 소요 가정
+            # 링크 fetch는 병렬이라 항목 수만큼 시간이 쌓이지 않는다
             return LinkFetchTest.BODY
 
         def fake_infer(it, today):
@@ -402,7 +402,8 @@ class LinkLimitAndTimeBudgetTest(unittest.TestCase):
             return json.dumps({"prize_name": "네이버페이 1만원권"},
                               ensure_ascii=False)
 
-        # 예산 25초: 첫 항목(20초) 후 둘째 시작, 셋째부터는 중단
+        # 예산 25초, 추론 평균 10초/건: 둘째까지는 예산 안에 끝나고
+        # 셋째는 평균 기준 20+10>25라 시작하지 않고 중단
         checked, _ = enrich.enrich_items(
             items, fake_infer, TODAY, fetch_link=fake_fetch,
             deadline=25.0, clock=fake_clock)
@@ -416,6 +417,113 @@ class LinkLimitAndTimeBudgetTest(unittest.TestCase):
         checked2, _ = enrich.enrich_items(
             items, fake_infer, TODAY, fetch_link=fake_fetch,
             deadline=10_000.0, clock=fake_clock)
+        self.assertEqual(checked2, 3)
+
+
+class DynamicProcessingTest(unittest.TestCase):
+    """병렬 링크 fetch + 평균 처리 시간 기반 동적 시간 관리."""
+
+    def test_parallel_fetch_keeps_order_and_isolates_failure(self):
+        import threading
+        import time as time_mod
+        items = [make(f"경품 행사 {i}", guid=f"google_news:{i}",
+                      url=f"https://host{i}.example.com/{i}")
+                 for i in range(6)]
+        # 뒤 항목이 먼저 끝나도록 지연을 역순으로 준다
+        delays = {f"https://host{i}.example.com/{i}": (6 - i) * 0.02
+                  for i in range(6)}
+        lock = threading.Lock()
+        active = [0]
+        max_active = [0]
+
+        def fake_fetch(url):
+            with lock:
+                active[0] += 1
+                max_active[0] = max(max_active[0], active[0])
+            try:
+                time_mod.sleep(delays[url])
+                if url.endswith("/2"):
+                    raise OSError("HTTP Error 403: Forbidden")
+                return f"경품은 상품{url.rsplit('/', 1)[1]}번 증정"
+            finally:
+                with lock:
+                    active[0] -= 1
+
+        inferred_titles = []
+
+        def fake_infer(it, today):
+            inferred_titles.append(it["title"])
+            return json.dumps({"prize_name": None}, ensure_ascii=False)
+
+        checked, _ = enrich.enrich_items(
+            items, fake_infer, TODAY, fetch_link=fake_fetch, link_workers=8)
+        self.assertEqual(checked, 6)  # 한 링크 실패가 전체를 막지 않는다
+        self.assertGreater(max_active[0], 1)  # 실제로 병렬 실행됐다
+        # 완료 순서와 무관하게 추론은 원래 항목 순서를 유지한다
+        self.assertEqual(inferred_titles,
+                         [f"경품 행사 {i}" for i in range(6)])
+        for i, item in enumerate(items):
+            if i == 2:
+                self.assertNotIn("상품2번", item["content"])
+            else:
+                self.assertIn(f"상품{i}번", item["content"])
+
+    def test_per_domain_concurrency_capped(self):
+        import threading
+        import time as time_mod
+        items = [make(f"경품 행사 {i}", guid=f"google_news:{i}",
+                      url=f"https://same.example.com/{i}")
+                 for i in range(6)]
+        lock = threading.Lock()
+        active = [0]
+        max_active = [0]
+
+        def fake_fetch(url):
+            with lock:
+                active[0] += 1
+                max_active[0] = max(max_active[0], active[0])
+            try:
+                time_mod.sleep(0.03)
+                return LinkFetchTest.BODY
+            finally:
+                with lock:
+                    active[0] -= 1
+
+        enrich.enrich_items(
+            items, lambda it, today: "{}", TODAY,
+            fetch_link=fake_fetch, link_workers=8)
+        self.assertLessEqual(max_active[0], enrich.LINK_PER_DOMAIN)
+
+    def test_estimate_capacity(self):
+        self.assertEqual(enrich.estimate_capacity(100, 10), 10)
+        self.assertEqual(enrich.estimate_capacity(95, 10), 9)
+        self.assertEqual(enrich.estimate_capacity(5, 10), 0)
+        self.assertEqual(enrich.estimate_capacity(100, 0), 0)
+
+    def test_dynamic_stop_uses_average_before_deadline(self):
+        # 마감 시각에 닿지 않았어도, 평균 처리 시간상 다음 항목이
+        # 예산을 넘길 것 같으면 시작하지 않는다.
+        items = [make(f"경품 행사 {i}", guid=f"google_news:{i}",
+                      url=f"https://example.com/{i}") for i in range(4)]
+        now = [0.0]
+
+        def slow_infer(it, today):
+            now[0] += 20  # 항목당 20초
+            return json.dumps({"prize_name": None}, ensure_ascii=False)
+
+        # 예산 35초: 첫 항목 후 평균 20초, 남은 15초로는 다음 항목 불가
+        checked, _ = enrich.enrich_items(
+            items, slow_infer, TODAY, fetch_link=lambda url: LinkFetchTest.BODY,
+            deadline=35.0, clock=lambda: now[0])
+        self.assertEqual(checked, 1)
+        for rest in items[1:]:
+            self.assertNotIn("link_checked_at", rest)
+            self.assertNotIn("semantic_hash", rest)
+            self.assertTrue(enrich.needs_enrichment(rest, TODAY))
+        # 다음 실행에서는 남은 항목이 이어서 처리된다
+        checked2, _ = enrich.enrich_items(
+            items, slow_infer, TODAY, fetch_link=lambda url: LinkFetchTest.BODY,
+            deadline=10_000.0, clock=lambda: now[0])
         self.assertEqual(checked2, 3)
 
 

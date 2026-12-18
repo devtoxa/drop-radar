@@ -12,9 +12,11 @@ docs/data.json 아카이브에서 시작일/종료일/발표일/경품명이 비
 구글 뉴스 링크는 canonical/og:url/meta refresh가 가리키는 원본 주소로
 한 번 더 따라간다. 차단(403 등)은 우회하지 않고 실패로만 기록하며,
 link_checked_at으로 같은 링크를 매 실행마다 다시 열지 않는다.
-링크 fetch 상한은 분석 limit과 같아 한 실행에서 대상 전부를 열 수 있고,
-시간 예산(기본 20분)을 넘기면 새 항목을 시작하지 않고 처리한 만큼만
-저장한 뒤 정상 종료한다. 남은 항목은 다음 실행에서 이어서 처리된다.
+링크 fetch는 추론 전에 동시 8개(같은 도메인은 4개까지)로 병렬 실행해
+본문을 미리 채우고, CPU 추론은 순차로 돈다. 시간 예산(기본 20분)은
+항목별 평균 처리 시간으로 남은 처리 가능 건수를 추정해, 예산을 넘길 것
+같으면 새 항목을 시작하지 않고 처리한 만큼만 저장한 뒤 정상 종료한다.
+남은 항목은 다음 실행에서 이어서 처리된다.
 
 환각 방지:
 - 모델이 낸 날짜는 원문(제목과 내용)에 월/일 숫자나 상대 표현(연말/크리스마스/
@@ -38,7 +40,9 @@ import json
 import os
 import re
 import sys
+import threading
 import time
+from concurrent.futures import ThreadPoolExecutor, as_completed
 from datetime import date, datetime, timedelta
 from pathlib import Path
 from urllib.parse import urljoin, urlsplit
@@ -61,6 +65,8 @@ MAX_CONTENT_CHARS = 1500  # description+content 부분 상한
 # 대신 워크플로 30분 타임아웃을 넘지 않게 시간 예산 가드를 둔다.
 LINK_TIMEOUT = 12
 LINK_FETCH_LIMIT = 80
+LINK_WORKERS = 8  # 링크 본문 병렬 fetch 동시 실행 상한
+LINK_PER_DOMAIN = 4  # 같은 도메인 동시 요청 상한 (구글 뉴스 리다이렉트 등 같은 호스트가 많아 4로 둔다)
 LINK_RETRY_DAYS = 7
 TIME_BUDGET_SECONDS = 20 * 60  # 이 시간이 지나면 새 항목을 시작하지 않는다
 MIN_CONTENT_CHARS = 250  # 이보다 짧으면 본문이 부족하다고 본다
@@ -475,51 +481,130 @@ def _is_target(item: dict, today: date, fetch_link) -> bool:
     return bool(fetch_link) and needs_link_fetch(item, today)
 
 
+def prefetch_link_bodies(targets: list[tuple[int, dict]], fetch_link,
+                         workers: int = LINK_WORKERS,
+                         clock=time.monotonic) -> dict[int, str]:
+    """대상 항목들의 원본 링크 본문을 병렬로 미리 가져온다.
+
+    targets는 (원래 인덱스, 항목) 목록이며 반환 dict도 원래 인덱스 기준이라
+    완료 순서와 무관하게 항목 순서가 유지된다. 한 링크의 실패(403 등)는
+    그 항목만 빈 본문으로 두고 전체를 막지 않는다. 동시 실행은 workers개,
+    같은 도메인은 LINK_PER_DOMAIN개까지로 제한한다.
+    """
+    if not targets:
+        return {}
+    started = clock()
+    semaphores: dict[str, threading.Semaphore] = {}
+    sem_lock = threading.Lock()
+
+    def domain_semaphore(url: str) -> threading.Semaphore:
+        host = urlsplit(url).netloc.lower() or url
+        with sem_lock:
+            return semaphores.setdefault(
+                host, threading.Semaphore(LINK_PER_DOMAIN))
+
+    def fetch_one(entry: tuple[int, dict]) -> tuple[int, str, str]:
+        index, item = entry
+        url = item["url"]
+        with domain_semaphore(url):
+            try:
+                return index, fetch_link(url) or "", ""
+            except Exception as e:  # noqa: BLE001 - 차단 등은 우회 없이 기록만
+                return index, "", str(e)
+
+    bodies: dict[int, str] = {}
+    succeeded = failed = 0
+    with ThreadPoolExecutor(max_workers=max(1, workers)) as pool:
+        futures = [pool.submit(fetch_one, entry) for entry in targets]
+        for future in as_completed(futures):
+            index, body, error = future.result()
+            bodies[index] = body
+            if error:
+                failed += 1
+                url = dict(targets)[index]["url"]
+                log(f"[enrich] 링크 분석 실패 {url[:80]}: {error}")
+            elif body:
+                succeeded += 1
+            else:
+                failed += 1
+    log(f"[enrich] 링크 병렬 fetch {len(targets)}건: 성공 {succeeded}건, "
+        f"실패 {failed}건, 소요 {clock() - started:.1f}초 "
+        f"(동시 {max(1, workers)}개, 도메인당 {LINK_PER_DOMAIN}개)")
+    return bodies
+
+
+def estimate_capacity(remaining_seconds: float, avg_seconds: float) -> int:
+    """평균 처리 시간 기준 남은 예산 안에 처리 가능한 건수 추정."""
+    if avg_seconds <= 0:
+        return 0
+    return max(0, int(remaining_seconds // avg_seconds))
+
+
 def enrich_items(items: list[dict], infer, today: date,
                  limit: int = 80, fetch_link=None,
                  link_limit: int = LINK_FETCH_LIMIT,
                  deadline: float | None = None,
-                 clock=time.monotonic) -> tuple[int, int]:
+                 clock=time.monotonic,
+                 link_workers: int = LINK_WORKERS) -> tuple[int, int]:
     """빈 칸 있는 항목을 분석해 채운다. (분석 건수, 채워진 필드 수) 반환.
 
-    fetch_link(url)->본문 텍스트가 주어지면, 내용이 부족한 항목은 추론 전에
-    원본 링크를 열어 경품/날짜 키워드 발췌를 content에 병합하고, 규칙으로
-    찾을 수 있는 값은 모델 없이 먼저 채운다. 링크 확인은 link_checked_at으로
-    기록해 LINK_RETRY_DAYS 안에는 같은 링크를 다시 열지 않는다.
+    fetch_link(url)->본문 텍스트가 주어지면, 내용이 부족한 항목들의 원본
+    링크를 추론 전에 병렬로 열어 경품/날짜 키워드 발췌를 content에 병합하고,
+    규칙으로 찾을 수 있는 값은 모델 없이 먼저 채운다. 링크 확인은
+    link_checked_at으로 기록해 LINK_RETRY_DAYS 안에는 같은 링크를 다시
+    열지 않는다. 추론은 CPU 모델이라 순차로 돈다.
 
-    deadline(clock 기준 시각)을 넘기면 새 항목을 시작하지 않고 멈춘다.
-    멈춘 지점 뒤 항목은 semantic_hash/link_checked_at을 건드리지 않으므로
-    다음 실행에서 그대로 이어서 처리된다.
+    deadline(clock 기준 시각)이 있으면 항목별 평균 처리 시간으로 남은
+    처리 가능 건수를 추정해, 다음 항목이 예산을 넘길 것 같으면 새 항목을
+    시작하지 않고 멈춘다. 멈춘 지점 뒤 항목은 semantic_hash/link_checked_at을
+    건드리지 않으므로 다음 실행에서 그대로 이어서 처리된다.
     """
-    checked = filled = link_fetches = 0
+    # 1) 대상 선정: 원래 순서를 유지해 limit건까지
+    selected: list[tuple[int, dict, bool, bool]] = []  # index, item, hash_changed, link_due
+    overflow = 0
     for index, item in enumerate(items):
-        if checked >= limit:
-            remaining = sum(1 for rest in items[index:]
-                            if _is_target(rest, today, fetch_link))
-            if remaining:
-                log(f"[enrich] 분석 상한 {limit}건 도달, "
-                    f"남은 대상 {remaining}건은 다음 실행에서 처리")
-            break
-        hash_changed = item.get("semantic_hash") != semantic_hash(item)
-        link_due = bool(fetch_link) and needs_link_fetch(item, today)
-        if not missing_fields(item) or not (hash_changed or link_due):
+        if not _is_target(item, today, fetch_link):
             continue
-        if deadline is not None and clock() >= deadline:
-            remaining = sum(1 for rest in items[index:]
-                            if _is_target(rest, today, fetch_link))
-            log(f"[enrich] 시간 예산 초과로 중단, 분석 {checked}건 처리, "
-                f"남은 대상 {remaining}건은 다음 실행에서 처리")
-            break
+        if len(selected) >= limit:
+            overflow += 1
+            continue
+        selected.append((index, item,
+                         item.get("semantic_hash") != semantic_hash(item),
+                         bool(fetch_link) and needs_link_fetch(item, today)))
+    if overflow:
+        log(f"[enrich] 분석 상한 {limit}건 도달, "
+            f"남은 대상 {overflow}건은 다음 실행에서 처리")
+
+    # 2) 링크 본문 병렬 prefetch (추론 전에 미리 채움)
+    link_targets = [(index, item) for index, item, _, link_due in selected
+                    if link_due][:link_limit]
+    bodies = prefetch_link_bodies(link_targets, fetch_link,
+                                  workers=link_workers, clock=clock) \
+        if link_targets else {}
+
+    # 3) 순차 추론 + 동적 시간 관리
+    checked = filled = 0
+    durations: list[float] = []
+    for pos, (index, item, hash_changed, link_due) in enumerate(selected):
+        if deadline is not None:
+            now = clock()
+            avg = sum(durations) / len(durations) if durations else 0.0
+            # 평균 처리 시간으로 다음 항목이 예산 안에 끝날지 추정한다.
+            # 첫 항목은 평균이 없으므로 마감 시각 자체만 본다.
+            if now >= deadline or (avg and now + avg > deadline):
+                remaining = len(selected) - pos + overflow
+                capacity = estimate_capacity(deadline - now, avg)
+                log(f"[enrich] 시간 예산 초과 예상으로 중단, 분석 {checked}건 처리 "
+                    f"(평균 {avg:.1f}초/건, 남은 예산 {max(0.0, deadline - now):.0f}초, "
+                    f"예상 처리 가능 {capacity}건), "
+                    f"남은 대상 {remaining}건은 다음 실행에서 처리")
+                break
+        item_started = clock()
         checked += 1
         content_changed = False
-        if link_due and link_fetches < link_limit:
-            link_fetches += 1
+        if index in bodies:
             item["link_checked_at"] = today.isoformat()
-            try:
-                body = fetch_link(item["url"])
-            except Exception as e:  # noqa: BLE001 - 차단 등은 우회 없이 기록만
-                log(f"[enrich] 링크 분석 실패 {item['url'][:80]}: {e}")
-                body = ""
+            body = bodies[index]
             if body:
                 excerpt = crawler.content_excerpt(body, crawler.CONTENT_MAX_CHARS)
                 merged = crawler.merge_content_text(
@@ -533,14 +618,17 @@ def enrich_items(items: list[dict], infer, today: date,
         if not missing_fields(item):
             item["semantic_hash"] = semantic_hash(item)
             item["semantic_checked_at"] = today.isoformat()
+            durations.append(clock() - item_started)
             continue
         if not hash_changed and not content_changed:
             # 링크만 확인하러 온 항목인데 새 본문이 없으면 모델을 다시 돌리지 않는다.
+            durations.append(clock() - item_started)
             continue
         try:
             raw = infer(item, today)
         except Exception as e:  # noqa: BLE001 - 한 항목 실패해도 계속
             log(f"[enrich] 추론 실패 ({item.get('guid')}): {e}")
+            durations.append(clock() - item_started)
             continue
         result = parse_model_json(raw)
         accepted = validate_result(result, item, today) if result else {}
@@ -554,6 +642,13 @@ def enrich_items(items: list[dict], infer, today: date,
             log(f"[enrich] {item.get('title', '')[:40]} -> {accepted}")
         item["semantic_hash"] = semantic_hash(item)
         item["semantic_checked_at"] = today.isoformat()
+        durations.append(clock() - item_started)
+        if deadline is not None and pos + 1 < len(selected) and checked % 10 == 0:
+            avg = sum(durations) / len(durations)
+            remaining_seconds = deadline - clock()
+            log(f"[enrich] 진행 {checked}/{len(selected)}건, 평균 {avg:.1f}초/건, "
+                f"남은 예산 {max(0.0, remaining_seconds):.0f}초, "
+                f"예상 처리 가능 {estimate_capacity(remaining_seconds, avg)}건")
     return checked, filled
 
 
@@ -574,6 +669,8 @@ def main(argv=None) -> int:
     parser.add_argument("--limit", type=int, default=80)
     parser.add_argument("--link-limit", type=int, default=None,
                         help="실행당 원본 링크 fetch 상한 (기본: --limit과 동일)")
+    parser.add_argument("--link-workers", type=int, default=LINK_WORKERS,
+                        help="원본 링크 병렬 fetch 동시 실행 수")
     parser.add_argument("--time-budget-minutes", type=float,
                         default=TIME_BUDGET_SECONDS / 60,
                         help="이 시간이 지나면 새 항목 분석을 시작하지 않음")
@@ -611,7 +708,8 @@ def main(argv=None) -> int:
     model = LocalModel(ensure_model(args.model_path))
     checked, filled = enrich_items(items, model, today, limit=args.limit,
                                    fetch_link=fetch_link_content,
-                                   link_limit=link_limit, deadline=deadline)
+                                   link_limit=link_limit, deadline=deadline,
+                                   link_workers=args.link_workers)
     after = fill_stats(items)
     log(f"[enrich] 분석 {checked}건, 채워진 필드 {filled}개, 채움 {before} -> {after}")
 
