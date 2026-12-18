@@ -5,7 +5,7 @@
     <link>https://devtoxa.github.io/drop_radar/feeds/home-digital.xml</link>
     <description>가전·디지털 경품 응모 이벤트</description>
     <language>ko-KR</language>
-    <lastBuildDate>Fri, 18 Dec 2026 15:34:17 +0900</lastBuildDate>
+    <lastBuildDate>Fri, 18 Dec 2026 16:13:39 +0900</lastBuildDate>
     <image>
       <url>https://devtoxa.github.io/drop_radar/icon.svg</url>
       <title>DropRadar</title>
@@ -35,6 +35,8 @@ https://news.google.com/rss/articles/CBMiswFBVV95cUxPR0lWbm1vMXpKX2pQUXZsM2FCYlB
       <dropradar:searchTags />
       <dropradar:robotsBlocked>false</dropradar:robotsBlocked>
       <dropradar:status>tracking</dropradar:status>
+      <dropradar:isEvent />
+      <dropradar:eventSignals />
     </item>
     <item>
       <title>컬러풀, 888g 초경량 고성능 AI 노트북 ‘Epoch Air 14 SE’ 출시</title>
@@ -58,6 +60,8 @@ https://news.google.com/rss/articles/CBMiYEFVX3lxTE55ekpEVzZ4UlNkUEZpRk5WTG42ekJ
       <dropradar:searchTags />
       <dropradar:robotsBlocked>false</dropradar:robotsBlocked>
       <dropradar:status>tracking</dropradar:status>
+      <dropradar:isEvent />
+      <dropradar:eventSignals />
     </item>
   </channel>
 </rss>

@@ -236,6 +236,25 @@ Future<List<PrizeEvent>> fetchEvents() async {
       .where((e) => e.hasActualPrize)
       .toList();
 
+  // 표시 단계 중복 제거: 같은 링크이거나, 이벤트명+상품명+마감일이
+  // 같으면 하나로만 보여준다(수집기 병합을 빠져나온 중복 방어).
+  String normKey(String s) =>
+      s.toLowerCase().replaceAll(RegExp(r'[^0-9a-z가-힣]'), '');
+  final seenKeys = <String>{};
+  events.retainWhere((e) {
+    final linkKey = e.link.trim().isEmpty ? '' : 'link:${e.link.trim()}';
+    final nameKey =
+        'name:${normKey(e.displayName)}|${normKey(e.prizeName ?? '')}|'
+        '${e.endDate?.toIso8601String() ?? ''}';
+    if ((linkKey.isNotEmpty && seenKeys.contains(linkKey)) ||
+        seenKeys.contains(nameKey)) {
+      return false;
+    }
+    if (linkKey.isNotEmpty) seenKeys.add(linkKey);
+    seenKeys.add(nameKey);
+    return true;
+  });
+
   // 마감 임박 순 (날짜 없는 건 뒤로)
   events.sort((a, b) {
     final ae = a.endDate, be = b.endDate;

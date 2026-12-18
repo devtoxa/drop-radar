@@ -1261,11 +1261,47 @@ def _title_pair_score(title_a: str, title_b: str) -> tuple[bool, float, dict]:
     return False, score, info
 
 
+_TRACKING_PARAMS = {"utm_source", "utm_medium", "utm_campaign", "utm_term",
+                    "utm_content", "fbclid", "gclid", "ref", "source"}
+
+
+def canonical_url(url: str) -> str:
+    """추적 파라미터·www·끝 슬래시를 제거한 비교용 URL."""
+    try:
+        parts = urllib.parse.urlsplit((url or "").strip())
+    except ValueError:
+        return ""
+    if not parts.netloc:
+        return ""
+    host = parts.netloc.lower()
+    if host.startswith("www."):
+        host = host[4:]
+    query = urllib.parse.urlencode(sorted(
+        (k, v) for k, v in urllib.parse.parse_qsl(parts.query)
+        if k.lower() not in _TRACKING_PARAMS))
+    path = parts.path.rstrip("/") or "/"
+    return urllib.parse.urlunsplit(("", host, path, query, ""))
+
+
+def _norm_compact(text: str) -> str:
+    return re.sub(r"[^0-9a-z가-힣]", "", (text or "").lower())
+
+
+def _prize_key(item: dict) -> str:
+    """비교용 상품명 키. 인원수 표기(10 명)는 빼고 상품 자체만 남긴다."""
+    prize = item.get("prize_name") or item.get("prize") or ""
+    prize = re.sub(r"\d+\s*명", "", prize)
+    return _norm_compact(prize)
+
+
 def duplicate_score(a: dict, b: dict) -> tuple[bool, float, dict]:
     """두 항목이 같은 이벤트인지 판정한다. (중복 여부, 정렬용 점수, 세부 지표)
 
     대표 제목과 직접 닮지 않아도, 과거에 병합된 alias 제목 중 하나와
     닮으면 같은 이벤트로 본다(언론사별 제목 변형이 전이적으로 연결됨).
+    제목이 달라도 같은 링크이거나, 상품명+마감일이 같고 주최 토큰이
+    겹치면 같은 이벤트로 본다(의미분석으로 상품명·날짜가 채워진 뒤
+    드러나는 중복을 잡기 위함).
     """
     info = {"shared": 0, "containment": 0.0, "jaccard": 0.0, "seq": 0.0, "brand": False}
     # 가드: 다나와끼리는 원본 ID가 다르면 다른 이벤트다.
@@ -1276,6 +1312,10 @@ def duplicate_score(a: dict, b: dict) -> tuple[bool, float, dict]:
     for field in ("end_date", "announce_date"):
         if a.get(field) and b.get(field) and a[field] != b[field]:
             return False, 0.0, info
+    # 같은 원본 링크면 제목 표기가 달라도 같은 이벤트다.
+    url_a, url_b = canonical_url(a.get("url", "")), canonical_url(b.get("url", ""))
+    if url_a and url_a == url_b:
+        return True, 3.0, {**info, "brand": True}
     titles_a = [a.get("title", "")] + list(a.get("merged_titles", []))
     titles_b = [b.get("title", "")] + list(b.get("merged_titles", []))
     best = (False, 0.0, info)
@@ -1286,6 +1326,32 @@ def duplicate_score(a: dict, b: dict) -> tuple[bool, float, dict]:
                 best = (dup, score, pair_info)
             if dup and score >= 1.5:
                 return best
+    if best[0]:
+        return best
+    # 상품명+마감일이 같고 주최/핵심 토큰이 겹치면 같은 이벤트다.
+    # 상품명만 같은 별개 이벤트(다나와 룰렛 등)는 위 가드와 토큰 조건으로 막는다.
+    prize_a, prize_b = _prize_key(a), _prize_key(b)
+    if prize_a and prize_a == prize_b and len(prize_a) >= 4 \
+            and a.get("end_date") and a["end_date"] == b.get("end_date"):
+        tokens_a, tokens_b = core_tokens(a.get("title", "")), core_tokens(b.get("title", ""))
+        head_a, head_b = head_tokens(a.get("title", "")), head_tokens(b.get("title", ""))
+        shared = _matched_count(tokens_a, tokens_b, head_a, head_b)
+        brand = bool(_matched_count(head_a, tokens_b, head_a, head_b)
+                     or _matched_count(head_b, tokens_a, head_a, head_b))
+        if brand and shared >= 2:
+            return True, 2.0, {**info, "shared": shared, "brand": True}
+    # 설명/본문 발췌가 강하게 겹치고 주최 토큰이 같으면 같은 이벤트다.
+    body_a = core_tokens(f"{a.get('description', '')} {a.get('content', '')}")
+    body_b = core_tokens(f"{b.get('description', '')} {b.get('content', '')}")
+    if len(body_a) >= 5 and len(body_b) >= 5:
+        head_a, head_b = head_tokens(a.get("title", "")), head_tokens(b.get("title", ""))
+        shared = _matched_count(body_a, body_b, head_a, head_b)
+        containment = shared / min(len(body_a), len(body_b))
+        brand = bool(_matched_count(head_a, core_tokens(b.get("title", "")), head_a, head_b)
+                     or _matched_count(head_b, core_tokens(a.get("title", "")), head_a, head_b))
+        if brand and shared >= 5 and containment >= 0.6:
+            return True, 1.8, {**info, "shared": shared,
+                               "containment": round(containment, 3), "brand": True}
     return best
 
 
@@ -1420,12 +1486,19 @@ def dedupe_items(items: list[dict]) -> tuple[list[dict], list[list[dict]]]:
             x = parent[x]
         return x
 
-    # 토큰 앞 2글자 블록으로 비교 쌍을 줄인다.
+    # 토큰 앞 2글자 블록으로 비교 쌍을 줄인다. 제목이 달라도 같은
+    # 링크/상품명+마감일인 쌍은 별도 블록으로 반드시 비교한다.
     blocks: dict[str, list[int]] = {}
     for idx, item in enumerate(items):
         keys = set()
         for token in core_tokens(item.get("title", "")):
             keys.add(token[:2])
+        url = canonical_url(item.get("url", ""))
+        if url:
+            keys.add(f"url:{url}")
+        prize = _prize_key(item)
+        if prize and item.get("end_date"):
+            keys.add(f"prize:{prize}|{item['end_date']}")
         for key in keys:
             blocks.setdefault(key, []).append(idx)
     pairs = set()
@@ -1810,7 +1883,17 @@ def write_outputs(all_items: list[dict], config: dict, now: datetime,
     docs = docs or (ROOT / "docs")
     (docs / "feeds").mkdir(parents=True, exist_ok=True)
     today = now.date()
-    all_items = sort_items([ensure_item_fields(i) for i in all_items])
+    # 출력 직전에도 중복을 병합한다. 의미분석(enrich)으로 상품명·날짜가
+    # 채워진 뒤에야 드러나는 중복까지 아카이브·피드에서 하나로 만든다.
+    deduped, dup_groups = dedupe_items(
+        [ensure_item_fields(i) for i in all_items])
+    if dup_groups:
+        removed = sum(len(g) - 1 for g in dup_groups)
+        log(f"[dedupe] 출력 전 중복 {removed}건 병합 ({len(dup_groups)}묶음)")
+        for group in dup_groups:
+            titles = " / ".join(i["title"][:40] for i in group[:3])
+            log(f"[dedupe]  - {len(group)}건: {titles}")
+    all_items = sort_items(deduped)
     feed_items = [i for i in all_items if in_feed(i, today)]
     hidden = [i for i in all_items if is_hidden_no_prize_item(i)]
     if hidden:

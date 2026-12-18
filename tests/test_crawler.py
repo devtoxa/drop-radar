@@ -4,6 +4,7 @@
 실행: python3 -m unittest discover -s tests -v
 """
 
+import json
 import sys
 import unittest
 import xml.etree.ElementTree as ET
@@ -409,6 +410,47 @@ class DedupeTest(unittest.TestCase):
         self.assertEqual(rep["first_seen"], "2026-12-10")
         self.assertEqual(rep["end_date"], "2027-01-10")
         self.assertIn("google_news:sparse", rep["merged_guids"])
+
+    def test_same_link_different_titles_merge(self):
+        a = make_google("영주시, 원도심 쇼핑 행사 경품 안내", "google_news:a")
+        b = make_google("쇼핑하면 선물이 쏟아진다 연말 이벤트", "google_news:b")
+        a["url"] = "https://www.example.com/event/1?utm_source=news"
+        b["url"] = "https://example.com/event/1/"
+        self.assertTrue(crawler.is_duplicate(a, b))
+        deduped, _ = crawler.dedupe_items([a, b])
+        self.assertEqual(len(deduped), 1)
+
+    def test_same_prize_end_and_brand_merge(self):
+        # 의미분석으로 상품명·마감일이 채워진 뒤 드러나는 중복
+        a = make_google("신라면세점, 연말 감사 세일 경품 증정", "google_news:a",
+                        end="2027-01-10", prize="순금 1돈")
+        b = make_google("신라免, 세일 행사 진행 상품권 등 경품", "google_news:b",
+                        end="2027-01-10", prize="순금 1돈 3 명")
+        self.assertTrue(crawler.is_duplicate(a, b))
+
+    def test_same_prize_end_different_brand_do_not_merge(self):
+        a = make_google("가평군 고향사랑 기부 이벤트", "google_news:a",
+                        end="2026-12-31", prize="네이버페이 포인트 1만원권")
+        b = make_google("진안군 지정기부 경품 이벤트", "google_news:b",
+                        end="2026-12-31", prize="네이버페이 포인트 1만원권")
+        self.assertFalse(crawler.is_duplicate(a, b))
+
+    def test_write_outputs_merges_existing_duplicates(self):
+        import tempfile
+        from datetime import datetime
+        from pathlib import Path
+        a = make_google("영주시, 원도심서 쇼핑 행사…온누리상품권 환급 경품",
+                        "google_news:a", end="2026-12-20")
+        b = make_google("쇼핑하면 선물이 쏟아진다…영주 원도심 연말 이벤트 시작",
+                        "google_news:b")
+        with tempfile.TemporaryDirectory() as tmp:
+            docs = Path(tmp)
+            feed = crawler.write_outputs(
+                [a, b], {"base_url": "https://example.com/"},
+                datetime(2026, 12, 18, tzinfo=crawler.KST), docs)
+            archive = json.loads((docs / "data.json").read_text(encoding="utf-8"))
+        self.assertEqual(archive["count"], 1)
+        self.assertEqual(len(feed), 1)
 
 
 class InPlaceUpdateTest(unittest.TestCase):

@@ -5,7 +5,7 @@
     <link>https://devtoxa.github.io/drop_radar/feeds/pc-it.xml</link>
     <description>PC/IT 경품 응모 이벤트</description>
     <language>ko-KR</language>
-    <lastBuildDate>Fri, 18 Dec 2026 15:34:17 +0900</lastBuildDate>
+    <lastBuildDate>Fri, 18 Dec 2026 16:13:39 +0900</lastBuildDate>
     <image>
       <url>https://devtoxa.github.io/drop_radar/icon.svg</url>
       <title>DropRadar</title>
@@ -36,6 +36,8 @@ https://event.danawa.com/msi_261215</description>
       <dropradar:searchTags />
       <dropradar:robotsBlocked>false</dropradar:robotsBlocked>
       <dropradar:status>tracking</dropradar:status>
+      <dropradar:isEvent />
+      <dropradar:eventSignals />
     </item>
     <item>
       <title>다나와가 묻지도 따지지도 않고 드립니다. 다쇼페 페이백 다묻따!</title>
@@ -60,6 +62,8 @@ https://event.danawa.com/danawa2_261102</description>
       <dropradar:searchTags />
       <dropradar:robotsBlocked>false</dropradar:robotsBlocked>
       <dropradar:status>tracking</dropradar:status>
+      <dropradar:isEvent />
+      <dropradar:eventSignals />
     </item>
     <item>
       <title>MSI MPG VIXTA 300R PZ 블랙 케이스 체험단</title>
@@ -84,6 +88,8 @@ https://event.danawa.com/msi2_261215</description>
       <dropradar:searchTags />
       <dropradar:robotsBlocked>false</dropradar:robotsBlocked>
       <dropradar:status>tracking</dropradar:status>
+      <dropradar:isEvent />
+      <dropradar:eventSignals />
     </item>
     <item>
       <title>ADATA DDR5-5600 CL46-45-45 파인인포 (16GB) 룰렛!</title>
@@ -108,6 +114,8 @@ https://event.danawa.com/pineinfoa_261215</description>
       <dropradar:searchTags />
       <dropradar:robotsBlocked>false</dropradar:robotsBlocked>
       <dropradar:status>complete</dropradar:status>
+      <dropradar:isEvent />
+      <dropradar:eventSignals />
     </item>
     <item>
       <title>GIGABYTE B850M AORUS ELITE WIFI6E ICE 제이씨현 제품찾기 이벤트!</title>
@@ -132,6 +140,8 @@ https://event.danawa.com/jch1_261215</description>
       <dropradar:searchTags />
       <dropradar:robotsBlocked>false</dropradar:robotsBlocked>
       <dropradar:status>complete</dropradar:status>
+      <dropradar:isEvent />
+      <dropradar:eventSignals />
     </item>
     <item>
       <title>ASUS A32 PLUS 화이트 케이스 체험단</title>
@@ -156,6 +166,8 @@ https://event.danawa.com/dwcts_261218</description>
       <dropradar:searchTags />
       <dropradar:robotsBlocked>false</dropradar:robotsBlocked>
       <dropradar:status>tracking</dropradar:status>
+      <dropradar:isEvent />
+      <dropradar:eventSignals />
     </item>
     <item>
       <title>JONSBO TH-360 (화이트) 제품찾기 이벤트!</title>
@@ -180,6 +192,8 @@ https://event.danawa.com/bravotec4_261216</description>
       <dropradar:searchTags />
       <dropradar:robotsBlocked>false</dropradar:robotsBlocked>
       <dropradar:status>complete</dropradar:status>
+      <dropradar:isEvent />
+      <dropradar:eventSignals />
     </item>
     <item>
       <title>DEEPCOOL AG620 G2 (블랙) 제품찾기 이벤트!</title>
@@ -204,6 +218,8 @@ https://event.danawa.com/bravotec3_261216</description>
       <dropradar:searchTags />
       <dropradar:robotsBlocked>false</dropradar:robotsBlocked>
       <dropradar:status>complete</dropradar:status>
+      <dropradar:isEvent />
+      <dropradar:eventSignals />
     </item>
     <item>
       <title>DEEPCOOL AG400 G2 (블랙) 제품찾기 이벤트!</title>
@@ -228,6 +244,8 @@ https://event.danawa.com/bravotec2_261216</description>
       <dropradar:searchTags />
       <dropradar:robotsBlocked>false</dropradar:robotsBlocked>
       <dropradar:status>complete</dropradar:status>
+      <dropradar:isEvent />
+      <dropradar:eventSignals />
     </item>
     <item>
       <title>ESSENCORE KLEVV DDR5-5600 CL46 파인인포 (16GB) 제품찾기 이벤트!</title>
@@ -252,6 +270,8 @@ https://event.danawa.com/pineinfo1_261216</description>
       <dropradar:searchTags />
       <dropradar:robotsBlocked>false</dropradar:robotsBlocked>
       <dropradar:status>complete</dropradar:status>
+      <dropradar:isEvent />
+      <dropradar:eventSignals />
     </item>
     <item>
       <title>DEEPCOOL LT360 VISION ARGB (블랙) 제품찾기 이벤트!</title>
@@ -276,6 +296,8 @@ https://event.danawa.com/bravotec1_261216</description>
       <dropradar:searchTags />
       <dropradar:robotsBlocked>false</dropradar:robotsBlocked>
       <dropradar:status>complete</dropradar:status>
+      <dropradar:isEvent />
+      <dropradar:eventSignals />
     </item>
     <item>
       <title>GIGABYTE 라데온 RX 9070 GRE Gaming OC D6 12GB 제이씨현 룰렛!</title>
@@ -300,6 +322,8 @@ https://event.danawa.com/jcha_261216</description>
       <dropradar:searchTags />
       <dropradar:robotsBlocked>false</dropradar:robotsBlocked>
       <dropradar:status>complete</dropradar:status>
+      <dropradar:isEvent />
+      <dropradar:eventSignals />
     </item>
     <item>
       <title>Seagate FireCuda Forge 댓글 이벤트!</title>
@@ -324,6 +348,8 @@ https://event.danawa.com/seagate1_261217</description>
       <dropradar:searchTags />
       <dropradar:robotsBlocked>false</dropradar:robotsBlocked>
       <dropradar:status>complete</dropradar:status>
+      <dropradar:isEvent />
+      <dropradar:eventSignals />
     </item>
     <item>
       <title>ASRock A620AM-P 디앤디컴 룰렛!</title>
@@ -348,6 +374,8 @@ https://event.danawa.com/dndcoma_261217</description>
       <dropradar:searchTags />
       <dropradar:robotsBlocked>false</dropradar:robotsBlocked>
       <dropradar:status>complete</dropradar:status>
+      <dropradar:isEvent />
+      <dropradar:eventSignals />
     </item>
     <item>
       <title>PALIT 지포스 RTX 5070 INFINITY 3 D7 12GB 이엠텍 룰렛!</title>
@@ -372,6 +400,8 @@ https://event.danawa.com/emteka_261218</description>
       <dropradar:searchTags />
       <dropradar:robotsBlocked>false</dropradar:robotsBlocked>
       <dropradar:status>complete</dropradar:status>
+      <dropradar:isEvent />
+      <dropradar:eventSignals />
     </item>
     <item>
       <title>Thermalright Assassin X 120 R Digital ARGB 서린 (화이트) 룰렛!</title>
@@ -396,6 +426,8 @@ https://event.danawa.com/seolina_261218</description>
       <dropradar:searchTags />
       <dropradar:robotsBlocked>false</dropradar:robotsBlocked>
       <dropradar:status>complete</dropradar:status>
+      <dropradar:isEvent />
+      <dropradar:eventSignals />
     </item>
     <item>
       <title>919회차 다나와 로또 이벤트는 MSI와 함께합니다!</title>
@@ -419,6 +451,8 @@ https://event.danawa.com/msi_lotto_261218</description>
       <dropradar:searchTags />
       <dropradar:robotsBlocked>false</dropradar:robotsBlocked>
       <dropradar:status>complete</dropradar:status>
+      <dropradar:isEvent />
+      <dropradar:eventSignals />
     </item>
     <item>
       <title>마이크로닉스 ICEROCK SL-360 폴드 IPS LCD 쿨러 체험단</title>
@@ -443,6 +477,8 @@ https://event.danawa.com/micronics_261217</description>
       <dropradar:searchTags />
       <dropradar:robotsBlocked>false</dropradar:robotsBlocked>
       <dropradar:status>tracking</dropradar:status>
+      <dropradar:isEvent />
+      <dropradar:eventSignals />
     </item>
     <item>
       <title>다나와에서 인터넷 가입 상담만 받아도 네이버페이 5천원+최대 52만원</title>
@@ -466,6 +502,8 @@ https://event.danawa.com/danawa1_261201</description>
       <dropradar:searchTags />
       <dropradar:robotsBlocked>false</dropradar:robotsBlocked>
       <dropradar:status>tracking</dropradar:status>
+      <dropradar:isEvent />
+      <dropradar:eventSignals />
     </item>
     <item>
       <title>2026 하반기 다나와 히트브랜드 세번째 이벤트 상품의견 이벤트!</title>
@@ -490,6 +528,8 @@ https://event.danawa.com/2026hit3_261209</description>
       <dropradar:searchTags />
       <dropradar:robotsBlocked>false</dropradar:robotsBlocked>
       <dropradar:status>complete</dropradar:status>
+      <dropradar:isEvent />
+      <dropradar:eventSignals />
     </item>
     <item>
       <title>2026 하반기 다나와 히트브랜드 두번째 이벤트 행운의 즉석복권!</title>
@@ -513,6 +553,8 @@ https://event.danawa.com/2026hit2_261209</description>
       <dropradar:searchTags />
       <dropradar:robotsBlocked>false</dropradar:robotsBlocked>
       <dropradar:status>complete</dropradar:status>
+      <dropradar:isEvent />
+      <dropradar:eventSignals />
     </item>
     <item>
       <title>이터널 리턴 팬들 인천에 모인다, 게이밍 PC 예약부터 경품 추첨까지</title>
@@ -536,6 +578,8 @@ https://news.google.com/rss/articles/CBMiVEFVX3lxTE1tT0RPWDd1ZmgtZ3FCdTd6QkYtMnl
       <dropradar:searchTags />
       <dropradar:robotsBlocked>false</dropradar:robotsBlocked>
       <dropradar:status>tracking</dropradar:status>
+      <dropradar:isEvent />
+      <dropradar:eventSignals />
     </item>
     <item>
       <title>조텍 RTX 50 그래픽카드 구매 후기 남기면 메신저백 선착순 증정</title>
@@ -560,6 +604,8 @@ https://news.google.com/rss/articles/CBMibEFVX3lxTFBlaVdjbVp5MEJBUmFNSXRfcXhmeHp
       <dropradar:searchTags />
       <dropradar:robotsBlocked>false</dropradar:robotsBlocked>
       <dropradar:status>tracking</dropradar:status>
+      <dropradar:isEvent />
+      <dropradar:eventSignals />
     </item>
   </channel>
 </rss>

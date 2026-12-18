@@ -5,7 +5,7 @@
     <link>https://devtoxa.github.io/drop_radar/</link>
     <description>사람들이 좋아할 만한 경품 응모 이벤트 모음 (구글 뉴스·다나와)</description>
     <language>ko-KR</language>
-    <lastBuildDate>Fri, 18 Dec 2026 15:34:17 +0900</lastBuildDate>
+    <lastBuildDate>Fri, 18 Dec 2026 16:13:39 +0900</lastBuildDate>
     <image>
       <url>https://devtoxa.github.io/drop_radar/icon.svg</url>
       <title>DropRadar</title>
@@ -36,6 +36,8 @@ https://event.danawa.com/msi_261215</description>
       <dropradar:searchTags />
       <dropradar:robotsBlocked>false</dropradar:robotsBlocked>
       <dropradar:status>tracking</dropradar:status>
+      <dropradar:isEvent />
+      <dropradar:eventSignals />
     </item>
     <item>
       <title>다나와가 묻지도 따지지도 않고 드립니다. 다쇼페 페이백 다묻따!</title>
@@ -60,6 +62,8 @@ https://event.danawa.com/danawa2_261102</description>
       <dropradar:searchTags />
       <dropradar:robotsBlocked>false</dropradar:robotsBlocked>
       <dropradar:status>tracking</dropradar:status>
+      <dropradar:isEvent />
+      <dropradar:eventSignals />
     </item>
     <item>
       <title>영주시, 원도심서 5일간 쇼핑 행사…온누리상품권 환급·'꽝 없는' 경품까지</title>
@@ -83,6 +87,8 @@ https://news.google.com/rss/articles/CBMibkFVX3lxTFBZcV8ta3NMcXNhVU01cEJaci1nMmZ
       <dropradar:searchTags />
       <dropradar:robotsBlocked>false</dropradar:robotsBlocked>
       <dropradar:status>tracking</dropradar:status>
+      <dropradar:isEvent />
+      <dropradar:eventSignals />
     </item>
     <item>
       <title>소상공인연합회·네이버, 17~20일 부산서 지역 브랜드 판로 확대</title>
@@ -106,6 +112,8 @@ https://news.google.com/rss/articles/CBMic0FVX3lxTE1vaFR3Sk9GelRDWTUwWjhpRW9hZGt
       <dropradar:searchTags />
       <dropradar:robotsBlocked>false</dropradar:robotsBlocked>
       <dropradar:status>tracking</dropradar:status>
+      <dropradar:isEvent />
+      <dropradar:eventSignals />
     </item>
     <item>
       <title>MSI MPG VIXTA 300R PZ 블랙 케이스 체험단</title>
@@ -130,6 +138,8 @@ https://event.danawa.com/msi2_261215</description>
       <dropradar:searchTags />
       <dropradar:robotsBlocked>false</dropradar:robotsBlocked>
       <dropradar:status>tracking</dropradar:status>
+      <dropradar:isEvent />
+      <dropradar:eventSignals />
     </item>
     <item>
       <title>ADATA DDR5-5600 CL46-45-45 파인인포 (16GB) 룰렛!</title>
@@ -154,6 +164,8 @@ https://event.danawa.com/pineinfoa_261215</description>
       <dropradar:searchTags />
       <dropradar:robotsBlocked>false</dropradar:robotsBlocked>
       <dropradar:status>complete</dropradar:status>
+      <dropradar:isEvent />
+      <dropradar:eventSignals />
     </item>
     <item>
       <title>GIGABYTE B850M AORUS ELITE WIFI6E ICE 제이씨현 제품찾기 이벤트!</title>
@@ -178,6 +190,8 @@ https://event.danawa.com/jch1_261215</description>
       <dropradar:searchTags />
       <dropradar:robotsBlocked>false</dropradar:robotsBlocked>
       <dropradar:status>complete</dropradar:status>
+      <dropradar:isEvent />
+      <dropradar:eventSignals />
     </item>
     <item>
       <title>ASUS A32 PLUS 화이트 케이스 체험단</title>
@@ -202,6 +216,8 @@ https://event.danawa.com/dwcts_261218</description>
       <dropradar:searchTags />
       <dropradar:robotsBlocked>false</dropradar:robotsBlocked>
       <dropradar:status>tracking</dropradar:status>
+      <dropradar:isEvent />
+      <dropradar:eventSignals />
     </item>
     <item>
       <title>JONSBO TH-360 (화이트) 제품찾기 이벤트!</title>
@@ -226,6 +242,8 @@ https://event.danawa.com/bravotec4_261216</description>
       <dropradar:searchTags />
       <dropradar:robotsBlocked>false</dropradar:robotsBlocked>
       <dropradar:status>complete</dropradar:status>
+      <dropradar:isEvent />
+      <dropradar:eventSignals />
     </item>
     <item>
       <title>DEEPCOOL AG620 G2 (블랙) 제품찾기 이벤트!</title>
@@ -250,6 +268,8 @@ https://event.danawa.com/bravotec3_261216</description>
       <dropradar:searchTags />
       <dropradar:robotsBlocked>false</dropradar:robotsBlocked>
       <dropradar:status>complete</dropradar:status>
+      <dropradar:isEvent />
+      <dropradar:eventSignals />
     </item>
     <item>
       <title>DEEPCOOL AG400 G2 (블랙) 제품찾기 이벤트!</title>
@@ -274,6 +294,8 @@ https://event.danawa.com/bravotec2_261216</description>
       <dropradar:searchTags />
       <dropradar:robotsBlocked>false</dropradar:robotsBlocked>
       <dropradar:status>complete</dropradar:status>
+      <dropradar:isEvent />
+      <dropradar:eventSignals />
     </item>
     <item>
       <title>ESSENCORE KLEVV DDR5-5600 CL46 파인인포 (16GB) 제품찾기 이벤트!</title>
@@ -298,6 +320,8 @@ https://event.danawa.com/pineinfo1_261216</description>
       <dropradar:searchTags />
       <dropradar:robotsBlocked>false</dropradar:robotsBlocked>
       <dropradar:status>complete</dropradar:status>
+      <dropradar:isEvent />
+      <dropradar:eventSignals />
     </item>
     <item>
       <title>DEEPCOOL LT360 VISION ARGB (블랙) 제품찾기 이벤트!</title>
@@ -322,6 +346,8 @@ https://event.danawa.com/bravotec1_261216</description>
       <dropradar:searchTags />
       <dropradar:robotsBlocked>false</dropradar:robotsBlocked>
       <dropradar:status>complete</dropradar:status>
+      <dropradar:isEvent />
+      <dropradar:eventSignals />
     </item>
     <item>
       <title>ASUS TUF Gaming B850M-PLUS WIFI7 STCOM 룰렛!</title>
@@ -346,6 +372,8 @@ https://event.danawa.com/stcomb_261216</description>
       <dropradar:searchTags />
       <dropradar:robotsBlocked>false</dropradar:robotsBlocked>
       <dropradar:status>complete</dropradar:status>
+      <dropradar:isEvent />
+      <dropradar:eventSignals />
     </item>
     <item>
       <title>STCOM 데스크프로 PC A96N56Ti 9600X 5060 Ti (16GB, M.2 512GB) 룰렛!</title>
@@ -370,6 +398,8 @@ https://event.danawa.com/stcoma_261216</description>
       <dropradar:searchTags />
       <dropradar:robotsBlocked>false</dropradar:robotsBlocked>
       <dropradar:status>complete</dropradar:status>
+      <dropradar:isEvent />
+      <dropradar:eventSignals />
     </item>
     <item>
       <title>GIGABYTE 라데온 RX 9070 GRE Gaming OC D6 12GB 제이씨현 룰렛!</title>
@@ -394,6 +424,8 @@ https://event.danawa.com/jcha_261216</description>
       <dropradar:searchTags />
       <dropradar:robotsBlocked>false</dropradar:robotsBlocked>
       <dropradar:status>complete</dropradar:status>
+      <dropradar:isEvent />
+      <dropradar:eventSignals />
     </item>
     <item>
       <title>Seagate FireCuda Forge 댓글 이벤트!</title>
@@ -418,6 +450,8 @@ https://event.danawa.com/seagate1_261217</description>
       <dropradar:searchTags />
       <dropradar:robotsBlocked>false</dropradar:robotsBlocked>
       <dropradar:status>complete</dropradar:status>
+      <dropradar:isEvent />
+      <dropradar:eventSignals />
     </item>
     <item>
       <title>Sandisk Optimus 5100 M.2 NVMe ox퀴즈 이벤트!</title>
@@ -442,6 +476,8 @@ https://event.danawa.com/sandisk1_261217</description>
       <dropradar:searchTags />
       <dropradar:robotsBlocked>false</dropradar:robotsBlocked>
       <dropradar:status>complete</dropradar:status>
+      <dropradar:isEvent />
+      <dropradar:eventSignals />
     </item>
     <item>
       <title>ASRock A620AM-P 디앤디컴 룰렛!</title>
@@ -466,6 +502,8 @@ https://event.danawa.com/dndcoma_261217</description>
       <dropradar:searchTags />
       <dropradar:robotsBlocked>false</dropradar:robotsBlocked>
       <dropradar:status>complete</dropradar:status>
+      <dropradar:isEvent />
+      <dropradar:eventSignals />
     </item>
     <item>
       <title>PALIT 지포스 RTX 5070 INFINITY 3 D7 12GB 이엠텍 룰렛!</title>
@@ -490,6 +528,8 @@ https://event.danawa.com/emteka_261218</description>
       <dropradar:searchTags />
       <dropradar:robotsBlocked>false</dropradar:robotsBlocked>
       <dropradar:status>complete</dropradar:status>
+      <dropradar:isEvent />
+      <dropradar:eventSignals />
     </item>
     <item>
       <title>잘만 MegaMax II 700W 80PLUS브론즈 ATX3.1 룰렛!</title>
@@ -514,6 +554,8 @@ https://event.danawa.com/zalmanc_261218</description>
       <dropradar:searchTags />
       <dropradar:robotsBlocked>false</dropradar:robotsBlocked>
       <dropradar:status>complete</dropradar:status>
+      <dropradar:isEvent />
+      <dropradar:eventSignals />
     </item>
     <item>
       <title>잘만 ALPHA3 LX A36 (블랙) 룰렛!</title>
@@ -538,6 +580,8 @@ https://event.danawa.com/zalmanb_261218</description>
       <dropradar:searchTags />
       <dropradar:robotsBlocked>false</dropradar:robotsBlocked>
       <dropradar:status>complete</dropradar:status>
+      <dropradar:isEvent />
+      <dropradar:eventSignals />
     </item>
     <item>
       <title>잘만 N30 백사십 (블랙) 룰렛!</title>
@@ -562,6 +606,8 @@ https://event.danawa.com/zalmana_261218</description>
       <dropradar:searchTags />
       <dropradar:robotsBlocked>false</dropradar:robotsBlocked>
       <dropradar:status>complete</dropradar:status>
+      <dropradar:isEvent />
+      <dropradar:eventSignals />
     </item>
     <item>
       <title>Thermalright Assassin X 120 R Digital ARGB 서린 (화이트) 룰렛!</title>
@@ -586,6 +632,8 @@ https://event.danawa.com/seolina_261218</description>
       <dropradar:searchTags />
       <dropradar:robotsBlocked>false</dropradar:robotsBlocked>
       <dropradar:status>complete</dropradar:status>
+      <dropradar:isEvent />
+      <dropradar:eventSignals />
     </item>
     <item>
       <title>919회차 다나와 로또 이벤트는 MSI와 함께합니다!</title>
@@ -609,6 +657,8 @@ https://event.danawa.com/msi_lotto_261218</description>
       <dropradar:searchTags />
       <dropradar:robotsBlocked>false</dropradar:robotsBlocked>
       <dropradar:status>complete</dropradar:status>
+      <dropradar:isEvent />
+      <dropradar:eventSignals />
     </item>
     <item>
       <title>롯데칠성음료, 칠성몰서 28일까지 크리스마스 경품 행사</title>
@@ -632,6 +682,8 @@ https://news.google.com/rss/articles/CBMibEFVX3lxTE80TXc3cE5GaWYzOHNyNzNZdTNOTlc
       <dropradar:searchTags />
       <dropradar:robotsBlocked>false</dropradar:robotsBlocked>
       <dropradar:status>tracking</dropradar:status>
+      <dropradar:isEvent />
+      <dropradar:eventSignals />
     </item>
     <item>
       <title>마이크로닉스 ICEROCK SL-360 폴드 IPS LCD 쿨러 체험단</title>
@@ -656,6 +708,8 @@ https://event.danawa.com/micronics_261217</description>
       <dropradar:searchTags />
       <dropradar:robotsBlocked>false</dropradar:robotsBlocked>
       <dropradar:status>tracking</dropradar:status>
+      <dropradar:isEvent />
+      <dropradar:eventSignals />
     </item>
     <item>
       <title>다나와에서 인터넷 가입 상담만 받아도 네이버페이 5천원+최대 52만원</title>
@@ -679,6 +733,8 @@ https://event.danawa.com/danawa1_261201</description>
       <dropradar:searchTags />
       <dropradar:robotsBlocked>false</dropradar:robotsBlocked>
       <dropradar:status>tracking</dropradar:status>
+      <dropradar:isEvent />
+      <dropradar:eventSignals />
     </item>
     <item>
       <title>신라면세점, 1월 10일까지 ‘신라는 세일’…고객 2026명에 경품 증정</title>
@@ -693,7 +749,7 @@ https://event.danawa.com/danawa1_261201</description>
 경품명: 추적중
 출처: 구글 뉴스(한국면세뉴스)
 https://news.google.com/rss/articles/CBMiakFVX3lxTE1hLW9DVXEtM3NZOVRrblBTa2xFcThHb1UyQkRLdDlndGFVdzRfR0xNLURSdS1ELWlHZ3k1UFZiQVQ0MzQxRFo1bGxwLUROeHFoVEVheXdLTkhMeHRSOTBPbXhrZVdVU2hjWEE</description>
-      <category>기타</category>
+      <category>생활·식품</category>
       <dropradar:eventName>신라면세점, 1월 10일까지 ‘신라는 세일’…고객 2026명에 경품 증정</dropradar:eventName>
       <dropradar:startDate>추적중</dropradar:startDate>
       <dropradar:endDate>2027-01-10</dropradar:endDate>
@@ -702,6 +758,8 @@ https://news.google.com/rss/articles/CBMiakFVX3lxTE1hLW9DVXEtM3NZOVRrblBTa2xFcTh
       <dropradar:searchTags />
       <dropradar:robotsBlocked>false</dropradar:robotsBlocked>
       <dropradar:status>tracking</dropradar:status>
+      <dropradar:isEvent />
+      <dropradar:eventSignals />
     </item>
     <item>
       <title>2026 하반기 다나와 히트브랜드 세번째 이벤트 상품의견 이벤트!</title>
@@ -726,6 +784,8 @@ https://event.danawa.com/2026hit3_261209</description>
       <dropradar:searchTags />
       <dropradar:robotsBlocked>false</dropradar:robotsBlocked>
       <dropradar:status>complete</dropradar:status>
+      <dropradar:isEvent />
+      <dropradar:eventSignals />
     </item>
     <item>
       <title>2026 하반기 다나와 히트브랜드 두번째 이벤트 행운의 즉석복권!</title>
@@ -749,6 +809,8 @@ https://event.danawa.com/2026hit2_261209</description>
       <dropradar:searchTags />
       <dropradar:robotsBlocked>false</dropradar:robotsBlocked>
       <dropradar:status>complete</dropradar:status>
+      <dropradar:isEvent />
+      <dropradar:eventSignals />
     </item>
     <item>
       <title>[12월 2번째 주] 공공기관 경품 이벤트</title>
@@ -772,6 +834,8 @@ https://news.google.com/rss/articles/CBMibkFVX3lxTE5tRUM3OUd1M3pKc0p2MXhDRFdqdTZ
       <dropradar:searchTags />
       <dropradar:robotsBlocked>false</dropradar:robotsBlocked>
       <dropradar:status>tracking</dropradar:status>
+      <dropradar:isEvent />
+      <dropradar:eventSignals />
     </item>
     <item>
       <title>사람 모으려 경품 걸었더니 봇이 몰려왔다… 기업들 ‘봇테크’ 비상</title>
@@ -795,6 +859,8 @@ https://news.google.com/rss/articles/CBMiZkFVX3lxTFBxRkM0UC1JWUFncW9yTmN4cFBkdzZ
       <dropradar:searchTags />
       <dropradar:robotsBlocked>false</dropradar:robotsBlocked>
       <dropradar:status>tracking</dropradar:status>
+      <dropradar:isEvent />
+      <dropradar:eventSignals />
     </item>
     <item>
       <title>설문조사도 AI가 대신한다…세금으로 마련한 경품까지 '싹쓸이'?</title>
@@ -819,6 +885,8 @@ https://news.google.com/rss/articles/CBMigAFBVV95cUxQOVBwaEJMZlZGUmk4WTNGWFU3YnJ
       <dropradar:searchTags />
       <dropradar:robotsBlocked>false</dropradar:robotsBlocked>
       <dropradar:status>tracking</dropradar:status>
+      <dropradar:isEvent />
+      <dropradar:eventSignals />
     </item>
     <item>
       <title>축제 플랫폼 '왔쑈', 전국 겨울축제 10곳 선정…5주간 경품 추첨 이벤트</title>
@@ -842,29 +910,8 @@ https://news.google.com/rss/articles/CBMiYEFVX3lxTE1xQnlxaUxSeVNqWTBQSkIxYmUtZ09
       <dropradar:searchTags />
       <dropradar:robotsBlocked>false</dropradar:robotsBlocked>
       <dropradar:status>tracking</dropradar:status>
-    </item>
-    <item>
-      <title>쇼핑하면 선물이 쏟아진다…영주 원도심 살리기 연말 이벤트 시작</title>
-      <link>https://news.google.com/rss/articles/CBMickFVX3lxTE15VFlUQWwteG9YZmJoNzlMcDcwUkNjWl9RYlBvWDdEc2xWd0ZKUnprSjVkWFhDcVN4emE0SXFlQTNoMEFCUTduNkFsblV3LTVlTkxRUkRHZnhkV09DWHdSbnViSzBRWWZPb0I1X1dnUkV1QQ</link>
-      <guid isPermaLink="false">google_news:a17e1fcbbfa3b98c</guid>
-      <pubDate>Fri, 18 Dec 2026 09:00:00 +0900</pubDate>
-      <atom:updated>2026-12-18T09:00:00+09:00</atom:updated>
-      <description>이벤트명: 쇼핑하면 선물이 쏟아진다…영주 원도심 살리기 연말 이벤트 시작
-시작일: 추적중
-종료일: 추적중
-발표일: 추적중
-경품명: 추적중
-출처: 구글 뉴스(http://www.reporternside.com/)
-https://news.google.com/rss/articles/CBMickFVX3lxTE15VFlUQWwteG9YZmJoNzlMcDcwUkNjWl9RYlBvWDdEc2xWd0ZKUnprSjVkWFhDcVN4emE0SXFlQTNoMEFCUTduNkFsblV3LTVlTkxRUkRHZnhkV09DWHdSbnViSzBRWWZPb0I1X1dnUkV1QQ</description>
-      <category>기타</category>
-      <dropradar:eventName>쇼핑하면 선물이 쏟아진다…영주 원도심 살리기 연말 이벤트 시작</dropradar:eventName>
-      <dropradar:startDate>추적중</dropradar:startDate>
-      <dropradar:endDate>추적중</dropradar:endDate>
-      <dropradar:announceDate>추적중</dropradar:announceDate>
-      <dropradar:prizeName>추적중</dropradar:prizeName>
-      <dropradar:searchTags />
-      <dropradar:robotsBlocked>false</dropradar:robotsBlocked>
-      <dropradar:status>tracking</dropradar:status>
+      <dropradar:isEvent />
+      <dropradar:eventSignals />
     </item>
     <item>
       <title>로로산타가 전하는 연말 선물...에어로웨이, 새해 응원 댓글 이벤트 진행</title>
@@ -889,6 +936,8 @@ https://news.google.com/rss/articles/CBMifkFVX3lxTE53SXk4NFk0d1F5UlNxS3VEVHQzWHd
       <dropradar:searchTags />
       <dropradar:robotsBlocked>false</dropradar:robotsBlocked>
       <dropradar:status>tracking</dropradar:status>
+      <dropradar:isEvent />
+      <dropradar:eventSignals />
     </item>
     <item>
       <title>이터널 리턴 팬들 인천에 모인다, 게이밍 PC 예약부터 경품 추첨까지</title>
@@ -912,6 +961,8 @@ https://news.google.com/rss/articles/CBMiVEFVX3lxTE1tT0RPWDd1ZmgtZ3FCdTd6QkYtMnl
       <dropradar:searchTags />
       <dropradar:robotsBlocked>false</dropradar:robotsBlocked>
       <dropradar:status>tracking</dropradar:status>
+      <dropradar:isEvent />
+      <dropradar:eventSignals />
     </item>
     <item>
       <title>FPT SIM 카드로 경품을 받으세요.</title>
@@ -935,6 +986,8 @@ https://news.google.com/rss/articles/CBMiYEFVX3lxTFBLc1JxVXllblNjVWFiczN0OE5xcE5
       <dropradar:searchTags />
       <dropradar:robotsBlocked>false</dropradar:robotsBlocked>
       <dropradar:status>tracking</dropradar:status>
+      <dropradar:isEvent />
+      <dropradar:eventSignals />
     </item>
     <item>
       <title>냉동식품 10만 VND 이상 구매 시 냉장고 또는 식기세척기 경품 추첨에 참여하는 방법.</title>
@@ -958,6 +1011,8 @@ https://news.google.com/rss/articles/CBMitAFBVV95cUxOQ3dLNEloLTlpN1lSUUxPY0hqdEc
       <dropradar:searchTags />
       <dropradar:robotsBlocked>false</dropradar:robotsBlocked>
       <dropradar:status>tracking</dropradar:status>
+      <dropradar:isEvent />
+      <dropradar:eventSignals />
     </item>
     <item>
       <title>12월에 Vincom에서 VinFast 전기차 계약금을 걸고 VF 2를 받을 수 있는 기회를 잡으세요.</title>
@@ -981,6 +1036,8 @@ https://news.google.com/rss/articles/CBMiogFBVV95cUxNV3NuUzcyRVFWVkRjTklIbWtVMUY
       <dropradar:searchTags />
       <dropradar:robotsBlocked>false</dropradar:robotsBlocked>
       <dropradar:status>tracking</dropradar:status>
+      <dropradar:isEvent />
+      <dropradar:eventSignals />
     </item>
     <item>
       <title>파인인포, 웹게임 ‘파니의 크리스마스 데이터 구조대’ 경품 이벤트 진행</title>
@@ -1004,6 +1061,8 @@ https://news.google.com/rss/articles/CBMia0FVX3lxTE1WQ2E0a2IzVFhUSVdwckNabHFlT3F
       <dropradar:searchTags />
       <dropradar:robotsBlocked>false</dropradar:robotsBlocked>
       <dropradar:status>tracking</dropradar:status>
+      <dropradar:isEvent />
+      <dropradar:eventSignals />
     </item>
     <item>
       <title>조텍 RTX 50 그래픽카드 구매 후기 남기면 메신저백 선착순 증정</title>
@@ -1028,6 +1087,8 @@ https://news.google.com/rss/articles/CBMibEFVX3lxTFBlaVdjbVp5MEJBUmFNSXRfcXhmeHp
       <dropradar:searchTags />
       <dropradar:robotsBlocked>false</dropradar:robotsBlocked>
       <dropradar:status>tracking</dropradar:status>
+      <dropradar:isEvent />
+      <dropradar:eventSignals />
     </item>
     <item>
       <title>이엠텍, 크리스마스 기념 Merry Emtek-mas 진행! 스팀월렛부터 주차별 특별 경품 증정</title>
@@ -1051,6 +1112,8 @@ https://news.google.com/rss/articles/CBMiSEFVX3lxTE1USVJ1YmhtZnFkTFdfSnhrRGtLc2x
       <dropradar:searchTags />
       <dropradar:robotsBlocked>false</dropradar:robotsBlocked>
       <dropradar:status>tracking</dropradar:status>
+      <dropradar:isEvent />
+      <dropradar:eventSignals />
     </item>
     <item>
       <title>“떡국 나누고 경품도 듬뿍”... 순창시장 소비촉진 한마당 마무리</title>
@@ -1074,6 +1137,8 @@ https://news.google.com/rss/articles/CBMiakFVX3lxTE5qQ2VlblBmVGw2bVVoTFU2T1U3UW9
       <dropradar:searchTags />
       <dropradar:robotsBlocked>false</dropradar:robotsBlocked>
       <dropradar:status>tracking</dropradar:status>
+      <dropradar:isEvent />
+      <dropradar:eventSignals />
     </item>
     <item>
       <title>GTA 6 무료 증정…캘리포니아 경품 이벤트</title>
@@ -1097,6 +1162,8 @@ https://news.google.com/rss/articles/CBMiZEFVX3lxTFBkRlRkcVg3Z0FjWUVQSDhqZkJpZ0t
       <dropradar:searchTags />
       <dropradar:robotsBlocked>false</dropradar:robotsBlocked>
       <dropradar:status>tracking</dropradar:status>
+      <dropradar:isEvent />
+      <dropradar:eventSignals />
     </item>
     <item>
       <title>신도림테크노마트, 개점 19주년 ‘신테 5·5 경품 페스티벌’</title>
@@ -1120,6 +1187,8 @@ https://news.google.com/rss/articles/CBMiZ0FVX3lxTE13bE5tVHg0X1ROa3JmT0JMZHRHMVV
       <dropradar:searchTags />
       <dropradar:robotsBlocked>false</dropradar:robotsBlocked>
       <dropradar:status>tracking</dropradar:status>
+      <dropradar:isEvent />
+      <dropradar:eventSignals />
     </item>
     <item>
       <title>인천교통공사, G20 정상회의 인천 유치 퀴즈 이벤트···경품 제공</title>
@@ -1144,6 +1213,8 @@ https://news.google.com/rss/articles/CBMicEFVX3lxTFBXUEI5VDlabHpoUDJSSGZBdDVtUlR
       <dropradar:searchTags />
       <dropradar:robotsBlocked>false</dropradar:robotsBlocked>
       <dropradar:status>tracking</dropradar:status>
+      <dropradar:isEvent />
+      <dropradar:eventSignals />
     </item>
     <item>
       <title>㈜한국파크골프, 이은하 런치 앤 디너쇼에 피닉스 파크골프채 경품 협찬</title>
@@ -1167,6 +1238,8 @@ https://news.google.com/rss/articles/CBMiZEFVX3lxTFBKZVYxUkx2eExGekp0Z0dTSHAzbVJ
       <dropradar:searchTags />
       <dropradar:robotsBlocked>false</dropradar:robotsBlocked>
       <dropradar:status>tracking</dropradar:status>
+      <dropradar:isEvent />
+      <dropradar:eventSignals />
     </item>
     <item>
       <title>‘기프트 룰렛부터 치어리더 팬 사인회까지’ 하나은행, 11월 홈 2연전 이벤트 진행</title>
@@ -1191,6 +1264,8 @@ https://news.google.com/rss/articles/CBMid0FVX3lxTE11OWxsV3M0OWk3ZjJSNTZBMW56UDZ
       <dropradar:searchTags />
       <dropradar:robotsBlocked>false</dropradar:robotsBlocked>
       <dropradar:status>tracking</dropradar:status>
+      <dropradar:isEvent />
+      <dropradar:eventSignals />
     </item>
     <item>
       <title>바흐 호아 산(Bach Hoa XANH) 슈퍼마켓에서 5만 VND 이상 아이스크림을 구매하시면 자동차, TV, 세탁기를 받을 수 있는 행운권 추첨에 참여하실 수 있습니다.</title>
@@ -1214,6 +1289,8 @@ https://news.google.com/rss/articles/CBMiswFBVV95cUxPR0lWbm1vMXpKX2pQUXZsM2FCYlB
       <dropradar:searchTags />
       <dropradar:robotsBlocked>false</dropradar:robotsBlocked>
       <dropradar:status>tracking</dropradar:status>
+      <dropradar:isEvent />
+      <dropradar:eventSignals />
     </item>
     <item>
       <title>[르포] 양손 가득 선물 들고 웃음꽃···'컬리푸드페스타'서 찾은 득템의 재미</title>
@@ -1237,6 +1314,8 @@ https://news.google.com/rss/articles/CBMiakFVX3lxTE9yU2Zic2ZPalRjWVpCbWRqQXVPb1d
       <dropradar:searchTags />
       <dropradar:robotsBlocked>false</dropradar:robotsBlocked>
       <dropradar:status>tracking</dropradar:status>
+      <dropradar:isEvent />
+      <dropradar:eventSignals />
     </item>
     <item>
       <title>컬러풀, 888g 초경량 고성능 AI 노트북 ‘Epoch Air 14 SE’ 출시</title>
@@ -1260,6 +1339,8 @@ https://news.google.com/rss/articles/CBMiYEFVX3lxTE55ekpEVzZ4UlNkUEZpRk5WTG42ekJ
       <dropradar:searchTags />
       <dropradar:robotsBlocked>false</dropradar:robotsBlocked>
       <dropradar:status>tracking</dropradar:status>
+      <dropradar:isEvent />
+      <dropradar:eventSignals />
     </item>
     <item>
       <title>진안군 고향사랑기부제 '지정기부' 경품 이벤트</title>
@@ -1283,6 +1364,8 @@ https://news.google.com/rss/articles/CBMicEFVX3lxTE9kcjhzeF9lRW4wRGY5TnZyM1ZUTXh
       <dropradar:searchTags />
       <dropradar:robotsBlocked>false</dropradar:robotsBlocked>
       <dropradar:status>tracking</dropradar:status>
+      <dropradar:isEvent />
+      <dropradar:eventSignals />
     </item>
     <item>
       <title>"가만히 있어도 돈이 굴러들어와"…공짜 경품 쓸어담는 'AI 딸깍 재테크'에 업체 초비상</title>
@@ -1306,6 +1389,8 @@ https://news.google.com/rss/articles/CBMiYEFVX3lxTE9XSi1ITTlURDJ0a0Y2ZndXVUd1VVo
       <dropradar:searchTags />
       <dropradar:robotsBlocked>false</dropradar:robotsBlocked>
       <dropradar:status>tracking</dropradar:status>
+      <dropradar:isEvent />
+      <dropradar:eventSignals />
     </item>
     <item>
       <title>[12월 3번째 주] 공공기관 경품 이벤트</title>
@@ -1329,6 +1414,8 @@ https://news.google.com/rss/articles/CBMibkFVX3lxTE5PMl8zNU11LWl0cXR1R2N0NWJycHN
       <dropradar:searchTags />
       <dropradar:robotsBlocked>false</dropradar:robotsBlocked>
       <dropradar:status>tracking</dropradar:status>
+      <dropradar:isEvent />
+      <dropradar:eventSignals />
     </item>
     <item>
       <title>미사용 모바일 상품권, 안전하게 가치 되찾는 법… ‘스마트핀’, 투명한 쿠팡기프트카드 매입 시스템 운영</title>
@@ -1352,6 +1439,8 @@ https://news.google.com/rss/articles/CBMiU0FVX3lxTE8ydE5sWG50U3M1VUNSUTZBX2hPNnR
       <dropradar:searchTags />
       <dropradar:robotsBlocked>false</dropradar:robotsBlocked>
       <dropradar:status>tracking</dropradar:status>
+      <dropradar:isEvent />
+      <dropradar:eventSignals />
     </item>
     <item>
       <title>횡성군, ‘2026 횡성시장 연말축제’… 구매 고객에 온누리상품권·경품 증정</title>
@@ -1375,6 +1464,8 @@ https://news.google.com/rss/articles/CBMicEFVX3lxTFBncy04aGt3b0RUQWZuNFNmS2YzU3h
       <dropradar:searchTags />
       <dropradar:robotsBlocked>false</dropradar:robotsBlocked>
       <dropradar:status>tracking</dropradar:status>
+      <dropradar:isEvent />
+      <dropradar:eventSignals />
     </item>
     <item>
       <title>화천산천어축제, 입장료 1만원 올려도 실질 부담은 그대로…상품권·경품 혜택 확대</title>
@@ -1398,6 +1489,8 @@ https://news.google.com/rss/articles/CBMibkFVX3lxTFAyWUpDNTZrTWxyUmZ1WVdGXzJJYmV
       <dropradar:searchTags />
       <dropradar:robotsBlocked>false</dropradar:robotsBlocked>
       <dropradar:status>tracking</dropradar:status>
+      <dropradar:isEvent />
+      <dropradar:eventSignals />
     </item>
     <item>
       <title>가평군 고향사랑 기부 이벤트…네이버페이·피자 선물로 쏜다</title>
@@ -1421,6 +1514,8 @@ https://news.google.com/rss/articles/CBMib0FVX3lxTFBmR1RlOE1qOFhrNXlNWjh0cjEwVWV
       <dropradar:searchTags />
       <dropradar:robotsBlocked>false</dropradar:robotsBlocked>
       <dropradar:status>tracking</dropradar:status>
+      <dropradar:isEvent />
+      <dropradar:eventSignals />
     </item>
     <item>
       <title>대전 유성구, 고향사랑기부제 답례품에 성심당 상품권 추가</title>
@@ -1444,29 +1539,8 @@ https://news.google.com/rss/articles/CBMibEFVX3lxTE9kUzMwU2dCVEFiX3RMU0N5SmZfRE5
       <dropradar:searchTags />
       <dropradar:robotsBlocked>false</dropradar:robotsBlocked>
       <dropradar:status>tracking</dropradar:status>
-    </item>
-    <item>
-      <title>신라免, 연말 감사 세일 행사 진행…상품권 등 경품 2026개</title>
-      <link>https://news.google.com/rss/articles/CBMiZkFVX3lxTE1LZ0VadHVMM2FCTUJHUTNyaDNiQmRzOU9JdzJOMFJDdDFWb093SXJqZVV5b210c1VzNE1VOVFDUG5aT3Y5RWlTT245TFhPaGZNSV9rQm1zLUhISkZ4UU9vNS05VjVMZw</link>
-      <guid isPermaLink="false">google_news:4d3e23b109fde683</guid>
-      <pubDate>Fri, 18 Dec 2026 09:00:00 +0900</pubDate>
-      <atom:updated>2026-12-18T09:00:00+09:00</atom:updated>
-      <description>이벤트명: 신라免, 연말 감사 세일 행사 진행…상품권 등 경품 2026개
-시작일: 추적중
-종료일: 추적중
-발표일: 추적중
-경품명: 추적중
-출처: 구글 뉴스(싱글리스트)
-https://news.google.com/rss/articles/CBMiZkFVX3lxTE1LZ0VadHVMM2FCTUJHUTNyaDNiQmRzOU9JdzJOMFJDdDFWb093SXJqZVV5b210c1VzNE1VOVFDUG5aT3Y5RWlTT245TFhPaGZNSV9rQm1zLUhISkZ4UU9vNS05VjVMZw</description>
-      <category>생활·식품</category>
-      <dropradar:eventName>신라免, 연말 감사 세일 행사 진행…상품권 등 경품 2026개</dropradar:eventName>
-      <dropradar:startDate>추적중</dropradar:startDate>
-      <dropradar:endDate>추적중</dropradar:endDate>
-      <dropradar:announceDate>추적중</dropradar:announceDate>
-      <dropradar:prizeName>추적중</dropradar:prizeName>
-      <dropradar:searchTags />
-      <dropradar:robotsBlocked>false</dropradar:robotsBlocked>
-      <dropradar:status>tracking</dropradar:status>
+      <dropradar:isEvent />
+      <dropradar:eventSignals />
     </item>
     <item>
       <title>화천군, 산천어축제 경품 지역화폐로 지급 ··· 지역경제 기여도 UP</title>
@@ -1490,6 +1564,8 @@ https://news.google.com/rss/articles/CBMiekFVX3lxTE9XUm5QY2VmTUc3UVppT210SUZGbzZ
       <dropradar:searchTags />
       <dropradar:robotsBlocked>false</dropradar:robotsBlocked>
       <dropradar:status>tracking</dropradar:status>
+      <dropradar:isEvent />
+      <dropradar:eventSignals />
     </item>
     <item>
       <title>안 쓰고 버리는 신용카드 한도·상품권으로 현금화 가능?…굿딜핀 ‘상품권 매입 서비스’ 본격 개시</title>
@@ -1513,6 +1589,8 @@ https://news.google.com/rss/articles/CBMiU0FVX3lxTE1DSDNEbXVQMUh6eklldG0ya3ZqMHh
       <dropradar:searchTags />
       <dropradar:robotsBlocked>false</dropradar:robotsBlocked>
       <dropradar:status>tracking</dropradar:status>
+      <dropradar:isEvent />
+      <dropradar:eventSignals />
     </item>
     <item>
       <title>'럭키박스 드립니다' 교촌치킨, 연말연시 맞아 회원 대상 이벤트 진행</title>
@@ -1536,6 +1614,8 @@ https://news.google.com/rss/articles/CBMiekFVX3lxTE5LZjdFeWFodnU0aWh6V19Qei1hOVR
       <dropradar:searchTags />
       <dropradar:robotsBlocked>false</dropradar:robotsBlocked>
       <dropradar:status>tracking</dropradar:status>
+      <dropradar:isEvent />
+      <dropradar:eventSignals />
     </item>
     <item>
       <title>홈파티 선물·배달 할인·나눔…식품·외식업계, 연말 특수 총력(종합)</title>
@@ -1559,6 +1639,8 @@ https://news.google.com/rss/articles/CBMiYEFVX3lxTFA0Qm01TGhFbW95MGxfbV8tNVRhNU9
       <dropradar:searchTags />
       <dropradar:robotsBlocked>false</dropradar:robotsBlocked>
       <dropradar:status>tracking</dropradar:status>
+      <dropradar:isEvent />
+      <dropradar:eventSignals />
     </item>
     <item>
       <title>bhc, 크리스마스까지 매일 쿠폰 증정…앱 출석 이벤트 진행</title>
@@ -1582,6 +1664,8 @@ https://news.google.com/rss/articles/CBMicEFVX3lxTE9hM1ZOUVRYaTJSaC1OekRGRjlGRDd
       <dropradar:searchTags />
       <dropradar:robotsBlocked>false</dropradar:robotsBlocked>
       <dropradar:status>tracking</dropradar:status>
+      <dropradar:isEvent />
+      <dropradar:eventSignals />
     </item>
     <item>
       <title>생활맥주, 편의점 캔맥주 구매 고객 대상 감자튀김 쿠폰 증정 이벤트 진행 [ 신아일보 강동완 기자 ]</title>
@@ -1605,6 +1689,8 @@ https://news.google.com/rss/articles/CBMi-AFBVV95cUxNRG5FQUJPejJyYkZoSDFUcVpCbXQ
       <dropradar:searchTags />
       <dropradar:robotsBlocked>false</dropradar:robotsBlocked>
       <dropradar:status>tracking</dropradar:status>
+      <dropradar:isEvent />
+      <dropradar:eventSignals />
     </item>
     <item>
       <title>네네치킨, 연말 ‘네네 어워드’ 진행…누적 투표 3500명 돌파</title>
@@ -1628,6 +1714,8 @@ https://news.google.com/rss/articles/CBMiakFVX3lxTE1Fc2FNMjdwN1V5RVZWdGpxTVBxQlQ
       <dropradar:searchTags />
       <dropradar:robotsBlocked>false</dropradar:robotsBlocked>
       <dropradar:status>tracking</dropradar:status>
+      <dropradar:isEvent />
+      <dropradar:eventSignals />
     </item>
     <item>
       <title>퀴즈ㆍ경품 행사ㆍ랜선세미나… 제약사+CSO ‘깐부 마케팅’ 뜬다</title>
@@ -1652,6 +1740,8 @@ https://news.google.com/rss/articles/CBMickFVX3lxTFAyYXhkcVh1RzAzT1lGcEZXcWd2Unh
       <dropradar:searchTags />
       <dropradar:robotsBlocked>false</dropradar:robotsBlocked>
       <dropradar:status>tracking</dropradar:status>
+      <dropradar:isEvent />
+      <dropradar:eventSignals />
     </item>
     <item>
       <title>충주의료원, 연말 맞이 SNS 이벤트...지역주민 30명에 경품</title>
@@ -1675,6 +1765,8 @@ https://news.google.com/rss/articles/CBMia0FVX3lxTE5WTmx5ZjlQYlVIdjIzbmFHR3NRNE9
       <dropradar:searchTags />
       <dropradar:robotsBlocked>false</dropradar:robotsBlocked>
       <dropradar:status>tracking</dropradar:status>
+      <dropradar:isEvent />
+      <dropradar:eventSignals />
     </item>
     <item>
       <title>이디야커피, 11월 한 달간 풍성한 혜택 쏟아진다 [ 강동완 기자 ] : 네이버 블로그</title>
@@ -1698,6 +1790,8 @@ https://news.google.com/rss/articles/CBMiVkFVX3lxTFBreVhNRGRqVHNyUHFWblB3bkxYYTY
       <dropradar:searchTags />
       <dropradar:robotsBlocked>false</dropradar:robotsBlocked>
       <dropradar:status>tracking</dropradar:status>
+      <dropradar:isEvent />
+      <dropradar:eventSignals />
     </item>
     <item>
       <title>아에르웍스, 연말 이벤트 ‘산타페스타’...경품 7종 선물</title>
@@ -1721,6 +1815,8 @@ https://news.google.com/rss/articles/CBMiZkFVX3lxTE02VnhDWlZTdmpEUXFrUmpWNVlrd1E
       <dropradar:searchTags />
       <dropradar:robotsBlocked>false</dropradar:robotsBlocked>
       <dropradar:status>tracking</dropradar:status>
+      <dropradar:isEvent />
+      <dropradar:eventSignals />
     </item>
     <item>
       <title>bhc, ‘2026 연말 감사제’→타코벨, ‘렛 잇 드립’ 경품 행사 진행</title>
@@ -1744,6 +1840,8 @@ https://news.google.com/rss/articles/CBMiZkFVX3lxTE1jTlUxa0xhamVuYjFXb1R5dUZVaWR
       <dropradar:searchTags />
       <dropradar:robotsBlocked>false</dropradar:robotsBlocked>
       <dropradar:status>tracking</dropradar:status>
+      <dropradar:isEvent />
+      <dropradar:eventSignals />
     </item>
     <item>
       <title>JW 메리어트 서울, 연말 투숙객 추첨에 리모와 캐리어 등 600만 원 상당 경품</title>
@@ -1767,6 +1865,8 @@ https://news.google.com/rss/articles/CBMibkFVX3lxTFBoS2FsbWFZMllRTmJ2RURjN0xDTXV
       <dropradar:searchTags />
       <dropradar:robotsBlocked>false</dropradar:robotsBlocked>
       <dropradar:status>tracking</dropradar:status>
+      <dropradar:isEvent />
+      <dropradar:eventSignals />
     </item>
     <item>
       <title>Vikki Digital Bank와 함께 현명하게 쇼핑하고, 다양한 할인 혜택과 경품을 누리세요.</title>
@@ -1790,6 +1890,8 @@ https://news.google.com/rss/articles/CBMimgFBVV95cUxQd3Q3ampoYWpSWEVKcGh1SHk0X3d
       <dropradar:searchTags />
       <dropradar:robotsBlocked>false</dropradar:robotsBlocked>
       <dropradar:status>tracking</dropradar:status>
+      <dropradar:isEvent />
+      <dropradar:eventSignals />
     </item>
     <item>
       <title>'아침마당' 이세영 "커플호텔권 경품 놓쳤다, 너무 아쉬워"</title>
@@ -1813,6 +1915,8 @@ https://news.google.com/rss/articles/CBMiT0FVX3lxTFB4cXZuNlJTZ2NqZ2dYU1hkRWJNZ0Z
       <dropradar:searchTags />
       <dropradar:robotsBlocked>false</dropradar:robotsBlocked>
       <dropradar:status>tracking</dropradar:status>
+      <dropradar:isEvent />
+      <dropradar:eventSignals />
     </item>
     <item>
       <title>엑스박스, '어벤져스: 둠스데이' 닥터 둠 커스텀 '둠박스' 콘솔 공개</title>
@@ -1836,6 +1940,8 @@ https://news.google.com/rss/articles/CBMilAFBVV95cUxQaVVsM2FOczhqOU0zTDlRdFQ0ZFp
       <dropradar:searchTags />
       <dropradar:robotsBlocked>false</dropradar:robotsBlocked>
       <dropradar:status>tracking</dropradar:status>
+      <dropradar:isEvent />
+      <dropradar:eventSignals />
     </item>
     <item>
       <title>제주신화월드, 연말 관광객 맞이…크리스마스 공연·쇼핑·경품 행사 다채</title>
@@ -1859,6 +1965,8 @@ https://news.google.com/rss/articles/CBMiakFVX3lxTFBHMDctamw2Ti0xTHBXbE5tRlExSHR
       <dropradar:searchTags />
       <dropradar:robotsBlocked>false</dropradar:robotsBlocked>
       <dropradar:status>tracking</dropradar:status>
+      <dropradar:isEvent />
+      <dropradar:eventSignals />
     </item>
     <item>
       <title>ABBank와 함께 설날을 축하하세요: Jaecoo J5 오토바이 3대와 수천 가지의 다양한 선물을 받을 수 있는 기회!</title>
@@ -1882,6 +1990,8 @@ https://news.google.com/rss/articles/CBMiqAFBVV95cUxQZmtxRjRINTh2blo3bWh4em5OMTR
       <dropradar:searchTags />
       <dropradar:robotsBlocked>false</dropradar:robotsBlocked>
       <dropradar:status>tracking</dropradar:status>
+      <dropradar:isEvent />
+      <dropradar:eventSignals />
     </item>
     <item>
       <title>제주를 이해하고 AI 역량 키우고…무료 교육에 경품까지</title>
@@ -1905,6 +2015,8 @@ https://news.google.com/rss/articles/CBMibEFVX3lxTE5xLUN1Rmpwc2NUVmlzTFRtVWtBVHp
       <dropradar:searchTags />
       <dropradar:robotsBlocked>false</dropradar:robotsBlocked>
       <dropradar:status>tracking</dropradar:status>
+      <dropradar:isEvent />
+      <dropradar:eventSignals />
     </item>
     <item>
       <title>'듄: 파트 3' 개봉 1주 차 특전 공개... 극장별 특전·증정 일정은?</title>
@@ -1928,6 +2040,8 @@ https://news.google.com/rss/articles/CBMiakFVX3lxTE85ZUJtU285Q3UtbWM3d2c2c0RCQVJ
       <dropradar:searchTags />
       <dropradar:robotsBlocked>false</dropradar:robotsBlocked>
       <dropradar:status>tracking</dropradar:status>
+      <dropradar:isEvent />
+      <dropradar:eventSignals />
     </item>
     <item>
       <title>“돈 버는 게 이렇게 쉽다니” 클릭 한 번에 상품권 챙기는 사람들…세금까지 줄줄 샐 판</title>
@@ -1951,6 +2065,8 @@ https://news.google.com/rss/articles/CBMiUkFVX3lxTE1UX3plWHdiSW5yNzVRQzBnd1dfZlB
       <dropradar:searchTags />
       <dropradar:robotsBlocked>false</dropradar:robotsBlocked>
       <dropradar:status>tracking</dropradar:status>
+      <dropradar:isEvent />
+      <dropradar:eventSignals />
     </item>
   </channel>
 </rss>

@@ -1,6 +1,6 @@
 {
-  "generated_at": "2026-12-18T15:34:17.416507+09:00",
-  "count": 83,
+  "generated_at": "2026-12-18T16:13:39.962831+09:00",
+  "count": 81,
   "items": [
     {
       "guid": "danawa:msi_261215",
@@ -27,7 +27,9 @@
       "last_seen": "2026-12-18",
       "search_tags": [],
       "robots_blocked": false,
-      "status": "tracking"
+      "status": "tracking",
+      "is_event": null,
+      "event_signals": []
     },
     {
       "guid": "danawa:danawa2_261102",
@@ -54,7 +56,9 @@
       "last_seen": "2026-12-18",
       "search_tags": [],
       "robots_blocked": false,
-      "status": "tracking"
+      "status": "tracking",
+      "is_event": null,
+      "event_signals": []
     },
     {
       "guid": "google_news:2cf8e2bd5e9dede1",
@@ -70,27 +74,31 @@
       "prize_name": "",
       "category": "life-food",
       "tags": [],
-      "description": "영주시, 영주로서 16~20일 연말 쇼핑 이벤트…상품권 최대 2만 원 국제뉴스 … 영주로 상권서 연말 쇼핑하면 경품에 상품권까지 영주시민신문 … 영주시, 20일까지 원도심 소비촉진 행사…경품·상품권 혜택 제공 신아일보 … 영주시, 원도심서 5일간 쇼핑 행사…온누리상품권 환급·'꽝 없는' 경품까지 더팩트 … 영주시, 연말 영주로 상권서 쇼핑하면 경품과 상품권 증정 웹이코노미 … 영주시, 연말 영주로 상권에서 쇼핑하고 선물도 받자!:중수청일보 중수청일보",
+      "description": "영주시, 영주로서 16~20일 연말 쇼핑 이벤트…상품권 최대 2만 원 국제뉴스 … 영주로 상권서 연말 쇼핑하면 경품에 상품권까지 영주시민신문 … 영주시, 20일까지 원도심 소비촉진 행사…경품·상품권 혜택 제공 신아일보 … 영주시, 원도심서 5일간 쇼핑 행사…온누리상품권 환급·'꽝 없는' 경품까지 더팩트 … 영주시, 연말 영주로 상권서 쇼핑하면 경품과 상품권 증정 웹이코노미 … 영주시, 연말 영주로 상권에서 쇼핑하고 선물도 받자!:중수청일보 중수청일보 … 쇼핑하면 선물이 쏟아진다…영주 원도심 살리기 연말 이벤트 시작 http://ww",
       "content": "",
       "merged_guids": [
         "google_news:09dc2a56e519f7de",
         "google_news:1e939e9d3b6db3e2",
         "google_news:3219693272f6e190",
         "google_news:9c8c93eaca09bc21",
+        "google_news:a17e1fcbbfa3b98c",
         "google_news:dc78939888102112"
       ],
       "merged_titles": [
         "영주로 상권서 연말 쇼핑하면 경품에 상품권까지",
         "영주시, 20일까지 원도심 소비촉진 행사…경품·상품권 혜택 제공",
         "영주시, 연말 영주로 상권서 쇼핑하면 경품과 상품권 증정",
-        "영주시, 연말 영주로 상권에서 쇼핑하고 선물도 받자!:중수청일보"
+        "영주시, 연말 영주로 상권에서 쇼핑하고 선물도 받자!:중수청일보",
+        "쇼핑하면 선물이 쏟아진다…영주 원도심 살리기 연말 이벤트 시작"
       ],
       "updated_at": "2026-12-18",
       "first_seen": "2026-12-18",
       "last_seen": "2026-12-18",
       "search_tags": [],
       "robots_blocked": false,
-      "status": "tracking"
+      "status": "tracking",
+      "is_event": null,
+      "event_signals": []
     },
     {
       "guid": "google_news:fb617cedea8e0d2d",
@@ -115,7 +123,9 @@
       "last_seen": "2026-12-18",
       "search_tags": [],
       "robots_blocked": false,
-      "status": "tracking"
+      "status": "tracking",
+      "is_event": null,
+      "event_signals": []
     },
     {
       "guid": "danawa:msi2_261215",
@@ -142,7 +152,9 @@
       "last_seen": "2026-12-18",
       "search_tags": [],
       "robots_blocked": false,
-      "status": "tracking"
+      "status": "tracking",
+      "is_event": null,
+      "event_signals": []
     },
     {
       "guid": "danawa:pineinfoa_261215",
@@ -169,7 +181,9 @@
       "last_seen": "2026-12-18",
       "search_tags": [],
       "robots_blocked": false,
-      "status": "complete"
+      "status": "complete",
+      "is_event": null,
+      "event_signals": []
     },
     {
       "guid": "danawa:jch1_261215",
@@ -196,7 +210,9 @@
       "last_seen": "2026-12-18",
       "search_tags": [],
       "robots_blocked": false,
-      "status": "complete"
+      "status": "complete",
+      "is_event": null,
+      "event_signals": []
     },
     {
       "guid": "danawa:dwcts_261218",
@@ -223,7 +239,9 @@
       "last_seen": "2026-12-18",
       "search_tags": [],
       "robots_blocked": false,
-      "status": "tracking"
+      "status": "tracking",
+      "is_event": null,
+      "event_signals": []
     },
     {
       "guid": "danawa:bravotec4_261216",
@@ -250,7 +268,9 @@
       "last_seen": "2026-12-18",
       "search_tags": [],
       "robots_blocked": false,
-      "status": "complete"
+      "status": "complete",
+      "is_event": null,
+      "event_signals": []
     },
     {
       "guid": "danawa:bravotec3_261216",
@@ -277,7 +297,9 @@
       "last_seen": "2026-12-18",
       "search_tags": [],
       "robots_blocked": false,
-      "status": "complete"
+      "status": "complete",
+      "is_event": null,
+      "event_signals": []
     },
     {
       "guid": "danawa:bravotec2_261216",
@@ -304,7 +326,9 @@
       "last_seen": "2026-12-18",
       "search_tags": [],
       "robots_blocked": false,
-      "status": "complete"
+      "status": "complete",
+      "is_event": null,
+      "event_signals": []
     },
     {
       "guid": "danawa:pineinfo1_261216",
@@ -331,7 +355,9 @@
       "last_seen": "2026-12-18",
       "search_tags": [],
       "robots_blocked": false,
-      "status": "complete"
+      "status": "complete",
+      "is_event": null,
+      "event_signals": []
     },
     {
       "guid": "danawa:bravotec1_261216",
@@ -358,7 +384,9 @@
       "last_seen": "2026-12-18",
       "search_tags": [],
       "robots_blocked": false,
-      "status": "complete"
+      "status": "complete",
+      "is_event": null,
+      "event_signals": []
     },
     {
       "guid": "danawa:stcomb_261216",
@@ -385,7 +413,9 @@
       "last_seen": "2026-12-18",
       "search_tags": [],
       "robots_blocked": false,
-      "status": "complete"
+      "status": "complete",
+      "is_event": null,
+      "event_signals": []
     },
     {
       "guid": "danawa:stcoma_261216",
@@ -412,7 +442,9 @@
       "last_seen": "2026-12-18",
       "search_tags": [],
       "robots_blocked": false,
-      "status": "complete"
+      "status": "complete",
+      "is_event": null,
+      "event_signals": []
     },
     {
       "guid": "danawa:jcha_261216",
@@ -439,7 +471,9 @@
       "last_seen": "2026-12-18",
       "search_tags": [],
       "robots_blocked": false,
-      "status": "complete"
+      "status": "complete",
+      "is_event": null,
+      "event_signals": []
     },
     {
       "guid": "danawa:seagate1_261217",
@@ -466,7 +500,9 @@
       "last_seen": "2026-12-18",
       "search_tags": [],
       "robots_blocked": false,
-      "status": "complete"
+      "status": "complete",
+      "is_event": null,
+      "event_signals": []
     },
     {
       "guid": "danawa:sandisk1_261217",
@@ -493,7 +529,9 @@
       "last_seen": "2026-12-18",
       "search_tags": [],
       "robots_blocked": false,
-      "status": "complete"
+      "status": "complete",
+      "is_event": null,
+      "event_signals": []
     },
     {
       "guid": "danawa:dndcoma_261217",
@@ -520,7 +558,9 @@
       "last_seen": "2026-12-18",
       "search_tags": [],
       "robots_blocked": false,
-      "status": "complete"
+      "status": "complete",
+      "is_event": null,
+      "event_signals": []
     },
     {
       "guid": "danawa:emteka_261218",
@@ -547,7 +587,9 @@
       "last_seen": "2026-12-18",
       "search_tags": [],
       "robots_blocked": false,
-      "status": "complete"
+      "status": "complete",
+      "is_event": null,
+      "event_signals": []
     },
     {
       "guid": "danawa:zalmanc_261218",
@@ -574,7 +616,9 @@
       "last_seen": "2026-12-18",
       "search_tags": [],
       "robots_blocked": false,
-      "status": "complete"
+      "status": "complete",
+      "is_event": null,
+      "event_signals": []
     },
     {
       "guid": "danawa:zalmanb_261218",
@@ -601,7 +645,9 @@
       "last_seen": "2026-12-18",
       "search_tags": [],
       "robots_blocked": false,
-      "status": "complete"
+      "status": "complete",
+      "is_event": null,
+      "event_signals": []
     },
     {
       "guid": "danawa:zalmana_261218",
@@ -628,7 +674,9 @@
       "last_seen": "2026-12-18",
       "search_tags": [],
       "robots_blocked": false,
-      "status": "complete"
+      "status": "complete",
+      "is_event": null,
+      "event_signals": []
     },
     {
       "guid": "danawa:seolina_261218",
@@ -655,7 +703,9 @@
       "last_seen": "2026-12-18",
       "search_tags": [],
       "robots_blocked": false,
-      "status": "complete"
+      "status": "complete",
+      "is_event": null,
+      "event_signals": []
     },
     {
       "guid": "danawa:msi_lotto_261218",
@@ -680,7 +730,9 @@
       "last_seen": "2026-12-18",
       "search_tags": [],
       "robots_blocked": false,
-      "status": "complete"
+      "status": "complete",
+      "is_event": null,
+      "event_signals": []
     },
     {
       "guid": "google_news:018806ff362e1b2c",
@@ -732,7 +784,9 @@
       "last_seen": "2026-12-18",
       "search_tags": [],
       "robots_blocked": false,
-      "status": "tracking"
+      "status": "tracking",
+      "is_event": null,
+      "event_signals": []
     },
     {
       "guid": "danawa:micronics_261217",
@@ -759,7 +813,9 @@
       "last_seen": "2026-12-18",
       "search_tags": [],
       "robots_blocked": false,
-      "status": "tracking"
+      "status": "tracking",
+      "is_event": null,
+      "event_signals": []
     },
     {
       "guid": "danawa:danawa1_261201",
@@ -784,7 +840,9 @@
       "last_seen": "2026-12-18",
       "search_tags": [],
       "robots_blocked": false,
-      "status": "tracking"
+      "status": "tracking",
+      "is_event": null,
+      "event_signals": []
     },
     {
       "guid": "google_news:7b53ce13a546688d",
@@ -798,26 +856,30 @@
       "announce_date": null,
       "prize": "",
       "prize_name": "",
-      "category": "etc",
+      "category": "life-food",
       "tags": [],
-      "description": "신라면세점, 연말 고객 잡기 나서…2026명 경품 추첨∙우수 고객 시상 한국면세뉴스 … 신라면세점 내년 1월10일까지 연말 할인행사, 고객 2026명에 추첨해 경품 제공 비즈니스포스트 … 2026명에 경품 쏜다…신라면세점, 연말 감사 행사 인사이트코리아 … 신라면세점, 연말 고객 행사…2026명 경품 추첨·순금 증정 논객닷컴 … 신라면세점, 1월 10일까지 ‘신라는 세일’…고객 2026명에 경품 증정 와우투데이",
+      "description": "신라면세점, 연말 고객 잡기 나서…2026명 경품 추첨∙우수 고객 시상 한국면세뉴스 … 신라면세점 내년 1월10일까지 연말 할인행사, 고객 2026명에 추첨해 경품 제공 비즈니스포스트 … 2026명에 경품 쏜다…신라면세점, 연말 감사 행사 인사이트코리아 … 신라면세점, 연말 고객 행사…2026명 경품 추첨·순금 증정 논객닷컴 … 신라면세점, 1월 10일까지 ‘신라는 세일’…고객 2026명에 경품 증정 와우투데이 … 신라免, 연말 감사 세일 행사 진행…상품권 등 경품 2026개 싱글리스트",
       "content": "",
       "merged_guids": [
         "google_news:358515468a06294c",
         "google_news:47c297835cb59b48",
+        "google_news:4d3e23b109fde683",
         "google_news:82fd5f4006c38ff9",
         "google_news:cd111bf3800132ec"
       ],
       "merged_titles": [
         "2026명에 경품 쏜다…신라면세점, 연말 감사 행사",
-        "신라면세점, 연말 고객 행사…2026명 경품 추첨·순금 증정"
+        "신라면세점, 연말 고객 행사…2026명 경품 추첨·순금 증정",
+        "신라免, 연말 감사 세일 행사 진행…상품권 등 경품 2026개"
       ],
       "updated_at": "2026-12-18",
       "first_seen": "2026-12-18",
       "last_seen": "2026-12-18",
       "search_tags": [],
       "robots_blocked": false,
-      "status": "tracking"
+      "status": "tracking",
+      "is_event": null,
+      "event_signals": []
     },
     {
       "guid": "danawa:2026hit3_261209",
@@ -844,7 +906,9 @@
       "last_seen": "2026-12-18",
       "search_tags": [],
       "robots_blocked": false,
-      "status": "complete"
+      "status": "complete",
+      "is_event": null,
+      "event_signals": []
     },
     {
       "guid": "danawa:2026hit2_261209",
@@ -869,7 +933,9 @@
       "last_seen": "2026-12-18",
       "search_tags": [],
       "robots_blocked": false,
-      "status": "complete"
+      "status": "complete",
+      "is_event": null,
+      "event_signals": []
     },
     {
       "guid": "google_news:6ef6b1dabcab9cfd",
@@ -894,7 +960,9 @@
       "last_seen": "2026-12-18",
       "search_tags": [],
       "robots_blocked": false,
-      "status": "tracking"
+      "status": "tracking",
+      "is_event": null,
+      "event_signals": []
     },
     {
       "guid": "google_news:3d5b8e520b4a05bc",
@@ -919,7 +987,9 @@
       "last_seen": "2026-12-18",
       "search_tags": [],
       "robots_blocked": false,
-      "status": "tracking"
+      "status": "tracking",
+      "is_event": null,
+      "event_signals": []
     },
     {
       "guid": "google_news:26f91e8c4331d57d",
@@ -946,7 +1016,9 @@
       "last_seen": "2026-12-18",
       "search_tags": [],
       "robots_blocked": false,
-      "status": "tracking"
+      "status": "tracking",
+      "is_event": null,
+      "event_signals": []
     },
     {
       "guid": "google_news:d9258faa4da7aea9",
@@ -971,32 +1043,9 @@
       "last_seen": "2026-12-18",
       "search_tags": [],
       "robots_blocked": false,
-      "status": "tracking"
-    },
-    {
-      "guid": "google_news:a17e1fcbbfa3b98c",
-      "title": "쇼핑하면 선물이 쏟아진다…영주 원도심 살리기 연말 이벤트 시작",
-      "event_name": "쇼핑하면 선물이 쏟아진다…영주 원도심 살리기 연말 이벤트 시작",
-      "url": "https://news.google.com/rss/articles/CBMickFVX3lxTE15VFlUQWwteG9YZmJoNzlMcDcwUkNjWl9RYlBvWDdEc2xWd0ZKUnprSjVkWFhDcVN4emE0SXFlQTNoMEFCUTduNkFsblV3LTVlTkxRUkRHZnhkV09DWHdSbnViSzBRWWZPb0I1X1dnUkV1QQ",
-      "source": "구글 뉴스(http://www.reporternside.com/)",
-      "source_key": "google_news",
-      "start_date": null,
-      "end_date": null,
-      "announce_date": null,
-      "prize": "",
-      "prize_name": "",
-      "category": "etc",
-      "tags": [],
-      "description": "쇼핑하면 선물이 쏟아진다…영주 원도심 살리기 연말 이벤트 시작 http://www.reporternside.com/",
-      "content": "",
-      "merged_guids": [],
-      "merged_titles": [],
-      "updated_at": "2026-12-18",
-      "first_seen": "2026-12-18",
-      "last_seen": "2026-12-18",
-      "search_tags": [],
-      "robots_blocked": false,
-      "status": "tracking"
+      "status": "tracking",
+      "is_event": null,
+      "event_signals": []
     },
     {
       "guid": "google_news:a9cb9750c730e89e",
@@ -1023,7 +1072,9 @@
       "last_seen": "2026-12-18",
       "search_tags": [],
       "robots_blocked": false,
-      "status": "tracking"
+      "status": "tracking",
+      "is_event": null,
+      "event_signals": []
     },
     {
       "guid": "google_news:b3d15463b010358b",
@@ -1048,7 +1099,9 @@
       "last_seen": "2026-12-18",
       "search_tags": [],
       "robots_blocked": false,
-      "status": "tracking"
+      "status": "tracking",
+      "is_event": null,
+      "event_signals": []
     },
     {
       "guid": "google_news:e1da815e8172443e",
@@ -1073,7 +1126,9 @@
       "last_seen": "2026-12-18",
       "search_tags": [],
       "robots_blocked": false,
-      "status": "tracking"
+      "status": "tracking",
+      "is_event": null,
+      "event_signals": []
     },
     {
       "guid": "google_news:8312507ae863d1ac",
@@ -1098,7 +1153,9 @@
       "last_seen": "2026-12-18",
       "search_tags": [],
       "robots_blocked": false,
-      "status": "tracking"
+      "status": "tracking",
+      "is_event": null,
+      "event_signals": []
     },
     {
       "guid": "google_news:95da389ece32edf4",
@@ -1127,7 +1184,9 @@
       "last_seen": "2026-12-18",
       "search_tags": [],
       "robots_blocked": false,
-      "status": "tracking"
+      "status": "tracking",
+      "is_event": null,
+      "event_signals": []
     },
     {
       "guid": "google_news:66e6064fbb609eff",
@@ -1152,7 +1211,9 @@
       "last_seen": "2026-12-18",
       "search_tags": [],
       "robots_blocked": false,
-      "status": "tracking"
+      "status": "tracking",
+      "is_event": null,
+      "event_signals": []
     },
     {
       "guid": "google_news:579994443309bf73",
@@ -1179,7 +1240,9 @@
       "last_seen": "2026-12-18",
       "search_tags": [],
       "robots_blocked": false,
-      "status": "tracking"
+      "status": "tracking",
+      "is_event": null,
+      "event_signals": []
     },
     {
       "guid": "google_news:b0f388b25a24679a",
@@ -1204,7 +1267,9 @@
       "last_seen": "2026-12-18",
       "search_tags": [],
       "robots_blocked": false,
-      "status": "tracking"
+      "status": "tracking",
+      "is_event": null,
+      "event_signals": []
     },
     {
       "guid": "google_news:6f3eeba99c572e63",
@@ -1229,7 +1294,9 @@
       "last_seen": "2026-12-18",
       "search_tags": [],
       "robots_blocked": false,
-      "status": "tracking"
+      "status": "tracking",
+      "is_event": null,
+      "event_signals": []
     },
     {
       "guid": "google_news:da011eb8b3bd41a3",
@@ -1254,7 +1321,9 @@
       "last_seen": "2026-12-18",
       "search_tags": [],
       "robots_blocked": false,
-      "status": "tracking"
+      "status": "tracking",
+      "is_event": null,
+      "event_signals": []
     },
     {
       "guid": "google_news:9f1a0bd62fbc21e9",
@@ -1279,7 +1348,9 @@
       "last_seen": "2026-12-18",
       "search_tags": [],
       "robots_blocked": false,
-      "status": "tracking"
+      "status": "tracking",
+      "is_event": null,
+      "event_signals": []
     },
     {
       "guid": "google_news:e09f3a34d621da08",
@@ -1306,7 +1377,9 @@
       "last_seen": "2026-12-18",
       "search_tags": [],
       "robots_blocked": false,
-      "status": "tracking"
+      "status": "tracking",
+      "is_event": null,
+      "event_signals": []
     },
     {
       "guid": "google_news:07dc8dbb8e96419b",
@@ -1331,7 +1404,9 @@
       "last_seen": "2026-12-18",
       "search_tags": [],
       "robots_blocked": false,
-      "status": "tracking"
+      "status": "tracking",
+      "is_event": null,
+      "event_signals": []
     },
     {
       "guid": "google_news:6c4e123be8267992",
@@ -1358,7 +1433,9 @@
       "last_seen": "2026-12-18",
       "search_tags": [],
       "robots_blocked": false,
-      "status": "tracking"
+      "status": "tracking",
+      "is_event": null,
+      "event_signals": []
     },
     {
       "guid": "google_news:0b0ae43b9f7b457d",
@@ -1383,7 +1460,9 @@
       "last_seen": "2026-12-18",
       "search_tags": [],
       "robots_blocked": false,
-      "status": "tracking"
+      "status": "tracking",
+      "is_event": null,
+      "event_signals": []
     },
     {
       "guid": "google_news:ef51928d456490bc",
@@ -1408,7 +1487,9 @@
       "last_seen": "2026-12-18",
       "search_tags": [],
       "robots_blocked": false,
-      "status": "tracking"
+      "status": "tracking",
+      "is_event": null,
+      "event_signals": []
     },
     {
       "guid": "google_news:29b162c7031fcccc",
@@ -1433,7 +1514,9 @@
       "last_seen": "2026-12-18",
       "search_tags": [],
       "robots_blocked": false,
-      "status": "tracking"
+      "status": "tracking",
+      "is_event": null,
+      "event_signals": []
     },
     {
       "guid": "google_news:528bd21f202a802b",
@@ -1462,7 +1545,9 @@
       "last_seen": "2026-12-18",
       "search_tags": [],
       "robots_blocked": false,
-      "status": "tracking"
+      "status": "tracking",
+      "is_event": null,
+      "event_signals": []
     },
     {
       "guid": "google_news:699aaf58618b468f",
@@ -1489,7 +1574,9 @@
       "last_seen": "2026-12-18",
       "search_tags": [],
       "robots_blocked": false,
-      "status": "tracking"
+      "status": "tracking",
+      "is_event": null,
+      "event_signals": []
     },
     {
       "guid": "google_news:73c67b20bebad592",
@@ -1514,7 +1601,9 @@
       "last_seen": "2026-12-18",
       "search_tags": [],
       "robots_blocked": false,
-      "status": "tracking"
+      "status": "tracking",
+      "is_event": null,
+      "event_signals": []
     },
     {
       "guid": "google_news:6767f8340307517c",
@@ -1539,7 +1628,9 @@
       "last_seen": "2026-12-18",
       "search_tags": [],
       "robots_blocked": false,
-      "status": "tracking"
+      "status": "tracking",
+      "is_event": null,
+      "event_signals": []
     },
     {
       "guid": "google_news:7bb321b3af46f92c",
@@ -1574,7 +1665,9 @@
       "last_seen": "2026-12-18",
       "search_tags": [],
       "robots_blocked": false,
-      "status": "tracking"
+      "status": "tracking",
+      "is_event": null,
+      "event_signals": []
     },
     {
       "guid": "google_news:99db10218ebd1f2b",
@@ -1603,7 +1696,9 @@
       "last_seen": "2026-12-18",
       "search_tags": [],
       "robots_blocked": false,
-      "status": "tracking"
+      "status": "tracking",
+      "is_event": null,
+      "event_signals": []
     },
     {
       "guid": "google_news:1f3ca4bbbb0d51d1",
@@ -1628,7 +1723,9 @@
       "last_seen": "2026-12-18",
       "search_tags": [],
       "robots_blocked": false,
-      "status": "tracking"
+      "status": "tracking",
+      "is_event": null,
+      "event_signals": []
     },
     {
       "guid": "google_news:930c1d42d64aa1f7",
@@ -1653,32 +1750,9 @@
       "last_seen": "2026-12-18",
       "search_tags": [],
       "robots_blocked": false,
-      "status": "tracking"
-    },
-    {
-      "guid": "google_news:4d3e23b109fde683",
-      "title": "신라免, 연말 감사 세일 행사 진행…상품권 등 경품 2026개",
-      "event_name": "신라免, 연말 감사 세일 행사 진행…상품권 등 경품 2026개",
-      "url": "https://news.google.com/rss/articles/CBMiZkFVX3lxTE1LZ0VadHVMM2FCTUJHUTNyaDNiQmRzOU9JdzJOMFJDdDFWb093SXJqZVV5b210c1VzNE1VOVFDUG5aT3Y5RWlTT245TFhPaGZNSV9rQm1zLUhISkZ4UU9vNS05VjVMZw",
-      "source": "구글 뉴스(싱글리스트)",
-      "source_key": "google_news",
-      "start_date": null,
-      "end_date": null,
-      "announce_date": null,
-      "prize": "",
-      "prize_name": "",
-      "category": "life-food",
-      "tags": [],
-      "description": "신라免, 연말 감사 세일 행사 진행…상품권 등 경품 2026개 싱글리스트",
-      "content": "",
-      "merged_guids": [],
-      "merged_titles": [],
-      "updated_at": "2026-12-18",
-      "first_seen": "2026-12-18",
-      "last_seen": "2026-12-18",
-      "search_tags": [],
-      "robots_blocked": false,
-      "status": "tracking"
+      "status": "tracking",
+      "is_event": null,
+      "event_signals": []
     },
     {
       "guid": "google_news:6a69ea38305f05ad",
@@ -1703,7 +1777,9 @@
       "last_seen": "2026-12-18",
       "search_tags": [],
       "robots_blocked": false,
-      "status": "tracking"
+      "status": "tracking",
+      "is_event": null,
+      "event_signals": []
     },
     {
       "guid": "google_news:e2a149544f7a4dcf",
@@ -1728,7 +1804,9 @@
       "last_seen": "2026-12-18",
       "search_tags": [],
       "robots_blocked": false,
-      "status": "tracking"
+      "status": "tracking",
+      "is_event": null,
+      "event_signals": []
     },
     {
       "guid": "google_news:bef3855a2b34da26",
@@ -1755,7 +1833,9 @@
       "last_seen": "2026-12-18",
       "search_tags": [],
       "robots_blocked": false,
-      "status": "tracking"
+      "status": "tracking",
+      "is_event": null,
+      "event_signals": []
     },
     {
       "guid": "google_news:fa6e1771d4ed5e64",
@@ -1780,7 +1860,9 @@
       "last_seen": "2026-12-18",
       "search_tags": [],
       "robots_blocked": false,
-      "status": "tracking"
+      "status": "tracking",
+      "is_event": null,
+      "event_signals": []
     },
     {
       "guid": "google_news:6b7f67fd57498cd7",
@@ -1805,7 +1887,9 @@
       "last_seen": "2026-12-18",
       "search_tags": [],
       "robots_blocked": false,
-      "status": "tracking"
+      "status": "tracking",
+      "is_event": null,
+      "event_signals": []
     },
     {
       "guid": "google_news:429a3310d15336df",
@@ -1830,7 +1914,9 @@
       "last_seen": "2026-12-18",
       "search_tags": [],
       "robots_blocked": false,
-      "status": "tracking"
+      "status": "tracking",
+      "is_event": null,
+      "event_signals": []
     },
     {
       "guid": "google_news:b2a99232835eac7e",
@@ -1855,7 +1941,9 @@
       "last_seen": "2026-12-18",
       "search_tags": [],
       "robots_blocked": false,
-      "status": "tracking"
+      "status": "tracking",
+      "is_event": null,
+      "event_signals": []
     },
     {
       "guid": "google_news:a037ec589858a1ec",
@@ -1882,7 +1970,9 @@
       "last_seen": "2026-12-18",
       "search_tags": [],
       "robots_blocked": false,
-      "status": "tracking"
+      "status": "tracking",
+      "is_event": null,
+      "event_signals": []
     },
     {
       "guid": "google_news:d65e3625c398f37a",
@@ -1907,7 +1997,9 @@
       "last_seen": "2026-12-18",
       "search_tags": [],
       "robots_blocked": false,
-      "status": "tracking"
+      "status": "tracking",
+      "is_event": null,
+      "event_signals": []
     },
     {
       "guid": "google_news:d947e4a9da026939",
@@ -1932,7 +2024,9 @@
       "last_seen": "2026-12-18",
       "search_tags": [],
       "robots_blocked": false,
-      "status": "tracking"
+      "status": "tracking",
+      "is_event": null,
+      "event_signals": []
     },
     {
       "guid": "google_news:de5bd53ad6a059e7",
@@ -1957,7 +2051,9 @@
       "last_seen": "2026-12-18",
       "search_tags": [],
       "robots_blocked": false,
-      "status": "tracking"
+      "status": "tracking",
+      "is_event": null,
+      "event_signals": []
     },
     {
       "guid": "google_news:c3cba7a5709ca34e",
@@ -1982,7 +2078,9 @@
       "last_seen": "2026-12-18",
       "search_tags": [],
       "robots_blocked": false,
-      "status": "tracking"
+      "status": "tracking",
+      "is_event": null,
+      "event_signals": []
     },
     {
       "guid": "google_news:0516323ff460a7c3",
@@ -2009,7 +2107,9 @@
       "last_seen": "2026-12-18",
       "search_tags": [],
       "robots_blocked": false,
-      "status": "tracking"
+      "status": "tracking",
+      "is_event": null,
+      "event_signals": []
     },
     {
       "guid": "google_news:e37fab7a3842f5c5",
@@ -2034,7 +2134,9 @@
       "last_seen": "2026-12-18",
       "search_tags": [],
       "robots_blocked": false,
-      "status": "tracking"
+      "status": "tracking",
+      "is_event": null,
+      "event_signals": []
     },
     {
       "guid": "google_news:7abb5de391ba6883",
@@ -2059,7 +2161,9 @@
       "last_seen": "2026-12-18",
       "search_tags": [],
       "robots_blocked": false,
-      "status": "tracking"
+      "status": "tracking",
+      "is_event": null,
+      "event_signals": []
     },
     {
       "guid": "google_news:579c56bb4b47918d",
@@ -2084,7 +2188,9 @@
       "last_seen": "2026-12-18",
       "search_tags": [],
       "robots_blocked": false,
-      "status": "tracking"
+      "status": "tracking",
+      "is_event": null,
+      "event_signals": []
     },
     {
       "guid": "google_news:57d285d339b9e165",
@@ -2109,7 +2215,9 @@
       "last_seen": "2026-12-18",
       "search_tags": [],
       "robots_blocked": false,
-      "status": "tracking"
+      "status": "tracking",
+      "is_event": null,
+      "event_signals": []
     },
     {
       "guid": "google_news:a1b8061733568013",
@@ -2134,7 +2242,9 @@
       "last_seen": "2026-12-18",
       "search_tags": [],
       "robots_blocked": false,
-      "status": "tracking"
+      "status": "tracking",
+      "is_event": null,
+      "event_signals": []
     },
     {
       "guid": "google_news:2232da10c6ea5d7f",
@@ -2159,7 +2269,9 @@
       "last_seen": "2026-12-18",
       "search_tags": [],
       "robots_blocked": false,
-      "status": "tracking"
+      "status": "tracking",
+      "is_event": null,
+      "event_signals": []
     },
     {
       "guid": "google_news:ddb308c682a09db0",
@@ -2184,7 +2296,9 @@
       "last_seen": "2026-12-18",
       "search_tags": [],
       "robots_blocked": false,
-      "status": "tracking"
+      "status": "tracking",
+      "is_event": null,
+      "event_signals": []
     },
     {
       "guid": "google_news:71520b7a9dfb4985",
@@ -2209,7 +2323,9 @@
       "last_seen": "2026-12-18",
       "search_tags": [],
       "robots_blocked": false,
-      "status": "tracking"
+      "status": "tracking",
+      "is_event": null,
+      "event_signals": []
     }
   ]
 }
