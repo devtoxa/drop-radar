@@ -1,11 +1,11 @@
 <?xml version='1.0' encoding='utf-8'?>
-<rss version="2.0">
+<rss xmlns:atom="http://www.w3.org/2005/Atom" xmlns:dropradar="https://devtoxa.github.io/drop_radar/ns" version="2.0">
   <channel>
     <title>DropRadar - 가전·디지털</title>
     <link>https://devtoxa.github.io/drop_radar/feeds/home-digital.xml</link>
     <description>가전·디지털 경품 응모 이벤트</description>
     <language>ko-KR</language>
-    <lastBuildDate>Sat, 19 Dec 2026 00:19:29 +0900</lastBuildDate>
+    <lastBuildDate>Sat, 19 Dec 2026 07:52:23 +0900</lastBuildDate>
     <image>
       <url>https://devtoxa.github.io/drop_radar/icon.svg</url>
       <title>DropRadar</title>
@@ -13,5 +13,33 @@
       <width>144</width>
       <height>144</height>
     </image>
+    <item>
+      <title>[베이어다이나믹] 이어폰 증정 이벤트</title>
+      <link>https://www.compuzone.co.kr/event_zone/eventzone_view.htm?EventNo=64959</link>
+      <guid isPermaLink="false">compuzone:64959</guid>
+      <pubDate>Sat, 19 Dec 2026 09:00:00 +0900</pubDate>
+      <atom:updated>2026-12-19T09:00:00+09:00</atom:updated>
+      <description>이벤트명: [베이어다이나믹] 이어폰 증정 이벤트
+시작일: 2026-12-07
+종료일: 2027-01-31
+발표일: 추적중
+경품명: 추적중
+출처: 컴퓨존
+https://www.compuzone.co.kr/event_zone/eventzone_view.htm?EventNo=64959</description>
+      <category>가전·디지털</category>
+      <dropradar:eventName>[베이어다이나믹] 이어폰 증정 이벤트</dropradar:eventName>
+      <dropradar:startDate>2026-12-07</dropradar:startDate>
+      <dropradar:endDate>2027-01-31</dropradar:endDate>
+      <dropradar:announceDate>추적중</dropradar:announceDate>
+      <dropradar:prizeName>추적중</dropradar:prizeName>
+      <dropradar:searchTags />
+      <dropradar:robotsBlocked>false</dropradar:robotsBlocked>
+      <dropradar:status>tracking</dropradar:status>
+      <dropradar:isEvent />
+      <dropradar:eventSignals />
+      <dropradar:unverified>false</dropradar:unverified>
+      <dropradar:unverifiedReasons />
+      <dropradar:mergedGuids />
+    </item>
   </channel>
 </rss>

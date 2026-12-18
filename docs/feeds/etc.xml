@@ -5,7 +5,7 @@
     <link>https://devtoxa.github.io/drop_radar/feeds/etc.xml</link>
     <description>기타 경품 응모 이벤트</description>
     <language>ko-KR</language>
-    <lastBuildDate>Sat, 19 Dec 2026 00:19:29 +0900</lastBuildDate>
+    <lastBuildDate>Sat, 19 Dec 2026 07:52:23 +0900</lastBuildDate>
     <image>
       <url>https://devtoxa.github.io/drop_radar/icon.svg</url>
       <title>DropRadar</title>
@@ -14,11 +14,96 @@
       <height>144</height>
     </image>
     <item>
+      <title>설문 참여하고 모바일 상품권도 받자"…경기도, 20일까지 '온라인 여론조사' 신규 패널 모집</title>
+      <link>https://news.google.com/rss/articles/CBMiWkFVX3lxTE4yN1JlOXhXOWpYQUFfX2tHM3ZUUENRMmdpNUhXUDNLd0pYaVdzb3pYbDJVSjIxcnRKaE1XS1VzdTBRcHNFRU02TmFNOUUzcHBNZG93OENLSGpGUQ</link>
+      <guid isPermaLink="false">google_news:518cbb5557fa4b89</guid>
+      <pubDate>Sat, 19 Dec 2026 09:00:00 +0900</pubDate>
+      <atom:updated>2026-12-19T09:00:00+09:00</atom:updated>
+      <description>이벤트명: 설문 참여하고 모바일 상품권도 받자"…경기도, 20일까지 '온라인 여론조사' 신규 패널 모집
+시작일: 직접 확인 필요
+종료일: 2026-12-20
+발표일: 직접 확인 필요
+경품명: 직접 확인 필요
+출처: 구글 뉴스(파이낸셜뉴스)
+태그: 설문
+https://news.google.com/rss/articles/CBMiWkFVX3lxTE4yN1JlOXhXOWpYQUFfX2tHM3ZUUENRMmdpNUhXUDNLd0pYaVdzb3pYbDJVSjIxcnRKaE1XS1VzdTBRcHNFRU02TmFNOUUzcHBNZG93OENLSGpGUQ</description>
+      <category>기타</category>
+      <dropradar:eventName>설문 참여하고 모바일 상품권도 받자"…경기도, 20일까지 '온라인 여론조사' 신규 패널 모집</dropradar:eventName>
+      <dropradar:startDate>직접 확인 필요</dropradar:startDate>
+      <dropradar:endDate>2026-12-20</dropradar:endDate>
+      <dropradar:announceDate>직접 확인 필요</dropradar:announceDate>
+      <dropradar:prizeName>직접 확인 필요</dropradar:prizeName>
+      <dropradar:searchTags />
+      <dropradar:robotsBlocked>true</dropradar:robotsBlocked>
+      <dropradar:status>robots_blocked</dropradar:status>
+      <dropradar:isEvent />
+      <dropradar:eventSignals />
+      <dropradar:unverified>false</dropradar:unverified>
+      <dropradar:unverifiedReasons />
+      <dropradar:mergedGuids />
+    </item>
+    <item>
+      <title>"산타도 쉬어 가는 집"…까사미아, AI로 그린 크리스마스 영상</title>
+      <link>https://www.news1.kr/industry/sb-founded/6392063</link>
+      <guid isPermaLink="false">bing_news:bf2f1f67fd2951ab</guid>
+      <pubDate>Sat, 19 Dec 2026 09:00:00 +0900</pubDate>
+      <atom:updated>2026-12-19T09:00:00+09:00</atom:updated>
+      <description>이벤트명: "산타도 쉬어 가는 집"…까사미아, AI로 그린 크리스마스 영상
+시작일: 추적중
+종료일: 2026-12-20
+발표일: 추적중
+경품명: 추적중
+출처: 빙 뉴스(뉴스1)
+https://www.news1.kr/industry/sb-founded/6392063</description>
+      <category>기타</category>
+      <dropradar:eventName>"산타도 쉬어 가는 집"…까사미아, AI로 그린 크리스마스 영상</dropradar:eventName>
+      <dropradar:startDate>추적중</dropradar:startDate>
+      <dropradar:endDate>2026-12-20</dropradar:endDate>
+      <dropradar:announceDate>추적중</dropradar:announceDate>
+      <dropradar:prizeName>추적중</dropradar:prizeName>
+      <dropradar:searchTags />
+      <dropradar:robotsBlocked>false</dropradar:robotsBlocked>
+      <dropradar:status>tracking</dropradar:status>
+      <dropradar:isEvent />
+      <dropradar:eventSignals />
+      <dropradar:unverified>false</dropradar:unverified>
+      <dropradar:unverifiedReasons />
+      <dropradar:mergedGuids />
+    </item>
+    <item>
+      <title>동행축제 우수제품 구매하면 ‘대박 경품’ 행운도</title>
+      <link>https://news.google.com/rss/articles/CBMie0FVX3lxTE1yaE5DeUg0c1AtYVBqOU5uR2x3cmpIblE0YmptZFI2LXM2NHZyOW1EbDdtUkFza3M1MVplQ1djcU10alU0T3VtcTMwSU91QXVkdWZLTlgzX3kwNGZheTgtV2xaR0ZtcTdVd1ZHM2FHYms5QkhWVDRVbmY2Yw</link>
+      <guid isPermaLink="false">google_news:894bb226c219b911</guid>
+      <pubDate>Sat, 19 Dec 2026 09:00:00 +0900</pubDate>
+      <atom:updated>2026-12-19T09:00:00+09:00</atom:updated>
+      <description>이벤트명: 동행축제 우수제품 구매하면 ‘대박 경품’ 행운도
+시작일: 직접 확인 필요
+종료일: 직접 확인 필요
+발표일: 직접 확인 필요
+경품명: 직접 확인 필요
+출처: 구글 뉴스(서울Pn)
+https://news.google.com/rss/articles/CBMie0FVX3lxTE1yaE5DeUg0c1AtYVBqOU5uR2x3cmpIblE0YmptZFI2LXM2NHZyOW1EbDdtUkFza3M1MVplQ1djcU10alU0T3VtcTMwSU91QXVkdWZLTlgzX3kwNGZheTgtV2xaR0ZtcTdVd1ZHM2FHYms5QkhWVDRVbmY2Yw</description>
+      <category>기타</category>
+      <dropradar:eventName>동행축제 우수제품 구매하면 ‘대박 경품’ 행운도</dropradar:eventName>
+      <dropradar:startDate>직접 확인 필요</dropradar:startDate>
+      <dropradar:endDate>직접 확인 필요</dropradar:endDate>
+      <dropradar:announceDate>직접 확인 필요</dropradar:announceDate>
+      <dropradar:prizeName>직접 확인 필요</dropradar:prizeName>
+      <dropradar:searchTags />
+      <dropradar:robotsBlocked>true</dropradar:robotsBlocked>
+      <dropradar:status>robots_blocked</dropradar:status>
+      <dropradar:isEvent />
+      <dropradar:eventSignals />
+      <dropradar:unverified>false</dropradar:unverified>
+      <dropradar:unverifiedReasons />
+      <dropradar:mergedGuids>google_news:32bbb88f6c7cca09</dropradar:mergedGuids>
+    </item>
+    <item>
       <title>횡성군, ‘2026 횡성시장 연말축제’… 구매 고객에 온누리상품권·경품 증정</title>
       <link>https://news.google.com/rss/articles/CBMicEFVX3lxTFBncy04aGt3b0RUQWZuNFNmS2YzU3hwTER4Q29GNzFMc0pGU090ZkZfekhDaWp0OWlBc3lSMmZtLXBEOWl6cjBVZDQyUTdVS0pEYjhGTjVsVkZRZFVBTFdYc19WMW1aOGk3TEdUT2tBQnnSAXRBVV95cUxPMlVYVFotQ2ZEQ3kwd3M3WUpfTTdQWDNJOFpZMTdJQjlnM0MwQVZ3SjJpRzlPdjFYdGhIUmdjSjJLaHZUTGlLd2ZfOHNwT0pEcWFsQWJoR1cyT1k4TS02VlFoWmV5X0trQXVhNmN1c0FvLWYxWA</link>
       <guid isPermaLink="false">google_news:7bb321b3af46f92c</guid>
       <pubDate>Fri, 18 Dec 2026 09:00:00 +0900</pubDate>
-      <atom:updated>2026-12-18T09:00:00+09:00</atom:updated>
+      <atom:updated>2026-12-19T09:00:00+09:00</atom:updated>
       <description>이벤트명: 횡성군, ‘2026 횡성시장 연말축제’… 구매 고객에 온누리상품권·경품 증정
 시작일: 2026-12-19
 종료일: 2026-12-27
@@ -70,12 +155,12 @@ https://news.google.com/rss/articles/CBMicEFVX3lxTE40MFBwdklvY1B1MDh4REJxaGdycFJ
       <dropradar:mergedGuids>bing_news:278502a224290b49</dropradar:mergedGuids>
     </item>
     <item>
-      <title>신라면세점, 1월 10일까지 ‘신라는 세일’…고객 2026명에 경품 증정</title>
+      <title>신라면세점 내년 1월10일까지 연말 할인행사, 고객 2026명에 추첨해 경품 제공</title>
       <link>https://news.google.com/rss/articles/CBMiakFVX3lxTE1hLW9DVXEtM3NZOVRrblBTa2xFcThHb1UyQkRLdDlndGFVdzRfR0xNLURSdS1ELWlHZ3k1UFZiQVQ0MzQxRFo1bGxwLUROeHFoVEVheXdLTkhMeHRSOTBPbXhrZVdVU2hjWEE</link>
       <guid isPermaLink="false">google_news:7b53ce13a546688d</guid>
       <pubDate>Fri, 18 Dec 2026 09:00:00 +0900</pubDate>
-      <atom:updated>2026-12-18T09:00:00+09:00</atom:updated>
-      <description>이벤트명: 신라면세점, 1월 10일까지 ‘신라는 세일’…고객 2026명에 경품 증정
+      <atom:updated>2026-12-19T09:00:00+09:00</atom:updated>
+      <description>이벤트명: 신라면세점 내년 1월10일까지 연말 할인행사, 고객 2026명에 추첨해 경품 제공
 시작일: 직접 확인 필요
 종료일: 2027-01-10
 발표일: 직접 확인 필요
@@ -84,7 +169,7 @@ https://news.google.com/rss/articles/CBMicEFVX3lxTE40MFBwdklvY1B1MDh4REJxaGdycFJ
 검색태그: 상품권, 신라免, 연말감사세일
 https://news.google.com/rss/articles/CBMiakFVX3lxTE1hLW9DVXEtM3NZOVRrblBTa2xFcThHb1UyQkRLdDlndGFVdzRfR0xNLURSdS1ELWlHZ3k1UFZiQVQ0MzQxRFo1bGxwLUROeHFoVEVheXdLTkhMeHRSOTBPbXhrZVdVU2hjWEE</description>
       <category>기타</category>
-      <dropradar:eventName>신라면세점, 1월 10일까지 ‘신라는 세일’…고객 2026명에 경품 증정</dropradar:eventName>
+      <dropradar:eventName>신라면세점 내년 1월10일까지 연말 할인행사, 고객 2026명에 추첨해 경품 제공</dropradar:eventName>
       <dropradar:startDate>직접 확인 필요</dropradar:startDate>
       <dropradar:endDate>2027-01-10</dropradar:endDate>
       <dropradar:announceDate>직접 확인 필요</dropradar:announceDate>
