@@ -317,23 +317,6 @@ String prizeLabel(PrizeEvent e) {
   return e.displayName;
 }
 
-/// 레이더 레이블용: 상품명 목록(최대 3개)을 그룹 덩어리로 표시
-List<String> radarPrizeLabels(PrizeEvent e) {
-  final p = e.prizeName;
-  if (p != null && p.isNotEmpty && p != '추적중') {
-    final labels = p
-        .split(',')
-        .map((v) => v.trim())
-        .where((v) => v.isNotEmpty)
-        .take(3)
-        .map((v) => v.length > 14 ? '${v.substring(0, 14)}…' : v)
-        .toList();
-    if (labels.isNotEmpty) return labels;
-  }
-  final name = e.displayName;
-  return [name.length > 14 ? '${name.substring(0, 14)}…' : name];
-}
-
 /// 이벤트 목록에서 카테고리 이름들을 등장 순서대로 뽑는다.
 List<String> categoriesOf(List<PrizeEvent> events) {
   final seen = <String>{};
@@ -978,7 +961,7 @@ class HelpPage extends StatelessWidget {
           ]),
           _section('레이더 사용법', Icons.radar, const [
             '점 하나가 이벤트 하나입니다. 중심에 가까울수록 날짜가 가깝습니다.',
-            '레이블은 카테고리 아이콘 + 상품명이며, 상품이 여러 개면 한 점에 여러 줄로 표시됩니다.',
+            '레이더에는 점만 표시됩니다. 상품명·이벤트명은 점을 눌렀을 때 아래 상세에서 확인하세요.',
             '오른쪽 아래 날짜 필터로 탐지 범위를 7일 / 한달 / 그외로 바꿀 수 있습니다.',
             '핀치·마우스 휠·+/- 버튼으로 확대/축소하고, 드래그로 이동, 초기화 버튼으로 원래대로 돌립니다.',
             '점을 누르면 아래에 이벤트 상세가 나옵니다.',
@@ -1910,7 +1893,7 @@ class _CalendarViewState extends State<CalendarView> {
 //    오른쪽 아래 날짜 필터(7일/한달/그외, 기본 7일)로 탐지 범위를 바꾸고,
 //    핀치/휠/버튼으로 확대·이동할 수 있다. 날짜가 없어 추적중인 이벤트는
 //    "그외" 범위에서 ? 마커로 표시한다.
-//    스캐너 회전 애니메이션, 사각형 점 3색 마커 + 상품명 레이블
+//    스캐너 회전 애니메이션, 사각형 점 3색 마커 (레이블 텍스트 없음, 상세는 점 탭)
 // ─────────────────────────────────────────────────────────────
 enum _RadarKind { start, end, announce }
 
@@ -2550,76 +2533,6 @@ class _RadarPainter extends CustomPainter {
           Rect.fromCenter(center: pos, width: markerSize, height: markerSize),
           Paint()..color = m.color.withValues(alpha: alpha),
         );
-      }
-
-      // 상품명 그룹 레이블: 최대 3개를 한 덩어리 박스에 쌓아 표시.
-      // 스캔 범위 안이거나 즐겨찾기/선택일 때 진하게.
-      if (glow > 0.45 || isFav || isSelected) {
-        final labels = radarPrizeLabels(m.event)
-            .map((t) => t.length > 16 ? '${t.substring(0, 16)}…' : t)
-            .toList();
-        final labelAlpha = isFav || isSelected ? 1.0 : (0.35 + 0.65 * glow);
-        final (catIcon, catColor) = categoryStyle(m.event.category);
-        final tp = TextPainter(
-          text: TextSpan(
-            children: [
-              for (var i = 0; i < labels.length; i++) ...[
-                // 카테고리 아이콘 + 상품명 (여러 개면 한 점에 여러 줄)
-                TextSpan(
-                  text: String.fromCharCode(catIcon.codePoint),
-                  style: TextStyle(
-                    color: catColor.withValues(alpha: labelAlpha),
-                    fontSize: labels.length > 1 ? 9 : 9.5,
-                    fontFamily: catIcon.fontFamily,
-                    package: catIcon.fontPackage,
-                    height: 1.3,
-                  ),
-                ),
-                TextSpan(
-                  text: ' ',
-                  style: TextStyle(
-                    fontSize: labels.length > 1 ? 9 : 9.5,
-                    height: 1.3,
-                  ),
-                ),
-                TextSpan(
-                  text: i == labels.length - 1 ? labels[i] : '${labels[i]}\n',
-                  style: TextStyle(
-                    color: Colors.white.withValues(alpha: labelAlpha),
-                    fontSize: labels.length > 1 ? 9 : 9.5,
-                    fontWeight: FontWeight.w600,
-                    height: 1.3,
-                  ),
-                ),
-              ],
-            ],
-          ),
-          textDirection: TextDirection.ltr,
-        )..layout(maxWidth: math.min(half * 0.58, 170));
-        const padX = 5.0;
-        const padY = 3.0;
-        final boxW = tp.width + padX * 2;
-        final boxH = tp.height + padY * 2;
-        // 오른쪽 공간이 부족하면 마커 왼쪽에 붙인다.
-        var boxX = pos.dx + 9;
-        if (boxX + boxW > size.width - 2) boxX = pos.dx - boxW - 9;
-        final boxPos = Offset(
-          boxX.clamp(2.0, size.width - boxW - 2),
-          (pos.dy - boxH / 2).clamp(2.0, size.height - boxH - 2),
-        );
-        final boxRect = Rect.fromLTWH(boxPos.dx, boxPos.dy, boxW, boxH);
-        canvas.drawRect(
-          boxRect,
-          Paint()..color = Colors.black.withValues(alpha: 0.55 * labelAlpha),
-        );
-        canvas.drawRect(
-          boxRect.deflate(0.5),
-          Paint()
-            ..color = m.color.withValues(alpha: 0.65 * labelAlpha)
-            ..style = PaintingStyle.stroke
-            ..strokeWidth = 1,
-        );
-        tp.paint(canvas, boxPos + const Offset(padX, padY));
       }
     }
 
