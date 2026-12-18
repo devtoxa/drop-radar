@@ -1479,19 +1479,26 @@ class _CalendarViewState extends State<CalendarView> {
             return compareByEnd(a, b);
           });
 
-    return Center(
-      child: ConstrainedBox(
-        constraints: const BoxConstraints(maxWidth: 760),
-        child: Column(
+    return Column(
           children: [
             Padding(
               padding: const EdgeInsets.fromLTRB(12, 10, 12, 0),
               child: Row(
                 children: [
                   SegmentedButton<bool>(
+                    style: SegmentedButton.styleFrom(
+                      minimumSize: const Size(76, 38),
+                      padding: const EdgeInsets.symmetric(horizontal: 14),
+                    ),
                     segments: const [
-                      ButtonSegment(value: true, label: Text('주간')),
-                      ButtonSegment(value: false, label: Text('월간')),
+                      ButtonSegment(
+                        value: true,
+                        label: Text('주간', softWrap: false),
+                      ),
+                      ButtonSegment(
+                        value: false,
+                        label: Text('월간', softWrap: false),
+                      ),
                     ],
                     selected: {_weekly},
                     onSelectionChanged: (s) =>
@@ -1550,7 +1557,7 @@ class _CalendarViewState extends State<CalendarView> {
               padding: const EdgeInsets.symmetric(horizontal: 8),
               gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
                 crossAxisCount: 7,
-                childAspectRatio: _weekly ? 1.05 : 1.55,
+                mainAxisExtent: _weekly ? 64 : 50,
               ),
               itemCount: days.length,
               itemBuilder: (_, i) {
@@ -1655,8 +1662,6 @@ class _CalendarViewState extends State<CalendarView> {
                     ),
             ),
           ],
-        ),
-      ),
     );
   }
 
@@ -1694,7 +1699,8 @@ class _CalendarViewState extends State<CalendarView> {
 }
 
 // ─────────────────────────────────────────────────────────────
-// 3) 레이더 뷰: 각진 사각형 패널 + 동심 사각형 링(7일/15일/한달/그외)
+// 3) 레이더 뷰: 화면을 채우는 각진 사각형 패널 + 동심 사각형 링(오늘/1일/3일/5일/7일)
+//    가장 가까운 날짜가 7일 이내인 이벤트만 탐지한다.
 //    스캐너 회전 애니메이션, 사각형 점 3색 마커 + 상품명 레이블
 // ─────────────────────────────────────────────────────────────
 enum _RadarKind { start, end, announce }
@@ -1741,12 +1747,8 @@ List<_RadarMarker> buildRadarMarkers(List<PrizeEvent> events) {
   final markers = <_RadarMarker>[];
 
   double fractionFor(int days) {
-    // 링 경계: 7일=0.34, 15일=0.57, 한달=0.79, 그외=1.0
-    if (days <= 7) return 0.10 + (days / 7) * 0.24;
-    if (days <= 15) return 0.37 + ((days - 7) / 8) * 0.20;
-    if (days <= 30) return 0.60 + ((days - 15) / 15) * 0.19;
-    final extra = math.min(days - 30, 60) / 60;
-    return 0.82 + extra * 0.15;
+    // 7일 이내만 탐지: 오늘=중심 근처, 1일/3일/5일/7일 링에 선형 배치
+    return 0.12 + (days / 7) * 0.83;
   }
 
   double angleFor(String seed) {
@@ -1781,7 +1783,7 @@ List<_RadarMarker> buildRadarMarkers(List<PrizeEvent> events) {
         bestDays = days;
       }
     }
-    if (bestKind == null || bestDays == null) continue;
+    if (bestKind == null || bestDays == null || bestDays > 7) continue;
     markers.add(
       _RadarMarker(
         event: e,
@@ -1858,10 +1860,7 @@ class _RadarViewState extends State<RadarView>
       return true;
     }).toList();
     final markers = buildRadarMarkers(filtered);
-    return Center(
-      child: ConstrainedBox(
-        constraints: const BoxConstraints(maxWidth: 680),
-        child: Column(
+    return Column(
           children: [
             const Padding(
               padding: EdgeInsets.fromLTRB(12, 12, 12, 8),
@@ -1890,10 +1889,10 @@ class _RadarViewState extends State<RadarView>
               },
             ),
             const SizedBox(height: 4),
-            Flexible(
-              flex: 3,
+            // 레이더가 남은 화면을 최대한 채운다 (모바일은 너비, 태블릿/가로에서는 높이 기준)
+            Expanded(
               child: Padding(
-                padding: const EdgeInsets.symmetric(horizontal: 12),
+                padding: const EdgeInsets.symmetric(horizontal: 8),
                 child: Center(
                   child: AspectRatio(
                     aspectRatio: 1,
@@ -1942,16 +1941,16 @@ class _RadarViewState extends State<RadarView>
               ),
             ),
             const SizedBox(height: 8),
-            Expanded(
-              flex: 2,
+            SizedBox(
+              height: 148,
               child: _selected == null
                   ? Center(
                       child: Text(
                         markers.isEmpty
                             ? (_favoritesOnly
-                                  ? '즐겨찾기한 이벤트가 레이더에 없습니다.'
-                                  : '탐지된 이벤트가 없습니다.')
-                            : '이벤트 ${markers.length}개 탐지 중 · 점을 눌러보세요.',
+                                  ? '7일 이내 즐겨찾기 이벤트가 없습니다.'
+                                  : '7일 이내 탐지된 이벤트가 없습니다.')
+                            : '7일 이내 이벤트 ${markers.length}개 탐지 중 · 점을 눌러보세요.',
                         style: TextStyle(color: Colors.grey.shade600),
                       ),
                     )
@@ -1986,8 +1985,6 @@ class _RadarViewState extends State<RadarView>
                     ),
             ),
           ],
-        ),
-      ),
     );
   }
 }
@@ -2006,10 +2003,10 @@ class _RadarPainter extends CustomPainter {
   final double sweepAngle;
 
   static const _rings = <(double, String)>[
-    (0.34, '7일'),
-    (0.57, '15일'),
-    (0.79, '한달'),
-    (1.0, '그외'),
+    (0.24, '1일'),
+    (0.48, '3일'),
+    (0.71, '5일'),
+    (0.95, '7일'),
   ];
 
   @override
