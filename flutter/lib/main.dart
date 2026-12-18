@@ -2532,7 +2532,7 @@ class HelpPage extends StatelessWidget {
           ]),
           _section('레이더 사용법', Icons.radar, const [
             '레이더는 화면 전체를 채우는 직사각형 패널로 표시됩니다. 점 하나가 이벤트 하나입니다. 날짜가 속한 링 구간이 가까울수록 날짜가 가깝고, 같은 구간 안에서는 점들이 구간 전체에 골고루 퍼져 표시됩니다. 필터는 오른쪽 위 아이콘 하나로 합쳐져 있어, 누르면 카테고리·즐겨찾기·상태·날짜 종류·탐지 범위·확대를 한 패널에서 바꿀 수 있고 평소에는 접혀 있어 점을 가리지 않습니다. 기본값과 다른 필터가 있으면 아이콘에 개수가 표시됩니다.',
-            '레이더에는 점만 표시됩니다. 상품명·이벤트명은 점을 눌렀을 때 모달에서 확인하세요.',
+            '레이더 배경은 검은색이고, 점 색상은 상태 색상(시작 초록·마감 빨강·발표 파랑·지난 회색·?/! 노란색)을 따릅니다. 레이더에는 점만 표시됩니다. 상품명·이벤트명은 점을 눌렀을 때 모달에서 확인하세요.',
             '탐지 범위를 "전체"로 두면 지난 이벤트도 바깥 구간에 회색 점으로 표시됩니다. 오른쪽 위 필터 아이콘을 눌러 날짜 종류(전체/시작/마감/발표), 탐지 범위(7일/한달/전체), 상태(전체/?/!)를 함께 바꿀 수 있습니다. 화면 위쪽 범례에 ?는 추적중, !는 직접 확인 필요라고 표시됩니다. 날짜 종류를 고르면 그 날짜 기준으로 점이 표시되고, ?를 고르면 추적중 마커만, !를 고르면 직접 확인 필요 마커만 보여줍니다(?/!를 고르면 범위는 전체로 맞춰집니다).',
             '핀치·마우스 휠로 확대/축소하고 드래그로 이동하며, 필터 패널 안의 +/-·초기화 버튼으로도 확대를 조절할 수 있습니다. 확대·이동 중에도 패널 배경색이 화면 전체를 채워 흰 여백이 드러나지 않습니다.',
             '점을 누르면 모달로 이벤트 상세가 열립니다. 오른쪽 위 X 버튼이나 바깥 영역을 눌러 닫을 수 있고, 모달에서 즐겨찾기와 이벤트 페이지 이동도 할 수 있습니다.',
@@ -5547,8 +5547,9 @@ List<_RadarMarker> buildRadarMarkers(
   ];
 }
 
-/// 레이더 패널 배경색. 확대·이동 중 드러나는 영역도 같은 색으로 채운다.
-const radarPanelColor = Color(0xFF062B18);
+/// 레이더 패널 배경색(검은색). 확대·이동 중 드러나는 영역도 같은 색으로 채운다.
+/// 점 색상은 상태 색상(시작 초록·마감 빨강·발표 파랑·지난 회색·?/! 노란색)을 따른다.
+const radarPanelColor = Color(0xFF000000);
 
 class RadarView extends StatefulWidget {
   const RadarView({
@@ -5647,7 +5648,7 @@ class _RadarViewState extends State<RadarView>
   Widget _radarFilterBox(List<Widget> items) {
     return Container(
       decoration: BoxDecoration(
-        color: Colors.black.withValues(alpha: 0.55),
+        color: Colors.black.withValues(alpha: 0.85),
         border: Border.all(color: const Color(0xFF1E7A46)),
       ),
       padding: const EdgeInsets.all(4),
@@ -5884,7 +5885,7 @@ class _RadarViewState extends State<RadarView>
   Widget _overlayPill(Widget child) {
     return Container(
       decoration: BoxDecoration(
-        color: Colors.black.withValues(alpha: 0.55),
+        color: Colors.black.withValues(alpha: 0.85),
         border: Border.all(color: const Color(0xFF1E7A46)),
       ),
       padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 6),
@@ -6177,7 +6178,7 @@ class _RadarViewState extends State<RadarView>
                       maxHeight: math.max(160.0, size.height - 76),
                     ),
                     decoration: BoxDecoration(
-                      color: Colors.black.withValues(alpha: 0.82),
+                      color: Colors.black.withValues(alpha: 0.92),
                       border: Border.all(color: const Color(0xFF1E7A46)),
                     ),
                     child: SingleChildScrollView(
@@ -6304,7 +6305,7 @@ class _RadarOverlayButton extends StatelessWidget {
           width: 36,
           height: 36,
           decoration: BoxDecoration(
-            color: Colors.black.withValues(alpha: 0.55),
+            color: Colors.black.withValues(alpha: 0.85),
             border: Border.all(color: const Color(0xFF1E7A46)),
           ),
           child: Icon(icon, size: 20, color: const Color(0xFF7FE3A8)),
@@ -6346,7 +6347,7 @@ class _RadarPainter extends CustomPainter {
 
     // 십자 그리드
     final gridPaint = Paint()
-      ..color = const Color(0xFF14532D)
+      ..color = const Color(0xFF1F2937)
       ..strokeWidth = 1;
     canvas.drawLine(
       Offset(center.dx, 0),
@@ -6363,7 +6364,7 @@ class _RadarPainter extends CustomPainter {
 
     // 동심 사각형 링 + 라벨
     final ringPaint = Paint()
-      ..color = const Color(0xFF1E7A46)
+      ..color = const Color(0xFF2F5D43)
       ..style = PaintingStyle.stroke
       ..strokeWidth = 1.2;
     for (final (fraction, label) in rings) {
@@ -6426,8 +6427,8 @@ class _RadarPainter extends CustomPainter {
       final glow = math.exp(-diff * 1.1); // 스윕 직후 1, 멀어지면 0
       final isSelected = selected != null && m.event.id == selected!.event.id;
       final alpha = m.expired
-          ? (0.35 + 0.35 * glow).clamp(0.0, 1.0)
-          : (0.30 + 0.70 * glow).clamp(0.0, 1.0);
+          ? (0.55 + 0.30 * glow).clamp(0.0, 1.0)
+          : (0.65 + 0.35 * glow).clamp(0.0, 1.0);
       final markerSize = 10.0 + 5.0 * glow; // 즐겨찾기 강조 없음
 
       if (isSelected) {
