@@ -514,6 +514,12 @@ bool isPastDate(DateTime? d, [DateTime? today]) {
   return DateTime(d.year, d.month, d.day).isBefore(t);
 }
 
+/// 시작·마감·발표 중 하나라도 지난 날짜가 있는지 (Search 행 회색 표시용)
+bool hasPastDate(PrizeEvent e, [DateTime? today]) =>
+    isPastDate(e.startDate, today) ||
+    isPastDate(e.endDate, today) ||
+    isPastDate(e.announceDate, today);
+
 bool isExpiredEvent(PrizeEvent e, Set<String> feedIds, [DateTime? today]) {
   if (!feedIds.contains(e.id)) return true;
   if (isPastDate(e.endDate, today)) return true;
@@ -2248,7 +2254,9 @@ class _SearchAutocompleteFieldState extends State<SearchAutocompleteField> {
                   for (final r in relatedEvents)
                     Builder(builder: (context) {
                       final expired = isExpiredEvent(
-                          r.event, widget.events.map((e) => e.id).toSet());
+                              r.event,
+                              widget.events.map((e) => e.id).toSet()) ||
+                          hasPastDate(r.event);
                       return InkWell(
                       borderRadius: BorderRadius.circular(14),
                       onTap: () {
@@ -2291,7 +2299,19 @@ class _SearchAutocompleteFieldState extends State<SearchAutocompleteField> {
                                       overflow: TextOverflow.ellipsis,
                                       style: TextStyle(
                                           fontSize: 12,
-                                          color: Colors.grey.shade600)),
+                                          color: Colors.grey.shade600,
+                                          decoration: expired
+                                              ? TextDecoration.lineThrough
+                                              : null)),
+                                  const SizedBox(height: 2),
+                                  PeriodLines(
+                                      event: r.event,
+                                      fontSize: 11.5,
+                                      dimmed: isExpiredEvent(
+                                          r.event,
+                                          widget.events
+                                              .map((e) => e.id)
+                                              .toSet())),
                                 ],
                               ),
                             ),
@@ -3066,11 +3086,14 @@ class _SearchViewState extends State<SearchView> {
     final name = prizeLabel(e);
     final sub = e.displayName != name ? e.displayName : e.category;
     final expired = isExpiredEvent(e, widget.feedIds);
+    // 캘린더 모달처럼 지난 날짜가 하나라도 있으면 행 전체를 회색으로.
+    // 기간 줄은 지난 날짜만 회색이고 남은 마감·발표는 색상을 유지한다.
+    final pastRow = expired || hasPastDate(e);
     return Opacity(
-      opacity: expired ? 0.65 : 1,
+      opacity: pastRow ? 0.65 : 1,
       child: Container(
       decoration: BoxDecoration(
-        color: expired ? Colors.grey.shade100 : Colors.white,
+        color: pastRow ? Colors.grey.shade100 : Colors.white,
         border: const Border(
           left: BorderSide(color: Color(0xFFE3E3E6)),
           right: BorderSide(color: Color(0xFFE3E3E6)),
@@ -3093,7 +3116,7 @@ class _SearchViewState extends State<SearchView> {
                   child: IconButton(
                     icon: Icon(
                       isFav ? Icons.star : Icons.star_border,
-                      color: expired
+                      color: pastRow
                           ? Colors.grey.shade400
                           : isFav
                           ? Colors.amber
@@ -3129,8 +3152,8 @@ class _SearchViewState extends State<SearchView> {
                                 fontSize: isCompactWidth(context) ? 14 : 15,
                                 height: 1.3,
                                 fontWeight: FontWeight.w600,
-                                color: expired ? Colors.grey.shade500 : null,
-                                decoration: expired
+                                color: pastRow ? Colors.grey.shade500 : null,
+                                decoration: pastRow
                                     ? TextDecoration.lineThrough
                                     : null,
                               ),
@@ -3151,7 +3174,7 @@ class _SearchViewState extends State<SearchView> {
                           fontSize: 12.5,
                           height: 1.3,
                           color: Colors.grey.shade600,
-                          decoration: expired
+                          decoration: pastRow
                               ? TextDecoration.lineThrough
                               : null,
                         ),
