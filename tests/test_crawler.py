@@ -64,6 +64,7 @@ class MergeTest(unittest.TestCase):
     def test_cross_source_same_title_and_deadline_merges(self):
         existing = {"danawa:abc": make(title="마이크로닉스 응원 댓글 이벤트!")}
         dup = make(title="마이크로닉스 응원 댓글 이벤트", guid="quasarzone:123", source="퀘이사존")
+        dup["source_key"] = "quasarzone"
         dup = {k: v for k, v in dup.items() if k not in ("first_seen", "last_seen")}
         merged = crawler.merge_items(existing, [dup], TODAY)
         self.assertEqual(len(merged), 1)
@@ -216,6 +217,157 @@ class ColumnTest(unittest.TestCase):
                               "danawa": {"enabled": True}}}
         kept = crawler.prune_disabled_sources(existing, config)
         self.assertEqual(list(kept), ["danawa:3"])
+
+
+def make_google(title, guid, end=None, announce=None, prize="",
+                first_seen="2026-12-18"):
+    return {
+        "guid": guid, "title": title, "event_name": title,
+        "url": f"https://example.com/{guid}", "source": "구글 뉴스(X)",
+        "source_key": "google_news", "start_date": None, "end_date": end,
+        "announce_date": announce, "prize": prize, "prize_name": prize,
+        "category": "etc", "tags": [], "merged_guids": [],
+        "first_seen": first_seen, "last_seen": first_seen, "updated_at": first_seen,
+    }
+
+
+LOTTE_TITLES = [
+    "롯데칠성음료, 칠성몰서 28일까지 크리스마스 경품 행사",
+    "롯데칠성, 직영몰서 '산타의 선물' 경품 행사…이달 28일까지",
+    "롯데칠성음료, 칠성몰서 ‘산타의 선물’ 경품 이벤트 제공",
+    "[뉴스워커_롯데칠성음료] 1만5000원 이상 구매하면 경품 100% 당첨…칠성몰 크리스마스 이벤트",
+    "\"산타의 편지 열고 선물 받자\" 롯데칠성, 칠성몰서 연말 이벤트",
+    "편지 고르면 경품…롯데칠성, 칠성몰 크리스마스 행사",
+]
+
+
+class DedupeTest(unittest.TestCase):
+    def test_lotte_title_variants_merge_into_one(self):
+        items = [make_google(t, f"google_news:{i}",
+                             end="2026-12-28" if i < 2 else None,
+                             first_seen=f"2026-12-{10 + i}")
+                 for i, t in enumerate(LOTTE_TITLES)]
+        deduped, groups = crawler.dedupe_items(items)
+        self.assertEqual(len(deduped), 1)
+        self.assertEqual(len(groups), 1)
+        rep = deduped[0]
+        self.assertEqual(rep["end_date"], "2026-12-28")       # 빈 필드 보완
+        self.assertEqual(rep["first_seen"], "2026-12-10")     # 가장 이른 first_seen
+        self.assertEqual(len(rep["merged_guids"]), len(LOTTE_TITLES) - 1)
+
+    def test_different_end_dates_do_not_merge(self):
+        a = make_google("롯데칠성음료, 칠성몰서 크리스마스 경품 행사", "google_news:a",
+                        end="2026-12-28")
+        b = make_google("롯데칠성음료, 칠성몰서 크리스마스 경품 행사", "google_news:b",
+                        end="2027-01-15")
+        self.assertFalse(crawler.is_duplicate(a, b))
+        deduped, _ = crawler.dedupe_items([a, b])
+        self.assertEqual(len(deduped), 2)
+
+    def test_danawa_different_ids_do_not_merge(self):
+        a = make(title="DEEPCOOL AG620 G2 (블랙) 제품찾기 이벤트!", guid="danawa:ag620")
+        b = make(title="DEEPCOOL AG400 G2 (블랙) 제품찾기 이벤트!", guid="danawa:ag400")
+        self.assertFalse(crawler.is_duplicate(a, b))
+
+    def test_different_rounds_do_not_merge(self):
+        a = make_google("[12월 2번째 주] 공공기관 경품 이벤트", "google_news:w2")
+        b = make_google("[12월 3번째 주] 공공기관 경품 이벤트", "google_news:w3")
+        self.assertFalse(crawler.is_duplicate(a, b))
+
+    def test_similar_but_different_events_do_not_merge(self):
+        pairs = [
+            ("가평군 고향사랑 기부 이벤트…네이버페이·피자 선물로 쏜다",
+             "진안군, 고향사랑기부제 연말 특별 이벤트 진행"),
+            ("롯데호텔 제주 크리스마스·연말연시 특별 이벤트",
+             "제주신화월드, 연말 관광객 맞이…크리스마스 공연·쇼핑·경품 행사 다채"),
+            ("아에르웍스, 연말 이벤트 ‘산타페스타’...경품 7종 선물",
+             "롯데칠성음료, '산타의 선물' 경품 행사"),
+            ("bhc, 크리스마스까지 매일 쿠폰 증정…앱 출석 이벤트 진행",
+             "bhc, ‘2026 연말 감사제’→타코벨, ‘렛 잇 드립’ 경품 행사 진행"),
+        ]
+        for i, (title_a, title_b) in enumerate(pairs):
+            a = make_google(title_a, f"google_news:x{i}")
+            b = make_google(title_b, f"google_news:y{i}")
+            self.assertFalse(crawler.is_duplicate(a, b), f"{title_a} <> {title_b}")
+
+    def test_merge_fills_fields_and_keeps_earliest_first_seen(self):
+        sparse = make_google("신라면세점, 연말 고객 행사…2026명 경품 추첨·순금 증정",
+                             "google_news:sparse", first_seen="2026-12-10")
+        rich = make_google("신라면세점, 1월 10일까지 ‘신라는 세일’…고객 2026명에 경품 증정",
+                           "google_news:rich", end="2027-01-10", prize="순금",
+                           first_seen="2026-12-15")
+        deduped, _ = crawler.dedupe_items([sparse, rich])
+        self.assertEqual(len(deduped), 1)
+        rep = deduped[0]
+        self.assertEqual(rep["guid"], "google_news:rich")  # 더 채워진 항목이 대표
+        self.assertEqual(rep["first_seen"], "2026-12-10")
+        self.assertEqual(rep["end_date"], "2027-01-10")
+        self.assertIn("google_news:sparse", rep["merged_guids"])
+
+
+class InPlaceUpdateTest(unittest.TestCase):
+    def test_duplicate_collection_updates_existing_in_place(self):
+        existing = {"google_news:rep": make_google(
+            "롯데칠성음료, 칠성몰서 크리스마스 경품 행사", "google_news:rep",
+            first_seen="2026-12-10")}
+        collected = [make_google(
+            "롯데칠성음료, 칠성몰서 크리스마스 맞이 ‘산타의 선물’ 이벤트…28일까지",
+            "google_news:new", end="2026-12-28")]
+        for item in collected:
+            item.pop("first_seen"); item.pop("last_seen"); item.pop("updated_at")
+        merged = crawler.merge_items(existing, collected, TODAY)
+        self.assertEqual(len(merged), 1)  # 새 항목이 쌓이지 않는다
+        rep = merged["google_news:rep"]
+        self.assertEqual(rep["first_seen"], "2026-12-10")   # pubDate 고정
+        self.assertEqual(rep["end_date"], "2026-12-28")     # 내용 수정
+        self.assertEqual(rep["last_seen"], "2026-12-18")
+        self.assertEqual(rep["updated_at"], "2026-12-18")   # 내용이 바뀌어 갱신
+        self.assertIn("google_news:new", rep["merged_guids"])
+
+        # 같은 기사가 다시 수집돼도 alias로 기존 항목에 붙고, 내용 변화가
+        # 없으면 updated_at은 그대로다.
+        again = [dict(collected[0])]
+        merged2 = crawler.merge_items(merged, again, date(2026, 12, 19))
+        self.assertEqual(len(merged2), 1)
+        rep2 = merged2["google_news:rep"]
+        self.assertEqual(rep2["first_seen"], "2026-12-10")
+        self.assertEqual(rep2["last_seen"], "2026-12-19")
+        self.assertEqual(rep2["updated_at"], "2026-12-18")
+
+    def test_same_guid_title_change_updates_in_place(self):
+        existing = {"danawa:abc": make(title="옛 제목 룰렛!", first_seen="2026-12-10")}
+        collected = [{k: v for k, v in make(title="새 제목 룰렛!").items()
+                      if k not in ("first_seen", "last_seen")}]
+        merged = crawler.merge_items(existing, collected, TODAY)
+        self.assertEqual(len(merged), 1)
+        self.assertEqual(merged["danawa:abc"]["title"], "새 제목 룰렛!")
+        self.assertEqual(merged["danawa:abc"]["first_seen"], "2026-12-10")
+        self.assertEqual(merged["danawa:abc"]["updated_at"], "2026-12-18")
+
+    def test_atom_updated_in_rss_and_pubdate_fixed(self):
+        item = make(first_seen="2026-12-10")
+        item["updated_at"] = "2026-12-18"
+        data = crawler.build_rss([item], "테스트", "https://example.com/", "설명",
+                                 datetime(2026, 12, 18, 10, 0, tzinfo=crawler.KST))
+        self.assertIn(b"atom:updated", data)
+        root = ET.fromstring(data)
+        node = root.find("./channel/item")
+        self.assertIn("10 Dec 2026", node.findtext("pubDate"))
+        updated = node.findtext("atom:updated", namespaces={"atom": crawler.ATOM_NS})
+        self.assertTrue(updated.startswith("2026-12-18"))
+
+    def test_alias_title_matches_even_if_representative_differs(self):
+        rep = make_google("롯데칠성, 직영몰서 '산타의 선물' 경품 행사…이달 28일까지",
+                          "google_news:rep", end="2026-12-28", first_seen="2026-12-10")
+        rep["merged_titles"] = ["롯데칠성음료, 칠성몰서 크리스마스 경품 행사"]
+        rep["merged_guids"] = ["google_news:old"]
+        collected = [make_google("롯데칠성음료, 칠성몰서 크리스마스 경품 행사",
+                                 "google_news:brand-new", end="2026-12-28")]
+        for item in collected:
+            item.pop("first_seen"); item.pop("last_seen"); item.pop("updated_at")
+        merged = crawler.merge_items({"google_news:rep": rep}, collected, TODAY)
+        self.assertEqual(len(merged), 1)
+        self.assertIn("google_news:brand-new", merged["google_news:rep"]["merged_guids"])
 
 
 if __name__ == "__main__":

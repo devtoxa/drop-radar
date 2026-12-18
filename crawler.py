@@ -16,6 +16,7 @@ Python 표준 라이브러리만 사용한다.
 from __future__ import annotations
 
 import argparse
+import difflib
 import hashlib
 import html
 import json
@@ -35,7 +36,9 @@ KST = timezone(timedelta(hours=9))
 USER_AGENT = "DropRadar/1.0 (personal RSS aggregator; +https://github.com/devtoxa/drop-radar)"
 RETENTION_DAYS = 14
 DROPRADAR_NS = "https://devtoxa.github.io/drop-radar/ns"
+ATOM_NS = "http://www.w3.org/2005/Atom"
 ET.register_namespace("dropradar", DROPRADAR_NS)
+ET.register_namespace("atom", ATOM_NS)
 
 CATEGORIES = {
     "pc-it": "PC/IT",
@@ -343,6 +346,9 @@ def new_item(source, source_name, source_id, title, url, start=None, end=None,
         "prize_name": prize,
         "category": classify(title, prize, default_category),
         "tags": make_tags(title, extra_tags_text),
+        "merged_guids": [],
+        "merged_titles": [],
+        "updated_at": None,
     }
 
 
@@ -626,15 +632,424 @@ COLLECTORS = {
 
 # ---------------------------------------------------------------- 병합/출력
 
-def normalize_title(title: str) -> str:
-    return re.sub(r"[^0-9a-z가-힣]", "", title.lower())
+# 제목 정규화용 불용어: 거의 모든 경품 기사에 나오는 일반어라 변별력이 없다.
+TITLE_STOPWORDS = {
+    "이벤트", "행사", "진행", "실시", "제공", "경품", "응모", "개최", "마련",
+    "참여", "고객", "대상", "기념", "맞이", "연말", "연말연시", "증정", "혜택",
+    "전원", "모두", "함께", "통해", "위한", "추첨", "당첨", "기자", "뉴스",
+    "올해", "내년", "이달", "이번", "다음", "특별", "풍성", "다채", "수요",
+    "공략", "선보인다", "선보여", "열린다", "펼친다", "진행한다", "실시한다",
+    "제공한다", "개최한다", "마련했다", "진행중", "진행하고", "실시하고",
+}
+# 조사/어미 접미사: 칠성몰서->칠성몰, 쇼핑하면->쇼핑
+TOKEN_SUFFIXES = [
+    "에서는", "에서", "으로", "에게", "한테", "까지", "부터", "처럼", "보다",
+    "하면", "하고", "하며", "은", "는", "을", "를", "의", "에", "와", "과",
+]
+# 한 글자 접미사는 남은 토큰이 3자 이상일 때만 떼어낸다(칠성몰서->칠성몰).
+# 이/가/랑은 네이버페이/고향사랑 같은 명사를 훼손해 제외한다.
+SHORT_SUFFIXES = ["서", "로", "도", "만", "면", "께"]
+# 회사/지명 접미사: 롯데칠성음료->롯데칠성, 영주시->영주, 경기도->경기
+NAME_SUFFIXES = ["음료", "홀딩스", "코리아", "전자", "그룹", "시", "군", "구", "도"]
+KOREAN_ORDINALS = {
+    "첫번째": "1번째", "두번째": "2번째", "세번째": "3번째", "네번째": "4번째",
+    "다섯번째": "5번째", "여섯번째": "6번째", "일곱번째": "7번째",
+    "여덟번째": "8번째", "아홉번째": "9번째", "열번째": "10번째",
+}
+
+
+def _strip_token(token: str) -> str:
+    changed = True
+    while changed:
+        changed = False
+        for suffix in TOKEN_SUFFIXES:
+            if token.endswith(suffix) and len(token) - len(suffix) >= 2:
+                token = token[: -len(suffix)]
+                changed = True
+                break
+        if not changed:
+            for suffix in SHORT_SUFFIXES:
+                if token.endswith(suffix) and len(token) - len(suffix) >= 3:
+                    token = token[: -len(suffix)]
+                    changed = True
+                    break
+    for suffix in NAME_SUFFIXES:
+        if token.endswith(suffix) and len(token) - len(suffix) >= 2:
+            # 지명 접미사는 3글자 이상 토큰에만 적용한다(도시/행사 오인 방지).
+            if suffix in ("시", "군", "구", "도") and len(token) < 3:
+                continue
+            token = token[: -len(suffix)]
+            break
+    return token
+
+
+def _clean_title_for_tokens(title: str) -> str:
+    text = (title or "").replace("﻿", " ").lower()
+    # 언론사 기자 표기 제거: [신아일보 강동완 기자]
+    text = re.sub(r"\[[^\]]*기자[^\]]*\]", " ", text)
+    # 대괄호 태그: [뉴스워커_롯데칠성음료] -> 롯데칠성음료, 그 외는 내용 유지
+    def bracket(m: re.Match) -> str:
+        inner = m.group(1)
+        if "_" in inner:
+            inner = inner.rsplit("_", 1)[1]
+        return f" {inner} "
+    text = re.sub(r"\[([^\]]+)\]", bracket, text)
+    # 날짜 표현 제거 (2026명/30주년 같은 수량 토큰은 남긴다)
+    text = re.sub(r"20\d{2}\s*년\s*\d{1,2}\s*월\s*\d{1,2}\s*일", " ", text)
+    text = re.sub(r"20\d{2}[.\-/]\d{1,2}[.\-/]\d{1,2}", " ", text)
+    text = re.sub(r"\d{1,2}\s*월\s*\d{1,2}\s*일", " ", text)
+    text = re.sub(r"\d{1,2}/\d{1,2}", " ", text)
+    text = re.sub(r"\d{1,2}\s*[~～]\s*\d{1,2}\s*일", " ", text)
+    text = re.sub(r"\d{1,2}\s*일\s*(까지|부터|간)", " ", text)
+    text = re.sub(r"\d{1,2}\s*(월|일|주간|일간)", " ", text)
+    text = re.sub(r"20\d{2}(?![0-9명주년원%])", " ", text)  # 순수 연도만 제거
+    return text
+
+
+def core_tokens(title: str) -> set[str]:
+    """제목에서 핵심 토큰 집합을 만든다(불용어·날짜·조사 제거)."""
+    text = _clean_title_for_tokens(title)
+    tokens = set()
+    for raw in re.split(r"[^0-9a-z가-힣%]+", text):
+        if not raw or raw in TITLE_STOPWORDS:
+            continue
+        # 이벤트가/행사를처럼 불용어+조사 형태도 버린다.
+        if len(raw) >= 3 and raw[:-1] in TITLE_STOPWORDS and raw[-1] in "이가은는을를의에와과도만":
+            continue
+        token = _strip_token(raw)
+        if token in KOREAN_ORDINALS:
+            token = KOREAN_ORDINALS[token]
+        if len(token) < 2:
+            continue
+        if token in TITLE_STOPWORDS:
+            continue
+        # 경품행사/경품형 같은 일반어 복합어는 버린다.
+        if re.fullmatch(r"(경품|이벤트|행사|추첨|응모|증정)+", token):
+            continue
+        if token.startswith("경품") and len(token) <= 4:
+            continue
+        tokens.add(token)
+    return tokens
+
+
+def head_tokens(title: str) -> set[str]:
+    """제목의 주최/브랜드 토큰.
+
+    "롯데칠성음료, 칠성몰서 ..."처럼 쉼표 앞이 짧으면 그 부분이 주최다.
+    쉼표가 없으면 첫 토큰만, 쉼표 앞이 길면(슬로건) 쉼표 뒤 앞부분을 쓴다.
+    """
+    parts = re.split(r"[,，]", title or "", maxsplit=1)
+    head = parts[0]
+    head_core = core_tokens(head)
+    if len(parts) == 1:
+        segment, limit = head, 1
+    elif len(head_core) <= 3:
+        segment, limit = head, 3
+    else:
+        segment, limit = parts[1], 2
+    segment_core = core_tokens(segment)
+    ordered = []
+    for raw in re.split(r"[^0-9a-z가-힣%]+", _clean_title_for_tokens(segment)):
+        if not raw:
+            continue
+        token = _strip_token(raw)
+        if token in KOREAN_ORDINALS:
+            token = KOREAN_ORDINALS[token]
+        if token in segment_core and token not in ordered:
+            ordered.append(token)
+    return set(ordered[:limit])
+
+
+def round_markers(title: str) -> set[str]:
+    """'2번째 주', '919회차', '두번째' 같은 회차 표기. 다르면 다른 이벤트다."""
+    text = (title or "").replace(" ", "")
+    markers = set()
+    for m in re.finditer(r"(\d+)(번째|회차|주차)", text):
+        markers.add(f"{m.group(1)}{m.group(2)}")
+    for word, normalized in KOREAN_ORDINALS.items():
+        if word in text:
+            markers.add(normalized + "번째" if not normalized.endswith("번째") else normalized)
+    return markers
+
+
+def _tokens_match(a: str, b: str, head_a: set[str], head_b: set[str]) -> bool:
+    if a == b:
+        return True
+    if a.isdigit() or b.isdigit():
+        return False
+    short, long_ = (a, b) if len(a) <= len(b) else (b, a)
+    # 2026명 vs 2026개: 같은 숫자로 시작하는 수량 토큰
+    ma = re.match(r"^(\d{3,})(.*)$", a)
+    mb = re.match(r"^(\d{3,})(.*)$", b)
+    if ma and mb and ma.group(1) == mb.group(1):
+        return True
+    if short in long_:
+        # 상품권~온누리상품권(3자 이상) 또는 신라~신라면세점(주최 토큰)만 허용.
+        # 산타~로로산타 같은 우연한 부분일치는 막는다.
+        if len(short) >= 3 and len(short) / len(long_) >= 0.4:
+            return True
+        if short in head_a or short in head_b:
+            return True
+    return False
+
+
+def _matched_count(tokens_a: set[str], tokens_b: set[str],
+                   head_a: set[str], head_b: set[str]) -> int:
+    """두 토큰 집합 사이에서 짝지어지는 토큰 수(정확 일치 우선)."""
+    remaining_b = set(tokens_b)
+    matched = 0
+    for token in sorted(tokens_a):
+        if token in remaining_b:
+            remaining_b.discard(token)
+            matched += 1
+    for token in sorted(tokens_a):
+        if token in tokens_b:
+            continue
+        partner = next((t for t in sorted(remaining_b)
+                        if _tokens_match(token, t, head_a, head_b)), None)
+        if partner:
+            remaining_b.discard(partner)
+            matched += 1
+    return matched
+
+
+def _title_pair_score(title_a: str, title_b: str) -> tuple[bool, float, dict]:
+    """제목 한 쌍의 유사도 판정(가드는 duplicate_score에서 먼저 적용)."""
+    info = {"shared": 0, "containment": 0.0, "jaccard": 0.0, "seq": 0.0, "brand": False}
+    markers_a, markers_b = round_markers(title_a), round_markers(title_b)
+    if markers_a and markers_b and markers_a != markers_b:
+        return False, 0.0, info
+    tokens_a, tokens_b = core_tokens(title_a), core_tokens(title_b)
+    if not tokens_a or not tokens_b:
+        return False, 0.0, info
+    head_a, head_b = head_tokens(title_a), head_tokens(title_b)
+    shared = _matched_count(tokens_a, tokens_b, head_a, head_b)
+    containment = shared / min(len(tokens_a), len(tokens_b))
+    jaccard = shared / (len(tokens_a) + len(tokens_b) - shared)
+    seq = difflib.SequenceMatcher(
+        None, " ".join(sorted(tokens_a)), " ".join(sorted(tokens_b))).ratio()
+    brand = bool(
+        _matched_count(head_a, tokens_b, head_a, head_b)
+        or _matched_count(head_b, tokens_a, head_a, head_b)
+    )
+    info.update(shared=shared, containment=round(containment, 3),
+                jaccard=round(jaccard, 3), seq=round(seq, 3), brand=brand)
+    score = containment + jaccard + seq
+    if tokens_a == tokens_b and len(tokens_a) >= 2:
+        return True, score, info
+    if shared >= 2 and containment >= 0.5:
+        return True, score, info
+    if shared >= 3 and containment >= 0.34 and brand:
+        return True, score, info
+    if shared >= 3 and jaccard >= 0.3:
+        return True, score, info
+    if shared >= 2 and seq >= 0.65 and brand:
+        return True, score, info
+    if shared >= 2 and containment >= 0.4 and brand and seq >= 0.45:
+        return True, score, info
+    return False, score, info
+
+
+def duplicate_score(a: dict, b: dict) -> tuple[bool, float, dict]:
+    """두 항목이 같은 이벤트인지 판정한다. (중복 여부, 정렬용 점수, 세부 지표)
+
+    대표 제목과 직접 닮지 않아도, 과거에 병합된 alias 제목 중 하나와
+    닮으면 같은 이벤트로 본다(언론사별 제목 변형이 전이적으로 연결됨).
+    """
+    info = {"shared": 0, "containment": 0.0, "jaccard": 0.0, "seq": 0.0, "brand": False}
+    # 가드: 다나와끼리는 원본 ID가 다르면 다른 이벤트다.
+    if a.get("source_key") == "danawa" and b.get("source_key") == "danawa" \
+            and a.get("guid") != b.get("guid"):
+        return False, 0.0, info
+    # 가드: 종료일/발표일이 둘 다 있고 서로 다르면 다른 이벤트다.
+    for field in ("end_date", "announce_date"):
+        if a.get(field) and b.get(field) and a[field] != b[field]:
+            return False, 0.0, info
+    titles_a = [a.get("title", "")] + list(a.get("merged_titles", []))
+    titles_b = [b.get("title", "")] + list(b.get("merged_titles", []))
+    best = (False, 0.0, info)
+    for title_a in titles_a:
+        for title_b in titles_b:
+            dup, score, pair_info = _title_pair_score(title_a, title_b)
+            if score > best[1]:
+                best = (dup, score, pair_info)
+            if dup and score >= 1.5:
+                return best
+    return best
+
+
+def is_duplicate(a: dict, b: dict) -> bool:
+    return duplicate_score(a, b)[0]
+
+
+def _filled_count(item: dict) -> int:
+    return sum(1 for f in ("start_date", "end_date", "announce_date", "prize", "prize_name")
+               if item.get(f))
+
+
+def _title_score(title: str) -> float:
+    score = min(len(title or ""), 40) / 20.0
+    if re.search(r"\d{1,2}\s*(월|일|/)\s*\d{0,2}", title or ""):
+        score += 3.0  # 날짜가 들어간 제목이 정보가 많다
+    if re.search(r"['‘’\"“”].+['‘’\"“”]", title or ""):
+        score += 1.0
+    if (title or "").startswith("["):
+        score -= 3.0
+    if "기자" in (title or "") or len(title or "") > 70:
+        score -= 2.0
+    return score
+
+
+def _representative_key(item: dict) -> tuple:
+    source_priority = 2 if item.get("source_key") == "danawa" else 1
+    return (_filled_count(item), source_priority, _title_score(item.get("title", "")))
+
+
+CONTENT_FIELDS = ("title", "event_name", "url", "source", "start_date", "end_date",
+                  "announce_date", "prize", "prize_name", "category", "tags")
+
+
+def merge_group(items: list[dict]) -> dict:
+    """중복 묶음을 대표 항목 하나로 합친다.
+
+    guid는 대표 항목 것, first_seen은 가장 이른 것, 빈 필드는 다른 항목에서
+    채우고, 흡수된 guid는 merged_guids에 기록해 되살아나지 않게 한다.
+    """
+    ranked = sorted(items, key=_representative_key, reverse=True)
+    rep = dict(ranked[0])
+    for field in ("start_date", "end_date", "announce_date", "prize", "prize_name"):
+        if not rep.get(field):
+            for other in ranked[1:]:
+                if other.get(field):
+                    rep[field] = other[field]
+                    break
+    # 제목은 가장 정보가 많은 것으로. 다나와 항목이 있으면 그 제목을 우선한다.
+    danawa_items = [i for i in items if i.get("source_key") == "danawa"]
+    title_pool = danawa_items or items
+    rep["title"] = max(title_pool, key=lambda i: _title_score(i.get("title", "")))["title"]
+    rep["event_name"] = rep["title"]
+    rep["prize_name"] = rep.get("prize_name") or rep.get("prize", "")
+    rep["prize"] = rep.get("prize") or rep["prize_name"]
+    if rep.get("category") in (None, "", "etc"):
+        for other in ranked:
+            if other.get("category") not in (None, "", "etc"):
+                rep["category"] = other["category"]
+                break
+    tags: list[str] = []
+    for item in items:
+        for tag in item.get("tags", []):
+            if tag not in tags:
+                tags.append(tag)
+    rep["tags"] = tags
+    first_seen = [i["first_seen"] for i in items if i.get("first_seen")]
+    if first_seen:
+        rep["first_seen"] = min(first_seen)
+    last_seen = [i["last_seen"] for i in items if i.get("last_seen")]
+    if last_seen:
+        rep["last_seen"] = max(last_seen)
+    updated = [i.get("updated_at") or i.get("last_seen") or i.get("first_seen")
+               for i in items]
+    updated = [u for u in updated if u]
+    if updated:
+        rep["updated_at"] = max(updated)
+    merged_guids = set()
+    for item in items:
+        merged_guids.update(item.get("merged_guids", []))
+        if item["guid"] != rep["guid"]:
+            merged_guids.add(item["guid"])
+    merged_guids.discard(rep["guid"])
+    rep["merged_guids"] = sorted(merged_guids)
+    merged_titles = []
+    for item in items:
+        for title in [item.get("title", "")] + list(item.get("merged_titles", [])):
+            if title and title != rep["title"] and title not in merged_titles:
+                merged_titles.append(title)
+    rep["merged_titles"] = merged_titles[:30]
+    return ensure_item_fields(rep)
+
+
+def dedupe_items(items: list[dict]) -> tuple[list[dict], list[list[dict]]]:
+    """유사 제목 중복을 묶어 대표 항목 목록과 중복 묶음을 반환한다."""
+    n = len(items)
+    parent = list(range(n))
+
+    def find(x: int) -> int:
+        while parent[x] != x:
+            parent[x] = parent[parent[x]]
+            x = parent[x]
+        return x
+
+    # 토큰 앞 2글자 블록으로 비교 쌍을 줄인다.
+    blocks: dict[str, list[int]] = {}
+    for idx, item in enumerate(items):
+        keys = set()
+        for token in core_tokens(item.get("title", "")):
+            keys.add(token[:2])
+        for key in keys:
+            blocks.setdefault(key, []).append(idx)
+    pairs = set()
+    for members in blocks.values():
+        for i in range(len(members)):
+            for j in range(i + 1, len(members)):
+                pairs.add((members[i], members[j]))
+
+    scored = []
+    for i, j in pairs:
+        dup, score, _info = duplicate_score(items[i], items[j])
+        if dup:
+            scored.append((score, i, j))
+    scored.sort(reverse=True)
+
+    def cluster_values(root: int, field: str) -> set:
+        return {items[k][field] for k in range(n)
+                if find(k) == root and items[k].get(field)}
+
+    for _score, i, j in scored:
+        root_i, root_j = find(i), find(j)
+        if root_i == root_j:
+            continue
+        # 묶음끼리 종료일/발표일이 충돌하면 합치지 않는다(전이 병합 오병합 방지).
+        conflict = False
+        for field in ("end_date", "announce_date"):
+            values = cluster_values(root_i, field) | cluster_values(root_j, field)
+            if len(values) > 1:
+                conflict = True
+                break
+        if conflict:
+            continue
+        # 다나와 항목이 둘 이상인 묶음은 만들지 않는다.
+        danawa_guids = {items[k]["guid"] for k in range(n)
+                        if find(k) in (root_i, root_j)
+                        and items[k].get("source_key") == "danawa"}
+        if len(danawa_guids) > 1:
+            continue
+        parent[root_j] = root_i
+
+    groups: dict[int, list[dict]] = {}
+    for idx, item in enumerate(items):
+        groups.setdefault(find(idx), []).append(item)
+    deduped = []
+    dup_groups = []
+    for group in groups.values():
+        if len(group) == 1:
+            deduped.append(ensure_item_fields(group[0]))
+        else:
+            deduped.append(merge_group(group))
+            dup_groups.append(group)
+    return deduped, dup_groups
 
 
 def ensure_item_fields(item: dict) -> dict:
-    """기존 아카이브 항목에 event_name/prize_name 컬럼을 채운다."""
+    """기존 아카이브 항목에 event_name/prize_name/merged_guids/updated_at을 채운다."""
     item = dict(item)
     item["event_name"] = item.get("event_name") or item.get("title", "")
     item["prize_name"] = item.get("prize_name") or item.get("prize", "")
+    item["prize"] = item.get("prize") or item["prize_name"]
+    item["merged_guids"] = sorted(set(item.get("merged_guids", [])) - {item.get("guid")})
+    item["merged_titles"] = [t for t in item.get("merged_titles", [])
+                             if t and t != item.get("title")][:30]
+    item["updated_at"] = (item.get("updated_at") or item.get("last_seen")
+                          or item.get("first_seen"))
     return item
 
 
@@ -657,40 +1072,99 @@ def prune_disabled_sources(existing: dict, config: dict) -> dict:
     return kept
 
 
+def _update_in_place(old: dict, new: dict, today: date, same_guid: bool) -> dict:
+    """기존 항목을 제자리에서 갱신한다. guid/first_seen은 고정한다.
+
+    내용이 실제로 바뀐 경우에만 updated_at을 올린다(last_seen은 항상 갱신).
+    """
+    updated = dict(old)
+    before = {f: updated.get(f) for f in CONTENT_FIELDS}
+    for field in ("start_date", "end_date", "announce_date", "prize", "prize_name"):
+        if new.get(field) and new[field] != updated.get(field):
+            # 빈 값 채우기 + 최신 값으로 수정
+            updated[field] = new[field]
+    updated["prize_name"] = updated.get("prize_name") or updated.get("prize", "")
+    updated["prize"] = updated.get("prize") or updated["prize_name"]
+    if same_guid:
+        # 같은 원본의 재수집: 제목/주소/출처/카테고리/태그도 최신으로 수정
+        for field in ("title", "url", "source", "category", "tags"):
+            if new.get(field):
+                updated[field] = new[field]
+    else:
+        # 다른 언론사의 중복 기사: 제목은 더 정보가 많을 때만 교체
+        if _title_score(new.get("title", "")) > _title_score(updated.get("title", "")):
+            updated["title"] = new["title"]
+        if updated.get("category") in (None, "", "etc") and new.get("category"):
+            updated["category"] = new["category"]
+        tags = list(updated.get("tags", []))
+        for tag in new.get("tags", []):
+            if tag not in tags:
+                tags.append(tag)
+        updated["tags"] = tags
+    updated["event_name"] = updated.get("title", "")
+    merged_guids = set(updated.get("merged_guids", [])) | set(new.get("merged_guids", []))
+    if new.get("guid") and new["guid"] != updated["guid"]:
+        merged_guids.add(new["guid"])
+    merged_guids.discard(updated["guid"])
+    updated["merged_guids"] = sorted(merged_guids)
+    merged_titles = list(updated.get("merged_titles", []))
+    for title in [new.get("title", "")] + list(new.get("merged_titles", [])):
+        if title and title != updated["title"] and title not in merged_titles:
+            merged_titles.append(title)
+    updated["merged_titles"] = merged_titles[:30]
+    updated["last_seen"] = today.isoformat()
+    if any(updated.get(f) != before[f] for f in CONTENT_FIELDS):
+        updated["updated_at"] = today.isoformat()
+    return ensure_item_fields(updated)
+
+
 def merge_items(existing: dict, collected: list[dict], today: date) -> dict:
-    """기존 아카이브와 수집 결과를 병합한다. first_seen은 유지한다."""
-    merged = dict(existing)
-    # 제목+마감일이 같은 다른 출처 항목은 중복으로 보고 합친다.
-    title_index = {}
-    for guid, item in merged.items():
-        key = (normalize_title(item.get("title", "")), item.get("end_date"))
-        if key[0]:
-            title_index.setdefault(key, guid)
+    """기존 아카이브와 수집 결과를 병합한다.
+
+    - 기존 아카이브 내부 중복부터 정리한다.
+    - 이미 있는 이벤트(guid 일치, 병합된 alias guid, 유사 제목 중복)는
+      새 항목을 만들지 않고 기존 항목을 제자리에서 갱신한다.
+      guid와 first_seen(pubDate)은 고정해 새 알림이 다시 가지 않게 한다.
+    """
+    deduped, dup_groups = dedupe_items([ensure_item_fields(i) for i in existing.values()])
+    if dup_groups:
+        removed = sum(len(g) - 1 for g in dup_groups)
+        log(f"[dedupe] 기존 아카이브 중복 {removed}건 병합 ({len(dup_groups)}묶음)")
+        for group in dup_groups:
+            titles = " / ".join(i["title"][:40] for i in group[:3])
+            log(f"[dedupe]  - {len(group)}건: {titles}")
+    merged = {item["guid"]: item for item in deduped}
+    alias = {}
+    for item in merged.values():
+        for guid in item.get("merged_guids", []):
+            alias[guid] = item["guid"]
+
     for item in collected:
-        guid = item["guid"]
-        if guid not in merged:
-            key = (normalize_title(item["title"]), item.get("end_date"))
-            dup_guid = title_index.get(key)
-            if dup_guid and dup_guid != guid:
-                guid = dup_guid
-                item = {**item, "guid": guid}
-        if guid in merged:
-            old = merged[guid]
-            updated = {**old}
-            for field in ["title", "event_name", "url", "source", "start_date", "end_date",
-                          "announce_date", "prize", "prize_name", "category", "tags"]:
-                if item.get(field):
-                    updated[field] = item[field]
-            updated["event_name"] = updated.get("title", "")
-            updated["prize_name"] = updated.get("prize", "")
-            updated["last_seen"] = today.isoformat()
-            merged[guid] = updated
+        item = ensure_item_fields(item)
+        target_guid = None
+        same_guid = False
+        if item["guid"] in merged:
+            target_guid, same_guid = item["guid"], True
+        elif item["guid"] in alias:
+            target_guid = alias[item["guid"]]
         else:
-            item = {**item, "first_seen": today.isoformat(), "last_seen": today.isoformat()}
-            merged[guid] = item
-            key = (normalize_title(item["title"]), item.get("end_date"))
-            if key[0]:
-                title_index.setdefault(key, guid)
+            best = None
+            for guid, candidate in merged.items():
+                dup, score, _info = duplicate_score(candidate, item)
+                if dup and (best is None or score > best[0]):
+                    best = (score, guid)
+            if best:
+                target_guid = best[1]
+        if target_guid:
+            merged[target_guid] = _update_in_place(
+                merged[target_guid], item, today, same_guid=same_guid)
+            if item["guid"] != target_guid:
+                alias[item["guid"]] = target_guid
+        else:
+            item = {**item, "first_seen": today.isoformat(),
+                    "last_seen": today.isoformat(), "updated_at": today.isoformat(),
+                    "merged_guids": sorted(set(item.get("merged_guids", [])) - {item["guid"]})}
+            merged[item["guid"]] = ensure_item_fields(item)
     return merged
 
 
@@ -734,6 +1208,9 @@ def build_rss(items: list[dict], title: str, link: str, description: str, now: d
         first_seen = parse_date(item.get("first_seen") or "") or now.date()
         pub = datetime(first_seen.year, first_seen.month, first_seen.day, 9, 0, tzinfo=KST)
         ET.SubElement(node, "pubDate").text = format_datetime(pub)
+        updated = parse_date(item.get("updated_at") or "") or first_seen
+        upd = datetime(updated.year, updated.month, updated.day, 9, 0, tzinfo=KST)
+        ET.SubElement(node, f"{{{ATOM_NS}}}updated").text = upd.isoformat()
         ET.SubElement(node, "description").text = item_description(item)
         ET.SubElement(node, "category").text = CATEGORIES.get(item.get("category", "etc"), "기타")
         ET.SubElement(node, f"{{{DROPRADAR_NS}}}eventName").text = (

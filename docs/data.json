@@ -1,6 +1,6 @@
 {
-  "generated_at": "2026-12-18T11:01:28.977176+09:00",
-  "count": 117,
+  "generated_at": "2026-12-18T11:27:18.664334+09:00",
+  "count": 76,
   "items": [
     {
       "guid": "danawa:msi_261215",
@@ -19,7 +19,10 @@
       "first_seen": "2026-12-18",
       "last_seen": "2026-12-18",
       "event_name": "MSI MPG VIXTA 300R PZ 화이트 케이스 체험단",
-      "prize_name": ""
+      "prize_name": "",
+      "merged_guids": [],
+      "merged_titles": [],
+      "updated_at": "2026-12-18"
     },
     {
       "guid": "danawa:danawa2_261102",
@@ -38,11 +41,14 @@
       "first_seen": "2026-12-18",
       "last_seen": "2026-12-18",
       "event_name": "다나와가 묻지도 따지지도 않고 드립니다. 다쇼페 페이백 다묻따!",
-      "prize_name": ""
+      "prize_name": "",
+      "merged_guids": [],
+      "merged_titles": [],
+      "updated_at": "2026-12-18"
     },
     {
       "guid": "google_news:2cf8e2bd5e9dede1",
-      "title": "영주시, 영주로서 16~20일 연말 쇼핑 이벤트…상품권 최대 2만 원",
+      "title": "영주시, 원도심서 5일간 쇼핑 행사…온누리상품권 환급·'꽝 없는' 경품까지",
       "url": "https://news.google.com/rss/articles/CBMibkFVX3lxTFBZcV8ta3NMcXNhVU01cEJaci1nMmZzaG9HMk5XanBQRmpfNXY3NlBIaHdCYlh2eTQ1MzVTM25uWngwYUwtdVJLcmlBNUxNc25VcktPWFBsRGsySUxxaHZpUUJ3TzYxQnNNMlg1RjR3",
       "source": "구글 뉴스(국제뉴스)",
       "source_key": "google_news",
@@ -54,25 +60,22 @@
       "tags": [],
       "first_seen": "2026-12-18",
       "last_seen": "2026-12-18",
-      "event_name": "영주시, 영주로서 16~20일 연말 쇼핑 이벤트…상품권 최대 2만 원",
-      "prize_name": ""
-    },
-    {
-      "guid": "google_news:09dc2a56e519f7de",
-      "title": "영주시, 20일까지 원도심 소비촉진 행사…경품·상품권 혜택 제공",
-      "url": "https://news.google.com/rss/articles/CBMicEFVX3lxTE11Q3V1a05XMU01NHRzWHZBeGtSY3hLYmRLUHI3YWFoMlR5NjBTOEFxM0l4VElpQ3dMdVVKd3E2TTlUVHdYV0tZMUg3Y2kwUkNrOTNjdFdJVURpU0lLZjlCbl9DSnNteFFDRTV0OE1jaXI",
-      "source": "구글 뉴스(신아일보)",
-      "source_key": "google_news",
-      "start_date": null,
-      "end_date": "2026-12-20",
-      "announce_date": null,
-      "prize": "",
-      "category": "life-food",
-      "tags": [],
-      "first_seen": "2026-12-18",
-      "last_seen": "2026-12-18",
-      "event_name": "영주시, 20일까지 원도심 소비촉진 행사…경품·상품권 혜택 제공",
-      "prize_name": ""
+      "event_name": "영주시, 원도심서 5일간 쇼핑 행사…온누리상품권 환급·'꽝 없는' 경품까지",
+      "prize_name": "",
+      "merged_guids": [
+        "google_news:09dc2a56e519f7de",
+        "google_news:1e939e9d3b6db3e2",
+        "google_news:3219693272f6e190",
+        "google_news:6cc28a17511309c0",
+        "google_news:a17e1fcbbfa3b98c"
+      ],
+      "merged_titles": [
+        "영주시, 20일까지 원도심 소비촉진 행사…경품·상품권 혜택 제공",
+        "쇼핑하면 선물이 쏟아진다…영주 원도심 살리기 연말 이벤트 시작",
+        "영주시, 연말 영주로 상권 소비 촉진 이벤트 개최",
+        "영주시, 연말 영주로 상권서 쇼핑하면 경품과 상품권 증정"
+      ],
+      "updated_at": "2026-12-18"
     },
     {
       "guid": "google_news:eddbb2865b0b70a6",
@@ -89,7 +92,16 @@
       "category": "etc",
       "tags": [],
       "first_seen": "2026-12-18",
-      "last_seen": "2026-12-18"
+      "last_seen": "2026-12-18",
+      "merged_guids": [
+        "google_news:01f6fd97b4f3500b",
+        "google_news:47eedfcd386ab785"
+      ],
+      "merged_titles": [
+        "경기도 온라인 여론조사 패널 8만명 돌파…신규 가입 이벤트",
+        "경기도 온라인 여론조사 패널 8만명 돌파…신규 가입 이벤트 진행"
+      ],
+      "updated_at": "2026-12-18"
     },
     {
       "guid": "danawa:msi2_261215",
@@ -108,7 +120,10 @@
       "first_seen": "2026-12-18",
       "last_seen": "2026-12-18",
       "event_name": "MSI MPG VIXTA 300R PZ 블랙 케이스 체험단",
-      "prize_name": ""
+      "prize_name": "",
+      "merged_guids": [],
+      "merged_titles": [],
+      "updated_at": "2026-12-18"
     },
     {
       "guid": "danawa:pineinfoa_261215",
@@ -127,7 +142,10 @@
       "first_seen": "2026-12-18",
       "last_seen": "2026-12-18",
       "event_name": "ADATA DDR5-5600 CL46-45-45 파인인포 (16GB) 룰렛!",
-      "prize_name": "네이버페이 포인트 1만원권 10 명"
+      "prize_name": "네이버페이 포인트 1만원권 10 명",
+      "merged_guids": [],
+      "merged_titles": [],
+      "updated_at": "2026-12-18"
     },
     {
       "guid": "danawa:jch1_261215",
@@ -146,7 +164,10 @@
       "first_seen": "2026-12-18",
       "last_seen": "2026-12-18",
       "event_name": "GIGABYTE B850M AORUS ELITE WIFI6E ICE 제이씨현 제품찾기 이벤트!",
-      "prize_name": "네이버페이 포인트 1만원권 10 명"
+      "prize_name": "네이버페이 포인트 1만원권 10 명",
+      "merged_guids": [],
+      "merged_titles": [],
+      "updated_at": "2026-12-18"
     },
     {
       "guid": "danawa:dwcts_261218",
@@ -165,7 +186,10 @@
       "first_seen": "2026-12-18",
       "last_seen": "2026-12-18",
       "event_name": "ASUS A32 PLUS 화이트 케이스 체험단",
-      "prize_name": ""
+      "prize_name": "",
+      "merged_guids": [],
+      "merged_titles": [],
+      "updated_at": "2026-12-18"
     },
     {
       "guid": "danawa:bravotec4_261216",
@@ -184,7 +208,10 @@
       "first_seen": "2026-12-18",
       "last_seen": "2026-12-18",
       "event_name": "JONSBO TH-360 (화이트) 제품찾기 이벤트!",
-      "prize_name": "네이버페이 포인트 1만원권 11 명"
+      "prize_name": "네이버페이 포인트 1만원권 11 명",
+      "merged_guids": [],
+      "merged_titles": [],
+      "updated_at": "2026-12-18"
     },
     {
       "guid": "danawa:bravotec3_261216",
@@ -203,7 +230,10 @@
       "first_seen": "2026-12-18",
       "last_seen": "2026-12-18",
       "event_name": "DEEPCOOL AG620 G2 (블랙) 제품찾기 이벤트!",
-      "prize_name": "네이버페이 포인트 1만원권 11 명"
+      "prize_name": "네이버페이 포인트 1만원권 11 명",
+      "merged_guids": [],
+      "merged_titles": [],
+      "updated_at": "2026-12-18"
     },
     {
       "guid": "danawa:bravotec2_261216",
@@ -222,7 +252,10 @@
       "first_seen": "2026-12-18",
       "last_seen": "2026-12-18",
       "event_name": "DEEPCOOL AG400 G2 (블랙) 제품찾기 이벤트!",
-      "prize_name": "네이버페이 포인트 1만원권 11 명"
+      "prize_name": "네이버페이 포인트 1만원권 11 명",
+      "merged_guids": [],
+      "merged_titles": [],
+      "updated_at": "2026-12-18"
     },
     {
       "guid": "danawa:pineinfo1_261216",
@@ -241,7 +274,10 @@
       "first_seen": "2026-12-18",
       "last_seen": "2026-12-18",
       "event_name": "ESSENCORE KLEVV DDR5-5600 CL46 파인인포 (16GB) 제품찾기 이벤트!",
-      "prize_name": "네이버페이 포인트 1만원권 10 명"
+      "prize_name": "네이버페이 포인트 1만원권 10 명",
+      "merged_guids": [],
+      "merged_titles": [],
+      "updated_at": "2026-12-18"
     },
     {
       "guid": "danawa:bravotec1_261216",
@@ -260,7 +296,10 @@
       "first_seen": "2026-12-18",
       "last_seen": "2026-12-18",
       "event_name": "DEEPCOOL LT360 VISION ARGB (블랙) 제품찾기 이벤트!",
-      "prize_name": "네이버페이 포인트 1만원권 11 명"
+      "prize_name": "네이버페이 포인트 1만원권 11 명",
+      "merged_guids": [],
+      "merged_titles": [],
+      "updated_at": "2026-12-18"
     },
     {
       "guid": "danawa:stcomb_261216",
@@ -279,7 +318,10 @@
       "first_seen": "2026-12-18",
       "last_seen": "2026-12-18",
       "event_name": "ASUS TUF Gaming B850M-PLUS WIFI7 STCOM 룰렛!",
-      "prize_name": "맘스터치 상품권 2만원권 5 명"
+      "prize_name": "맘스터치 상품권 2만원권 5 명",
+      "merged_guids": [],
+      "merged_titles": [],
+      "updated_at": "2026-12-18"
     },
     {
       "guid": "danawa:stcoma_261216",
@@ -298,7 +340,10 @@
       "first_seen": "2026-12-18",
       "last_seen": "2026-12-18",
       "event_name": "STCOM 데스크프로 PC A96N56Ti 9600X 5060 Ti (16GB, M.2 512GB) 룰렛!",
-      "prize_name": "맘스터치 상품권 2만원권 5 명"
+      "prize_name": "맘스터치 상품권 2만원권 5 명",
+      "merged_guids": [],
+      "merged_titles": [],
+      "updated_at": "2026-12-18"
     },
     {
       "guid": "danawa:jcha_261216",
@@ -317,7 +362,10 @@
       "first_seen": "2026-12-18",
       "last_seen": "2026-12-18",
       "event_name": "GIGABYTE 라데온 RX 9070 GRE Gaming OC D6 12GB 제이씨현 룰렛!",
-      "prize_name": "네이버페이 포인트 1만원권 10 명"
+      "prize_name": "네이버페이 포인트 1만원권 10 명",
+      "merged_guids": [],
+      "merged_titles": [],
+      "updated_at": "2026-12-18"
     },
     {
       "guid": "danawa:seagate1_261217",
@@ -336,7 +384,10 @@
       "first_seen": "2026-12-18",
       "last_seen": "2026-12-18",
       "event_name": "Seagate FireCuda Forge 댓글 이벤트!",
-      "prize_name": "네이버페이 포인트 1만원권 10 명"
+      "prize_name": "네이버페이 포인트 1만원권 10 명",
+      "merged_guids": [],
+      "merged_titles": [],
+      "updated_at": "2026-12-18"
     },
     {
       "guid": "danawa:sandisk1_261217",
@@ -355,7 +406,10 @@
       "first_seen": "2026-12-18",
       "last_seen": "2026-12-18",
       "event_name": "Sandisk Optimus 5100 M.2 NVMe ox퀴즈 이벤트!",
-      "prize_name": "한국문화진흥 통합 모바일상품권 1만원권 10 명"
+      "prize_name": "한국문화진흥 통합 모바일상품권 1만원권 10 명",
+      "merged_guids": [],
+      "merged_titles": [],
+      "updated_at": "2026-12-18"
     },
     {
       "guid": "danawa:dndcoma_261217",
@@ -374,7 +428,10 @@
       "first_seen": "2026-12-18",
       "last_seen": "2026-12-18",
       "event_name": "ASRock A620AM-P 디앤디컴 룰렛!",
-      "prize_name": "네이버페이 포인트 2만원권 5 명"
+      "prize_name": "네이버페이 포인트 2만원권 5 명",
+      "merged_guids": [],
+      "merged_titles": [],
+      "updated_at": "2026-12-18"
     },
     {
       "guid": "danawa:emteka_261218",
@@ -393,7 +450,10 @@
       "first_seen": "2026-12-18",
       "last_seen": "2026-12-18",
       "event_name": "PALIT 지포스 RTX 5070 INFINITY 3 D7 12GB 이엠텍 룰렛!",
-      "prize_name": "네이버페이 포인트 2만원권 5 명"
+      "prize_name": "네이버페이 포인트 2만원권 5 명",
+      "merged_guids": [],
+      "merged_titles": [],
+      "updated_at": "2026-12-18"
     },
     {
       "guid": "danawa:zalmanc_261218",
@@ -412,7 +472,10 @@
       "first_seen": "2026-12-18",
       "last_seen": "2026-12-18",
       "event_name": "잘만 MegaMax II 700W 80PLUS브론즈 ATX3.1 룰렛!",
-      "prize_name": "CU 모바일 상품권 1만원권 10 명"
+      "prize_name": "CU 모바일 상품권 1만원권 10 명",
+      "merged_guids": [],
+      "merged_titles": [],
+      "updated_at": "2026-12-18"
     },
     {
       "guid": "danawa:zalmanb_261218",
@@ -431,7 +494,10 @@
       "first_seen": "2026-12-18",
       "last_seen": "2026-12-18",
       "event_name": "잘만 ALPHA3 LX A36 (블랙) 룰렛!",
-      "prize_name": "CU모바일상품권 1만원권 10 명"
+      "prize_name": "CU모바일상품권 1만원권 10 명",
+      "merged_guids": [],
+      "merged_titles": [],
+      "updated_at": "2026-12-18"
     },
     {
       "guid": "danawa:zalmana_261218",
@@ -450,7 +516,10 @@
       "first_seen": "2026-12-18",
       "last_seen": "2026-12-18",
       "event_name": "잘만 N30 백사십 (블랙) 룰렛!",
-      "prize_name": "CU 모바일 상품권 1만원권 10 명"
+      "prize_name": "CU 모바일 상품권 1만원권 10 명",
+      "merged_guids": [],
+      "merged_titles": [],
+      "updated_at": "2026-12-18"
     },
     {
       "guid": "danawa:seolina_261218",
@@ -469,7 +538,10 @@
       "first_seen": "2026-12-18",
       "last_seen": "2026-12-18",
       "event_name": "Thermalright Assassin X 120 R Digital ARGB 서린 (화이트) 룰렛!",
-      "prize_name": "네이버페이 포인트 1만원권 10 명"
+      "prize_name": "네이버페이 포인트 1만원권 10 명",
+      "merged_guids": [],
+      "merged_titles": [],
+      "updated_at": "2026-12-18"
     },
     {
       "guid": "danawa:msi_lotto_261218",
@@ -486,7 +558,10 @@
       "first_seen": "2026-12-18",
       "last_seen": "2026-12-18",
       "event_name": "919회차 다나와 로또 이벤트는 MSI와 함께합니다!",
-      "prize_name": "네이버페이 포인트 5만원권 1 명 네이버페이 포인트 3만원권 1 명 네이버페이 포인트 2만원권 1 명"
+      "prize_name": "네이버페이 포인트 5만원권 1 명 네이버페이 포인트 3만원권 1 명 네이버페이 포인트 2만원권 1 명",
+      "merged_guids": [],
+      "merged_titles": [],
+      "updated_at": "2026-12-18"
     },
     {
       "guid": "google_news:22a61d09c4f412cf",
@@ -503,24 +578,22 @@
       "category": "etc",
       "tags": [],
       "first_seen": "2026-12-18",
-      "last_seen": "2026-12-18"
-    },
-    {
-      "guid": "google_news:018806ff362e1b2c",
-      "title": "롯데칠성음료, 칠성몰서 28일까지 크리스마스 경품 행사",
-      "url": "https://news.google.com/rss/articles/CBMibEFVX3lxTE80TXc3cE5GaWYzOHNyNzNZdTNOTlctTllRTVUyOTRfc3JBd1RZN014YXY2WkllQjd2Wm1BaU5DTFR5Q0NIU0ExT19TNFdpYTNRcVhKM3ZvWWJ3MlotTXotUFozdmVfWDNGXzBRdg",
-      "source": "구글 뉴스(중앙뉴스)",
-      "source_key": "google_news",
-      "start_date": null,
-      "end_date": "2026-12-28",
-      "announce_date": null,
-      "prize": "",
-      "category": "life-food",
-      "tags": [],
-      "first_seen": "2026-12-18",
       "last_seen": "2026-12-18",
-      "event_name": "롯데칠성음료, 칠성몰서 28일까지 크리스마스 경품 행사",
-      "prize_name": ""
+      "merged_guids": [
+        "google_news:528bd21f202a802b",
+        "google_news:5d207675d4d46bce",
+        "google_news:85cb8f628137f5a5",
+        "google_news:afbc2ddf0a9ad7db",
+        "google_news:dbdf9721d955cc8d"
+      ],
+      "merged_titles": [
+        "진안군, 602명에게 혜택 팡팡! 고향사랑기부제 대규모 연말 이벤트",
+        "진안군 고향사랑기부제 '지정기부' 경품 이벤트",
+        "진안군, 고향사랑기부제 연말 특별 이벤트 진행",
+        "진안군, 602명에게 혜택 팡팡! 고향사랑기부제 대규모 연말 이벤트 실시",
+        "[진안군] 고향사랑기부제 연말 이벤트 24일까지"
+      ],
+      "updated_at": "2026-12-18"
     },
     {
       "guid": "google_news:70481e6f461cf24f",
@@ -534,10 +607,51 @@
       "announce_date": null,
       "prize": "",
       "prize_name": "",
-      "category": "etc",
+      "category": "life-food",
       "tags": [],
       "first_seen": "2026-12-18",
-      "last_seen": "2026-12-18"
+      "last_seen": "2026-12-18",
+      "merged_guids": [
+        "google_news:018806ff362e1b2c",
+        "google_news:021869ab2bf47110",
+        "google_news:0323fa44f94f010f",
+        "google_news:0386d49aff38e490",
+        "google_news:04a772c4c87919bd",
+        "google_news:0aa26b03ee6fe501",
+        "google_news:1409d0556a8703fd",
+        "google_news:2cc969da9b48f0e5",
+        "google_news:2d21ab34cb6a4fb4",
+        "google_news:a0122d7fdf9ff249",
+        "google_news:a56a0b6b66e801c8",
+        "google_news:b24bfb7733ed1322",
+        "google_news:b96ce97b19a8458b",
+        "google_news:c1851e882da1e85f",
+        "google_news:c3f020cc9d37369a",
+        "google_news:ca1167a649ecb051",
+        "google_news:d4f846b8479c2a77",
+        "google_news:e87dda31224666ac",
+        "google_news:f0d167669661c721"
+      ],
+      "merged_titles": [
+        "롯데칠성음료, 칠성몰서 28일까지 크리스마스 경품 행사",
+        "롯데칠성음료, 칠성몰서 ‘산타의 선물’ 경품 이벤트 제공",
+        "롯데칠성음료, 칠성몰서 크리스마스 경품 행사…참여 고객 전원 증정",
+        "[뉴스워커_롯데칠성음료] 1만5000원 이상 구매하면 경품 100% 당첨…칠성몰 크리스마스 이벤트",
+        "﻿롯데칠성음료, 칠성몰서 크리스마스 맞이 ‘산타의 선물’ 이벤트 진행",
+        "롯데칠성음료, '수고했어 2026 산타의 선물' 경품 행사",
+        "롯데칠성음료, 직영몰서 ′산타의 선물′ 경품 행사",
+        "롯데칠성음료, 칠성몰서 크리스마스 경품 행사",
+        "\"산타의 편지 열고 선물 받자\" 롯데칠성, 칠성몰서 연말 이벤트",
+        "롯데칠성음료, 칠성몰서 크리스마스 이벤트…연말 선물 수요 공략",
+        "롯데칠성음료, 칠성몰 크리스마스 맞이 '산타의 선물' 행사 실시",
+        "롯데칠성음료 칠성몰에서 크리스마스 행사, 응모 고객 모두에게 경품 증정",
+        "롯데칠성음료, 칠성몰서 ‘산타의 선물’ 행사…참여 고객 전원 경품 제공",
+        "편지 고르면 경품…롯데칠성, 칠성몰 크리스마스 행사",
+        "롯데칠성음료, '산타의 선물' 경품 행사",
+        "롯데칠성음료, 칠성몰서 연말 경품 행사 '산타의 선물' 진행",
+        "롯데칠성음료, 칠성몰서 크리스마스 경품행사 '수고했어 2026, 산타의 선물' 진행"
+      ],
+      "updated_at": "2026-12-18"
     },
     {
       "guid": "danawa:micronics_261217",
@@ -556,7 +670,10 @@
       "first_seen": "2026-12-18",
       "last_seen": "2026-12-18",
       "event_name": "마이크로닉스 ICEROCK SL-360 폴드 IPS LCD 쿨러 체험단",
-      "prize_name": ""
+      "prize_name": "",
+      "merged_guids": [],
+      "merged_titles": [],
+      "updated_at": "2026-12-18"
     },
     {
       "guid": "danawa:danawa1_261201",
@@ -573,7 +690,10 @@
       "first_seen": "2026-12-18",
       "last_seen": "2026-12-18",
       "event_name": "다나와에서 인터넷 가입 상담만 받아도 네이버페이 5천원+최대 52만원",
-      "prize_name": ""
+      "prize_name": "",
+      "merged_guids": [],
+      "merged_titles": [],
+      "updated_at": "2026-12-18"
     },
     {
       "guid": "google_news:028e6edf4dfbd67b",
@@ -590,7 +710,16 @@
       "first_seen": "2026-12-18",
       "last_seen": "2026-12-18",
       "event_name": "CGV, 창립 30주년 감사 이벤트…31일까지 혜택 풍성",
-      "prize_name": ""
+      "prize_name": "",
+      "merged_guids": [
+        "google_news:7ac938ebdde11d46",
+        "google_news:9678ee24cab507f9"
+      ],
+      "merged_titles": [
+        "[영화로운 30년]CGV 창립 30주년, 영화 추억 되살릴 특별 이벤트 쏟아진다",
+        "CGV, ‘창립 30주년 기념’ 고객 감사 이벤트 진행"
+      ],
+      "updated_at": "2026-12-18"
     },
     {
       "guid": "google_news:f2b995d9e234d569",
@@ -607,24 +736,10 @@
       "category": "etc",
       "tags": [],
       "first_seen": "2026-12-18",
-      "last_seen": "2026-12-18"
-    },
-    {
-      "guid": "google_news:82fd5f4006c38ff9",
-      "title": "신라면세점 내년 1월10일까지 연말 할인행사, 고객 2026명에 추첨해 경품 제공",
-      "url": "https://news.google.com/rss/articles/CBMic0FVX3lxTE1NTkpLRTFQSDdpdUF1bFh1RDFFNTNoTDExZF92VV9JV3lUUGFhZUl4UjRZZzl6R3VWVUUzMlVJTDRyWlBBVzhxZlUzQXdqbXJkYWY2NlZzdTFmZ2QwLUVZa0VuV0FrMUNQTXh2YmlFTTdSR3M",
-      "source": "구글 뉴스(비즈니스포스트)",
-      "source_key": "google_news",
-      "start_date": null,
-      "end_date": "2027-01-10",
-      "announce_date": null,
-      "prize": "",
-      "category": "etc",
-      "tags": [],
-      "first_seen": "2026-12-18",
       "last_seen": "2026-12-18",
-      "event_name": "신라면세점 내년 1월10일까지 연말 할인행사, 고객 2026명에 추첨해 경품 제공",
-      "prize_name": ""
+      "merged_guids": [],
+      "merged_titles": [],
+      "updated_at": "2026-12-18"
     },
     {
       "guid": "google_news:cd111bf3800132ec",
@@ -641,7 +756,22 @@
       "category": "etc",
       "tags": [],
       "first_seen": "2026-12-18",
-      "last_seen": "2026-12-18"
+      "last_seen": "2026-12-18",
+      "merged_guids": [
+        "google_news:358515468a06294c",
+        "google_news:47c297835cb59b48",
+        "google_news:4d3e23b109fde683",
+        "google_news:7b53ce13a546688d",
+        "google_news:82fd5f4006c38ff9"
+      ],
+      "merged_titles": [
+        "신라면세점 내년 1월10일까지 연말 할인행사, 고객 2026명에 추첨해 경품 제공",
+        "신라면세점, 연말 고객 잡기 나서…2026명 경품 추첨∙우수 고객 시상",
+        "2026명에 경품 쏜다…신라면세점, 연말 감사 행사",
+        "신라면세점, 연말 고객 행사…2026명 경품 추첨·순금 증정",
+        "신라免, 연말 감사 세일 행사 진행…상품권 등 경품 2026개"
+      ],
+      "updated_at": "2026-12-18"
     },
     {
       "guid": "danawa:2026hit3_261209",
@@ -660,7 +790,10 @@
       "first_seen": "2026-12-18",
       "last_seen": "2026-12-18",
       "event_name": "2026 하반기 다나와 히트브랜드 세번째 이벤트 상품의견 이벤트!",
-      "prize_name": "Creative XF1(정품) 1 명 Seagate One Touch Portable USB-C(2TB) 1 명 크로스오버 133OLED FHD USB-C 멀티터치 휴대용 포터블 무결점 1 명 잘만 Alpha28(화이트) 1 명 darkFlash DFS99 유무선 기계식(MISTY FOREST) 1 명 알파스캔 AOC AM400 로즈 쿼츠 싱글 모니터암 2"
+      "prize_name": "Creative XF1(정품) 1 명 Seagate One Touch Portable USB-C(2TB) 1 명 크로스오버 133OLED FHD USB-C 멀티터치 휴대용 포터블 무결점 1 명 잘만 Alpha28(화이트) 1 명 darkFlash DFS99 유무선 기계식(MISTY FOREST) 1 명 알파스캔 AOC AM400 로즈 쿼츠 싱글 모니터암 2",
+      "merged_guids": [],
+      "merged_titles": [],
+      "updated_at": "2026-12-18"
     },
     {
       "guid": "danawa:2026hit2_261209",
@@ -677,7 +810,10 @@
       "first_seen": "2026-12-18",
       "last_seen": "2026-12-18",
       "event_name": "2026 하반기 다나와 히트브랜드 두번째 이벤트 행운의 즉석복권!",
-      "prize_name": "TerraMaster D5 Hybrid(하드미포함) 1 명 Creative XF1(정품) 1 명 Seagate One Touch Portable USB-C(2TB) 1 명 MONTECH HS02 PRO BTF(블랙) 1 명 잘만 Alpha28(화이트) 1 명 AULA F108 유무선 기계식 스카이 블랙 한글(저소음 바다축) 1 명 darkFlash DFS9"
+      "prize_name": "TerraMaster D5 Hybrid(하드미포함) 1 명 Creative XF1(정품) 1 명 Seagate One Touch Portable USB-C(2TB) 1 명 MONTECH HS02 PRO BTF(블랙) 1 명 잘만 Alpha28(화이트) 1 명 AULA F108 유무선 기계식 스카이 블랙 한글(저소음 바다축) 1 명 darkFlash DFS9",
+      "merged_guids": [],
+      "merged_titles": [],
+      "updated_at": "2026-12-18"
     },
     {
       "guid": "google_news:6ef6b1dabcab9cfd",
@@ -694,7 +830,10 @@
       "first_seen": "2026-12-18",
       "last_seen": "2026-12-18",
       "event_name": "[12월 2번째 주] 공공기관 경품 이벤트",
-      "prize_name": ""
+      "prize_name": "",
+      "merged_guids": [],
+      "merged_titles": [],
+      "updated_at": "2026-12-18"
     },
     {
       "guid": "google_news:344bf5743f664b87",
@@ -711,7 +850,10 @@
       "first_seen": "2026-12-18",
       "last_seen": "2026-12-18",
       "event_name": "카카오페이손보 가입자 증가, ‘내 건강 카드 공유하기’ 이벤트",
-      "prize_name": ""
+      "prize_name": "",
+      "merged_guids": [],
+      "merged_titles": [],
+      "updated_at": "2026-12-18"
     },
     {
       "guid": "google_news:d9258faa4da7aea9",
@@ -728,75 +870,14 @@
       "first_seen": "2026-12-18",
       "last_seen": "2026-12-18",
       "event_name": "축제 플랫폼 '왔쑈', 전국 겨울축제 10곳 선정…5주간 경품 추첨 이벤트",
-      "prize_name": ""
-    },
-    {
-      "guid": "google_news:d4f846b8479c2a77",
-      "title": "롯데칠성음료, 칠성몰서 ‘산타의 선물’ 경품 이벤트 제공",
-      "url": "https://news.google.com/rss/articles/CBMiakFVX3lxTE0zY3R5ZXJBbVYzRVlnYkk2QXZYUHBIRHNHQm5sY04yNDlLb1g5cmpVcG9QZUxNaFpJSjAyaDAyNlpCT2phT2EtODlMNWtYTkstcGVqSUVJQjhmWDFBck5sSXdfQ05XWWZxSnc",
-      "source": "구글 뉴스(Daily NTN)",
-      "source_key": "google_news",
-      "start_date": null,
-      "end_date": null,
-      "announce_date": null,
-      "prize": "",
-      "category": "life-food",
-      "tags": [],
-      "first_seen": "2026-12-18",
-      "last_seen": "2026-12-18",
-      "event_name": "롯데칠성음료, 칠성몰서 ‘산타의 선물’ 경품 이벤트 제공",
-      "prize_name": ""
-    },
-    {
-      "guid": "google_news:e87dda31224666ac",
-      "title": "롯데칠성음료, 칠성몰서 크리스마스 경품 행사…참여 고객 전원 증정",
-      "url": "https://news.google.com/rss/articles/CBMiTkFVX3lxTE01UmNwXzdiVVQ4YXpjZFdIVlVOVEU3eGt2LVpRU2JwY0gzTnBrM1o5NkFXVUlYSzdaT19QVEhFdzY3djNTbGJpVFBWRDdVQQ",
-      "source": "구글 뉴스(전자신문)",
-      "source_key": "google_news",
-      "start_date": null,
-      "end_date": null,
-      "announce_date": null,
-      "prize": "",
-      "category": "life-food",
-      "tags": [],
-      "first_seen": "2026-12-18",
-      "last_seen": "2026-12-18",
-      "event_name": "롯데칠성음료, 칠성몰서 크리스마스 경품 행사…참여 고객 전원 증정",
-      "prize_name": ""
-    },
-    {
-      "guid": "google_news:f0d167669661c721",
-      "title": "[뉴스워커_롯데칠성음료] 1만5000원 이상 구매하면 경품 100% 당첨…칠성몰 크리스마스 이벤트",
-      "url": "https://news.google.com/rss/articles/CBMicEFVX3lxTE43SVVjaVlyWTBIV29MdzlRWEdIa2VpaG1aR2xCeXhLdy1nNTBJcXN6SnhPLXZwd1F4U25NcVE2YmpFajZUY28wVThWdnloVWYta3RyRUFSaGJ6TTY0Y0tQSnhENHBVcjVQaE8zSkVPck_SAXRBVV95cUxNSG5jVmlCTlJVekYtMlY0NHhMMm1lTE9IMnBZMlRKS0lyTzZUbnMzbzhMYkxmQWkxUHJtb1N2OXZrWkpjeEpLY0ZtTDZxUC1NR1kwWVNNN3VrbkdtVnBJMlN2VVhCQWFjZ3ZWclVKbmNud2swQw",
-      "source": "구글 뉴스(뉴스워커)",
-      "source_key": "google_news",
-      "start_date": null,
-      "end_date": null,
-      "announce_date": null,
-      "prize": "",
-      "category": "life-food",
-      "tags": [],
-      "first_seen": "2026-12-18",
-      "last_seen": "2026-12-18",
-      "event_name": "[뉴스워커_롯데칠성음료] 1만5000원 이상 구매하면 경품 100% 당첨…칠성몰 크리스마스 이벤트",
-      "prize_name": ""
-    },
-    {
-      "guid": "google_news:a17e1fcbbfa3b98c",
-      "title": "쇼핑하면 선물이 쏟아진다…영주 원도심 살리기 연말 이벤트 시작",
-      "url": "https://news.google.com/rss/articles/CBMickFVX3lxTE15VFlUQWwteG9YZmJoNzlMcDcwUkNjWl9RYlBvWDdEc2xWd0ZKUnprSjVkWFhDcVN4emE0SXFlQTNoMEFCUTduNkFsblV3LTVlTkxRUkRHZnhkV09DWHdSbnViSzBRWWZPb0I1X1dnUkV1QQ",
-      "source": "구글 뉴스(http://www.reporternside.com/)",
-      "source_key": "google_news",
-      "start_date": null,
-      "end_date": null,
-      "announce_date": null,
-      "prize": "",
-      "category": "etc",
-      "tags": [],
-      "first_seen": "2026-12-18",
-      "last_seen": "2026-12-18",
-      "event_name": "쇼핑하면 선물이 쏟아진다…영주 원도심 살리기 연말 이벤트 시작",
-      "prize_name": ""
+      "prize_name": "",
+      "merged_guids": [
+        "google_news:0604ed02c02d0efc"
+      ],
+      "merged_titles": [
+        "왔쑈, 전국 겨울축제 10곳 선정…방문 인증 이벤트 진행"
+      ],
+      "updated_at": "2026-12-18"
     },
     {
       "guid": "google_news:a9cb9750c730e89e",
@@ -815,143 +896,10 @@
       "first_seen": "2026-12-18",
       "last_seen": "2026-12-18",
       "event_name": "로로산타가 전하는 연말 선물...에어로웨이, 새해 응원 댓글 이벤트 진행",
-      "prize_name": ""
-    },
-    {
-      "guid": "google_news:a0122d7fdf9ff249",
-      "title": "﻿롯데칠성음료, 칠성몰서 크리스마스 맞이 ‘산타의 선물’ 이벤트 진행",
-      "url": "https://news.google.com/rss/articles/CBMib0FVX3lxTE44UTRpTnI3b1hVU3p0RGtKYVgyT21IQ3pzOVExLXp1Vng1UWxWdFFUcE9yakJJSmloQWJVbFlTaEtTSmFLSTU2U2l4NUswWVkzcTBaV0FnVndIcHJreEV1LTBIdFl2RFh2ZjdiTWVTTQ",
-      "source": "구글 뉴스(비즈니스리포트)",
-      "source_key": "google_news",
-      "start_date": null,
-      "end_date": null,
-      "announce_date": null,
-      "prize": "",
-      "category": "life-food",
-      "tags": [],
-      "first_seen": "2026-12-18",
-      "last_seen": "2026-12-18",
-      "event_name": "﻿롯데칠성음료, 칠성몰서 크리스마스 맞이 ‘산타의 선물’ 이벤트 진행",
-      "prize_name": ""
-    },
-    {
-      "guid": "google_news:0386d49aff38e490",
-      "title": "롯데칠성음료, '수고했어 2026 산타의 선물' 경품 행사",
-      "url": "https://news.google.com/rss/articles/CBMic0FVX3lxTFBvcmlaVlhlZEt1UGZJREV3ZmdTN3hrTndWc1dwemRoRGZzeENUbG4zMThlSjJUTGZmT3E4UjhRZ3E2Q3FoSXc0Vy1xZmloLTB6Q3UteDZZQVpGZFc2ejg5cGVQeFVrVHkzWWJEQzk5MlU3VW_SAXdBVV95cUxPRk9aUEF3YVpNS2lxTXV0QzcxbU9VS3lGZWNQdm00bmc3MXg3X0pzcVRUQXY4czdzcW00dnZreG96Vlk3YVFoX3U4c0dQbzlCNzlnNUFkRDE0TG5CUk9MNFZ3SEtLSXFEM0lwU3pRVmNkc3JsTl9FMA",
-      "source": "구글 뉴스(스트레이트뉴스)",
-      "source_key": "google_news",
-      "start_date": null,
-      "end_date": null,
-      "announce_date": null,
-      "prize": "",
-      "category": "life-food",
-      "tags": [],
-      "first_seen": "2026-12-18",
-      "last_seen": "2026-12-18",
-      "event_name": "롯데칠성음료, '수고했어 2026 산타의 선물' 경품 행사",
-      "prize_name": ""
-    },
-    {
-      "guid": "google_news:6cc28a17511309c0",
-      "title": "영주시, 연말 영주로 상권 소비 촉진 이벤트 개최",
-      "url": "https://news.google.com/rss/articles/CBMiZ0FVX3lxTE1yS0sxTDV3aE5PaDMydVczZnoxcnd2Rk5wSHZOLURrUnoxOEE5NkVVODg1N2VkcnI4dG9tZnNucVJiNWp5QkZHZk5kQTJTX0JSN3NnUlR4T3lZLXR2TE5DTFJ2dDFBMEU",
-      "source": "구글 뉴스(국제i저널)",
-      "source_key": "google_news",
-      "start_date": null,
-      "end_date": null,
-      "announce_date": null,
-      "prize": "",
-      "category": "etc",
-      "tags": [],
-      "first_seen": "2026-12-18",
-      "last_seen": "2026-12-18",
-      "event_name": "영주시, 연말 영주로 상권 소비 촉진 이벤트 개최",
-      "prize_name": ""
-    },
-    {
-      "guid": "google_news:a56a0b6b66e801c8",
-      "title": "롯데칠성음료, 직영몰서 ′산타의 선물′ 경품 행사",
-      "url": "https://news.google.com/rss/articles/CBMiV0FVX3lxTE5zZ3pCb3ZWZkZQb1E1eHYySkFId2xBWDNLS2NOOFJwUkJVV2R0cVBuZW9Rekx6bGd5aGVEenFvX2IzMENRZm1yNDhwOEc1aHlRNzRtREQwTdIBU0FVX3lxTE5zT0haX254cWlHNElWWk96T0ZNVzBENG9NUzh4Z3Y5STJBUTlZa1FMOWNGbW5sd25OaEtqYmpaekJYVmJtSUdjLWljUGhlSzg0cmRn",
-      "source": "구글 뉴스(KPI뉴스)",
-      "source_key": "google_news",
-      "start_date": null,
-      "end_date": null,
-      "announce_date": null,
-      "prize": "",
-      "category": "life-food",
-      "tags": [],
-      "first_seen": "2026-12-18",
-      "last_seen": "2026-12-18",
-      "event_name": "롯데칠성음료, 직영몰서 ′산타의 선물′ 경품 행사",
-      "prize_name": ""
-    },
-    {
-      "guid": "google_news:2d21ab34cb6a4fb4",
-      "title": "롯데칠성음료, 칠성몰서 크리스마스 경품 행사",
-      "url": "https://news.google.com/rss/articles/CBMidEFVX3lxTFBvQmt2V2FKbkFLd0JEUmZNblV2SEJaLVZNNVBmLU1Ka29kNEM1dE80NVBlX1JfcnpXSWhCMVJaLUNSdmNQUklDc1ZoSU9GdE9sbzJ6ZE1ZY3J6SnJwY3hBVmx4dDh2blYweDhMNHc4MkFzV1Fu",
-      "source": "구글 뉴스(파이낸셜포스트)",
-      "source_key": "google_news",
-      "start_date": null,
-      "end_date": null,
-      "announce_date": null,
-      "prize": "",
-      "category": "life-food",
-      "tags": [],
-      "first_seen": "2026-12-18",
-      "last_seen": "2026-12-18",
-      "event_name": "롯데칠성음료, 칠성몰서 크리스마스 경품 행사",
-      "prize_name": ""
-    },
-    {
-      "guid": "google_news:c3f020cc9d37369a",
-      "title": "\"산타의 편지 열고 선물 받자\" 롯데칠성, 칠성몰서 연말 이벤트",
-      "url": "https://news.google.com/rss/articles/CBMieEFVX3lxTE53UW5YcGJTV0ZOZThsOEFaeHJTSEE1Y1Npd1FicXoxeTJOS1Nzc0pjY283MHZydmx0TWg3cThlbnZMVlBjNEk0UU5ZcmRfamRaLVhCYXpLbkpXT1c2bWVaazJ4MEd0SzhvQk1ERlNVZG9uaDAtSXZrVdIBeEFVX3lxTE53UW5YcGJTV0ZOZThsOEFaeHJTSEE1Y1Npd1FicXoxeTJOS1Nzc0pjY283MHZydmx0TWg3cThlbnZMVlBjNEk0UU5ZcmRfamRaLVhCYXpLbkpXT1c2bWVaazJ4MEd0SzhvQk1ERlNVZG9uaDAtSXZrVQ",
-      "source": "구글 뉴스(뉴시스)",
-      "source_key": "google_news",
-      "start_date": null,
-      "end_date": null,
-      "announce_date": null,
-      "prize": "",
-      "category": "etc",
-      "tags": [],
-      "first_seen": "2026-12-18",
-      "last_seen": "2026-12-18",
-      "event_name": "\"산타의 편지 열고 선물 받자\" 롯데칠성, 칠성몰서 연말 이벤트",
-      "prize_name": ""
-    },
-    {
-      "guid": "google_news:0323fa44f94f010f",
-      "title": "롯데칠성음료, 칠성몰서 크리스마스 이벤트…연말 선물 수요 공략",
-      "url": "https://news.google.com/rss/articles/CBMiZEFVX3lxTE81RXViNW1TLVIzbWZ4UUZqZWdyUE02VjRQRFlRVGhKQ2NxS29SUHlWOEVhWmFpRjVLczlZT1k5a1dQbmNNcE1Vcm5xeHE1aVZGd28tblVzT09maUR0UjJOaFRhS1g",
-      "source": "구글 뉴스(매일일보)",
-      "source_key": "google_news",
-      "start_date": null,
-      "end_date": null,
-      "announce_date": null,
-      "prize": "",
-      "category": "life-food",
-      "tags": [],
-      "first_seen": "2026-12-18",
-      "last_seen": "2026-12-18",
-      "event_name": "롯데칠성음료, 칠성몰서 크리스마스 이벤트…연말 선물 수요 공략",
-      "prize_name": ""
-    },
-    {
-      "guid": "google_news:7b53ce13a546688d",
-      "title": "신라면세점, 연말 고객 잡기 나서…2026명 경품 추첨∙우수 고객 시상",
-      "url": "https://news.google.com/rss/articles/CBMiakFVX3lxTE1hLW9DVXEtM3NZOVRrblBTa2xFcThHb1UyQkRLdDlndGFVdzRfR0xNLURSdS1ELWlHZ3k1UFZiQVQ0MzQxRFo1bGxwLUROeHFoVEVheXdLTkhMeHRSOTBPbXhrZVdVU2hjWEE",
-      "source": "구글 뉴스(한국면세뉴스)",
-      "source_key": "google_news",
-      "start_date": null,
-      "end_date": null,
-      "announce_date": null,
-      "prize": "",
-      "category": "etc",
-      "tags": [],
-      "first_seen": "2026-12-18",
-      "last_seen": "2026-12-18",
-      "event_name": "신라면세점, 연말 고객 잡기 나서…2026명 경품 추첨∙우수 고객 시상",
-      "prize_name": ""
+      "prize_name": "",
+      "merged_guids": [],
+      "merged_titles": [],
+      "updated_at": "2026-12-18"
     },
     {
       "guid": "google_news:b3d15463b010358b",
@@ -968,75 +916,10 @@
       "first_seen": "2026-12-18",
       "last_seen": "2026-12-18",
       "event_name": "이터널 리턴 팬들 인천에 모인다, 게이밍 PC 예약부터 경품 추첨까지",
-      "prize_name": ""
-    },
-    {
-      "guid": "google_news:b96ce97b19a8458b",
-      "title": "롯데칠성음료, 칠성몰 크리스마스 맞이 '산타의 선물' 행사 실시",
-      "url": "https://news.google.com/rss/articles/CBMibkFVX3lxTE5mMnlTZlFGMUR0eGRkUU5PZGdwSE1rVF9QQ0JGcTg2RjBtSkYtVjFpczNRa3VMWnprdDhIRGlqV2lsZmFiaERPR3EyWjFob2x6Tm90ekJKQUs4SUZnNU9ud3NVMFJZTzZNbE5lMW9n",
-      "source": "구글 뉴스(뉴스후플러스)",
-      "source_key": "google_news",
-      "start_date": null,
-      "end_date": null,
-      "announce_date": null,
-      "prize": "",
-      "category": "life-food",
-      "tags": [],
-      "first_seen": "2026-12-18",
-      "last_seen": "2026-12-18",
-      "event_name": "롯데칠성음료, 칠성몰 크리스마스 맞이 '산타의 선물' 행사 실시",
-      "prize_name": ""
-    },
-    {
-      "guid": "google_news:0aa26b03ee6fe501",
-      "title": "롯데칠성음료 칠성몰에서 크리스마스 행사, 응모 고객 모두에게 경품 증정",
-      "url": "https://news.google.com/rss/articles/CBMic0FVX3lxTFBDQ0FOc1hkZkpyRGlfZ1Y2T1QzZGVOdUFKNXM0dktLbFU1OTI1ZHFLMlRXTTFkNThOb2V5V2Z3YXlROFRaSlZTVzQwLXZ4QzdtTzlxLXlGZmNHc1U4aWNDYldKMl9fYldmeWVvNFMyS2JCaTQ",
-      "source": "구글 뉴스(비즈니스포스트)",
-      "source_key": "google_news",
-      "start_date": null,
-      "end_date": null,
-      "announce_date": null,
-      "prize": "",
-      "category": "life-food",
-      "tags": [],
-      "first_seen": "2026-12-18",
-      "last_seen": "2026-12-18",
-      "event_name": "롯데칠성음료 칠성몰에서 크리스마스 행사, 응모 고객 모두에게 경품 증정",
-      "prize_name": ""
-    },
-    {
-      "guid": "google_news:2cc969da9b48f0e5",
-      "title": "롯데칠성음료, 칠성몰서 ‘산타의 선물’ 행사…참여 고객 전원 경품 제공",
-      "url": "https://news.google.com/rss/articles/CBMib0FVX3lxTE1zNUJCNnl3SWY4eUY0d2F1SEI0NFplcldOZ3d4eEJkYUttNGhOZWZBVDRIckt3N2NiUndzWXdwV3FfcnVCXzlocmNTZ1NjT0FUVjJGQkJpRGk4Z2pQZ2JiWFlGR3dWc1VLVy1nX0FTZw",
-      "source": "구글 뉴스(스마트경제)",
-      "source_key": "google_news",
-      "start_date": null,
-      "end_date": null,
-      "announce_date": null,
-      "prize": "",
-      "category": "life-food",
-      "tags": [],
-      "first_seen": "2026-12-18",
-      "last_seen": "2026-12-18",
-      "event_name": "롯데칠성음료, 칠성몰서 ‘산타의 선물’ 행사…참여 고객 전원 경품 제공",
-      "prize_name": ""
-    },
-    {
-      "guid": "google_news:b24bfb7733ed1322",
-      "title": "편지 고르면 경품…롯데칠성, 칠성몰 크리스마스 행사",
-      "url": "https://news.google.com/rss/articles/CBMib0FVX3lxTE1rclplYk8tMkhIemxaZ3c0Y1BZTndwb0k3MW1tcVhxOHFLQ3N0cEE0Yk5hbWNLZHRLTi1LcXl4VThDOXdkVHBSWUtSaTVUUmJNR2VjRHRjWkJuZW9qUWdxTi16VS1YcmlUeEVXMF83SdIBc0FVX3lxTE5aSFhQUE83UGtoMXBkUGNlWUMtM3p3YkRDb0U5SFU5eEo3UWFxUjUtTFZJeWVpdXp4LVR0Z2ZER001QVlqWW94OGt2VEpOSjVfZmx3ektZbnE1ZVBtWTQxVzN1czM0akc0alJWMm9YXzdxT0U",
-      "source": "구글 뉴스(데일리포스트)",
-      "source_key": "google_news",
-      "start_date": null,
-      "end_date": null,
-      "announce_date": null,
-      "prize": "",
-      "category": "etc",
-      "tags": [],
-      "first_seen": "2026-12-18",
-      "last_seen": "2026-12-18",
-      "event_name": "편지 고르면 경품…롯데칠성, 칠성몰 크리스마스 행사",
-      "prize_name": ""
+      "prize_name": "",
+      "merged_guids": [],
+      "merged_titles": [],
+      "updated_at": "2026-12-18"
     },
     {
       "guid": "google_news:8312507ae863d1ac",
@@ -1053,24 +936,10 @@
       "first_seen": "2026-12-18",
       "last_seen": "2026-12-18",
       "event_name": "냉동식품 10만 VND 이상 구매 시 냉장고 또는 식기세척기 경품 추첨에 참여하는 방법.",
-      "prize_name": ""
-    },
-    {
-      "guid": "google_news:0604ed02c02d0efc",
-      "title": "왔쑈, 전국 겨울축제 10곳 선정…방문 인증 이벤트 진행",
-      "url": "https://news.google.com/rss/articles/CBMidEFVX3lxTE9mUFpOODdQVWhYdmpMc1NmOGZXTlcwa01INnhFOXFrejcxWjhCQUFxc3R2U1JvZFlJUHUzUE5MRHJRSW9YX0dWWWlvRkgxemY4SEhFWVY1azBTSWpEZUt0N2JOeHRuN1RFMGQzdUZWQ01kUzRi",
-      "source": "구글 뉴스(스타데일리뉴스)",
-      "source_key": "google_news",
-      "start_date": null,
-      "end_date": null,
-      "announce_date": null,
-      "prize": "",
-      "category": "etc",
-      "tags": [],
-      "first_seen": "2026-12-18",
-      "last_seen": "2026-12-18",
-      "event_name": "왔쑈, 전국 겨울축제 10곳 선정…방문 인증 이벤트 진행",
-      "prize_name": ""
+      "prize_name": "",
+      "merged_guids": [],
+      "merged_titles": [],
+      "updated_at": "2026-12-18"
     },
     {
       "guid": "google_news:66e6064fbb609eff",
@@ -1087,43 +956,10 @@
       "first_seen": "2026-12-18",
       "last_seen": "2026-12-18",
       "event_name": "파인인포, 웹게임 ‘파니의 크리스마스 데이터 구조대’ 경품 이벤트 진행",
-      "prize_name": ""
-    },
-    {
-      "guid": "google_news:579994443309bf73",
-      "title": "조텍 RTX 50 그래픽카드 구매 후기 남기면 메신저백 선착순 증정",
-      "url": "https://news.google.com/rss/articles/CBMibEFVX3lxTFBlaVdjbVp5MEJBUmFNSXRfcXhmeHpaQVg0aGF3M2w5XzlhWWt3VFNxX3BHanAtMTJ0YXRWdTV0TmZYeWlzSGg4a2JMV01XTzRMWnZjYVBqMG9zMk10ellnN0tZRG9aM2M3NHpYZQ",
-      "source": "구글 뉴스(뉴스탭)",
-      "source_key": "google_news",
-      "start_date": null,
-      "end_date": null,
-      "announce_date": null,
-      "prize": "",
-      "category": "pc-it",
-      "tags": [
-        "구매필요"
-      ],
-      "first_seen": "2026-12-18",
-      "last_seen": "2026-12-18",
-      "event_name": "조텍 RTX 50 그래픽카드 구매 후기 남기면 메신저백 선착순 증정",
-      "prize_name": ""
-    },
-    {
-      "guid": "google_news:b0f388b25a24679a",
-      "title": "이엠텍, 크리스마스 기념 Merry Emtek-mas 진행! 스팀월렛부터 주차별 특별 경품 증정",
-      "url": "https://news.google.com/rss/articles/CBMiSEFVX3lxTE1USVJ1YmhtZnFkTFdfSnhrRGtLc2x2alo2cThLVEhNUTRWbkdIR2NyZFIybk5fVkRSQ3RNcWl5QU5EYVpRUDFJcw",
-      "source": "구글 뉴스(케이벤치)",
-      "source_key": "google_news",
-      "start_date": null,
-      "end_date": null,
-      "announce_date": null,
-      "prize": "",
-      "category": "etc",
-      "tags": [],
-      "first_seen": "2026-12-18",
-      "last_seen": "2026-12-18",
-      "event_name": "이엠텍, 크리스마스 기념 Merry Emtek-mas 진행! 스팀월렛부터 주차별 특별 경품 증정",
-      "prize_name": ""
+      "prize_name": "",
+      "merged_guids": [],
+      "merged_titles": [],
+      "updated_at": "2026-12-18"
     },
     {
       "guid": "google_news:94d3cef13623f70a",
@@ -1142,7 +978,34 @@
       "first_seen": "2026-12-18",
       "last_seen": "2026-12-18",
       "event_name": "조텍, RTX 50 구매 후기 이벤트 12월 진행",
-      "prize_name": ""
+      "prize_name": "",
+      "merged_guids": [
+        "google_news:579994443309bf73"
+      ],
+      "merged_titles": [
+        "조텍 RTX 50 그래픽카드 구매 후기 남기면 메신저백 선착순 증정"
+      ],
+      "updated_at": "2026-12-18"
+    },
+    {
+      "guid": "google_news:b0f388b25a24679a",
+      "title": "이엠텍, 크리스마스 기념 Merry Emtek-mas 진행! 스팀월렛부터 주차별 특별 경품 증정",
+      "url": "https://news.google.com/rss/articles/CBMiSEFVX3lxTE1USVJ1YmhtZnFkTFdfSnhrRGtLc2x2alo2cThLVEhNUTRWbkdIR2NyZFIybk5fVkRSQ3RNcWl5QU5EYVpRUDFJcw",
+      "source": "구글 뉴스(케이벤치)",
+      "source_key": "google_news",
+      "start_date": null,
+      "end_date": null,
+      "announce_date": null,
+      "prize": "",
+      "category": "etc",
+      "tags": [],
+      "first_seen": "2026-12-18",
+      "last_seen": "2026-12-18",
+      "event_name": "이엠텍, 크리스마스 기념 Merry Emtek-mas 진행! 스팀월렛부터 주차별 특별 경품 증정",
+      "prize_name": "",
+      "merged_guids": [],
+      "merged_titles": [],
+      "updated_at": "2026-12-18"
     },
     {
       "guid": "google_news:6480650afdbe3448",
@@ -1159,7 +1022,10 @@
       "first_seen": "2026-12-18",
       "last_seen": "2026-12-18",
       "event_name": "터치소울, 서울드래곤시티 연말 행사 협업 브랜드로 참여",
-      "prize_name": ""
+      "prize_name": "",
+      "merged_guids": [],
+      "merged_titles": [],
+      "updated_at": "2026-12-18"
     },
     {
       "guid": "google_news:273645ab3de68ab4",
@@ -1176,7 +1042,10 @@
       "first_seen": "2026-12-18",
       "last_seen": "2026-12-18",
       "event_name": "롯데호텔 제주 크리스마스·연말연시 특별 이벤트",
-      "prize_name": ""
+      "prize_name": "",
+      "merged_guids": [],
+      "merged_titles": [],
+      "updated_at": "2026-12-18"
     },
     {
       "guid": "google_news:cb908b047ad56748",
@@ -1193,7 +1062,10 @@
       "first_seen": "2026-12-18",
       "last_seen": "2026-12-18",
       "event_name": "‘성균인 친구 찾기’ 이벤트 개최… SKKU-LINE으로 동문 네트워크 활성화",
-      "prize_name": ""
+      "prize_name": "",
+      "merged_guids": [],
+      "merged_titles": [],
+      "updated_at": "2026-12-18"
     },
     {
       "guid": "google_news:61164106d12919b8",
@@ -1210,41 +1082,10 @@
       "first_seen": "2026-12-18",
       "last_seen": "2026-12-18",
       "event_name": "\"호텔·셰프 요리부터 인기 간편식까지\"…신세계라이브쇼핑, 연말 '미식' 행사",
-      "prize_name": ""
-    },
-    {
-      "guid": "google_news:47c297835cb59b48",
-      "title": "2026명에 경품 쏜다…신라면세점, 연말 감사 행사",
-      "url": "https://news.google.com/rss/articles/CBMic0FVX3lxTE9lU2U5Vko3c2g4TnpIYTVRT21rYjFVeEgtSnZsU0pqeHRNeHc5Q1VZUW40bEZqZHRtbHdFZkttVTYwVnJIMGpnMTdOanRzYXhseE9NekYyRHYtSGJqY3J5dC1Rc21wQ002bE9JQlh2UjhMWlHSAXdBVV95cUxOZGdleVdETVpHMDNVU1JFZDZ0bTRpWjdPb210blRiTDJQdjlrZ3pyWm9Rc0RacEtqeV9MR1g0S0pPX2NfcXZDX2VWTm9LNm1WUkpuOWVCOWxkRVpkeU8wUE04Mk5SSERmVmJVb1RLa3RrVkJfaUs5Yw",
-      "source": "구글 뉴스(인사이트코리아)",
-      "source_key": "google_news",
-      "start_date": null,
-      "end_date": null,
-      "announce_date": null,
-      "prize": "",
-      "category": "etc",
-      "tags": [],
-      "first_seen": "2026-12-18",
-      "last_seen": "2026-12-18",
-      "event_name": "2026명에 경품 쏜다…신라면세점, 연말 감사 행사",
-      "prize_name": ""
-    },
-    {
-      "guid": "google_news:358515468a06294c",
-      "title": "신라면세점, 연말 고객 행사…2026명 경품 추첨·순금 증정",
-      "url": "https://news.google.com/rss/articles/CBMiZ0FVX3lxTE94bzE5YndXeWd3cndUZk85NmhVNnBXM3N0YXRaTUI2VHdJaVlGTkZwSEt0aS1xQUJOQk9Qd0pGVHNlV3J0RVRvQXVTcGNaQUxLVGJqRVRta2ljTlM0Wk5SUkdIOHI2SFnSAWtBVV95cUxQUTNMUkxJY2ZRN3FRZEtsNkIycEhsYkstU0NCakZ6WjN5OUprazJNSG1XSlIwemh4bXpLZXRnb1JuSEVuaXpmWi1JUS11bTA2TGgycmUxdmZyb01vYlc5VU95Sk9VZFFhazNZbw",
-      "source": "구글 뉴스(논객닷컴)",
-      "source_key": "google_news",
-      "start_date": null,
-      "end_date": null,
-      "announce_date": null,
-      "prize": "",
-      "category": "etc",
-      "tags": [],
-      "first_seen": "2026-12-18",
-      "last_seen": "2026-12-18",
-      "event_name": "신라면세점, 연말 고객 행사…2026명 경품 추첨·순금 증정",
-      "prize_name": ""
+      "prize_name": "",
+      "merged_guids": [],
+      "merged_titles": [],
+      "updated_at": "2026-12-18"
     },
     {
       "guid": "google_news:429a3310d15336df",
@@ -1261,41 +1102,10 @@
       "first_seen": "2026-12-18",
       "last_seen": "2026-12-18",
       "event_name": "생활맥주, 편의점 캔맥주 구매 고객 대상 감자튀김 쿠폰 증정 이벤트 진행 [ 신아일보 강동완 기자 ]",
-      "prize_name": ""
-    },
-    {
-      "guid": "google_news:4d3e23b109fde683",
-      "title": "신라免, 연말 감사 세일 행사 진행…상품권 등 경품 2026개",
-      "url": "https://news.google.com/rss/articles/CBMiZkFVX3lxTE1LZ0VadHVMM2FCTUJHUTNyaDNiQmRzOU9JdzJOMFJDdDFWb093SXJqZVV5b210c1VzNE1VOVFDUG5aT3Y5RWlTT245TFhPaGZNSV9rQm1zLUhISkZ4UU9vNS05VjVMZw",
-      "source": "구글 뉴스(싱글리스트)",
-      "source_key": "google_news",
-      "start_date": null,
-      "end_date": null,
-      "announce_date": null,
-      "prize": "",
-      "category": "life-food",
-      "tags": [],
-      "first_seen": "2026-12-18",
-      "last_seen": "2026-12-18",
-      "event_name": "신라免, 연말 감사 세일 행사 진행…상품권 등 경품 2026개",
-      "prize_name": ""
-    },
-    {
-      "guid": "google_news:dbdf9721d955cc8d",
-      "title": "진안군, 602명에게 혜택 팡팡! 고향사랑기부제 대규모 연말 이벤트",
-      "url": "https://news.google.com/rss/articles/CBMiX0FVX3lxTFBON0J6bjJ1blFPZVQ4bE1Cb3YxSE1FdEVQUlRhQ3dQMXdTcW5NckRDVk9VUlV6ZjZDSjZTQ1JwNDJuZ25BY3FYeHpNelp4MmtnbUNEMGJ5TDlERFpBbzVz",
-      "source": "구글 뉴스(무진장뉴스i)",
-      "source_key": "google_news",
-      "start_date": null,
-      "end_date": null,
-      "announce_date": null,
-      "prize": "",
-      "category": "etc",
-      "tags": [],
-      "first_seen": "2026-12-18",
-      "last_seen": "2026-12-18",
-      "event_name": "진안군, 602명에게 혜택 팡팡! 고향사랑기부제 대규모 연말 이벤트",
-      "prize_name": ""
+      "prize_name": "",
+      "merged_guids": [],
+      "merged_titles": [],
+      "updated_at": "2026-12-18"
     },
     {
       "guid": "google_news:73c67b20bebad592",
@@ -1312,7 +1122,10 @@
       "first_seen": "2026-12-18",
       "last_seen": "2026-12-18",
       "event_name": "[12월 3번째 주] 공공기관 경품 이벤트",
-      "prize_name": ""
+      "prize_name": "",
+      "merged_guids": [],
+      "merged_titles": [],
+      "updated_at": "2026-12-18"
     },
     {
       "guid": "google_news:f98038c272d19280",
@@ -1329,92 +1142,18 @@
       "first_seen": "2026-12-18",
       "last_seen": "2026-12-18",
       "event_name": "횡성군, ‘2026 횡성시장 연말축제’… 구매 고객에 온누리상품권·경품 증정",
-      "prize_name": ""
-    },
-    {
-      "guid": "google_news:42889ecd8d2b193c",
-      "title": "횡성군, 시장 연말축제 개최…5만원 사면 1만원 상품권 증정",
-      "url": "https://news.google.com/rss/articles/CBMiWkFVX3lxTE02UXp2bEI0OE5kRDZEMEpFVHIyT0otVGhMcHBqS1RDYUxFWjAtV3BEU2tUTFphNTB5S3pFVlhrRmlIa183UWlEUlFtdVNzdjBmaXhyY1hSYW1jZw",
-      "source": "구글 뉴스(파이낸셜뉴스)",
-      "source_key": "google_news",
-      "start_date": null,
-      "end_date": null,
-      "announce_date": null,
-      "prize": "",
-      "category": "life-food",
-      "tags": [],
-      "first_seen": "2026-12-18",
-      "last_seen": "2026-12-18",
-      "event_name": "횡성군, 시장 연말축제 개최…5만원 사면 1만원 상품권 증정",
-      "prize_name": ""
-    },
-    {
-      "guid": "google_news:1e939e9d3b6db3e2",
-      "title": "영주시, 원도심서 5일간 쇼핑 행사…온누리상품권 환급·'꽝 없는' 경품까지",
-      "url": "https://news.google.com/rss/articles/CBMiW0FVX3lxTE1kOVBvdHpQeVQwRUh3WnhhMnBIMHJ0RllYbzRRTGFQR2ZWSTlmRHBDMHVRMVlmZ3oxc2UxUk1PVU1kWW56alZ5MG9SRjJuR3ZwTUYtYkFVTWY0NDjSAVZBVV95cUxNZVczMnVZd2djdzZRVTltTlE5cjA2aEsydEppSkFtcUpfcEJsQTdiQzBaN1N4RWZBQi1rLVVHZEl4enlDMms3U3pCSTlSaTV1aEtDRC1vUQ",
-      "source": "구글 뉴스(더팩트)",
-      "source_key": "google_news",
-      "start_date": null,
-      "end_date": null,
-      "announce_date": null,
-      "prize": "",
-      "category": "life-food",
-      "tags": [],
-      "first_seen": "2026-12-18",
-      "last_seen": "2026-12-18",
-      "event_name": "영주시, 원도심서 5일간 쇼핑 행사…온누리상품권 환급·'꽝 없는' 경품까지",
-      "prize_name": ""
-    },
-    {
-      "guid": "google_news:3219693272f6e190",
-      "title": "영주시, 연말 영주로 상권서 쇼핑하면 경품과 상품권 증정",
-      "url": "https://news.google.com/rss/articles/CBMickFVX3lxTE1neHFqTzl3MWtkdkE4U0dnX0J3SGptSDNjRGxtMEYwYlhKX3FMTF9hZGlKTWF0aHZZdUFPVjRSTlA1Z3lKODBKMnVTZndfWmhjbHdjNmgxVHNoRHVmRnVPamJqVW43OUV5akR5SWlvVWlEZw",
-      "source": "구글 뉴스(웹이코노미)",
-      "source_key": "google_news",
-      "start_date": null,
-      "end_date": null,
-      "announce_date": null,
-      "prize": "",
-      "category": "life-food",
-      "tags": [],
-      "first_seen": "2026-12-18",
-      "last_seen": "2026-12-18",
-      "event_name": "영주시, 연말 영주로 상권서 쇼핑하면 경품과 상품권 증정",
-      "prize_name": ""
-    },
-    {
-      "guid": "google_news:99c58aa3d8656fbd",
-      "title": "횡성군, 2026 횡성시장 '연말축제'…구매액별 상품권·경품 증정",
-      "url": "https://news.google.com/rss/articles/CBMibkFVX3lxTE11Y19vckUzM0pnaUtpVWJwVUZmdVNlUFZnLUJWMWg0VGdKY3cyRHpuTTRSQXhDSnNQc18zR0Y1NWllT25tN0xidlJWOGFCdUdCQzBvejJLMGgtdnpqbHJrQWhqeEcwQzZwejNlQ2t3",
-      "source": "구글 뉴스(국제뉴스)",
-      "source_key": "google_news",
-      "start_date": null,
-      "end_date": null,
-      "announce_date": null,
-      "prize": "",
-      "category": "life-food",
-      "tags": [],
-      "first_seen": "2026-12-18",
-      "last_seen": "2026-12-18",
-      "event_name": "횡성군, 2026 횡성시장 '연말축제'…구매액별 상품권·경품 증정",
-      "prize_name": ""
-    },
-    {
-      "guid": "google_news:93147b9a6971cb53",
-      "title": "횡성군, 2026 횡성시장 연말축제 개최…구매 고객 대상 상품권·경품 증정",
-      "url": "https://news.google.com/rss/articles/CBMickFVX3lxTE1JaThMX2JQRl93aXpxR05SYWZtVE80cTRScDVOVy1OaEhHYk9wNnZldlJtYVpCUGs4QVVGaGZiNjlIaVVyeFNCekhDOHZKelVXQVk2NWhpT2JHYjhKX05BVnk2WlFob09XSmJHaVdReDBXQQ",
-      "source": "구글 뉴스(웹이코노미)",
-      "source_key": "google_news",
-      "start_date": null,
-      "end_date": null,
-      "announce_date": null,
-      "prize": "",
-      "category": "life-food",
-      "tags": [],
-      "first_seen": "2026-12-18",
-      "last_seen": "2026-12-18",
-      "event_name": "횡성군, 2026 횡성시장 연말축제 개최…구매 고객 대상 상품권·경품 증정",
-      "prize_name": ""
+      "prize_name": "",
+      "merged_guids": [
+        "google_news:42889ecd8d2b193c",
+        "google_news:93147b9a6971cb53",
+        "google_news:99c58aa3d8656fbd"
+      ],
+      "merged_titles": [
+        "횡성군, 시장 연말축제 개최…5만원 사면 1만원 상품권 증정",
+        "횡성군, 2026 횡성시장 '연말축제'…구매액별 상품권·경품 증정",
+        "횡성군, 2026 횡성시장 연말축제 개최…구매 고객 대상 상품권·경품 증정"
+      ],
+      "updated_at": "2026-12-18"
     },
     {
       "guid": "google_news:49ec40af840cfb75",
@@ -1431,24 +1170,10 @@
       "first_seen": "2026-12-18",
       "last_seen": "2026-12-18",
       "event_name": "무신사 뷰티, 연말 결산 행사…올리브영 겨냥 '환승' 혜택도",
-      "prize_name": ""
-    },
-    {
-      "guid": "google_news:c1851e882da1e85f",
-      "title": "롯데칠성음료, '산타의 선물' 경품 행사",
-      "url": "https://news.google.com/rss/articles/CBMiZEFVX3lxTE9sRE5iOGJWblpnTGZBVFJnRVpPbnpyaWZfZDM1c1Nzb0hyZXhmNDZFSjFReG5NckxJNFg1LVQ0UEhlbC1Xem9qc3NJUXFIbVVSS3JhekxWaWs4MUtmVWJfbl9PeHg",
-      "source": "구글 뉴스(보건신문)",
-      "source_key": "google_news",
-      "start_date": null,
-      "end_date": null,
-      "announce_date": null,
-      "prize": "",
-      "category": "life-food",
-      "tags": [],
-      "first_seen": "2026-12-18",
-      "last_seen": "2026-12-18",
-      "event_name": "롯데칠성음료, '산타의 선물' 경품 행사",
-      "prize_name": ""
+      "prize_name": "",
+      "merged_guids": [],
+      "merged_titles": [],
+      "updated_at": "2026-12-18"
     },
     {
       "guid": "google_news:de5bd53ad6a059e7",
@@ -1465,7 +1190,10 @@
       "first_seen": "2026-12-18",
       "last_seen": "2026-12-18",
       "event_name": "아에르웍스, 연말 이벤트 ‘산타페스타’...경품 7종 선물",
-      "prize_name": ""
+      "prize_name": "",
+      "merged_guids": [],
+      "merged_titles": [],
+      "updated_at": "2026-12-18"
     },
     {
       "guid": "google_news:fcacc3c9492be4fd",
@@ -1482,41 +1210,10 @@
       "first_seen": "2026-12-18",
       "last_seen": "2026-12-18",
       "event_name": "[식품·외식] 동원F&B·풀무원다논, 건강관리 제품군 강화…하이트진로, 일본 기린 라거 맥주 국내 출시 / 동서식품, 양의 해 맞이 한정판 오레오 출시…교촌에프앤비, 연말 할인·경품 행사 / 대상그룹, 베트남 청소년 장학금 지원…롯데웰푸드·배스킨라빈스, 소아암 환아·장",
-      "prize_name": ""
-    },
-    {
-      "guid": "google_news:7ac938ebdde11d46",
-      "title": "[영화로운 30년]CGV 창립 30주년, 영화 추억 되살릴 특별 이벤트 쏟아진다",
-      "url": "https://news.google.com/rss/articles/CBMicEFVX3lxTE15b0E4NDBtX183N05RT01nRjd5djFTUkFEc0g3dUoyMDBHTkhPT2R1dV9iTG9LWE1BcUkwOHZqNE9EUDVoVVpYQWRoRS1PLVh5a2MtdUlkYWVRTGV1OVBVQy1YbUpuWmpENnZyYVFwRzc",
-      "source": "구글 뉴스(전국뉴스)",
-      "source_key": "google_news",
-      "start_date": null,
-      "end_date": null,
-      "announce_date": null,
-      "prize": "",
-      "category": "culture",
-      "tags": [],
-      "first_seen": "2026-12-18",
-      "last_seen": "2026-12-18",
-      "event_name": "[영화로운 30년]CGV 창립 30주년, 영화 추억 되살릴 특별 이벤트 쏟아진다",
-      "prize_name": ""
-    },
-    {
-      "guid": "google_news:9678ee24cab507f9",
-      "title": "CGV, ‘창립 30주년 기념’ 고객 감사 이벤트 진행",
-      "url": "https://news.google.com/rss/articles/CBMia0FVX3lxTE9oU01KTDZyTjVsU0U2VV9hSmRsNFBaM2tHbFRUM0pTdmNuTENxSnc2bkItZHpSWGxYcHNBY1pZSVpDNTNpMEdTbjhkTWN5VVYzSThGVU1xaDZOSFQ5QkhDSjV4UFZEdmE3Q3JN",
-      "source": "구글 뉴스(한국증권신문)",
-      "source_key": "google_news",
-      "start_date": null,
-      "end_date": null,
-      "announce_date": null,
-      "prize": "",
-      "category": "etc",
-      "tags": [],
-      "first_seen": "2026-12-18",
-      "last_seen": "2026-12-18",
-      "event_name": "CGV, ‘창립 30주년 기념’ 고객 감사 이벤트 진행",
-      "prize_name": ""
+      "prize_name": "",
+      "merged_guids": [],
+      "merged_titles": [],
+      "updated_at": "2026-12-18"
     },
     {
       "guid": "google_news:ddb308c682a09db0",
@@ -1533,7 +1230,10 @@
       "first_seen": "2026-12-18",
       "last_seen": "2026-12-18",
       "event_name": "'듄: 파트 3' 개봉 1주 차 특전 공개... 극장별 특전·증정 일정은?",
-      "prize_name": ""
+      "prize_name": "",
+      "merged_guids": [],
+      "merged_titles": [],
+      "updated_at": "2026-12-18"
     },
     {
       "guid": "google_news:da011eb8b3bd41a3",
@@ -1550,7 +1250,10 @@
       "category": "etc",
       "tags": [],
       "first_seen": "2026-12-18",
-      "last_seen": "2026-12-18"
+      "last_seen": "2026-12-18",
+      "merged_guids": [],
+      "merged_titles": [],
+      "updated_at": "2026-12-18"
     },
     {
       "guid": "google_news:865c89e15779a2d1",
@@ -1567,7 +1270,10 @@
       "category": "etc",
       "tags": [],
       "first_seen": "2026-12-18",
-      "last_seen": "2026-12-18"
+      "last_seen": "2026-12-18",
+      "merged_guids": [],
+      "merged_titles": [],
+      "updated_at": "2026-12-18"
     },
     {
       "guid": "google_news:e09f3a34d621da08",
@@ -1586,7 +1292,10 @@
         "퀴즈"
       ],
       "first_seen": "2026-12-18",
-      "last_seen": "2026-12-18"
+      "last_seen": "2026-12-18",
+      "merged_guids": [],
+      "merged_titles": [],
+      "updated_at": "2026-12-18"
     },
     {
       "guid": "google_news:46acf646fc2f71d8",
@@ -1603,7 +1312,10 @@
       "category": "life-food",
       "tags": [],
       "first_seen": "2026-12-18",
-      "last_seen": "2026-12-18"
+      "last_seen": "2026-12-18",
+      "merged_guids": [],
+      "merged_titles": [],
+      "updated_at": "2026-12-18"
     },
     {
       "guid": "google_news:0b0ae43b9f7b457d",
@@ -1620,7 +1332,10 @@
       "category": "home-digital",
       "tags": [],
       "first_seen": "2026-12-18",
-      "last_seen": "2026-12-18"
+      "last_seen": "2026-12-18",
+      "merged_guids": [],
+      "merged_titles": [],
+      "updated_at": "2026-12-18"
     },
     {
       "guid": "google_news:b312883b8dfd5506",
@@ -1637,24 +1352,10 @@
       "category": "home-digital",
       "tags": [],
       "first_seen": "2026-12-18",
-      "last_seen": "2026-12-18"
-    },
-    {
-      "guid": "google_news:528bd21f202a802b",
-      "title": "진안군 고향사랑기부제 '지정기부' 경품 이벤트",
-      "event_name": "진안군 고향사랑기부제 '지정기부' 경품 이벤트",
-      "url": "https://news.google.com/rss/articles/CBMicEFVX3lxTE9kcjhzeF9lRW4wRGY5TnZyM1ZUTXhHUG1JU1FXeHZHZklOZFVXbVlycVc3TjF4N3RGanRpSWplWG5WcDdaYm9KMzR3dFdhYmxzVGczUTFzWXIwYTB4MktaM3g2WC1oTWRzV3hOT1JzTVo",
-      "source": "구글 뉴스(SK브로드밴드 회사소개)",
-      "source_key": "google_news",
-      "start_date": null,
-      "end_date": null,
-      "announce_date": null,
-      "prize": "",
-      "prize_name": "",
-      "category": "etc",
-      "tags": [],
-      "first_seen": "2026-12-18",
-      "last_seen": "2026-12-18"
+      "last_seen": "2026-12-18",
+      "merged_guids": [],
+      "merged_titles": [],
+      "updated_at": "2026-12-18"
     },
     {
       "guid": "google_news:1f3ca4bbbb0d51d1",
@@ -1671,7 +1372,10 @@
       "category": "etc",
       "tags": [],
       "first_seen": "2026-12-18",
-      "last_seen": "2026-12-18"
+      "last_seen": "2026-12-18",
+      "merged_guids": [],
+      "merged_titles": [],
+      "updated_at": "2026-12-18"
     },
     {
       "guid": "google_news:0b50f34578a6384a",
@@ -1688,24 +1392,10 @@
       "category": "etc",
       "tags": [],
       "first_seen": "2026-12-18",
-      "last_seen": "2026-12-18"
-    },
-    {
-      "guid": "google_news:bef3855a2b34da26",
-      "title": "교촌치킨, 연말 맞아 앱에서 경품형 쿠폰 이벤트 실시",
-      "event_name": "교촌치킨, 연말 맞아 앱에서 경품형 쿠폰 이벤트 실시",
-      "url": "https://news.google.com/rss/articles/CBMiekFVX3lxTE5LZjdFeWFodnU0aWh6V19Qei1hOVRfTC1zczhOa2llYVRvc214ZlpEeTZUc2lVZzg1UVVrZGg3eXE5ZThGdGRRM3labE5xcmR2RENiRE8tamF1QVg0WmVuWGlXMzVCM1NnRzZRZDB3N21MWnIxOTlyZEVR",
-      "source": "구글 뉴스(로이슈)",
-      "source_key": "google_news",
-      "start_date": null,
-      "end_date": null,
-      "announce_date": null,
-      "prize": "",
-      "prize_name": "",
-      "category": "life-food",
-      "tags": [],
-      "first_seen": "2026-12-18",
-      "last_seen": "2026-12-18"
+      "last_seen": "2026-12-18",
+      "merged_guids": [],
+      "merged_titles": [],
+      "updated_at": "2026-12-18"
     },
     {
       "guid": "google_news:b16f8d5bfc6afd80",
@@ -1722,7 +1412,14 @@
       "category": "life-food",
       "tags": [],
       "first_seen": "2026-12-18",
-      "last_seen": "2026-12-18"
+      "last_seen": "2026-12-18",
+      "merged_guids": [
+        "google_news:bef3855a2b34da26"
+      ],
+      "merged_titles": [
+        "교촌치킨, 연말 맞아 앱에서 경품형 쿠폰 이벤트 실시"
+      ],
+      "updated_at": "2026-12-18"
     },
     {
       "guid": "google_news:6b7f67fd57498cd7",
@@ -1739,7 +1436,10 @@
       "category": "etc",
       "tags": [],
       "first_seen": "2026-12-18",
-      "last_seen": "2026-12-18"
+      "last_seen": "2026-12-18",
+      "merged_guids": [],
+      "merged_titles": [],
+      "updated_at": "2026-12-18"
     },
     {
       "guid": "google_news:a037ec589858a1ec",
@@ -1758,7 +1458,10 @@
         "퀴즈"
       ],
       "first_seen": "2026-12-18",
-      "last_seen": "2026-12-18"
+      "last_seen": "2026-12-18",
+      "merged_guids": [],
+      "merged_titles": [],
+      "updated_at": "2026-12-18"
     },
     {
       "guid": "google_news:d65e3625c398f37a",
@@ -1775,24 +1478,10 @@
       "category": "etc",
       "tags": [],
       "first_seen": "2026-12-18",
-      "last_seen": "2026-12-18"
-    },
-    {
-      "guid": "google_news:85cb8f628137f5a5",
-      "title": "진안군, 고향사랑기부제 연말 특별 이벤트 진행",
-      "event_name": "진안군, 고향사랑기부제 연말 특별 이벤트 진행",
-      "url": "https://news.google.com/rss/articles/CBMickFVX3lxTE1IOU1XVjhqSGxvMmVBa3h1cU5lc3BkQm9hQWdRYWhGcHFrdnI5NWdpVVZTbHRjUHdJM0VENEZLSW91d0d4aWFja1VIbW1yUVB4Z09yUmptaTRFYmlYZFBaMnFvZUljS1ZxcV80Vzd6V3VEUQ",
-      "source": "구글 뉴스(웹이코노미)",
-      "source_key": "google_news",
-      "start_date": null,
-      "end_date": null,
-      "announce_date": null,
-      "prize": "",
-      "prize_name": "",
-      "category": "etc",
-      "tags": [],
-      "first_seen": "2026-12-18",
-      "last_seen": "2026-12-18"
+      "last_seen": "2026-12-18",
+      "merged_guids": [],
+      "merged_titles": [],
+      "updated_at": "2026-12-18"
     },
     {
       "guid": "google_news:c3cba7a5709ca34e",
@@ -1809,7 +1498,10 @@
       "category": "etc",
       "tags": [],
       "first_seen": "2026-12-18",
-      "last_seen": "2026-12-18"
+      "last_seen": "2026-12-18",
+      "merged_guids": [],
+      "merged_titles": [],
+      "updated_at": "2026-12-18"
     },
     {
       "guid": "google_news:2895dc9c726bd865",
@@ -1826,7 +1518,10 @@
       "category": "life-food",
       "tags": [],
       "first_seen": "2026-12-18",
-      "last_seen": "2026-12-18"
+      "last_seen": "2026-12-18",
+      "merged_guids": [],
+      "merged_titles": [],
+      "updated_at": "2026-12-18"
     },
     {
       "guid": "google_news:7bfbc79ba2f10028",
@@ -1843,7 +1538,10 @@
       "category": "travel",
       "tags": [],
       "first_seen": "2026-12-18",
-      "last_seen": "2026-12-18"
+      "last_seen": "2026-12-18",
+      "merged_guids": [],
+      "merged_titles": [],
+      "updated_at": "2026-12-18"
     },
     {
       "guid": "google_news:57d285d339b9e165",
@@ -1860,7 +1558,10 @@
       "category": "culture",
       "tags": [],
       "first_seen": "2026-12-18",
-      "last_seen": "2026-12-18"
+      "last_seen": "2026-12-18",
+      "merged_guids": [],
+      "merged_titles": [],
+      "updated_at": "2026-12-18"
     },
     {
       "guid": "google_news:936c0b9c27ed3b35",
@@ -1877,75 +1578,10 @@
       "category": "etc",
       "tags": [],
       "first_seen": "2026-12-18",
-      "last_seen": "2026-12-18"
-    },
-    {
-      "guid": "google_news:04a772c4c87919bd",
-      "title": "롯데칠성음료, 칠성몰서 연말 경품 행사 '산타의 선물' 진행",
-      "event_name": "롯데칠성음료, 칠성몰서 연말 경품 행사 '산타의 선물' 진행",
-      "url": "https://news.google.com/rss/articles/CBMibkFVX3lxTFAyZEk5WmE0LU5QM0xrQ1RQYV9GU1p5cTNOS0V2NHNNWjRkLTRGelRBRGR0Uy1teDJZUXVmeW92NjVHeU9ySUVUak8ybVpGQkFSQUZEeXBZQTBPRkQxTXpWOXJuR3RRT1pnMUlKOFBR0gFuQVVfeXFMUDJkSTlaYTQtTlAzTGtDVFBhX0ZTWnlxM05LRXY0c01aNGQtNEZ6VEFEZHRTLW14MllRdWZ5b3Y2NUd5T3JJRVRqTzJtWkZCQVJBRkR5cFlBME9GRDFNelY5cm5HdFFPWmcxSUo4UFE",
-      "source": "구글 뉴스(뉴스드림)",
-      "source_key": "google_news",
-      "start_date": null,
-      "end_date": null,
-      "announce_date": null,
-      "prize": "",
-      "prize_name": "",
-      "category": "life-food",
-      "tags": [],
-      "first_seen": "2026-12-18",
-      "last_seen": "2026-12-18"
-    },
-    {
-      "guid": "google_news:1409d0556a8703fd",
-      "title": "롯데칠성음료, 칠성몰서 크리스마스 경품행사 '수고했어 2026, 산타의 선물' 진행",
-      "event_name": "롯데칠성음료, 칠성몰서 크리스마스 경품행사 '수고했어 2026, 산타의 선물' 진행",
-      "url": "https://news.google.com/rss/articles/CBMiZEFVX3lxTE1uaXlhcTJXYVJaWDBnZmJZajR5UXVsSEowcXB2eXQza19yV2tiQ0RneHNqOXdGQ3lyVmdWZDRlNFZzLWZZMUpqZ2xWWjFYSEZGSXdjSzVNaWdwTVhSX3IxNEd5YnY",
-      "source": "구글 뉴스(베타뉴스)",
-      "source_key": "google_news",
-      "start_date": null,
-      "end_date": null,
-      "announce_date": null,
-      "prize": "",
-      "prize_name": "",
-      "category": "life-food",
-      "tags": [],
-      "first_seen": "2026-12-18",
-      "last_seen": "2026-12-18"
-    },
-    {
-      "guid": "google_news:47eedfcd386ab785",
-      "title": "경기도 온라인 여론조사 패널 8만명 돌파…신규 가입 이벤트",
-      "event_name": "경기도 온라인 여론조사 패널 8만명 돌파…신규 가입 이벤트",
-      "url": "https://news.google.com/rss/articles/CBMiakFVX3lxTE5SNVpodlUzUW4wSHBHci1iUnZPMjFiUmk3Qks4U3BZU01MbDBpOElVNWlyNUNhZ0dDN3JlRVV5VFZLWUlTMXFWa21TRkdyTGM2SWdWdUpGSnRzVU1kZENtN1dITTJER2RZS0HSAW9BVV95cUxQVDU2czByUlcyamJCWkZIN2ZodjNrOUNOUEUxbktIbEwyS3BiSE1ycGZoU080b0xZUXhHU3NDYkhGVnZvajZ1R3Y0TS1XQzBVdFIyQkZlRTRSbnlEN0EzMFRsQkJzY0s0T0drUlhnLTg",
-      "source": "구글 뉴스(머니투데이)",
-      "source_key": "google_news",
-      "start_date": null,
-      "end_date": null,
-      "announce_date": null,
-      "prize": "",
-      "prize_name": "",
-      "category": "etc",
-      "tags": [],
-      "first_seen": "2026-12-18",
-      "last_seen": "2026-12-18"
-    },
-    {
-      "guid": "google_news:01f6fd97b4f3500b",
-      "title": "경기도 온라인 여론조사 패널 8만명 돌파…신규 가입 이벤트 진행",
-      "event_name": "경기도 온라인 여론조사 패널 8만명 돌파…신규 가입 이벤트 진행",
-      "url": "https://news.google.com/rss/articles/CBMia0FVX3lxTFA5MkdyakxuZmdtb185aGpWbzlNTUJYaDZkOFBmMGZsSWxtX2dFWFJYOEcyamtYMkQzSFg0T09ldTRaTjl5d1Bnc3V5UEZkTVpCVnFXTzhiM1hCYm9VRUpsWDRGUjJMNnFRenI4",
-      "source": "구글 뉴스(프레시안)",
-      "source_key": "google_news",
-      "start_date": null,
-      "end_date": null,
-      "announce_date": null,
-      "prize": "",
-      "prize_name": "",
-      "category": "etc",
-      "tags": [],
-      "first_seen": "2026-12-18",
-      "last_seen": "2026-12-18"
+      "last_seen": "2026-12-18",
+      "merged_guids": [],
+      "merged_titles": [],
+      "updated_at": "2026-12-18"
     },
     {
       "guid": "google_news:11add5dc0b359aaf",
@@ -1964,7 +1600,10 @@
         "댓글"
       ],
       "first_seen": "2026-12-18",
-      "last_seen": "2026-12-18"
+      "last_seen": "2026-12-18",
+      "merged_guids": [],
+      "merged_titles": [],
+      "updated_at": "2026-12-18"
     },
     {
       "guid": "google_news:b7bfcb6715cc8b6c",
@@ -1983,7 +1622,10 @@
         "댓글"
       ],
       "first_seen": "2026-12-18",
-      "last_seen": "2026-12-18"
+      "last_seen": "2026-12-18",
+      "merged_guids": [],
+      "merged_titles": [],
+      "updated_at": "2026-12-18"
     },
     {
       "guid": "google_news:99a4c9f1262b1953",
@@ -2000,7 +1642,10 @@
       "category": "etc",
       "tags": [],
       "first_seen": "2026-12-18",
-      "last_seen": "2026-12-18"
+      "last_seen": "2026-12-18",
+      "merged_guids": [],
+      "merged_titles": [],
+      "updated_at": "2026-12-18"
     },
     {
       "guid": "google_news:bc5921cab76b5b33",
@@ -2020,24 +1665,10 @@
         "룰렛"
       ],
       "first_seen": "2026-12-18",
-      "last_seen": "2026-12-18"
-    },
-    {
-      "guid": "google_news:5d207675d4d46bce",
-      "title": "진안군, 602명에게 혜택 팡팡! 고향사랑기부제 대규모 연말 이벤트 실시",
-      "event_name": "진안군, 602명에게 혜택 팡팡! 고향사랑기부제 대규모 연말 이벤트 실시",
-      "url": "https://news.google.com/rss/articles/CBMiZkFVX3lxTFB2UU1CU0MwdEJzUXR5dzYzZThESHhsNF9nSWdzWndxLUdYRGszbWplV21WZ3FtU1F5aHBRRVhLTEd0T0xNeG9IZmNmSUpPaDd3amw2bjRyMGNZR2VlRWh4aFp5SXppQQ",
-      "source": "구글 뉴스(한국미디어뉴스)",
-      "source_key": "google_news",
-      "start_date": null,
-      "end_date": null,
-      "announce_date": null,
-      "prize": "",
-      "prize_name": "",
-      "category": "etc",
-      "tags": [],
-      "first_seen": "2026-12-18",
-      "last_seen": "2026-12-18"
+      "last_seen": "2026-12-18",
+      "merged_guids": [],
+      "merged_titles": [],
+      "updated_at": "2026-12-18"
     },
     {
       "guid": "google_news:dadb1ecb6caeac3c",
@@ -2054,7 +1685,10 @@
       "category": "etc",
       "tags": [],
       "first_seen": "2026-12-18",
-      "last_seen": "2026-12-18"
+      "last_seen": "2026-12-18",
+      "merged_guids": [],
+      "merged_titles": [],
+      "updated_at": "2026-12-18"
     }
   ]
 }
