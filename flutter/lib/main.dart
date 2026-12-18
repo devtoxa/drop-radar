@@ -1177,76 +1177,61 @@ class _SearchHomeViewState extends State<SearchHomeView> {
     setState(() => _query = q);
   }
 
-  /// 인기 키워드와 카테고리 칩을 한 목록으로 합쳐
-  /// 3개, 4개, 3개, 4개… 식으로 번갈아 배치한다.
-  /// 좁은 화면에서는 2개, 3개, 2개, 3개…로 줄이고,
-  /// 마지막 줄에 하나만 남지 않게 앞줄에서 하나를 가져온다.
+  /// 인기 키워드와 카테고리 칩을 한 목록으로 합쳐 한 줄에 4개씩 배치한다.
+  /// 칩 블록 전체는 화면 가운데에 오되, 각 줄 안에서는 왼쪽 정렬로 채운다.
+  /// 좁은 화면에서는 줄당 개수를 줄이되 왼쪽 정렬 원칙은 유지한다.
   Widget _patternChips(List<({String label, IconData icon})> items) {
     return LayoutBuilder(
       builder: (context, constraints) {
         final width = constraints.maxWidth;
-        final pattern = width >= 560 ? const [3, 4] : const [2, 3];
-        final maxPerRow = pattern[1];
-
-        // 줄 단위 개수 계산. 마지막 줄이 1개면 앞줄에서 1개를 옮긴다.
-        final rowSizes = <int>[];
-        var remaining = items.length;
-        var rowNo = 0;
-        while (remaining > 0) {
-          final want = pattern[rowNo % pattern.length];
-          final take = math.min(want, remaining);
-          rowSizes.add(take);
-          remaining -= take;
-          rowNo++;
-        }
-        if (rowSizes.length > 1 && rowSizes.last == 1) {
-          rowSizes[rowSizes.length - 2] -= 1;
-          rowSizes[rowSizes.length - 1] += 1;
-        }
+        final perRow = width >= 560 ? 4 : (width >= 400 ? 3 : 2);
 
         const spacing = 10.0;
-        // 칩 너비를 균등하게: 가장 긴 줄(maxPerRow) 기준으로 한 칸 너비를 정하고
-        // 짧은 줄은 가운데에 그만큼의 너비만 차지하게 한다.
-        final unit = (width - spacing * (maxPerRow - 1)) / maxPerRow;
+        // 블록 너비를 제한해 화면 가운데에 두고, 칩 너비는 균등하게 맞춘다.
+        final blockWidth = math.min(width, 720.0);
+        final unit = (blockWidth - spacing * (perRow - 1)) / perRow;
 
         final rows = <Widget>[];
-        var index = 0;
-        for (final size in rowSizes) {
-          final slice = items.sublist(index, index + size);
-          final rowWidth = unit * size + spacing * (size - 1);
+        for (var index = 0; index < items.length; index += perRow) {
+          final slice = items.sublist(
+              index, math.min(index + perRow, items.length));
           rows.add(
             Padding(
               padding: const EdgeInsets.only(bottom: 10),
-              child: Center(
-                child: SizedBox(
-                  width: rowWidth,
-                  child: Row(
-                    children: [
-                      for (var i = 0; i < slice.length; i++) ...[
-                        if (i > 0) const SizedBox(width: spacing),
-                        Expanded(
-                          child: ActionChip(
-                            avatar: Icon(slice[i].icon, size: 16),
-                            label: Text(
-                              slice[i].label,
-                              maxLines: 1,
-                              overflow: TextOverflow.ellipsis,
-                            ),
-                            labelPadding:
-                                const EdgeInsets.symmetric(horizontal: 2),
-                            onPressed: () => _setQuery(slice[i].label),
-                          ),
+              child: Row(
+                mainAxisAlignment: MainAxisAlignment.start,
+                children: [
+                  for (var i = 0; i < slice.length; i++) ...[
+                    if (i > 0) const SizedBox(width: spacing),
+                    SizedBox(
+                      width: unit,
+                      child: ActionChip(
+                        avatar: Icon(slice[i].icon, size: 16),
+                        label: Text(
+                          slice[i].label,
+                          maxLines: 1,
+                          overflow: TextOverflow.ellipsis,
                         ),
-                      ],
-                    ],
-                  ),
-                ),
+                        labelPadding:
+                            const EdgeInsets.symmetric(horizontal: 2),
+                        onPressed: () => _setQuery(slice[i].label),
+                      ),
+                    ),
+                  ],
+                ],
               ),
             ),
           );
-          index += size;
         }
-        return Column(children: rows);
+        return Center(
+          child: SizedBox(
+            width: blockWidth,
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: rows,
+            ),
+          ),
+        );
       },
     );
   }
