@@ -1066,12 +1066,7 @@ class _PrizeGridViewState extends State<PrizeGridView> {
           return q.isEmpty ||
               e.displayName.contains(q) ||
               (e.prizeName?.contains(q) ?? false);
-        }).toList()..sort((a, b) {
-          final af = widget.favoriteIds.contains(a.id) ? 0 : 1;
-          final bf = widget.favoriteIds.contains(b.id) ? 0 : 1;
-          if (af != bf) return af - bf; // 즐겨찾기 우선
-          return compareByEnd(a, b); // 그다음 마감 임박순
-        });
+        }).toList()..sort(compareByEnd); // 마감 임박순
 
     final total = filtered.length;
     final totalPages = total == 0 ? 1 : (total + _pageSize - 1) ~/ _pageSize;
@@ -1212,7 +1207,7 @@ class _PrizeGridViewState extends State<PrizeGridView> {
       opacity: expired ? 0.55 : 1,
       child: Container(
       decoration: BoxDecoration(
-        color: isFav ? const Color(0xFFFFF6D6) : Colors.white,
+        color: Colors.white,
         border: const Border(
           left: BorderSide(color: Color(0xFFE3E3E6)),
           right: BorderSide(color: Color(0xFFE3E3E6)),
