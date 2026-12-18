@@ -257,7 +257,7 @@ SYSTEM_PROMPT = """너는 경품 이벤트 제목과 내용에서 RSS 피드 항
 - 상대 표현은 기준일 기준으로 변환해라: "연말까지"는 그 해 12월 31일, "크리스마스까지"는 12월 25일, "이달 말까지"는 기준일이 속한 달의 마지막 날, "다음 달 말까지"는 다음 달 마지막 날, "오늘/내일/모레"는 기준일/기준일+1일/기준일+2일.
 - "12월 28일까지"처럼 연도가 없으면 기준일과 같은 해로 보고, 이미 지난 달이면 다음 해로 봐라. "내년 1월 5일"은 기준일 다음 해 1월 5일이다.
 - 기간이 "12월 18일~28일"처럼 적혀 있으면 start_date는 12월 18일, end_date는 12월 28일이다.
-- prize_name은 제목과 내용에 실제로 적힌 경품 이름만 짧게 그대로 옮겨라. 문장, 이벤트 이름, 체험단 모집 문구, 참여 방법은 경품명이 아니므로 넣지 마라. 경품이 여러 개면 대표 경품을 쉼표로 이어 짧게 써라.
+- prize_name은 제목과 내용에 실제로 적힌 경품 이름만 짧게 그대로 옮겨라. 문장, 이벤트 이름, 체험단 모집 문구, 참여 방법은 경품명이 아니므로 넣지 마라. 경품이 여러 개면 메인 상품만 최대 3개까지 쉼표로 나열해라 (예: "아이패드, 에어팟, 스타벅스 쿠폰"). 사소한 경품까지 전부 넣지 마라.
 - 이미 알고 있는 값은 그대로 유지해라. 이미 있는 값을 다른 값으로 바꾸지 마라.
 
 예시:
@@ -416,12 +416,28 @@ def validate_result(result: dict, item: dict, today: date) -> dict:
     if not item.get("prize_name"):
         prize = result.get("prize_name")
         if isinstance(prize, str):
-            prize = prize.strip()
-            if (2 <= len(prize) <= 80 and prize not in GENERIC_PRIZES
-                    and not re.fullmatch(r"(미정|추적중)(입니다|이에요|예요)?[.!]?", prize)
-                    and not re.search(r"체험단|이벤트|행사|프로모션|캠페인", prize)
-                    and _normalize(prize) in _normalize(text)):
-                accepted["prize_name"] = prize
+            # 메인 상품 최대 3개 나열 허용: 쉼표로 나눠 각 상품명이
+            # 원문에 부분 문자열로 존재하는 것만 채택한다.
+            normalized_text = _normalize(text)
+            names: list[str] = []
+            for part in prize.split(","):
+                name = part.strip()
+                if not (2 <= len(name) <= 40):
+                    continue
+                if name in GENERIC_PRIZES or name in names:
+                    continue
+                if re.fullmatch(r"(미정|추적중)(입니다|이에요|예요)?[.!]?", name):
+                    continue
+                if re.search(r"체험단|이벤트|행사|프로모션|캠페인", name):
+                    continue
+                if _normalize(name) not in normalized_text:
+                    continue
+                names.append(name)
+                if len(names) >= 3:
+                    break
+            joined = ", ".join(names)
+            if joined and len(joined) <= 120:
+                accepted["prize_name"] = joined
     return accepted
 
 

@@ -114,6 +114,20 @@ class ValidateResultTest(unittest.TestCase):
             {})
         self.assertEqual(
             enrich.validate_result({"prize_name": "경품"}, item, TODAY), {})
+    def test_multiple_main_prizes_listed(self):
+        # 메인 상품 여러 개는 최대 3개까지 쉼표 나열 허용
+        item = make("아이패드, 에어팟, 스타벅스 쿠폰, 볼펜 경품 응모")
+        accepted = enrich.validate_result(
+            {"prize_name": "아이패드, 에어팟, 스타벅스 쿠폰, 볼펜"}, item, TODAY)
+        self.assertEqual(accepted, {"prize_name": "아이패드, 에어팟, 스타벅스 쿠폰"})
+
+    def test_unsupported_prize_in_list_dropped(self):
+        # 나열 중 원문에 없는 상품만 빼고 나머지는 채택
+        item = make("아이패드와 에어팟 경품 응모")
+        accepted = enrich.validate_result(
+            {"prize_name": "아이패드, 갤럭시 워치, 에어팟"}, item, TODAY)
+        self.assertEqual(accepted, {"prize_name": "아이패드, 에어팟"})
+        self.assertIn("최대 3개", enrich.SYSTEM_PROMPT)
 
 
 class EnrichItemsTest(unittest.TestCase):
