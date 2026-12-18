@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-18T16:34:52.799094+09:00",
+  "generated_at": "2026-12-18T17:15:22.170458+09:00",
   "count": 81,
   "items": [
     {
@@ -418,7 +418,7 @@
       "announce_date": "2026-12-23",
       "prize": "맘스터치 상품권 2만원권 5 명",
       "prize_name": "맘스터치 상품권 2만원권 5 명",
-      "category": "life-food",
+      "category": "pc-it",
       "tags": [
         "룰렛"
       ],
@@ -447,7 +447,7 @@
       "announce_date": "2026-12-23",
       "prize": "맘스터치 상품권 2만원권 5 명",
       "prize_name": "맘스터치 상품권 2만원권 5 명",
-      "category": "life-food",
+      "category": "pc-it",
       "tags": [
         "룰렛"
       ],
@@ -534,7 +534,7 @@
       "announce_date": "2026-12-24",
       "prize": "한국문화진흥 통합 모바일상품권 1만원권 10 명",
       "prize_name": "한국문화진흥 통합 모바일상품권 1만원권 10 명",
-      "category": "life-food",
+      "category": "pc-it",
       "tags": [
         "퀴즈"
       ],
@@ -621,7 +621,7 @@
       "announce_date": "2026-12-28",
       "prize": "CU 모바일 상품권 1만원권 10 명",
       "prize_name": "CU 모바일 상품권 1만원권 10 명",
-      "category": "life-food",
+      "category": "pc-it",
       "tags": [
         "룰렛"
       ],
@@ -650,7 +650,7 @@
       "announce_date": "2026-12-28",
       "prize": "CU모바일상품권 1만원권 10 명",
       "prize_name": "CU모바일상품권 1만원권 10 명",
-      "category": "life-food",
+      "category": "pc-it",
       "tags": [
         "룰렛"
       ],
@@ -679,7 +679,7 @@
       "announce_date": "2026-12-28",
       "prize": "CU 모바일 상품권 1만원권 10 명",
       "prize_name": "CU 모바일 상품권 1만원권 10 명",
-      "category": "life-food",
+      "category": "pc-it",
       "tags": [
         "룰렛"
       ],
@@ -1118,8 +1118,8 @@
       "start_date": null,
       "end_date": null,
       "announce_date": null,
-      "prize": "새해 응원 댓글",
-      "prize_name": "새해 응원 댓글",
+      "prize": "",
+      "prize_name": "",
       "category": "etc",
       "tags": [
         "댓글"
@@ -1530,8 +1530,8 @@
       "start_date": null,
       "end_date": null,
       "announce_date": null,
-      "prize": "퀴즈",
-      "prize_name": "퀴즈",
+      "prize": "",
+      "prize_name": "",
       "category": "etc",
       "tags": [
         "퀴즈"
@@ -2286,8 +2286,8 @@
       "start_date": null,
       "end_date": null,
       "announce_date": null,
-      "prize": "네네 어워드",
-      "prize_name": "네네 어워드",
+      "prize": "",
+      "prize_name": "",
       "category": "life-food",
       "tags": [],
       "description": "네네치킨, 연말 ‘네네 어워드’ 진행…누적 투표 3500명 돌파 지피코리아",
@@ -2431,8 +2431,8 @@
       "start_date": null,
       "end_date": null,
       "announce_date": null,
-      "prize": "산타페스타",
-      "prize_name": "산타페스타",
+      "prize": "",
+      "prize_name": "",
       "category": "etc",
       "tags": [],
       "description": "아에르웍스, 연말 이벤트 ‘산타페스타’...경품 7종 선물 싱글리스트",

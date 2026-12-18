@@ -64,7 +64,7 @@ CATEGORY_KEYWORDS = [
     ("travel", ["항공권", "호텔", "숙박", "여행", "리조트", "펜션", "캠핑", "제주도", "해외여행"]),
     ("beauty-fashion", ["화장품", "뷰티", "향수", "립스틱", "패션", "의류", "신발", "가방", "스킨케어"]),
     ("culture", ["영화", "공연", "콘서트", "뮤지컬", "티켓", "전시", "도서", "게임기", "플레이스테이션", "닌텐도", "엑스박스"]),
-    ("life-food", ["상품권", "기프티콘", "커피", "치킨", "배달", "식품", "음료", "맥주", "과자", "마트", "편의점"]),
+    ("life-food", ["커피", "치킨", "맘스터치", "스타벅스", "배달", "식품", "음료", "맥주", "과자", "마트", "편의점"]),  # 상품권/기프티콘은 경품 형태라 카테고리 근거로 쓰지 않는다
     ("home-digital", ["TV", "냉장고", "세탁기", "에어컨", "청소기", "스마트폰", "휴대폰", "노트북", "태블릿", "워치", "이어폰", "헤드폰", "카메라", "가전"]),
     ("pc-it", ["그래픽카드", "키보드", "마우스", "모니터", "SSD", "메모리", "메인보드", "CPU", "케이스", "쿨러", "파워", "게이밍", "PC", "컴퓨터", "노트북", "공유기", "헤드셋"]),
 ]
@@ -458,13 +458,30 @@ def make_guid(source: str, source_id: str, url: str) -> str:
 
 
 def classify(title: str, prize: str, default: str = "etc") -> str:
-    haystack = f"{title} {prize}"
-    best, best_score = default, 0
+    # 제목이 카테고리의 주 근거다. 경품이 상품권/음식이어도 PC 제품
+    # 룰렛 같은 이벤트가 생활·식품으로 새지 않게 제목 가중치를 높이고,
+    # 구조화된 소스의 기본 카테고리(danawa=pc-it)에도 작은 가점을 준다.
+    best, best_score = default, 1 if default != "etc" else 0
+    title_l, prize_l = title.lower(), (prize or "").lower()
     for slug, keywords in CATEGORY_KEYWORDS:
-        score = sum(1 for kw in keywords if kw.lower() in haystack.lower())
+        score = (2 * sum(1 for kw in keywords if kw.lower() in title_l)
+                 + sum(1 for kw in keywords if kw.lower() in prize_l))
+        if slug == default:
+            score += 1
         if score > best_score:
             best, best_score = slug, score
     return best
+
+
+# 경품명이 아니라 참여 방식·행사 이름인 값. 의미분석이 잘못 채운 경우
+# 아카이브 정리 단계에서 비워 다음 분석에서 다시 채우게 한다.
+BAD_PRIZE_RE = re.compile(
+    r"^(퀴즈|댓글|응원|설문|추첨|응모|증정|당첨|경품|선물|이벤트|행사|상품|혜택)$"
+    r"|댓글\s*이벤트|응원\s*댓글|감사제|어워드|페스타$")
+
+
+def is_bad_prize_name(prize: str) -> bool:
+    return bool(prize and BAD_PRIZE_RE.search(prize.strip()))
 
 
 def make_tags(title: str, extra: str = "") -> list[str]:
@@ -1630,6 +1647,11 @@ def ensure_item_fields(item: dict) -> dict:
     item["event_name"] = item.get("event_name") or item.get("title", "")
     item["prize_name"] = item.get("prize_name") or item.get("prize", "")
     item["prize"] = item.get("prize") or item["prize_name"]
+    if is_bad_prize_name(item["prize_name"]):
+        item["prize_name"] = ""
+        item["prize"] = ""
+    if item.get("source_key") == "danawa":
+        item["category"] = classify(item.get("title", ""), item["prize_name"], "pc-it")
     item["description"], item["content"] = trim_description_content(
         item.get("description") or "", item.get("content") or "")
     item["merged_guids"] = sorted(set(item.get("merged_guids", [])) - {item.get("guid")})

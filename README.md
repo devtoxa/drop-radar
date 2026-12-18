@@ -213,7 +213,7 @@ docs/                   GitHub Pages 배포물 (rss.xml, feeds/*.xml, data.json,
 .github/workflows/      update.yml(수집 3시간), enrich.yml(의미분석 6시간)
 ```
 
-테스트는 2026-12-18 기준 106개가 통과합니다
+테스트는 2026-12-18 기준 108개가 통과합니다
 (`python3 -m unittest discover -s tests`).
 
 ## 비용

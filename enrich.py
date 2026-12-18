@@ -59,7 +59,7 @@ SEARCH_TAGS_MAX = 8
 # 검색 태그로 쓸모없는 일반어 (단독 태그로는 버린다)
 GENERIC_SEARCH_TAGS = {"경품", "이벤트", "행사", "추첨", "응모", "증정", "당첨",
                        "선물", "혜택", "프로모션", "캠페인", "참여", "고객"}
-GENERIC_PRIZES = {"경품", "선물", "이벤트", "상품", "혜택", "쿠폰", "포인트",
+GENERIC_PRIZES = {"경품", "선물", "이벤트", "상품", "혜택", "쿠폰", "포인트", "퀴즈", "댓글", "응원", "설문",
                   "미정", "추적중", "직접 확인 필요"}  # 빈 값 표시 문구는 경품명이 아니다
 # 모델 컨텍스트(n_ctx=2048)를 넘지 않게 입력 길이를 제한한다.
 MAX_TITLES_CHARS = 600
@@ -231,7 +231,7 @@ def fetch_link_content(url: str, fetch_fn=None) -> str:
 def _prize_acceptable(prize: str, body: str) -> bool:
     return (2 <= len(prize) <= 80 and prize not in GENERIC_PRIZES
             and not re.fullmatch(r"(미정|추적중|직접 확인 필요)(입니다|이에요|예요)?[.!]?", prize)
-            and not re.search(r"체험단|이벤트|행사|프로모션|캠페인", prize)
+            and not re.search(r"체험단|이벤트|행사|프로모션|캠페인|댓글|퀴즈|응원|감사제|어워드", prize)
             and _normalize(prize) in _normalize(body))
 
 
@@ -460,7 +460,7 @@ def validate_result(result: dict, item: dict, today: date) -> dict:
                     continue
                 if re.fullmatch(r"(미정|추적중|직접 확인 필요)(입니다|이에요|예요)?[.!]?", name):
                     continue
-                if re.search(r"체험단|이벤트|행사|프로모션|캠페인", name):
+                if re.search(r"체험단|이벤트|행사|프로모션|캠페인|댓글|퀴즈|응원|감사제|어워드", name):
                     continue
                 if _normalize(name) not in normalized_text:
                     continue

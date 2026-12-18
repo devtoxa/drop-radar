@@ -5,7 +5,7 @@
     <link>https://devtoxa.github.io/drop_radar/feeds/etc.xml</link>
     <description>기타 경품 응모 이벤트</description>
     <language>ko-KR</language>
-    <lastBuildDate>Fri, 18 Dec 2026 16:34:52 +0900</lastBuildDate>
+    <lastBuildDate>Fri, 18 Dec 2026 17:15:22 +0900</lastBuildDate>
     <image>
       <url>https://devtoxa.github.io/drop_radar/icon.svg</url>
       <title>DropRadar</title>
@@ -13,62 +13,6 @@
       <width>144</width>
       <height>144</height>
     </image>
-    <item>
-      <title>로로산타가 전하는 연말 선물...에어로웨이, 새해 응원 댓글 이벤트 진행</title>
-      <link>https://news.google.com/rss/articles/CBMifkFVX3lxTE53SXk4NFk0d1F5UlNxS3VEVHQzWHdhODlWekFzYmNNb0UyNjJwQ0NwN3dCdENYZndkVWt6UDF3R3kxNHJqa3c4Z0dtTkhwajFYVEp5RkNXZE4yaC16NF9HR0hoXzBRMWF6ajBBQnF6V0VpSVA4NDRzQ3NZUEJMZw</link>
-      <guid isPermaLink="false">google_news:a9cb9750c730e89e</guid>
-      <pubDate>Fri, 18 Dec 2026 09:00:00 +0900</pubDate>
-      <atom:updated>2026-12-18T09:00:00+09:00</atom:updated>
-      <description>이벤트명: 로로산타가 전하는 연말 선물...에어로웨이, 새해 응원 댓글 이벤트 진행
-시작일: 직접 확인 필요
-종료일: 직접 확인 필요
-발표일: 직접 확인 필요
-경품명: 새해 응원 댓글
-출처: 구글 뉴스(m.thepowernews.co.kr)
-태그: 댓글
-검색태그: 새해, 응원, 댓글, 로로산타
-https://news.google.com/rss/articles/CBMifkFVX3lxTE53SXk4NFk0d1F5UlNxS3VEVHQzWHdhODlWekFzYmNNb0UyNjJwQ0NwN3dCdENYZndkVWt6UDF3R3kxNHJqa3c4Z0dtTkhwajFYVEp5RkNXZE4yaC16NF9HR0hoXzBRMWF6ajBBQnF6V0VpSVA4NDRzQ3NZUEJMZw</description>
-      <category>기타</category>
-      <dropradar:eventName>로로산타가 전하는 연말 선물...에어로웨이, 새해 응원 댓글 이벤트 진행</dropradar:eventName>
-      <dropradar:startDate>직접 확인 필요</dropradar:startDate>
-      <dropradar:endDate>직접 확인 필요</dropradar:endDate>
-      <dropradar:announceDate>직접 확인 필요</dropradar:announceDate>
-      <dropradar:prizeName>새해 응원 댓글</dropradar:prizeName>
-      <dropradar:searchTags>새해, 응원, 댓글, 로로산타</dropradar:searchTags>
-      <dropradar:robotsBlocked>true</dropradar:robotsBlocked>
-      <dropradar:status>robots_blocked</dropradar:status>
-      <dropradar:isEvent>true</dropradar:isEvent>
-      <dropradar:eventSignals>entry_method</dropradar:eventSignals>
-      <dropradar:mergedGuids />
-    </item>
-    <item>
-      <title>인천교통공사, G20 정상회의 인천 유치 퀴즈 이벤트···경품 제공</title>
-      <link>https://news.google.com/rss/articles/CBMicEFVX3lxTFBXUEI5VDlabHpoUDJSSGZBdDVtUlRUZ2FCZHZteFRjUWFhQnRaMFVqUzdwYVBDRS1hOTNUZFlxendNYTRTYW1jazVHZ2tadndiXzY5RnQ2MEZ6QW5DUmgzdTEtTzhDbXdWbjg2RUpWNDY</link>
-      <guid isPermaLink="false">google_news:e09f3a34d621da08</guid>
-      <pubDate>Fri, 18 Dec 2026 09:00:00 +0900</pubDate>
-      <atom:updated>2026-12-18T09:00:00+09:00</atom:updated>
-      <description>이벤트명: 인천교통공사, G20 정상회의 인천 유치 퀴즈 이벤트···경품 제공
-시작일: 직접 확인 필요
-종료일: 직접 확인 필요
-발표일: 직접 확인 필요
-경품명: 퀴즈
-출처: 구글 뉴스(인천투데이)
-태그: 퀴즈
-검색태그: 퀴즈, 인천, G20, 정상회의, 인천유치
-https://news.google.com/rss/articles/CBMicEFVX3lxTFBXUEI5VDlabHpoUDJSSGZBdDVtUlRUZ2FCZHZteFRjUWFhQnRaMFVqUzdwYVBDRS1hOTNUZFlxendNYTRTYW1jazVHZ2tadndiXzY5RnQ2MEZ6QW5DUmgzdTEtTzhDbXdWbjg2RUpWNDY</description>
-      <category>기타</category>
-      <dropradar:eventName>인천교통공사, G20 정상회의 인천 유치 퀴즈 이벤트···경품 제공</dropradar:eventName>
-      <dropradar:startDate>직접 확인 필요</dropradar:startDate>
-      <dropradar:endDate>직접 확인 필요</dropradar:endDate>
-      <dropradar:announceDate>직접 확인 필요</dropradar:announceDate>
-      <dropradar:prizeName>퀴즈</dropradar:prizeName>
-      <dropradar:searchTags>퀴즈, 인천, G20, 정상회의, 인천유치</dropradar:searchTags>
-      <dropradar:robotsBlocked>true</dropradar:robotsBlocked>
-      <dropradar:status>robots_blocked</dropradar:status>
-      <dropradar:isEvent>true</dropradar:isEvent>
-      <dropradar:eventSignals>entry_method</dropradar:eventSignals>
-      <dropradar:mergedGuids />
-    </item>
     <item>
       <title>제주를 이해하고 AI 역량 키우고…무료 교육에 경품까지</title>
       <link>https://news.google.com/rss/articles/CBMibEFVX3lxTE5xLUN1Rmpwc2NUVmlzTFRtVWtBVHpUT2x1OHN3c2Q0Y1pnNXVJd3owQXVZN0Y5XzRKRUhTTjZOSXluYnozZUliemNHbWNqbDJjOTNRbkd5cGVPQXRCUlcycnpoQm9LUGpQQ1p6RQ</link>

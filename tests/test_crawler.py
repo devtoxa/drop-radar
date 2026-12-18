@@ -776,3 +776,23 @@ class RobotsTest(unittest.TestCase):
         self.assertEqual(node.findtext("dropradar:robotsBlocked", namespaces=ns), "true")
         self.assertEqual(node.findtext("dropradar:status", namespaces=ns), "robots_blocked")
         self.assertEqual(node.findtext("dropradar:prizeName", namespaces=ns), "직접 확인 필요")
+
+
+class PrizeCategoryTest(unittest.TestCase):
+    def test_danawa_giftcard_prize_stays_pc_it(self):
+        # 다나와 룰렛 경품이 맘스터치/CU 상품권이어도 PC 제품 이벤트다.
+        self.assertEqual(crawler.classify(
+            "ASUS TUF Gaming B850M-PLUS WIFI7 STCOM 룰렛!",
+            "맘스터치 상품권 2만원권 5 명", "pc-it"), "pc-it")
+        self.assertEqual(crawler.classify(
+            "잘만 MegaMax II 700W 룰렛!",
+            "CU 모바일 상품권 1만원권 10 명", "pc-it"), "pc-it")
+
+    def test_bad_prize_names_cleared(self):
+        for bad in ("퀴즈", "새해 응원 댓글"):
+            item = crawler.ensure_item_fields(
+                {"guid": "x:1", "title": "t", "prize_name": bad, "prize": bad})
+            self.assertEqual(item["prize_name"], "")
+        item = crawler.ensure_item_fields(
+            {"guid": "x:2", "title": "t", "prize_name": "맘스터치 상품권"})
+        self.assertEqual(item["prize_name"], "맘스터치 상품권")
