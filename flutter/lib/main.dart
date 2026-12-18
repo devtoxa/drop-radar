@@ -2685,6 +2685,7 @@ class HelpPage extends StatelessWidget {
           _section('Search 사용법', Icons.search, const [
             '상단에서 검색하고, 바로 아래 표에서 경품명/이벤트명과 기간을 한눈에 봅니다. 검색 전에는 마감 임박 순 전체 목록, 검색하면 같은 화면에서 관련도 순 결과로 바뀝니다. 검색창 아래 인기 키워드 칩은 한 줄로 이어져 있어 옆으로 밀거나 마우스 휠을 굴려 넘겨볼 수 있습니다.',
             '검색창에 입력하면 구글처럼 아래 작은 박스에 추천 검색어가 뜹니다. 추천을 누르거나 엔터를 눌러야 검색이 실행되고, 입력 중에는 결과가 전부 다시 나열되지 않습니다. 검색은 상품명·이벤트명·카테고리·설명을 의미분석해 관련도 순으로 보여줍니다. 추천 박스에는 비슷한 검색어와 실제 관련 이벤트가 함께 뜨고, 초성(ㅇㅇㅍㄷ)으로 입력해도 아이패드 같은 단어를 추천합니다. 예를 들어 "아이패드"를 입력하면 태블릿·에어팟이, "치킨"을 입력하면 음식·상품권이 추천되고, "폰"으로 검색하면 스마트폰 경품도, "상품권"으로 검색하면 쿠폰·기프트카드도 함께 나옵니다. 검색 태그가 없는 이벤트도 상품명·이벤트명·설명에서 뽑은 단어로 추천됩니다. 카테고리 칩으로 더 좁힐 수 있고, 로그인하면 "즐겨찾기만" 토글도 나타납니다. "검색 지우기"를 누르면 전체 목록으로 돌아갑니다.',
+            '검색어와 카테고리 필터는 함께 적용됩니다. 카테고리를 고른 상태에서 검색 결과가 0건이면 추천 상품 목록은 뜨지 않고 0건으로만 표시됩니다. 카테고리가 "전체"일 때 검색 결과가 0건이면 다른 경품을 추천으로 보여줍니다.',
             '아래 페이지 번호로 넘기며 봅니다(페이지당 8개). 행을 누르면 이동 확인 후 원본 이벤트 페이지가 열립니다. 모바일에서는 기간이 범례 색(■ 시작 ■ 마감 ■ 발표)과 짧은 날짜(예: 12.18)로 표시됩니다.',
           ]),
           _section('캘린더 사용법', Icons.calendar_month, const [
@@ -2945,7 +2946,8 @@ class _SearchViewState extends State<SearchView> {
 
   /// 상단 검색 영역. 검색 전에는 로고+큰 검색창+칩(구글 느낌),
   /// 검색 후에는 로고를 접고 검색창+결과 안내만 남겨 목록을 넓게 본다.
-  Widget _searchHeader(String q, int total) {
+  Widget _searchHeader(String q, int total,
+      {bool hasRecommendations = false}) {
     final categories =
         categoriesOf(widget.events.where((e) => e.hasActualPrize).toList());
     final typing = _typed.trim().isNotEmpty && _typed.trim() != q;
@@ -3003,7 +3005,9 @@ class _SearchViewState extends State<SearchView> {
                 Expanded(
                   child: Text(
                     total == 0
-                        ? '"$q" 검색 결과가 0건이에요. 다른 경품을 추천해줄게요.'
+                        ? hasRecommendations
+                            ? '"$q" 검색 결과가 0건이에요. 다른 경품을 추천해줄게요.'
+                            : '"$q" 검색 결과가 0건이에요.'
                         : '"$q" 관련 $total건 · 관련도 순',
                     style:
                         TextStyle(fontSize: 13.5, color: Colors.grey.shade600),
@@ -3072,7 +3076,13 @@ class _SearchViewState extends State<SearchView> {
           }();
 
     // 검색 0건이면 마감 임박순 다른 경품을 추천으로 보여준다.
-    final recommendations = (q.isNotEmpty && filtered.isEmpty)
+    // 단, 카테고리·즐겨찾기 필터가 걸린 상태에서는 추천 목록을 띄우지 않는다.
+    // (검색어+카테고리를 함께 적용한 결과가 0건인데 카테고리 상품 목록이
+    //  추천인 것처럼 뜨는 것을 막는다.)
+    final recommendations = (q.isNotEmpty &&
+            filtered.isEmpty &&
+            _category == null &&
+            !_favoritesOnly)
         ? (widget.events
                 .where((e) =>
                     e.hasActualPrize && !isExpiredEvent(e, widget.feedIds))
@@ -3104,7 +3114,8 @@ class _SearchViewState extends State<SearchView> {
                     SliverToBoxAdapter(
                       child: Column(
                         children: [
-                          _searchHeader(q, total),
+                          _searchHeader(q, total,
+                              hasRecommendations: recommendations.isNotEmpty),
                           const SizedBox(height: 6),
                           EventFilterBar(
                             categories: categoriesOf(
