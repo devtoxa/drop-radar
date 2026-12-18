@@ -361,5 +361,63 @@ class LinkFetchTest(unittest.TestCase):
         self.assertFalse(enrich.needs_link_fetch(item, TODAY))
 
 
+class LinkLimitAndTimeBudgetTest(unittest.TestCase):
+    """링크 상한 상향과 시간 예산 가드."""
+
+    def test_link_limit_matches_analysis_limit(self):
+        self.assertEqual(enrich.LINK_FETCH_LIMIT, 80)
+
+    def test_more_than_40_items_all_links_fetched(self):
+        items = [make(f"경품 행사 {i}", guid=f"google_news:{i}",
+                      url=f"https://example.com/{i}") for i in range(55)]
+        fetched = []
+
+        def fake_fetch(url):
+            fetched.append(url)
+            return LinkFetchTest.BODY
+
+        def fake_infer(it, today):
+            return json.dumps({"prize_name": "네이버페이 1만원권"},
+                              ensure_ascii=False)
+
+        checked, _ = enrich.enrich_items(
+            items, fake_infer, TODAY, fetch_link=fake_fetch)
+        self.assertEqual(checked, 55)
+        self.assertEqual(len(fetched), 55)  # 40건 상한에 걸리지 않는다
+
+    def test_time_budget_stops_and_leaves_rest_for_next_run(self):
+        items = [make(f"경품 행사 {i}", guid=f"google_news:{i}",
+                      url=f"https://example.com/{i}") for i in range(5)]
+        now = [0.0]
+
+        def fake_clock():
+            return now[0]
+
+        def fake_fetch(url):
+            now[0] += 10  # 링크 fetch마다 10초 소요 가정
+            return LinkFetchTest.BODY
+
+        def fake_infer(it, today):
+            now[0] += 10
+            return json.dumps({"prize_name": "네이버페이 1만원권"},
+                              ensure_ascii=False)
+
+        # 예산 25초: 첫 항목(20초) 후 둘째 시작, 셋째부터는 중단
+        checked, _ = enrich.enrich_items(
+            items, fake_infer, TODAY, fetch_link=fake_fetch,
+            deadline=25.0, clock=fake_clock)
+        self.assertEqual(checked, 2)
+        for rest in items[2:]:
+            # 남은 항목은 건드리지 않아 다음 실행 대상에 그대로 남는다
+            self.assertNotIn("link_checked_at", rest)
+            self.assertNotIn("semantic_hash", rest)
+            self.assertTrue(enrich.needs_enrichment(rest, TODAY))
+        # 다음 실행(예산 충분)에서는 남은 항목이 이어서 처리된다
+        checked2, _ = enrich.enrich_items(
+            items, fake_infer, TODAY, fetch_link=fake_fetch,
+            deadline=10_000.0, clock=fake_clock)
+        self.assertEqual(checked2, 3)
+
+
 if __name__ == "__main__":
     unittest.main()

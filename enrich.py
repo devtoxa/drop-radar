@@ -12,6 +12,9 @@ docs/data.json 아카이브에서 시작일/종료일/발표일/경품명이 비
 구글 뉴스 링크는 canonical/og:url/meta refresh가 가리키는 원본 주소로
 한 번 더 따라간다. 차단(403 등)은 우회하지 않고 실패로만 기록하며,
 link_checked_at으로 같은 링크를 매 실행마다 다시 열지 않는다.
+링크 fetch 상한은 분석 limit과 같아 한 실행에서 대상 전부를 열 수 있고,
+시간 예산(기본 20분)을 넘기면 새 항목을 시작하지 않고 처리한 만큼만
+저장한 뒤 정상 종료한다. 남은 항목은 다음 실행에서 이어서 처리된다.
 
 환각 방지:
 - 모델이 낸 날짜는 원문(제목과 내용)에 월/일 숫자나 상대 표현(연말/크리스마스/
@@ -35,6 +38,7 @@ import json
 import os
 import re
 import sys
+import time
 from datetime import date, datetime, timedelta
 from pathlib import Path
 from urllib.parse import urljoin, urlsplit
@@ -52,10 +56,13 @@ GENERIC_PRIZES = {"경품", "선물", "이벤트", "상품", "혜택", "쿠폰",
 # 모델 컨텍스트(n_ctx=2048)를 넘지 않게 입력 길이를 제한한다.
 MAX_TITLES_CHARS = 600
 MAX_CONTENT_CHARS = 1500  # description+content 부분 상한
-# 원본 링크 직접 분석: 항목당 짧은 timeout, 실행당 fetch 상한, 재시도 간격.
+# 원본 링크 직접 분석: 항목당 짧은 timeout, 재시도 간격.
+# fetch 상한은 분석 limit(기본 80)과 맞춰 한 실행에서 대상 전부를 연다.
+# 대신 워크플로 30분 타임아웃을 넘지 않게 시간 예산 가드를 둔다.
 LINK_TIMEOUT = 12
-LINK_FETCH_LIMIT = 40
+LINK_FETCH_LIMIT = 80
 LINK_RETRY_DAYS = 7
+TIME_BUDGET_SECONDS = 20 * 60  # 이 시간이 지나면 새 항목을 시작하지 않는다
 MIN_CONTENT_CHARS = 250  # 이보다 짧으면 본문이 부족하다고 본다
 _PRIZE_SIGNAL_RE = re.compile(r"경품|증정|추첨|당첨|상품|쿠폰|기프티콘|상품권")
 
@@ -460,24 +467,49 @@ class LocalModel:
 
 # ---------------------------------------------------------------- 보강 실행
 
+def _is_target(item: dict, today: date, fetch_link) -> bool:
+    if not missing_fields(item):
+        return False
+    if item.get("semantic_hash") != semantic_hash(item):
+        return True
+    return bool(fetch_link) and needs_link_fetch(item, today)
+
+
 def enrich_items(items: list[dict], infer, today: date,
                  limit: int = 80, fetch_link=None,
-                 link_limit: int = LINK_FETCH_LIMIT) -> tuple[int, int]:
+                 link_limit: int = LINK_FETCH_LIMIT,
+                 deadline: float | None = None,
+                 clock=time.monotonic) -> tuple[int, int]:
     """빈 칸 있는 항목을 분석해 채운다. (분석 건수, 채워진 필드 수) 반환.
 
     fetch_link(url)->본문 텍스트가 주어지면, 내용이 부족한 항목은 추론 전에
     원본 링크를 열어 경품/날짜 키워드 발췌를 content에 병합하고, 규칙으로
     찾을 수 있는 값은 모델 없이 먼저 채운다. 링크 확인은 link_checked_at으로
     기록해 LINK_RETRY_DAYS 안에는 같은 링크를 다시 열지 않는다.
+
+    deadline(clock 기준 시각)을 넘기면 새 항목을 시작하지 않고 멈춘다.
+    멈춘 지점 뒤 항목은 semantic_hash/link_checked_at을 건드리지 않으므로
+    다음 실행에서 그대로 이어서 처리된다.
     """
     checked = filled = link_fetches = 0
-    for item in items:
+    for index, item in enumerate(items):
         if checked >= limit:
+            remaining = sum(1 for rest in items[index:]
+                            if _is_target(rest, today, fetch_link))
+            if remaining:
+                log(f"[enrich] 분석 상한 {limit}건 도달, "
+                    f"남은 대상 {remaining}건은 다음 실행에서 처리")
             break
         hash_changed = item.get("semantic_hash") != semantic_hash(item)
         link_due = bool(fetch_link) and needs_link_fetch(item, today)
         if not missing_fields(item) or not (hash_changed or link_due):
             continue
+        if deadline is not None and clock() >= deadline:
+            remaining = sum(1 for rest in items[index:]
+                            if _is_target(rest, today, fetch_link))
+            log(f"[enrich] 시간 예산 초과로 중단, 분석 {checked}건 처리, "
+                f"남은 대상 {remaining}건은 다음 실행에서 처리")
+            break
         checked += 1
         content_changed = False
         if link_due and link_fetches < link_limit:
@@ -540,13 +572,19 @@ def fill_stats(items: list[dict]) -> dict:
 def main(argv=None) -> int:
     parser = argparse.ArgumentParser(description="DropRadar 의미분석 보강기")
     parser.add_argument("--limit", type=int, default=80)
-    parser.add_argument("--link-limit", type=int, default=LINK_FETCH_LIMIT,
-                        help="실행당 원본 링크 fetch 상한")
+    parser.add_argument("--link-limit", type=int, default=None,
+                        help="실행당 원본 링크 fetch 상한 (기본: --limit과 동일)")
+    parser.add_argument("--time-budget-minutes", type=float,
+                        default=TIME_BUDGET_SECONDS / 60,
+                        help="이 시간이 지나면 새 항목 분석을 시작하지 않음")
     parser.add_argument("--today", default=None, help="기준 날짜 YYYY-MM-DD")
     parser.add_argument("--model-path", default=None)
     parser.add_argument("--dry-run", action="store_true",
                         help="분석 대상만 세고 모델을 돌리지 않음")
     args = parser.parse_args(argv)
+    # 모델 다운로드/로딩 시간까지 포함해 실행 시작부터 예산을 잰다.
+    deadline = time.monotonic() + args.time_budget_minutes * 60
+    link_limit = args.limit if args.link_limit is None else args.link_limit
 
     today = crawler.parse_date(args.today) if args.today else datetime.now(crawler.KST).date()
     now = datetime.now(crawler.KST)
@@ -573,7 +611,7 @@ def main(argv=None) -> int:
     model = LocalModel(ensure_model(args.model_path))
     checked, filled = enrich_items(items, model, today, limit=args.limit,
                                    fetch_link=fetch_link_content,
-                                   link_limit=args.link_limit)
+                                   link_limit=link_limit, deadline=deadline)
     after = fill_stats(items)
     log(f"[enrich] 분석 {checked}건, 채워진 필드 {filled}개, 채움 {before} -> {after}")
 
