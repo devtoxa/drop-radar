@@ -2696,7 +2696,7 @@ class HelpPage extends StatelessWidget {
           _section('레이더 사용법', Icons.radar, const [
             '레이더는 화면 전체를 채우는 직사각형 패널로 표시됩니다. 점 하나가 이벤트 하나입니다. 날짜가 속한 링 구간이 가까울수록 날짜가 가깝고, 같은 구간 안에서는 점들이 구간 전체에 골고루 퍼져 표시됩니다. 왼쪽 위 범례(시작·마감·발표·? 추적중/미확인·! 직접 확인 필요)를 눌러 토글 필터로 거를 수 있습니다.',
             '레이더 배경은 검은색이고, 점 색상은 상태 색상(시작 초록·마감 빨강·발표 파랑·?/! 노란색)을 따르고, 지난 이벤트는 레이더에 표시하지 않습니다. 레이더에는 점만 표시됩니다. 상품명·이벤트명은 점을 눌렀을 때 모달에서 확인하세요.',
-            '레이더는 검은 배경에 녹색 스캔이 돕니다. 왼쪽 범례(시작/마감/발표/? 추적중/미확인/! 직접 확인 필요)를 누르면 그 상태만 걸러 보고 다시 누르면 해제됩니다. 지난 이벤트는 레이더에 표시하지 않습니다. 왼쪽 위 아이콘에서는 카테고리·즐겨찾기·탐지 범위(7일/한달/전체)·확대를 바꿀 수 있습니다.',
+            '레이더는 검은 배경에 녹색 스캔이 돕니다. 왼쪽 범례(시작/마감/발표/? 추적중/미확인/! 직접 확인 필요)를 누르면 그 상태만 걸러 보고 다시 누르면 해제됩니다. 지난 이벤트는 레이더에 표시하지 않습니다. 범례 오른쪽 전체/즐겨찾기 토글로 전체 이벤트와 즐겨찾기한 이벤트만 보기를 바꿀 수 있습니다(즐겨찾기는 로그인 필요). 왼쪽 위 아이콘에서는 카테고리·즐겨찾기·탐지 범위(7일/한달/전체)·확대를 바꿀 수 있습니다.',
             '핀치·마우스 휠로 확대/축소하고 드래그로 이동할 수 있습니다. 확대·이동 중에도 패널 배경색이 화면 전체를 채워 흰 여백이 드러나지 않습니다.',
             '점을 누르면 모달로 이벤트 상세가 열립니다. 오른쪽 위 X 버튼이나 바깥 영역을 눌러 닫을 수 있고, 모달에서 즐겨찾기와 이벤트 페이지 이동도 할 수 있습니다.',
           ]),
@@ -6151,7 +6151,7 @@ class _RadarViewState extends State<RadarView>
                 : '${_range.label} 범위 탐지된 이벤트가 없습니다.')
             : size.width < 520
                 ? '${markers.length}개 탐지 중'
-                : '${_range.label} · ${_kindFilter?.label ?? '전체'} · '
+                : '${_favoritesOnly ? '즐겨찾기 · ' : ''}${_range.label} · ${_kindFilter?.label ?? '전체'} · '
                     '상태 ${_statusFilter.description} 기준 '
                     '이벤트 ${markers.length}개 탐지 중 · 점을 눌러 상세를 보세요.';
         return Stack(
@@ -6275,6 +6275,40 @@ class _RadarViewState extends State<RadarView>
                                   }
                                   _selected = null;
                                 }),
+                              ),
+                              // 전체/즐겨찾기 토글
+                              Container(
+                                width: 1,
+                                height: 16,
+                                color: const Color(0xFF1E7A46),
+                              ),
+                              _legendToggle(
+                                marker: const Icon(Icons.radar,
+                                    size: 13, color: Color(0xFF7FE3A8)),
+                                label: '전체',
+                                selected: !_favoritesOnly,
+                                color: const Color(0xFF03C75A),
+                                onTap: () => setState(() {
+                                  _favoritesOnly = false;
+                                  _selected = null;
+                                }),
+                              ),
+                              _legendToggle(
+                                marker: const Icon(Icons.star,
+                                    size: 13, color: Colors.amber),
+                                label: '즐겨찾기',
+                                selected: _favoritesOnly,
+                                color: Colors.amber,
+                                onTap: () {
+                                  if (!widget.isLoggedIn) {
+                                    widget.onLogin();
+                                    return;
+                                  }
+                                  setState(() {
+                                    _favoritesOnly = true;
+                                    _selected = null;
+                                  });
+                                },
                               ),
                             ],
                           ),
