@@ -5,7 +5,14 @@
     <link>https://devtoxa.github.io/drop-radar/feeds/pc-it.xml</link>
     <description>PC/IT 경품 응모 이벤트</description>
     <language>ko-KR</language>
-    <lastBuildDate>Fri, 18 Dec 2026 11:27:18 +0900</lastBuildDate>
+    <lastBuildDate>Fri, 18 Dec 2026 12:57:45 +0900</lastBuildDate>
+    <image>
+      <url>https://devtoxa.github.io/drop-radar/icon.svg</url>
+      <title>DropRadar</title>
+      <link>https://devtoxa.github.io/drop-radar/</link>
+      <width>144</width>
+      <height>144</height>
+    </image>
     <item>
       <title>MSI MPG VIXTA 300R PZ 화이트 케이스 체험단</title>
       <link>https://event.danawa.com/msi_261215</link>

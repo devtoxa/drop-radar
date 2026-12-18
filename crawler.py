@@ -1311,7 +1311,8 @@ def item_description(item: dict) -> str:
     return "\n".join(lines)
 
 
-def build_rss(items: list[dict], title: str, link: str, description: str, now: datetime) -> bytes:
+def build_rss(items: list[dict], title: str, link: str, description: str, now: datetime,
+              image_url: str | None = None, image_link: str | None = None) -> bytes:
     rss = ET.Element("rss", {"version": "2.0"})
     channel = ET.SubElement(rss, "channel")
     ET.SubElement(channel, "title").text = title
@@ -1319,6 +1320,13 @@ def build_rss(items: list[dict], title: str, link: str, description: str, now: d
     ET.SubElement(channel, "description").text = description
     ET.SubElement(channel, "language").text = "ko-KR"
     ET.SubElement(channel, "lastBuildDate").text = format_datetime(now)
+    if image_url:
+        image = ET.SubElement(channel, "image")
+        ET.SubElement(image, "url").text = image_url
+        ET.SubElement(image, "title").text = "DropRadar"
+        ET.SubElement(image, "link").text = image_link or link
+        ET.SubElement(image, "width").text = "144"
+        ET.SubElement(image, "height").text = "144"
     for item in items:
         node = ET.SubElement(channel, "item")
         ET.SubElement(node, "title").text = item["title"]
@@ -1419,14 +1427,17 @@ def write_outputs(all_items: list[dict], config: dict, now: datetime,
 
     base_url = config.get("base_url", "").rstrip("/") + "/"
     site_title = config.get("title", "DropRadar")
+    image_url = f"{base_url}icon.svg"
     (docs / "rss.xml").write_bytes(build_rss(
         feed_items, site_title, base_url,
-        "사람들이 좋아할 만한 경품 응모 이벤트 모음 (구글 뉴스·다나와)", now))
+        "사람들이 좋아할 만한 경품 응모 이벤트 모음 (구글 뉴스·다나와)", now,
+        image_url=image_url, image_link=base_url))
     for slug, label in CATEGORIES.items():
         cat_items = [i for i in feed_items if i.get("category") == slug]
         (docs / "feeds" / f"{slug}.xml").write_bytes(build_rss(
             cat_items, f"{site_title} - {label}", f"{base_url}feeds/{slug}.xml",
-            f"{label} 경품 응모 이벤트", now))
+            f"{label} 경품 응모 이벤트", now,
+            image_url=image_url, image_link=base_url))
 
     archive = {
         "generated_at": now.isoformat(),

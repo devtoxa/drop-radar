@@ -138,6 +138,20 @@ class RssTest(unittest.TestCase):
         self.assertIn("발표일: 2026-12-28", node.findtext("description"))
         self.assertEqual(node.findtext("guid"), "danawa:abc")
 
+    def test_rss_channel_image(self):
+        data = crawler.build_rss(
+            [make()], "DropRadar", "https://devtoxa.github.io/drop-radar/", "설명",
+            datetime(2026, 12, 18, 10, 0, tzinfo=crawler.KST),
+            image_url="https://devtoxa.github.io/drop-radar/icon.svg",
+            image_link="https://devtoxa.github.io/drop-radar/")
+        image = ET.fromstring(data).find("./channel/image")
+        self.assertIsNotNone(image)
+        self.assertEqual(image.findtext("url"),
+                         "https://devtoxa.github.io/drop-radar/icon.svg")
+        self.assertEqual(image.findtext("title"), "DropRadar")
+        self.assertEqual(image.findtext("link"),
+                         "https://devtoxa.github.io/drop-radar/")
+
 
 class DateExtractTest(unittest.TestCase):
     def test_korean_range_and_announce(self):
