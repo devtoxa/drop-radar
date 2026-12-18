@@ -849,3 +849,26 @@ class DomesticOnlyTest(unittest.TestCase):
             "머니투데이", "베트남 여행 항공권 경품 이벤트 응모"))
         self.assertFalse(crawler.is_foreign_item(
             {"source_key": "danawa", "source": "다나와", "title": "룰렛"}))
+
+    def test_blog_pages_filtered(self):
+        self.assertTrue(crawler.is_blog_page("Naver Blog"))
+        self.assertTrue(crawler.is_blog_page(
+            "구글 뉴스(Naver Blog)", "https://news.google.com/rss/articles/x"))
+        self.assertTrue(crawler.is_blog_page(
+            "", "https://blog.naver.com/someone/123"))
+        self.assertTrue(crawler.is_blog_page(
+            "", "https://someone.tistory.com/12"))
+        self.assertTrue(crawler.is_blog_page("", "https://velog.io/@a/post"))
+        self.assertTrue(crawler.is_blog_item(
+            {"source_key": "google_news", "source": "구글 뉴스(Naver Blog)",
+             "url": "https://news.google.com/rss/articles/x"}))
+
+    def test_official_blog_and_news_kept(self):
+        self.assertFalse(crawler.is_blog_page("삼성전자 공식 블로그"))
+        self.assertFalse(crawler.is_blog_page(
+            "머니투데이", "https://www.mt.co.kr/news/1"))
+        self.assertFalse(crawler.is_blog_page(
+            "기업뉴스", "https://example.co.kr/blog/event"))
+        self.assertFalse(crawler.is_blog_item(
+            {"source_key": "danawa", "source": "다나와",
+             "url": "https://event.danawa.com/x"}))

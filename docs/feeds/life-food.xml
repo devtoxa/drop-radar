@@ -5,7 +5,7 @@
     <link>https://devtoxa.github.io/drop_radar/feeds/life-food.xml</link>
     <description>생활·식품 경품 응모 이벤트</description>
     <language>ko-KR</language>
-    <lastBuildDate>Fri, 18 Dec 2026 21:41:16 +0900</lastBuildDate>
+    <lastBuildDate>Fri, 18 Dec 2026 21:48:16 +0900</lastBuildDate>
     <image>
       <url>https://devtoxa.github.io/drop_radar/icon.svg</url>
       <title>DropRadar</title>
@@ -65,33 +65,6 @@ https://news.google.com/rss/articles/CBMiekFVX3lxTE5LZjdFeWFodnU0aWh6V19Qei1hOVR
       <dropradar:isEvent>true</dropradar:isEvent>
       <dropradar:eventSignals>entry_method</dropradar:eventSignals>
       <dropradar:mergedGuids>google_news:b16f8d5bfc6afd80</dropradar:mergedGuids>
-    </item>
-    <item>
-      <title>생활맥주, 편의점 캔맥주 구매 고객 대상 감자튀김 쿠폰 증정 이벤트 진행 [ 신아일보 강동완 기자 ]</title>
-      <link>https://news.google.com/rss/articles/CBMi-AFBVV95cUxNRG5FQUJPejJyYkZoSDFUcVpCbXQ1eG00Q2lvTTA5Umh3YU04Y2J3cTNkaG9rTFhmeEtjbGRBbFo3enJMeGNSbXo5VzYweVFpYWlzVUgyYl9GYmY4Ry1aU2lmS0EyTlExWWVxN3dqdkk4aHhvQ3diRHpiaHk2SFNnb0pHN2phS0J0QzNlZ0hfdHpHTGJiX2ltMnpZSkVHUzY4SkxDWEI2enhYR0ZWMXJvbks5QVhGRlV3Nm1YUUZjYUIxcWJyYmlqUTdVN2c3aXhNMUNjOE5JSXpLeWJJSUt5bW95UlZnRFFUNlRYUlBNUWVraTlYczdPUQ</link>
-      <guid isPermaLink="false">google_news:429a3310d15336df</guid>
-      <pubDate>Fri, 18 Dec 2026 09:00:00 +0900</pubDate>
-      <atom:updated>2026-12-18T09:00:00+09:00</atom:updated>
-      <description>이벤트명: 생활맥주, 편의점 캔맥주 구매 고객 대상 감자튀김 쿠폰 증정 이벤트 진행 [ 신아일보 강동완 기자 ]
-시작일: 직접 확인 필요
-종료일: 직접 확인 필요
-발표일: 직접 확인 필요
-경품명: 감자튀김 쿠폰
-출처: 구글 뉴스(Naver Blog)
-검색태그: 맥주, 편의점, 구매, 구매 고객, 쿠폰, 감자튀김
-https://news.google.com/rss/articles/CBMi-AFBVV95cUxNRG5FQUJPejJyYkZoSDFUcVpCbXQ1eG00Q2lvTTA5Umh3YU04Y2J3cTNkaG9rTFhmeEtjbGRBbFo3enJMeGNSbXo5VzYweVFpYWlzVUgyYl9GYmY4Ry1aU2lmS0EyTlExWWVxN3dqdkk4aHhvQ3diRHpiaHk2SFNnb0pHN2phS0J0QzNlZ0hfdHpHTGJiX2ltMnpZSkVHUzY4SkxDWEI2enhYR0ZWMXJvbks5QVhGRlV3Nm1YUUZjYUIxcWJyYmlqUTdVN2c3aXhNMUNjOE5JSXpLeWJJSUt5bW95UlZnRFFUNlRYUlBNUWVraTlYczdPUQ</description>
-      <category>생활·식품</category>
-      <dropradar:eventName>생활맥주, 편의점 캔맥주 구매 고객 대상 감자튀김 쿠폰 증정 이벤트 진행 [ 신아일보 강동완 기자 ]</dropradar:eventName>
-      <dropradar:startDate>직접 확인 필요</dropradar:startDate>
-      <dropradar:endDate>직접 확인 필요</dropradar:endDate>
-      <dropradar:announceDate>직접 확인 필요</dropradar:announceDate>
-      <dropradar:prizeName>감자튀김 쿠폰</dropradar:prizeName>
-      <dropradar:searchTags>맥주, 편의점, 구매, 구매 고객, 쿠폰, 감자튀김</dropradar:searchTags>
-      <dropradar:robotsBlocked>true</dropradar:robotsBlocked>
-      <dropradar:status>robots_blocked</dropradar:status>
-      <dropradar:isEvent>true</dropradar:isEvent>
-      <dropradar:eventSignals>entry_method</dropradar:eventSignals>
-      <dropradar:mergedGuids />
     </item>
     <item>
       <title>치킨 상품권 5만 원, 밸런스게임 하면 추첨 🎄 | is보험 토크</title>

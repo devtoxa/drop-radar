@@ -1838,7 +1838,7 @@ double _fieldScore(String? field, Set<String> terms, double weight) {
       for (final ft in fieldTokens) {
         s = math.max(s, _similarity(t, ft) * 0.75);
       }
-      if (s < 0.55) s = 0;
+      if (s < 0.75) s = 0; // 유사도만으로는 약하게, 키워드 직접 일치 우선
     }
     // 원래 검색어(첫 항목) 일치를 동의어 일치보다 높게
     if (term != terms.first) s *= 0.65;
@@ -1867,20 +1867,24 @@ List<SearchResult> semanticSearch(List<PrizeEvent> events, String query) {
     var matchedTokens = 0;
     final concepts = _eventConcepts(e);
     for (final token in tokens) {
-      final terms = _expand(token);
-      // 사전 분석 태그가 있으면 가장 강하게 반영
-      final tagScore = e.searchTags.isEmpty
-          ? 0.0
-          : _fieldScore(e.searchTags.join(' '), terms, 16) +
-              (e.searchTags.any((t) => _norm(t) == _norm(token)) ? 6 : 0);
-      var s = tagScore +
-          _fieldScore(e.prizeName, terms, 12) +
-          _fieldScore(e.displayName, terms, 8) +
+      // 키워드 중심: 검색어 직접 일치를 가장 강하게, 동의어 확장은
+      // 직접 일치가 없을 때만 약하게 반영한다. 의미분석/연관어 때문에
+      // 키워드와 무관한 결과가 섞이는 것을 막기 위해서다.
+      double directScore(Set<String> terms) =>
+          _fieldScore(e.prizeName, terms, 20) +
+          _fieldScore(e.displayName, terms, 14) +
+          (e.searchTags.isEmpty
+              ? 0.0
+              : _fieldScore(e.searchTags.join(' '), terms, 10)) +
           _fieldScore(e.category, terms, 6) +
           _fieldScore(e.description, terms, 3);
-      // 태그가 없어도 본문에서 뽑은 개념이 검색어/동의어와 맞으면 가산
-      if (concepts.any((c) => terms.any((t) => _termMatches(t, c)))) {
-        s += 4;
+      var s = directScore({token});
+      if (s <= 0) {
+        final expanded = _expand(token)..remove(token);
+        if (expanded.isNotEmpty) s = directScore(expanded) * 0.3;
+      }
+      if (concepts.any((c) => _termMatches(token, c))) {
+        s += 2;
       }
       // 연관어(아이패드→에어팟 등)는 추천 박스에만 쓰고 검색 결과에는
       // 넣지 않는다. 무관한 이벤트가 결과에 섞이는 것을 막기 위해서다.

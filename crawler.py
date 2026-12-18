@@ -1046,6 +1046,46 @@ def is_foreign_item(item: dict) -> bool:
                            item.get("description", ""), item.get("url", ""))
 
 
+# 실제 기사가 블로그 페이지면 제외한다. 개인 블로그 후기·체험단 모집
+# 글은 공식 응모 페이지가 아니고 경품 정보도 부정확한 경우가 많다.
+# 단, 기업 공식 블로그(공식/공식블로그 표기)는 이벤트 안내 창구일 수
+# 있어 남긴다.
+_BLOG_HOSTS = (
+    "blog.naver.com", "m.blog.naver.com", "velog.io", "brunch.co.kr",
+    "blog.daum.net", "blog.me", "post.naver.com",
+)
+_BLOG_HOST_SUFFIXES = (".tistory.com", ".blogspot.com", ".wordpress.com",
+                       ".medium.com")
+_BLOG_SOURCE_HINTS = ("naver blog", "네이버 블로그", "티스토리", "tistory",
+                      "velog", "브런치", "blogspot")
+
+
+def is_blog_page(source_name: str = "", link: str = "") -> bool:
+    """블로그 플랫폼/경로로 보이면 True (공식 블로그 표기는 예외)."""
+    source = (source_name or "").lower()
+    if "공식" in source:
+        return False
+    if any(hint in source for hint in _BLOG_SOURCE_HINTS):
+        return True
+    parsed = urllib.parse.urlsplit(link or "")
+    host = (parsed.hostname or "").lower()
+    if host in _BLOG_HOSTS or host.endswith(_BLOG_HOST_SUFFIXES):
+        return True
+    if host.startswith("blog."):
+        return True
+    # 기업 사이트의 /blog/ 경로는 공식 안내일 수 있어, 출처명에
+    # blog가 함께 있을 때만 블로그로 본다.
+    if "/blog/" in (parsed.path or "").lower() and "blog" in source:
+        return True
+    return False
+
+
+def is_blog_item(item: dict) -> bool:
+    if item.get("source_key") not in ("google_news", "bing_news"):
+        return False
+    return is_blog_page(item.get("source", ""), item.get("url", ""))
+
+
 def collect_news_rss(cfg: dict, existing: dict, today: date, source_key: str,
                      label: str, feed_url) -> list[dict]:
     """뉴스 검색 RSS(구글/빙) 공통 수집기. robots·간격·필터 규칙 동일."""
@@ -1093,6 +1133,9 @@ def collect_news_rss(cfg: dict, existing: dict, today: date, source_key: str,
                 continue
             # 번역돼 한글이 있어도 해외 매체/현지 이벤트면 받지 않는다.
             if is_foreign_news(source_name, title, description, link):
+                continue
+            # 실제 기사가 블로그 페이지면 제외한다.
+            if is_blog_page(source_name, link):
                 continue
             # 상품명(리스트)이 나올 수 있는 항목만 받는다.
             # 강한 경품 신호나 상품 후보어가 없는 일반 행사 기사는 거른다.
@@ -2164,6 +2207,10 @@ def write_outputs(all_items: list[dict], config: dict, now: datetime,
     domestic = [i for i in all_items if not is_foreign_item(i)]
     if len(domestic) != len(all_items):
         log(f"[filter] 해외 항목 {len(all_items) - len(domestic)}건 제거 (국내만 수집)")
+    non_blog = [i for i in domestic if not is_blog_item(i)]
+    if len(non_blog) != len(domestic):
+        log(f"[filter] 블로그 페이지 항목 {len(domestic) - len(non_blog)}건 제거")
+    domestic = non_blog
     deduped, dup_groups = dedupe_items(
         [ensure_item_fields(i) for i in domestic])
     if dup_groups:
