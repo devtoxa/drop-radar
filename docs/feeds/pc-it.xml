@@ -5,7 +5,7 @@
     <link>https://devtoxa.github.io/drop_radar/feeds/pc-it.xml</link>
     <description>PC/IT 경품 응모 이벤트</description>
     <language>ko-KR</language>
-    <lastBuildDate>Fri, 18 Dec 2026 16:13:39 +0900</lastBuildDate>
+    <lastBuildDate>Fri, 18 Dec 2026 16:07:37 +0900</lastBuildDate>
     <image>
       <url>https://devtoxa.github.io/drop_radar/icon.svg</url>
       <title>DropRadar</title>
@@ -557,55 +557,31 @@ https://event.danawa.com/2026hit2_261209</description>
       <dropradar:eventSignals />
     </item>
     <item>
-      <title>이터널 리턴 팬들 인천에 모인다, 게이밍 PC 예약부터 경품 추첨까지</title>
-      <link>https://news.google.com/rss/articles/CBMiVEFVX3lxTE1tT0RPWDd1ZmgtZ3FCdTd6QkYtMnl1U1ZuX0JtNktIMkVyOWo1cEljZG51UHRZTlVvY3JYX08zT2psSklqVW5RU0V2U04tWmtwS3Jxbg</link>
-      <guid isPermaLink="false">google_news:b3d15463b010358b</guid>
-      <pubDate>Fri, 18 Dec 2026 09:00:00 +0900</pubDate>
-      <atom:updated>2026-12-18T09:00:00+09:00</atom:updated>
-      <description>이벤트명: 이터널 리턴 팬들 인천에 모인다, 게이밍 PC 예약부터 경품 추첨까지
-시작일: 추적중
-종료일: 추적중
-발표일: 추적중
-경품명: 추적중
-출처: 구글 뉴스(디스이즈게임)
-https://news.google.com/rss/articles/CBMiVEFVX3lxTE1tT0RPWDd1ZmgtZ3FCdTd6QkYtMnl1U1ZuX0JtNktIMkVyOWo1cEljZG51UHRZTlVvY3JYX08zT2psSklqVW5RU0V2U04tWmtwS3Jxbg</description>
-      <category>PC/IT</category>
-      <dropradar:eventName>이터널 리턴 팬들 인천에 모인다, 게이밍 PC 예약부터 경품 추첨까지</dropradar:eventName>
-      <dropradar:startDate>추적중</dropradar:startDate>
-      <dropradar:endDate>추적중</dropradar:endDate>
-      <dropradar:announceDate>추적중</dropradar:announceDate>
-      <dropradar:prizeName>추적중</dropradar:prizeName>
-      <dropradar:searchTags />
-      <dropradar:robotsBlocked>false</dropradar:robotsBlocked>
-      <dropradar:status>tracking</dropradar:status>
-      <dropradar:isEvent />
-      <dropradar:eventSignals />
-    </item>
-    <item>
       <title>조텍 RTX 50 그래픽카드 구매 후기 남기면 메신저백 선착순 증정</title>
       <link>https://news.google.com/rss/articles/CBMibEFVX3lxTFBlaVdjbVp5MEJBUmFNSXRfcXhmeHpaQVg0aGF3M2w5XzlhWWt3VFNxX3BHanAtMTJ0YXRWdTV0TmZYeWlzSGg4a2JMV01XTzRMWnZjYVBqMG9zMk10ellnN0tZRG9aM2M3NHpYZQ</link>
       <guid isPermaLink="false">google_news:579994443309bf73</guid>
       <pubDate>Fri, 18 Dec 2026 09:00:00 +0900</pubDate>
       <atom:updated>2026-12-18T09:00:00+09:00</atom:updated>
       <description>이벤트명: 조텍 RTX 50 그래픽카드 구매 후기 남기면 메신저백 선착순 증정
-시작일: 추적중
-종료일: 추적중
-발표일: 추적중
-경품명: 추적중
+시작일: 직접 확인 필요
+종료일: 직접 확인 필요
+발표일: 직접 확인 필요
+경품명: 메신저백
 출처: 구글 뉴스(뉴스탭)
 태그: 구매필요
+검색태그: 메신저백, RTX 50 그래픽카드, 구매 후기
 https://news.google.com/rss/articles/CBMibEFVX3lxTFBlaVdjbVp5MEJBUmFNSXRfcXhmeHpaQVg0aGF3M2w5XzlhWWt3VFNxX3BHanAtMTJ0YXRWdTV0TmZYeWlzSGg4a2JMV01XTzRMWnZjYVBqMG9zMk10ellnN0tZRG9aM2M3NHpYZQ</description>
       <category>PC/IT</category>
       <dropradar:eventName>조텍 RTX 50 그래픽카드 구매 후기 남기면 메신저백 선착순 증정</dropradar:eventName>
-      <dropradar:startDate>추적중</dropradar:startDate>
-      <dropradar:endDate>추적중</dropradar:endDate>
-      <dropradar:announceDate>추적중</dropradar:announceDate>
-      <dropradar:prizeName>추적중</dropradar:prizeName>
-      <dropradar:searchTags />
-      <dropradar:robotsBlocked>false</dropradar:robotsBlocked>
-      <dropradar:status>tracking</dropradar:status>
-      <dropradar:isEvent />
-      <dropradar:eventSignals />
+      <dropradar:startDate>직접 확인 필요</dropradar:startDate>
+      <dropradar:endDate>직접 확인 필요</dropradar:endDate>
+      <dropradar:announceDate>직접 확인 필요</dropradar:announceDate>
+      <dropradar:prizeName>메신저백</dropradar:prizeName>
+      <dropradar:searchTags>메신저백, RTX 50 그래픽카드, 구매 후기</dropradar:searchTags>
+      <dropradar:robotsBlocked>true</dropradar:robotsBlocked>
+      <dropradar:status>robots_blocked</dropradar:status>
+      <dropradar:isEvent>true</dropradar:isEvent>
+      <dropradar:eventSignals>entry_method</dropradar:eventSignals>
     </item>
   </channel>
 </rss>

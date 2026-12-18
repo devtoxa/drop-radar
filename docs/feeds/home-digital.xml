@@ -1,11 +1,11 @@
 <?xml version='1.0' encoding='utf-8'?>
-<rss xmlns:atom="http://www.w3.org/2005/Atom" xmlns:dropradar="https://devtoxa.github.io/drop_radar/ns" version="2.0">
+<rss version="2.0">
   <channel>
     <title>DropRadar - 가전·디지털</title>
     <link>https://devtoxa.github.io/drop_radar/feeds/home-digital.xml</link>
     <description>가전·디지털 경품 응모 이벤트</description>
     <language>ko-KR</language>
-    <lastBuildDate>Fri, 18 Dec 2026 16:13:39 +0900</lastBuildDate>
+    <lastBuildDate>Fri, 18 Dec 2026 16:07:37 +0900</lastBuildDate>
     <image>
       <url>https://devtoxa.github.io/drop_radar/icon.svg</url>
       <title>DropRadar</title>
@@ -13,55 +13,5 @@
       <width>144</width>
       <height>144</height>
     </image>
-    <item>
-      <title>바흐 호아 산(Bach Hoa XANH) 슈퍼마켓에서 5만 VND 이상 아이스크림을 구매하시면 자동차, TV, 세탁기를 받을 수 있는 행운권 추첨에 참여하실 수 있습니다.</title>
-      <link>https://news.google.com/rss/articles/CBMiswFBVV95cUxPR0lWbm1vMXpKX2pQUXZsM2FCYlBwUUJSNFZnZm53RFFTMDNHbEFMdElyTHBGbFdHQ3RIQXlTYzl1a0VrYWxacTZQeVlEeUs0SXpKWTdUeXQ4UTc1ODNJQl9oRWFjXzJFVUFKdXc5OFBIZWd4TU96OU9oNmZHNFp0Sk5SZGh6U2NKcEtLVHJFb01hQUk4N3NOSE5GYVU0N3JheFc4YzhKOEdnelVYMWNXS2pzUQ</link>
-      <guid isPermaLink="false">google_news:0b0ae43b9f7b457d</guid>
-      <pubDate>Fri, 18 Dec 2026 09:00:00 +0900</pubDate>
-      <atom:updated>2026-12-18T09:00:00+09:00</atom:updated>
-      <description>이벤트명: 바흐 호아 산(Bach Hoa XANH) 슈퍼마켓에서 5만 VND 이상 아이스크림을 구매하시면 자동차, TV, 세탁기를 받을 수 있는 행운권 추첨에 참여하실 수 있습니다.
-시작일: 추적중
-종료일: 추적중
-발표일: 추적중
-경품명: 추적중
-출처: 구글 뉴스(Vietnam.vn)
-https://news.google.com/rss/articles/CBMiswFBVV95cUxPR0lWbm1vMXpKX2pQUXZsM2FCYlBwUUJSNFZnZm53RFFTMDNHbEFMdElyTHBGbFdHQ3RIQXlTYzl1a0VrYWxacTZQeVlEeUs0SXpKWTdUeXQ4UTc1ODNJQl9oRWFjXzJFVUFKdXc5OFBIZWd4TU96OU9oNmZHNFp0Sk5SZGh6U2NKcEtLVHJFb01hQUk4N3NOSE5GYVU0N3JheFc4YzhKOEdnelVYMWNXS2pzUQ</description>
-      <category>가전·디지털</category>
-      <dropradar:eventName>바흐 호아 산(Bach Hoa XANH) 슈퍼마켓에서 5만 VND 이상 아이스크림을 구매하시면 자동차, TV, 세탁기를 받을 수 있는 행운권 추첨에 참여하실 수 있습니다.</dropradar:eventName>
-      <dropradar:startDate>추적중</dropradar:startDate>
-      <dropradar:endDate>추적중</dropradar:endDate>
-      <dropradar:announceDate>추적중</dropradar:announceDate>
-      <dropradar:prizeName>추적중</dropradar:prizeName>
-      <dropradar:searchTags />
-      <dropradar:robotsBlocked>false</dropradar:robotsBlocked>
-      <dropradar:status>tracking</dropradar:status>
-      <dropradar:isEvent />
-      <dropradar:eventSignals />
-    </item>
-    <item>
-      <title>컬러풀, 888g 초경량 고성능 AI 노트북 ‘Epoch Air 14 SE’ 출시</title>
-      <link>https://news.google.com/rss/articles/CBMiYEFVX3lxTE55ekpEVzZ4UlNkUEZpRk5WTG42ekJVUUkxR2pCQlpEMjhDbmdDWHlleTJwMFZWd1F1U2NQX2RfdXlRT1BzVHRla28zX0pIdGdid05PempKOWtfeDdER04yNA</link>
-      <guid isPermaLink="false">google_news:29b162c7031fcccc</guid>
-      <pubDate>Fri, 18 Dec 2026 09:00:00 +0900</pubDate>
-      <atom:updated>2026-12-18T09:00:00+09:00</atom:updated>
-      <description>이벤트명: 컬러풀, 888g 초경량 고성능 AI 노트북 ‘Epoch Air 14 SE’ 출시
-시작일: 추적중
-종료일: 추적중
-발표일: 추적중
-경품명: 추적중
-출처: 구글 뉴스(올포칩)
-https://news.google.com/rss/articles/CBMiYEFVX3lxTE55ekpEVzZ4UlNkUEZpRk5WTG42ekJVUUkxR2pCQlpEMjhDbmdDWHlleTJwMFZWd1F1U2NQX2RfdXlRT1BzVHRla28zX0pIdGdid05PempKOWtfeDdER04yNA</description>
-      <category>가전·디지털</category>
-      <dropradar:eventName>컬러풀, 888g 초경량 고성능 AI 노트북 ‘Epoch Air 14 SE’ 출시</dropradar:eventName>
-      <dropradar:startDate>추적중</dropradar:startDate>
-      <dropradar:endDate>추적중</dropradar:endDate>
-      <dropradar:announceDate>추적중</dropradar:announceDate>
-      <dropradar:prizeName>추적중</dropradar:prizeName>
-      <dropradar:searchTags />
-      <dropradar:robotsBlocked>false</dropradar:robotsBlocked>
-      <dropradar:status>tracking</dropradar:status>
-      <dropradar:isEvent />
-      <dropradar:eventSignals />
-    </item>
   </channel>
 </rss>
