@@ -76,6 +76,7 @@ class PrizeEvent {
     this.description,
     this.searchTags = const [],
     this.robotsBlocked = false,
+    this.status,
     this.isEvent,
     this.mergedIds = const [],
   });
@@ -93,6 +94,12 @@ class PrizeEvent {
   final String? description;
   final List<String> searchTags; // 사전 분석 태그 (없으면 빈 목록)
   final bool robotsBlocked; // robots.txt로 수집이 막혀 직접 확인 필요
+  final String? status; // tracking(? 추적중)/robots_blocked(!)/complete
+  bool get isTrackingOrBlocked =>
+      status == 'tracking' || status == 'robots_blocked' || robotsBlocked;
+  String? get statusMarker => robotsBlocked || status == 'robots_blocked'
+      ? '!'
+      : (status == 'tracking' ? '?' : null);
   final bool? isEvent; // 실제 응모 이벤트 판정 (null이면 판정 전)
   final List<String> mergedIds; // 병합으로 흡수된 동일 이벤트의 다른 guid
 
@@ -349,6 +356,7 @@ Future<List<PrizeEvent>> fetchEvents() async {
             textOf(item, 'robotsBlocked') ??
             textOf(item, 'robots_blocked') ??
             textOf(item, 'status'),
+        'status': textOf(item, 'status'),
       },
   ];
 
@@ -380,6 +388,7 @@ Future<List<PrizeEvent>> fetchEvents() async {
           pubDate: _parseRfc822(j['pubDate']),
           description: j['description'],
           robotsBlocked: _isRobotsBlocked(j['robotsBlocked']),
+          status: j['status']?.trim().toLowerCase(),
           isEvent: switch (j['isEvent']?.trim().toLowerCase()) {
             'true' => true,
             'false' => false,
@@ -397,11 +406,14 @@ Future<List<PrizeEvent>> fetchEvents() async {
               .toList(),
         ),
       )
-      // 실제 경품이 확인된 이벤트만 앱에 표시한다. 상품명이 비어 있는
-      // 항목은 의미분석으로 채워진 뒤에야 레이더/Search/캘린더에 나온다.
-      // 실제 응모 이벤트가 아니라고 판정된(is_event=false) 항목도 숨긴다.
-      // 판정 전(null) 항목은 상품명 기준만으로 표시한다.
-      .where((e) => e.hasActualPrize && e.isEvent != false)
+      // 실제 경품이 확인된 이벤트를 표시하되, 추적중(?)/직접 확인 필요(!)
+      // 항목은 상품명이 아직 없어도 레이더 마커와 Search 검색 결과에
+      // 별도 상태 표시로 함께 보여준다.
+      // 실제 응모 이벤트가 아니라고 판정된(is_event=false) 항목은 숨긴다.
+      .where(
+        (e) =>
+            (e.hasActualPrize || e.isTrackingOrBlocked) && e.isEvent != false,
+      )
       .toList();
 
   // 표시 단계 중복 제거: 같은 링크이거나, 이벤트명+상품명+마감일이
@@ -635,7 +647,10 @@ class PeriodLines extends StatelessWidget {
 
 /// 경품명이 있으면 경품명, 없거나 미확인('추적중'/'직접 확인 필요')이면 이벤트명
 String prizeLabel(PrizeEvent e) {
-  return e.hasActualPrize ? e.prizeName!.trim() : e.displayName;
+  final label = e.hasActualPrize ? e.prizeName!.trim() : e.displayName;
+  // 추적중(?)/직접 확인 필요(!)는 목록·검색 결과에서도 상태가 보이게 한다.
+  final marker = e.hasActualPrize ? null : e.statusMarker;
+  return marker == null ? label : '$marker $label';
 }
 
 /// 이벤트 목록에서 카테고리 이름들을 등장 순서대로 뽑는다.
@@ -2407,7 +2422,7 @@ class HelpPage extends StatelessWidget {
           ]),
           _dateColorSection(),
           _section('추적중(?)과 직접 확인 필요(!)', Icons.help_outline, const [
-            '실제 경품명이 확인된 이벤트만 앱에 표시됩니다. 경품명이 비어 있는 항목은 의미분석으로 채워진 뒤에 나타납니다. 날짜가 아직 확인되지 않은 항목은 "추적중"으로 표시되고, 레이더 "전체" 범위에서는 노란 ? 마커로 나옵니다.',
+            '실제 경품명이 확인된 이벤트와 함께, 추적중(?)/직접 확인 필요(!) 항목도 레이더 마커와 Search 검색 결과에 상태 표시로 함께 나옵니다. ?/! 마커는 레이더 필터와 무관하게 항상 표시됩니다.',
             '경품명은 확인됐지만 날짜를 robots.txt 제한으로 확인하지 못한 항목은 "직접 확인 필요"로 표시되며, 레이더에서는 ! 마커로 나옵니다. 링크를 눌러 직접 확인하세요.',
             '의미분석이 주기적으로 원본을 읽어 빈 날짜·상품명을 채워 나갑니다.',
           ]),
@@ -4633,15 +4648,10 @@ List<_RadarMarker> buildRadarMarkers(
       }
     }
     if (statusFilter != _RadarStatus.all) {
-      // ?/!: 날짜가 전혀 없는 해당 상태 마커만 남긴다.
-      // 기간·날짜 종류 필터와 겹쳐 비지 않도록 이 판정이 우선한다.
+      // ?/! 마커는 상태 필터와 무관하게 항상 레이더에 표시한다.
       final hasAnyEventDate =
           e.startDate != null || e.endDate != null || e.announceDate != null;
-      final matches =
-          !hasAnyEventDate &&
-          (statusFilter == _RadarStatus.tracking
-              ? !e.robotsBlocked
-              : e.robotsBlocked);
+      final matches = !hasAnyEventDate && e.isTrackingOrBlocked;
       if (matches) {
         final (band, inner, outer, _) = _RadarRange.all.bandFor(null);
         candidates.add(
@@ -4662,7 +4672,8 @@ List<_RadarMarker> buildRadarMarkers(
     if (bestDays == null) {
       // 날짜가 전혀 없으면 추적중(?)/직접 확인 필요(!)로, 전부 지났으면 제외.
       // 날짜 종류 필터 중에는 그 날짜가 없는 항목을 추적중으로 보여주지 않는다.
-      if (kindFilter != null || hasAnyDate || !range.includes(null)) continue;
+      // ?/! 마커는 기간·날짜 종류 필터와 무관하게 항상 표시한다.
+      if (hasAnyDate || !e.isTrackingOrBlocked) continue;
       final (band, inner, outer, _) = range.bandFor(null);
       candidates.add(
         _RadarCandidate(
