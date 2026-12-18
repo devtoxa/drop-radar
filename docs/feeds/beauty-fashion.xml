@@ -5,7 +5,7 @@
     <link>https://devtoxa.github.io/drop_radar/feeds/beauty-fashion.xml</link>
     <description>뷰티·패션 경품 응모 이벤트</description>
     <language>ko-KR</language>
-    <lastBuildDate>Fri, 18 Dec 2026 14:44:29 +0900</lastBuildDate>
+    <lastBuildDate>Fri, 18 Dec 2026 14:56:28 +0900</lastBuildDate>
     <image>
       <url>https://devtoxa.github.io/drop_radar/icon.svg</url>
       <title>DropRadar</title>
@@ -23,7 +23,7 @@
 시작일: 추적중
 종료일: 추적중
 발표일: 추적중
-경품명: 추적중
+경품명: 환승 혜택
 출처: 구글 뉴스(연합뉴스)
 https://news.google.com/rss/articles/CBMiYEFVX3lxTE1CSWZBQUdsYTQ5STFOYVBxOFJCbkxUaFpwMl96RnVLZWozTmhneThBYVZZeEZ2T3pjS0k5U2ZzaEZObmxSRjJCelhjS3FaSzVZSlIwVVVGcnJMMWF4LXZsNdIBYEFVX3lxTE1CSWZBQUdsYTQ5STFOYVBxOFJCbkxUaFpwMl96RnVLZWozTmhneThBYVZZeEZ2T3pjS0k5U2ZzaEZObmxSRjJCelhjS3FaSzVZSlIwVVVGcnJMMWF4LXZsNQ</description>
       <category>뷰티·패션</category>
@@ -31,7 +31,7 @@ https://news.google.com/rss/articles/CBMiYEFVX3lxTE1CSWZBQUdsYTQ5STFOYVBxOFJCbkx
       <dropradar:startDate>추적중</dropradar:startDate>
       <dropradar:endDate>추적중</dropradar:endDate>
       <dropradar:announceDate>추적중</dropradar:announceDate>
-      <dropradar:prizeName>추적중</dropradar:prizeName>
+      <dropradar:prizeName>환승 혜택</dropradar:prizeName>
     </item>
   </channel>
 </rss>

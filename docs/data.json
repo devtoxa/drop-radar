@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-18T14:44:29.451295+09:00",
+  "generated_at": "2026-12-18T14:56:28.096462+09:00",
   "count": 76,
   "items": [
     {
@@ -24,7 +24,9 @@
       "merged_titles": [],
       "updated_at": "2026-12-18",
       "first_seen": "2026-12-18",
-      "last_seen": "2026-12-18"
+      "last_seen": "2026-12-18",
+      "semantic_hash": "69fc34a8c104bb75",
+      "semantic_checked_at": "2026-12-18"
     },
     {
       "guid": "danawa:danawa2_261102",
@@ -36,8 +38,8 @@
       "start_date": "2026-11-02",
       "end_date": "2026-12-20",
       "announce_date": null,
-      "prize": "",
-      "prize_name": "",
+      "prize": "다쇼페 페이백 다묻따!",
+      "prize_name": "다쇼페 페이백 다묻따!",
       "category": "pc-it",
       "tags": [
         "댓글"
@@ -48,7 +50,9 @@
       "merged_titles": [],
       "updated_at": "2026-12-18",
       "first_seen": "2026-12-18",
-      "last_seen": "2026-12-18"
+      "last_seen": "2026-12-18",
+      "semantic_hash": "ec7b883a82328852",
+      "semantic_checked_at": "2026-12-18"
     },
     {
       "guid": "google_news:6cc28a17511309c0",
@@ -78,7 +82,10 @@
       ],
       "updated_at": "2026-12-18",
       "first_seen": "2026-12-18",
-      "last_seen": "2026-12-18"
+      "last_seen": "2026-12-18",
+      "link_checked_at": "2026-12-18",
+      "semantic_hash": "1bb1416a8a317218",
+      "semantic_checked_at": "2026-12-18"
     },
     {
       "guid": "google_news:47eedfcd386ab785",
@@ -90,8 +97,8 @@
       "start_date": null,
       "end_date": "2026-12-20",
       "announce_date": null,
-      "prize": "",
-      "prize_name": "",
+      "prize": "신규 패널",
+      "prize_name": "신규 패널",
       "category": "etc",
       "tags": [],
       "description": "경기도 온라인 여론조사 패널 8만명 돌파…신규 가입 이벤트 머니투데이 … 경기도 온라인 여론조사 패널 8만명 돌파…신규 가입 이벤트 진행 프레시안 … 경기도, 온라인 여론조사 신규 패널 모집 이벤트 20일까지 접수 내외뉴스통신",
@@ -103,7 +110,10 @@
       "merged_titles": [],
       "updated_at": "2026-12-18",
       "first_seen": "2026-12-18",
-      "last_seen": "2026-12-18"
+      "last_seen": "2026-12-18",
+      "link_checked_at": "2026-12-18",
+      "semantic_hash": "6b0d59fee0fea04c",
+      "semantic_checked_at": "2026-12-18"
     },
     {
       "guid": "danawa:msi2_261215",
@@ -127,7 +137,9 @@
       "merged_titles": [],
       "updated_at": "2026-12-18",
       "first_seen": "2026-12-18",
-      "last_seen": "2026-12-18"
+      "last_seen": "2026-12-18",
+      "semantic_hash": "bf19dd5ec6b871f7",
+      "semantic_checked_at": "2026-12-18"
     },
     {
       "guid": "danawa:pineinfoa_261215",
@@ -199,7 +211,9 @@
       "merged_titles": [],
       "updated_at": "2026-12-18",
       "first_seen": "2026-12-18",
-      "last_seen": "2026-12-18"
+      "last_seen": "2026-12-18",
+      "semantic_hash": "3ee741e603720870",
+      "semantic_checked_at": "2026-12-18"
     },
     {
       "guid": "danawa:bravotec4_261216",
@@ -617,8 +631,8 @@
       "start_date": null,
       "end_date": "2026-12-24",
       "announce_date": null,
-      "prize": "",
-      "prize_name": "",
+      "prize": "SK브로드밴드 회사소개, 아이뉴스24, 투데이안",
+      "prize_name": "SK브로드밴드 회사소개, 아이뉴스24, 투데이안",
       "category": "etc",
       "tags": [],
       "description": "진안군 고향사랑기부제 '지정기부' 경품 이벤트 SK브로드밴드 회사소개 … 진안군, 고향사랑기부제 연말 이벤트 602명에 경품 아이뉴스24 … [진안군] 고향사랑기부제 연말 이벤트 24일까지 투데이안 … 진안군, 602명에게 혜택 팡팡! 고향사랑기부제 대규모 연말 이벤트 실시 한국미디어뉴스 … 진안군, 고향사랑기부제 연말 특별 이벤트 진행 웹이코노미",
@@ -637,7 +651,10 @@
       ],
       "updated_at": "2026-12-18",
       "first_seen": "2026-12-18",
-      "last_seen": "2026-12-18"
+      "last_seen": "2026-12-18",
+      "link_checked_at": "2026-12-18",
+      "semantic_hash": "5464e2b75c5b7cf1",
+      "semantic_checked_at": "2026-12-18"
     },
     {
       "guid": "google_news:018806ff362e1b2c",
@@ -649,8 +666,8 @@
       "start_date": null,
       "end_date": "2026-12-28",
       "announce_date": null,
-      "prize": "",
-      "prize_name": "",
+      "prize": "산타의 선물",
+      "prize_name": "산타의 선물",
       "category": "life-food",
       "tags": [],
       "description": "롯데칠성음료, 칠성몰서 28일까지 크리스마스 경품 행사 중앙뉴스 … 롯데칠성음료, 칠성몰서 ‘산타의 선물’ 경품 이벤트 제공 Daily NTN … 롯데칠성음료, 칠성몰서 크리스마스 경품 행사…참여 고객 전원 증정 전자신문 … ﻿롯데칠성음료, 칠성몰서 크리스마스 맞이 ‘산타의 선물’ 이벤트 진행 비즈니스리포트 … 롯데칠성음료, '수고했어 2026 산타의 선물' 경품 행사 스트레이트뉴스 … 롯데칠성음료, 칠성몰서 크리스마스 경품 행사 데일리안 … [뉴스워커_롯데칠성음료] 1만5000원 이상 구매하면 경품 100% 당첨…칠성몰 크리스마스",
@@ -694,7 +711,9 @@
       ],
       "updated_at": "2026-12-18",
       "first_seen": "2026-12-18",
-      "last_seen": "2026-12-18"
+      "last_seen": "2026-12-18",
+      "semantic_hash": "39cee7c9919d63a3",
+      "semantic_checked_at": "2026-12-18"
     },
     {
       "guid": "danawa:micronics_261217",
@@ -718,7 +737,9 @@
       "merged_titles": [],
       "updated_at": "2026-12-18",
       "first_seen": "2026-12-18",
-      "last_seen": "2026-12-18"
+      "last_seen": "2026-12-18",
+      "semantic_hash": "bbd2ef79662dba4b",
+      "semantic_checked_at": "2026-12-18"
     },
     {
       "guid": "danawa:danawa1_261201",
@@ -730,8 +751,8 @@
       "start_date": "2026-12-01",
       "end_date": "2026-12-31",
       "announce_date": "2027-01-05",
-      "prize": "",
-      "prize_name": "",
+      "prize": "네이버페이",
+      "prize_name": "네이버페이",
       "category": "pc-it",
       "tags": [],
       "description": "",
@@ -740,7 +761,9 @@
       "merged_titles": [],
       "updated_at": "2026-12-18",
       "first_seen": "2026-12-18",
-      "last_seen": "2026-12-18"
+      "last_seen": "2026-12-18",
+      "semantic_hash": "2f0c7b7a49e71831",
+      "semantic_checked_at": "2026-12-18"
     },
     {
       "guid": "google_news:7ac938ebdde11d46",
@@ -767,7 +790,10 @@
       ],
       "updated_at": "2026-12-18",
       "first_seen": "2026-12-18",
-      "last_seen": "2026-12-18"
+      "last_seen": "2026-12-18",
+      "link_checked_at": "2026-12-18",
+      "semantic_hash": "82b812eccaf4ca2e",
+      "semantic_checked_at": "2026-12-18"
     },
     {
       "guid": "google_news:f2b995d9e234d569",
@@ -778,9 +804,9 @@
       "source_key": "google_news",
       "start_date": null,
       "end_date": "2027-01-05",
-      "announce_date": null,
-      "prize": "",
-      "prize_name": "",
+      "announce_date": "2027-01-05",
+      "prize": "양띠 신생아 전용 적금",
+      "prize_name": "양띠 신생아 전용 적금",
       "category": "etc",
       "tags": [],
       "description": "하나은행, 2027년 양띠 신생아 전용 적금 출시…내년 1월 5일까지 사전 알림 이벤트 나눔경제뉴스",
@@ -789,7 +815,10 @@
       "merged_titles": [],
       "updated_at": "2026-12-18",
       "first_seen": "2026-12-18",
-      "last_seen": "2026-12-18"
+      "last_seen": "2026-12-18",
+      "link_checked_at": "2026-12-18",
+      "semantic_hash": "b4021b985052d333",
+      "semantic_checked_at": "2026-12-18"
     },
     {
       "guid": "google_news:7b53ce13a546688d",
@@ -801,8 +830,8 @@
       "start_date": null,
       "end_date": "2027-01-10",
       "announce_date": null,
-      "prize": "",
-      "prize_name": "",
+      "prize": "2026명",
+      "prize_name": "2026명",
       "category": "etc",
       "tags": [],
       "description": "신라면세점, 연말 고객 잡기 나서…2026명 경품 추첨∙우수 고객 시상 한국면세뉴스 … 신라면세점 내년 1월10일까지 연말 할인행사, 고객 2026명에 추첨해 경품 제공 비즈니스포스트 … 2026명에 경품 쏜다…신라면세점, 연말 감사 행사 인사이트코리아 … 신라면세점, 연말 고객 행사…2026명 경품 추첨·순금 증정 논객닷컴 … 신라면세점, 1월 10일까지 ‘신라는 세일’…고객 2026명에 경품 증정 와우투데이",
@@ -819,7 +848,10 @@
       ],
       "updated_at": "2026-12-18",
       "first_seen": "2026-12-18",
-      "last_seen": "2026-12-18"
+      "last_seen": "2026-12-18",
+      "link_checked_at": "2026-12-18",
+      "semantic_hash": "aab4dca6a000e0b3",
+      "semantic_checked_at": "2026-12-18"
     },
     {
       "guid": "danawa:2026hit3_261209",
@@ -877,8 +909,8 @@
       "start_date": null,
       "end_date": null,
       "announce_date": null,
-      "prize": "",
-      "prize_name": "",
+      "prize": "캐어유 뉴스",
+      "prize_name": "캐어유 뉴스",
       "category": "etc",
       "tags": [],
       "description": "[12월 2번째 주] 공공기관 경품 이벤트 캐어유 뉴스",
@@ -887,7 +919,10 @@
       "merged_titles": [],
       "updated_at": "2026-12-18",
       "first_seen": "2026-12-18",
-      "last_seen": "2026-12-18"
+      "last_seen": "2026-12-18",
+      "link_checked_at": "2026-12-18",
+      "semantic_hash": "212ebe89544c3be5",
+      "semantic_checked_at": "2026-12-18"
     },
     {
       "guid": "google_news:344bf5743f664b87",
@@ -899,8 +934,8 @@
       "start_date": null,
       "end_date": null,
       "announce_date": null,
-      "prize": "",
-      "prize_name": "",
+      "prize": "카카오페이손보",
+      "prize_name": "카카오페이손보",
       "category": "etc",
       "tags": [],
       "description": "카카오페이손보 가입자 증가, ‘내 건강 카드 공유하기’ 이벤트 뉴스웰",
@@ -909,7 +944,10 @@
       "merged_titles": [],
       "updated_at": "2026-12-18",
       "first_seen": "2026-12-18",
-      "last_seen": "2026-12-18"
+      "last_seen": "2026-12-18",
+      "link_checked_at": "2026-12-18",
+      "semantic_hash": "fa57031463b00f0e",
+      "semantic_checked_at": "2026-12-18"
     },
     {
       "guid": "google_news:d9258faa4da7aea9",
@@ -935,7 +973,10 @@
       ],
       "updated_at": "2026-12-18",
       "first_seen": "2026-12-18",
-      "last_seen": "2026-12-18"
+      "last_seen": "2026-12-18",
+      "link_checked_at": "2026-12-18",
+      "semantic_hash": "2f39135825ab511d",
+      "semantic_checked_at": "2026-12-18"
     },
     {
       "guid": "google_news:a17e1fcbbfa3b98c",
@@ -957,7 +998,10 @@
       "merged_titles": [],
       "updated_at": "2026-12-18",
       "first_seen": "2026-12-18",
-      "last_seen": "2026-12-18"
+      "last_seen": "2026-12-18",
+      "link_checked_at": "2026-12-18",
+      "semantic_hash": "46cd9fc8f4f82ddf",
+      "semantic_checked_at": "2026-12-18"
     },
     {
       "guid": "google_news:a9cb9750c730e89e",
@@ -969,8 +1013,8 @@
       "start_date": null,
       "end_date": null,
       "announce_date": null,
-      "prize": "",
-      "prize_name": "",
+      "prize": "에어로웨이",
+      "prize_name": "에어로웨이",
       "category": "etc",
       "tags": [
         "댓글"
@@ -981,7 +1025,10 @@
       "merged_titles": [],
       "updated_at": "2026-12-18",
       "first_seen": "2026-12-18",
-      "last_seen": "2026-12-18"
+      "last_seen": "2026-12-18",
+      "link_checked_at": "2026-12-18",
+      "semantic_hash": "74d42b60342f75ff",
+      "semantic_checked_at": "2026-12-18"
     },
     {
       "guid": "google_news:b3d15463b010358b",
@@ -993,8 +1040,8 @@
       "start_date": null,
       "end_date": null,
       "announce_date": null,
-      "prize": "",
-      "prize_name": "",
+      "prize": "디스이즈게임",
+      "prize_name": "디스이즈게임",
       "category": "pc-it",
       "tags": [],
       "description": "이터널 리턴 팬들 인천에 모인다, 게이밍 PC 예약부터 경품 추첨까지 디스이즈게임",
@@ -1003,7 +1050,10 @@
       "merged_titles": [],
       "updated_at": "2026-12-18",
       "first_seen": "2026-12-18",
-      "last_seen": "2026-12-18"
+      "last_seen": "2026-12-18",
+      "link_checked_at": "2026-12-18",
+      "semantic_hash": "0a35fd9cc3acd648",
+      "semantic_checked_at": "2026-12-18"
     },
     {
       "guid": "google_news:8312507ae863d1ac",
@@ -1015,8 +1065,8 @@
       "start_date": null,
       "end_date": null,
       "announce_date": null,
-      "prize": "",
-      "prize_name": "",
+      "prize": "냉장고 또는 식기세척기",
+      "prize_name": "냉장고 또는 식기세척기",
       "category": "life-food",
       "tags": [],
       "description": "냉동식품 10만 VND 이상 구매 시 냉장고 또는 식기세척기 경품 추첨에 참여하는 방법. Vietnam.vn",
@@ -1025,7 +1075,10 @@
       "merged_titles": [],
       "updated_at": "2026-12-18",
       "first_seen": "2026-12-18",
-      "last_seen": "2026-12-18"
+      "last_seen": "2026-12-18",
+      "link_checked_at": "2026-12-18",
+      "semantic_hash": "c7ae9dd7c241f3be",
+      "semantic_checked_at": "2026-12-18"
     },
     {
       "guid": "google_news:18d2b0e48e0feb02",
@@ -1037,8 +1090,8 @@
       "start_date": null,
       "end_date": null,
       "announce_date": null,
-      "prize": "",
-      "prize_name": "",
+      "prize": "최애 페이지",
+      "prize_name": "최애 페이지",
       "category": "etc",
       "tags": [],
       "description": "정원도시 서울 누리집 ‘최애 페이지’ 찾기 이벤트 m.culturegb.com",
@@ -1047,7 +1100,10 @@
       "merged_titles": [],
       "updated_at": "2026-12-18",
       "first_seen": "2026-12-18",
-      "last_seen": "2026-12-18"
+      "last_seen": "2026-12-18",
+      "link_checked_at": "2026-12-18",
+      "semantic_hash": "735ee3f142c954ee",
+      "semantic_checked_at": "2026-12-18"
     },
     {
       "guid": "google_news:2418c32a0debc339",
@@ -1059,8 +1115,8 @@
       "start_date": null,
       "end_date": null,
       "announce_date": null,
-      "prize": "",
-      "prize_name": "",
+      "prize": "아쿠아플라넷",
+      "prize_name": "아쿠아플라넷",
       "category": "etc",
       "tags": [],
       "description": "아쿠아플라넷, 크리스마스·겨울방학 맞아 전국 사업장 특별 이벤트 마련 잡포스트",
@@ -1069,7 +1125,10 @@
       "merged_titles": [],
       "updated_at": "2026-12-18",
       "first_seen": "2026-12-18",
-      "last_seen": "2026-12-18"
+      "last_seen": "2026-12-18",
+      "link_checked_at": "2026-12-18",
+      "semantic_hash": "2f79c6df10d290ff",
+      "semantic_checked_at": "2026-12-18"
     },
     {
       "guid": "google_news:66e6064fbb609eff",
@@ -1081,8 +1140,8 @@
       "start_date": null,
       "end_date": null,
       "announce_date": null,
-      "prize": "",
-      "prize_name": "",
+      "prize": "파인인포",
+      "prize_name": "파인인포",
       "category": "etc",
       "tags": [],
       "description": "파인인포, 웹게임 ‘파니의 크리스마스 데이터 구조대’ 경품 이벤트 진행 미디어픽",
@@ -1091,7 +1150,10 @@
       "merged_titles": [],
       "updated_at": "2026-12-18",
       "first_seen": "2026-12-18",
-      "last_seen": "2026-12-18"
+      "last_seen": "2026-12-18",
+      "link_checked_at": "2026-12-18",
+      "semantic_hash": "b4a95c82ea070dc4",
+      "semantic_checked_at": "2026-12-18"
     },
     {
       "guid": "google_news:579994443309bf73",
@@ -1103,8 +1165,8 @@
       "start_date": null,
       "end_date": null,
       "announce_date": null,
-      "prize": "",
-      "prize_name": "",
+      "prize": "메신저백",
+      "prize_name": "메신저백",
       "category": "pc-it",
       "tags": [
         "구매필요"
@@ -1117,7 +1179,10 @@
       "merged_titles": [],
       "updated_at": "2026-12-18",
       "first_seen": "2026-12-18",
-      "last_seen": "2026-12-18"
+      "last_seen": "2026-12-18",
+      "link_checked_at": "2026-12-18",
+      "semantic_hash": "420d3d6238f3a6a9",
+      "semantic_checked_at": "2026-12-18"
     },
     {
       "guid": "google_news:b0f388b25a24679a",
@@ -1129,8 +1194,8 @@
       "start_date": null,
       "end_date": null,
       "announce_date": null,
-      "prize": "",
-      "prize_name": "",
+      "prize": "Merry Emtek-mas",
+      "prize_name": "Merry Emtek-mas",
       "category": "etc",
       "tags": [],
       "description": "이엠텍, 크리스마스 기념 Merry Emtek-mas 진행! 스팀월렛부터 주차별 특별 경품 증정 케이벤치",
@@ -1139,7 +1204,10 @@
       "merged_titles": [],
       "updated_at": "2026-12-18",
       "first_seen": "2026-12-18",
-      "last_seen": "2026-12-18"
+      "last_seen": "2026-12-18",
+      "link_checked_at": "2026-12-18",
+      "semantic_hash": "840ec12e0cb414a2",
+      "semantic_checked_at": "2026-12-18"
     },
     {
       "guid": "google_news:da011eb8b3bd41a3",
@@ -1151,8 +1219,8 @@
       "start_date": null,
       "end_date": null,
       "announce_date": null,
-      "prize": "",
-      "prize_name": "",
+      "prize": "GTA 6",
+      "prize_name": "GTA 6",
       "category": "etc",
       "tags": [],
       "description": "GTA 6 무료 증정…캘리포니아 경품 이벤트 라디오코리아",
@@ -1161,7 +1229,10 @@
       "merged_titles": [],
       "updated_at": "2026-12-18",
       "first_seen": "2026-12-18",
-      "last_seen": "2026-12-18"
+      "last_seen": "2026-12-18",
+      "link_checked_at": "2026-12-18",
+      "semantic_hash": "ab818b400d66cf71",
+      "semantic_checked_at": "2026-12-18"
     },
     {
       "guid": "google_news:865c89e15779a2d1",
@@ -1183,7 +1254,10 @@
       "merged_titles": [],
       "updated_at": "2026-12-18",
       "first_seen": "2026-12-18",
-      "last_seen": "2026-12-18"
+      "last_seen": "2026-12-18",
+      "link_checked_at": "2026-12-18",
+      "semantic_hash": "d6068e2a6191ae5c",
+      "semantic_checked_at": "2026-12-18"
     },
     {
       "guid": "google_news:e09f3a34d621da08",
@@ -1195,8 +1269,8 @@
       "start_date": null,
       "end_date": null,
       "announce_date": null,
-      "prize": "",
-      "prize_name": "",
+      "prize": "퀴즈",
+      "prize_name": "퀴즈",
       "category": "etc",
       "tags": [
         "퀴즈"
@@ -1207,7 +1281,10 @@
       "merged_titles": [],
       "updated_at": "2026-12-18",
       "first_seen": "2026-12-18",
-      "last_seen": "2026-12-18"
+      "last_seen": "2026-12-18",
+      "link_checked_at": "2026-12-18",
+      "semantic_hash": "2d977a3cefff2e08",
+      "semantic_checked_at": "2026-12-18"
     },
     {
       "guid": "google_news:46acf646fc2f71d8",
@@ -1229,7 +1306,10 @@
       "merged_titles": [],
       "updated_at": "2026-12-18",
       "first_seen": "2026-12-18",
-      "last_seen": "2026-12-18"
+      "last_seen": "2026-12-18",
+      "link_checked_at": "2026-12-18",
+      "semantic_hash": "d799c395458df31e",
+      "semantic_checked_at": "2026-12-18"
     },
     {
       "guid": "google_news:0b0ae43b9f7b457d",
@@ -1241,8 +1321,8 @@
       "start_date": null,
       "end_date": null,
       "announce_date": null,
-      "prize": "",
-      "prize_name": "",
+      "prize": "자동차, TV, 세탁기",
+      "prize_name": "자동차, TV, 세탁기",
       "category": "home-digital",
       "tags": [],
       "description": "바흐 호아 산(Bach Hoa XANH) 슈퍼마켓에서 5만 VND 이상 아이스크림을 구매하시면 자동차, TV, 세탁기를 받을 수 있는 행운권 추첨에 참여하실 수 있습니다. Vietnam.vn",
@@ -1251,7 +1331,10 @@
       "merged_titles": [],
       "updated_at": "2026-12-18",
       "first_seen": "2026-12-18",
-      "last_seen": "2026-12-18"
+      "last_seen": "2026-12-18",
+      "link_checked_at": "2026-12-18",
+      "semantic_hash": "7de7ba4d3cacb662",
+      "semantic_checked_at": "2026-12-18"
     },
     {
       "guid": "google_news:b312883b8dfd5506",
@@ -1263,8 +1346,8 @@
       "start_date": null,
       "end_date": null,
       "announce_date": null,
-      "prize": "",
-      "prize_name": "",
+      "prize": "TV 광고",
+      "prize_name": "TV 광고",
       "category": "home-digital",
       "tags": [],
       "description": "엘리하이, 신규 TV 광고 온에어 및 이벤트 진행 마이데일리",
@@ -1273,7 +1356,10 @@
       "merged_titles": [],
       "updated_at": "2026-12-18",
       "first_seen": "2026-12-18",
-      "last_seen": "2026-12-18"
+      "last_seen": "2026-12-18",
+      "link_checked_at": "2026-12-18",
+      "semantic_hash": "e2e4c5ccc620af6d",
+      "semantic_checked_at": "2026-12-18"
     },
     {
       "guid": "google_news:73c67b20bebad592",
@@ -1285,8 +1371,8 @@
       "start_date": null,
       "end_date": null,
       "announce_date": null,
-      "prize": "",
-      "prize_name": "",
+      "prize": "캐어유 뉴스",
+      "prize_name": "캐어유 뉴스",
       "category": "etc",
       "tags": [],
       "description": "[12월 3번째 주] 공공기관 경품 이벤트 캐어유 뉴스",
@@ -1295,7 +1381,10 @@
       "merged_titles": [],
       "updated_at": "2026-12-18",
       "first_seen": "2026-12-18",
-      "last_seen": "2026-12-18"
+      "last_seen": "2026-12-18",
+      "link_checked_at": "2026-12-18",
+      "semantic_hash": "c121fe88889f882e",
+      "semantic_checked_at": "2026-12-18"
     },
     {
       "guid": "google_news:42889ecd8d2b193c",
@@ -1307,8 +1396,8 @@
       "start_date": null,
       "end_date": null,
       "announce_date": null,
-      "prize": "",
-      "prize_name": "",
+      "prize": "상품권·경품",
+      "prize_name": "상품권·경품",
       "category": "life-food",
       "tags": [],
       "description": "횡성군, 시장 연말축제 개최…5만원 사면 1만원 상품권 증정 파이낸셜뉴스 … 횡성군, ‘2026 횡성시장 연말축제’… 구매 고객에 온누리상품권·경품 증정 미디어투데이 … 횡성군, 2026 횡성시장 '연말축제'…구매액별 상품권·경품 증정 국제뉴스 … 횡성군, 2026 횡성시장 연말축제 개최…구매 고객 대상 상품권·경품 증정 웹이코노미",
@@ -1324,7 +1413,10 @@
       ],
       "updated_at": "2026-12-18",
       "first_seen": "2026-12-18",
-      "last_seen": "2026-12-18"
+      "last_seen": "2026-12-18",
+      "link_checked_at": "2026-12-18",
+      "semantic_hash": "70a25ec6570f5b01",
+      "semantic_checked_at": "2026-12-18"
     },
     {
       "guid": "google_news:4d3e23b109fde683",
@@ -1336,8 +1428,8 @@
       "start_date": null,
       "end_date": null,
       "announce_date": null,
-      "prize": "",
-      "prize_name": "",
+      "prize": "상품권",
+      "prize_name": "상품권",
       "category": "life-food",
       "tags": [],
       "description": "신라免, 연말 감사 세일 행사 진행…상품권 등 경품 2026개 싱글리스트",
@@ -1346,7 +1438,10 @@
       "merged_titles": [],
       "updated_at": "2026-12-18",
       "first_seen": "2026-12-18",
-      "last_seen": "2026-12-18"
+      "last_seen": "2026-12-18",
+      "link_checked_at": "2026-12-18",
+      "semantic_hash": "b7d3e74c2a59a53a",
+      "semantic_checked_at": "2026-12-18"
     },
     {
       "guid": "google_news:bef3855a2b34da26",
@@ -1358,8 +1453,8 @@
       "start_date": null,
       "end_date": null,
       "announce_date": null,
-      "prize": "",
-      "prize_name": "",
+      "prize": "럭키박스 드립니다",
+      "prize_name": "럭키박스 드립니다",
       "category": "life-food",
       "tags": [],
       "description": "교촌치킨, 연말 맞아 앱에서 경품형 쿠폰 이벤트 실시 로이슈 … '럭키박스 드립니다' 교촌치킨, 연말연시 맞아 회원 대상 이벤트 진행 스포츠조선",
@@ -1370,7 +1465,10 @@
       "merged_titles": [],
       "updated_at": "2026-12-18",
       "first_seen": "2026-12-18",
-      "last_seen": "2026-12-18"
+      "last_seen": "2026-12-18",
+      "link_checked_at": "2026-12-18",
+      "semantic_hash": "9ecb783bfbf3d2a9",
+      "semantic_checked_at": "2026-12-18"
     },
     {
       "guid": "google_news:6b7f67fd57498cd7",
@@ -1392,7 +1490,10 @@
       "merged_titles": [],
       "updated_at": "2026-12-18",
       "first_seen": "2026-12-18",
-      "last_seen": "2026-12-18"
+      "last_seen": "2026-12-18",
+      "link_checked_at": "2026-12-18",
+      "semantic_hash": "b2f3f87dc0ba48c0",
+      "semantic_checked_at": "2026-12-18"
     },
     {
       "guid": "google_news:429a3310d15336df",
@@ -1404,8 +1505,8 @@
       "start_date": null,
       "end_date": null,
       "announce_date": null,
-      "prize": "",
-      "prize_name": "",
+      "prize": "감자튀김 쿠폰",
+      "prize_name": "감자튀김 쿠폰",
       "category": "life-food",
       "tags": [],
       "description": "생활맥주, 편의점 캔맥주 구매 고객 대상 감자튀김 쿠폰 증정 이벤트 진행 [ 신아일보 강동완 기자 ] Naver Blog",
@@ -1414,7 +1515,10 @@
       "merged_titles": [],
       "updated_at": "2026-12-18",
       "first_seen": "2026-12-18",
-      "last_seen": "2026-12-18"
+      "last_seen": "2026-12-18",
+      "link_checked_at": "2026-12-18",
+      "semantic_hash": "e4697a6d3c04adec",
+      "semantic_checked_at": "2026-12-18"
     },
     {
       "guid": "google_news:a037ec589858a1ec",
@@ -1426,8 +1530,8 @@
       "start_date": null,
       "end_date": null,
       "announce_date": null,
-      "prize": "",
-      "prize_name": "",
+      "prize": "깐부",
+      "prize_name": "깐부",
       "category": "etc",
       "tags": [
         "퀴즈"
@@ -1438,7 +1542,10 @@
       "merged_titles": [],
       "updated_at": "2026-12-18",
       "first_seen": "2026-12-18",
-      "last_seen": "2026-12-18"
+      "last_seen": "2026-12-18",
+      "link_checked_at": "2026-12-18",
+      "semantic_hash": "6fc641f2b85cdd32",
+      "semantic_checked_at": "2026-12-18"
     },
     {
       "guid": "google_news:d65e3625c398f37a",
@@ -1460,7 +1567,10 @@
       "merged_titles": [],
       "updated_at": "2026-12-18",
       "first_seen": "2026-12-18",
-      "last_seen": "2026-12-18"
+      "last_seen": "2026-12-18",
+      "link_checked_at": "2026-12-18",
+      "semantic_hash": "38b6698b5709f25e",
+      "semantic_checked_at": "2026-12-18"
     },
     {
       "guid": "google_news:de5bd53ad6a059e7",
@@ -1472,8 +1582,8 @@
       "start_date": null,
       "end_date": null,
       "announce_date": null,
-      "prize": "",
-      "prize_name": "",
+      "prize": "산타페스타",
+      "prize_name": "산타페스타",
       "category": "etc",
       "tags": [],
       "description": "아에르웍스, 연말 이벤트 ‘산타페스타’...경품 7종 선물 싱글리스트",
@@ -1482,7 +1592,10 @@
       "merged_titles": [],
       "updated_at": "2026-12-18",
       "first_seen": "2026-12-18",
-      "last_seen": "2026-12-18"
+      "last_seen": "2026-12-18",
+      "link_checked_at": "2026-12-18",
+      "semantic_hash": "ad8af420e03cf536",
+      "semantic_checked_at": "2026-12-18"
     },
     {
       "guid": "google_news:c3cba7a5709ca34e",
@@ -1494,8 +1607,8 @@
       "start_date": null,
       "end_date": null,
       "announce_date": null,
-      "prize": "",
-      "prize_name": "",
+      "prize": "타코벨",
+      "prize_name": "타코벨",
       "category": "etc",
       "tags": [],
       "description": "bhc, ‘2026 연말 감사제’→타코벨, ‘렛 잇 드립’ 경품 행사 진행 싱글리스트",
@@ -1504,7 +1617,10 @@
       "merged_titles": [],
       "updated_at": "2026-12-18",
       "first_seen": "2026-12-18",
-      "last_seen": "2026-12-18"
+      "last_seen": "2026-12-18",
+      "link_checked_at": "2026-12-18",
+      "semantic_hash": "517f9eafe4881f6d",
+      "semantic_checked_at": "2026-12-18"
     },
     {
       "guid": "google_news:0516323ff460a7c3",
@@ -1516,8 +1632,8 @@
       "start_date": null,
       "end_date": null,
       "announce_date": null,
-      "prize": "",
-      "prize_name": "",
+      "prize": "리모, 캐리어",
+      "prize_name": "리모, 캐리어",
       "category": "travel",
       "tags": [],
       "description": "JW 메리어트 호텔 서울, 새해맞이 고객 감사 경품 행사 뉴스후플러스 … JW 메리어트 서울, 연말 투숙객 추첨에 리모와 캐리어 등 600만 원 상당 경품 뉴스탭",
@@ -1528,7 +1644,10 @@
       "merged_titles": [],
       "updated_at": "2026-12-18",
       "first_seen": "2026-12-18",
-      "last_seen": "2026-12-18"
+      "last_seen": "2026-12-18",
+      "link_checked_at": "2026-12-18",
+      "semantic_hash": "22b2a76a6c1b1408",
+      "semantic_checked_at": "2026-12-18"
     },
     {
       "guid": "google_news:6480650afdbe3448",
@@ -1540,8 +1659,8 @@
       "start_date": null,
       "end_date": null,
       "announce_date": null,
-      "prize": "",
-      "prize_name": "",
+      "prize": "터치소울",
+      "prize_name": "터치소울",
       "category": "etc",
       "tags": [],
       "description": "터치소울, 서울드래곤시티 연말 행사 협업 브랜드로 참여 한국경제",
@@ -1550,7 +1669,10 @@
       "merged_titles": [],
       "updated_at": "2026-12-18",
       "first_seen": "2026-12-18",
-      "last_seen": "2026-12-18"
+      "last_seen": "2026-12-18",
+      "link_checked_at": "2026-12-18",
+      "semantic_hash": "33dab4b007f3c44c",
+      "semantic_checked_at": "2026-12-18"
     },
     {
       "guid": "google_news:273645ab3de68ab4",
@@ -1572,7 +1694,10 @@
       "merged_titles": [],
       "updated_at": "2026-12-18",
       "first_seen": "2026-12-18",
-      "last_seen": "2026-12-18"
+      "last_seen": "2026-12-18",
+      "link_checked_at": "2026-12-18",
+      "semantic_hash": "75999c8b4a2de0fc",
+      "semantic_checked_at": "2026-12-18"
     },
     {
       "guid": "google_news:cb908b047ad56748",
@@ -1584,8 +1709,8 @@
       "start_date": null,
       "end_date": null,
       "announce_date": null,
-      "prize": "",
-      "prize_name": "",
+      "prize": "성균인 친구 찾기",
+      "prize_name": "성균인 친구 찾기",
       "category": "etc",
       "tags": [],
       "description": "‘성균인 친구 찾기’ 이벤트 개최… SKKU-LINE으로 동문 네트워크 활성화 www.spressnews.com",
@@ -1594,7 +1719,10 @@
       "merged_titles": [],
       "updated_at": "2026-12-18",
       "first_seen": "2026-12-18",
-      "last_seen": "2026-12-18"
+      "last_seen": "2026-12-18",
+      "link_checked_at": "2026-12-18",
+      "semantic_hash": "b46a50815aa733cb",
+      "semantic_checked_at": "2026-12-18"
     },
     {
       "guid": "google_news:61164106d12919b8",
@@ -1606,8 +1734,8 @@
       "start_date": null,
       "end_date": null,
       "announce_date": null,
-      "prize": "",
-      "prize_name": "",
+      "prize": "미식",
+      "prize_name": "미식",
       "category": "travel",
       "tags": [],
       "description": "\"호텔·셰프 요리부터 인기 간편식까지\"…신세계라이브쇼핑, 연말 '미식' 행사 신아일보",
@@ -1616,7 +1744,10 @@
       "merged_titles": [],
       "updated_at": "2026-12-18",
       "first_seen": "2026-12-18",
-      "last_seen": "2026-12-18"
+      "last_seen": "2026-12-18",
+      "link_checked_at": "2026-12-18",
+      "semantic_hash": "210bcdd83fa1d850",
+      "semantic_checked_at": "2026-12-18"
     },
     {
       "guid": "google_news:2895dc9c726bd865",
@@ -1628,8 +1759,8 @@
       "start_date": null,
       "end_date": null,
       "announce_date": null,
-      "prize": "",
-      "prize_name": "",
+      "prize": "용인관광 스마트플랫폼 '조아용 산타데이'",
+      "prize_name": "용인관광 스마트플랫폼 '조아용 산타데이'",
       "category": "life-food",
       "tags": [],
       "description": "용인관광 스마트플랫폼 '조아용 산타데이' 이벤트 용인시민신문",
@@ -1638,7 +1769,10 @@
       "merged_titles": [],
       "updated_at": "2026-12-18",
       "first_seen": "2026-12-18",
-      "last_seen": "2026-12-18"
+      "last_seen": "2026-12-18",
+      "link_checked_at": "2026-12-18",
+      "semantic_hash": "4b860e8f90293907",
+      "semantic_checked_at": "2026-12-18"
     },
     {
       "guid": "google_news:7bfbc79ba2f10028",
@@ -1650,8 +1784,8 @@
       "start_date": null,
       "end_date": null,
       "announce_date": null,
-      "prize": "",
-      "prize_name": "",
+      "prize": "즐거움 가득한 여행",
+      "prize_name": "즐거움 가득한 여행",
       "category": "travel",
       "tags": [],
       "description": "비엣뱅크는 매달 진행되는 \"즐거움 쌓기 - 즐거움 가득한 여행\" 이벤트의 당첨자 20명을 선정했습니다. Vietnam.vn",
@@ -1660,7 +1794,10 @@
       "merged_titles": [],
       "updated_at": "2026-12-18",
       "first_seen": "2026-12-18",
-      "last_seen": "2026-12-18"
+      "last_seen": "2026-12-18",
+      "link_checked_at": "2026-12-18",
+      "semantic_hash": "b40d6c5d37df76e8",
+      "semantic_checked_at": "2026-12-18"
     },
     {
       "guid": "google_news:57d285d339b9e165",
@@ -1682,7 +1819,10 @@
       "merged_titles": [],
       "updated_at": "2026-12-18",
       "first_seen": "2026-12-18",
-      "last_seen": "2026-12-18"
+      "last_seen": "2026-12-18",
+      "link_checked_at": "2026-12-18",
+      "semantic_hash": "8919a45afb338339",
+      "semantic_checked_at": "2026-12-18"
     },
     {
       "guid": "google_news:49ec40af840cfb75",
@@ -1694,8 +1834,8 @@
       "start_date": null,
       "end_date": null,
       "announce_date": null,
-      "prize": "",
-      "prize_name": "",
+      "prize": "환승 혜택",
+      "prize_name": "환승 혜택",
       "category": "beauty-fashion",
       "tags": [],
       "description": "무신사 뷰티, 연말 결산 행사…올리브영 겨냥 '환승' 혜택도 연합뉴스",
@@ -1704,7 +1844,10 @@
       "merged_titles": [],
       "updated_at": "2026-12-18",
       "first_seen": "2026-12-18",
-      "last_seen": "2026-12-18"
+      "last_seen": "2026-12-18",
+      "link_checked_at": "2026-12-18",
+      "semantic_hash": "e2063014a36454dd",
+      "semantic_checked_at": "2026-12-18"
     },
     {
       "guid": "google_news:fcacc3c9492be4fd",
@@ -1726,7 +1869,10 @@
       "merged_titles": [],
       "updated_at": "2026-12-18",
       "first_seen": "2026-12-18",
-      "last_seen": "2026-12-18"
+      "last_seen": "2026-12-18",
+      "link_checked_at": "2026-12-18",
+      "semantic_hash": "80d0aeb688813e72",
+      "semantic_checked_at": "2026-12-18"
     },
     {
       "guid": "google_news:ddb308c682a09db0",
@@ -1738,8 +1884,8 @@
       "start_date": null,
       "end_date": null,
       "announce_date": null,
-      "prize": "",
-      "prize_name": "",
+      "prize": "듄: 파트 3",
+      "prize_name": "듄: 파트 3",
       "category": "etc",
       "tags": [],
       "description": "'듄: 파트 3' 개봉 1주 차 특전 공개... 극장별 특전·증정 일정은? 금강일보",
@@ -1748,7 +1894,10 @@
       "merged_titles": [],
       "updated_at": "2026-12-18",
       "first_seen": "2026-12-18",
-      "last_seen": "2026-12-18"
+      "last_seen": "2026-12-18",
+      "link_checked_at": "2026-12-18",
+      "semantic_hash": "90c8a929b9c6d8c0",
+      "semantic_checked_at": "2026-12-18"
     },
     {
       "guid": "google_news:11add5dc0b359aaf",
@@ -1760,8 +1909,8 @@
       "start_date": null,
       "end_date": null,
       "announce_date": null,
-      "prize": "",
-      "prize_name": "",
+      "prize": "SNS 댓글",
+      "prize_name": "SNS 댓글",
       "category": "etc",
       "tags": [
         "댓글"
@@ -1772,7 +1921,10 @@
       "merged_titles": [],
       "updated_at": "2026-12-18",
       "first_seen": "2026-12-18",
-      "last_seen": "2026-12-18"
+      "last_seen": "2026-12-18",
+      "link_checked_at": "2026-12-18",
+      "semantic_hash": "d904aabf1b689158",
+      "semantic_checked_at": "2026-12-18"
     },
     {
       "guid": "google_news:99a4c9f1262b1953",
@@ -1794,7 +1946,10 @@
       "merged_titles": [],
       "updated_at": "2026-12-18",
       "first_seen": "2026-12-18",
-      "last_seen": "2026-12-18"
+      "last_seen": "2026-12-18",
+      "link_checked_at": "2026-12-18",
+      "semantic_hash": "538ea00f28e7d093",
+      "semantic_checked_at": "2026-12-18"
     },
     {
       "guid": "google_news:bc5921cab76b5b33",
@@ -1806,8 +1961,8 @@
       "start_date": null,
       "end_date": null,
       "announce_date": null,
-      "prize": "",
-      "prize_name": "",
+      "prize": "명륜진사갈비",
+      "prize_name": "명륜진사갈비",
       "category": "etc",
       "tags": [
         "구매필요",
@@ -1819,7 +1974,10 @@
       "merged_titles": [],
       "updated_at": "2026-12-18",
       "first_seen": "2026-12-18",
-      "last_seen": "2026-12-18"
+      "last_seen": "2026-12-18",
+      "link_checked_at": "2026-12-18",
+      "semantic_hash": "b06fc65d866db0e1",
+      "semantic_checked_at": "2026-12-18"
     }
   ]
 }

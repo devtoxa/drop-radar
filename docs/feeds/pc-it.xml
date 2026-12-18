@@ -5,7 +5,7 @@
     <link>https://devtoxa.github.io/drop_radar/feeds/pc-it.xml</link>
     <description>PC/IT 경품 응모 이벤트</description>
     <language>ko-KR</language>
-    <lastBuildDate>Fri, 18 Dec 2026 14:44:29 +0900</lastBuildDate>
+    <lastBuildDate>Fri, 18 Dec 2026 14:56:28 +0900</lastBuildDate>
     <image>
       <url>https://devtoxa.github.io/drop_radar/icon.svg</url>
       <title>DropRadar</title>
@@ -44,7 +44,7 @@ https://event.danawa.com/msi_261215</description>
 시작일: 2026-11-02
 종료일: 2026-12-20
 발표일: 추적중
-경품명: 추적중
+경품명: 다쇼페 페이백 다묻따!
 출처: 다나와
 태그: 댓글
 https://event.danawa.com/danawa2_261102</description>
@@ -53,7 +53,7 @@ https://event.danawa.com/danawa2_261102</description>
       <dropradar:startDate>2026-11-02</dropradar:startDate>
       <dropradar:endDate>2026-12-20</dropradar:endDate>
       <dropradar:announceDate>추적중</dropradar:announceDate>
-      <dropradar:prizeName>추적중</dropradar:prizeName>
+      <dropradar:prizeName>다쇼페 페이백 다묻따!</dropradar:prizeName>
     </item>
     <item>
       <title>MSI MPG VIXTA 300R PZ 블랙 케이스 체험단</title>
@@ -400,7 +400,7 @@ https://event.danawa.com/micronics_261217</description>
 시작일: 2026-12-01
 종료일: 2026-12-31
 발표일: 2027-01-05
-경품명: 추적중
+경품명: 네이버페이
 출처: 다나와
 https://event.danawa.com/danawa1_261201</description>
       <category>PC/IT</category>
@@ -408,7 +408,7 @@ https://event.danawa.com/danawa1_261201</description>
       <dropradar:startDate>2026-12-01</dropradar:startDate>
       <dropradar:endDate>2026-12-31</dropradar:endDate>
       <dropradar:announceDate>2027-01-05</dropradar:announceDate>
-      <dropradar:prizeName>추적중</dropradar:prizeName>
+      <dropradar:prizeName>네이버페이</dropradar:prizeName>
     </item>
     <item>
       <title>2026 하반기 다나와 히트브랜드 세번째 이벤트 상품의견 이벤트!</title>
@@ -461,7 +461,7 @@ https://event.danawa.com/2026hit2_261209</description>
 시작일: 추적중
 종료일: 추적중
 발표일: 추적중
-경품명: 추적중
+경품명: 디스이즈게임
 출처: 구글 뉴스(디스이즈게임)
 https://news.google.com/rss/articles/CBMiVEFVX3lxTE1tT0RPWDd1ZmgtZ3FCdTd6QkYtMnl1U1ZuX0JtNktIMkVyOWo1cEljZG51UHRZTlVvY3JYX08zT2psSklqVW5RU0V2U04tWmtwS3Jxbg</description>
       <category>PC/IT</category>
@@ -469,7 +469,7 @@ https://news.google.com/rss/articles/CBMiVEFVX3lxTE1tT0RPWDd1ZmgtZ3FCdTd6QkYtMnl
       <dropradar:startDate>추적중</dropradar:startDate>
       <dropradar:endDate>추적중</dropradar:endDate>
       <dropradar:announceDate>추적중</dropradar:announceDate>
-      <dropradar:prizeName>추적중</dropradar:prizeName>
+      <dropradar:prizeName>디스이즈게임</dropradar:prizeName>
     </item>
     <item>
       <title>조텍, RTX 50 구매 후기 이벤트 12월 진행</title>
@@ -481,7 +481,7 @@ https://news.google.com/rss/articles/CBMiVEFVX3lxTE1tT0RPWDd1ZmgtZ3FCdTd6QkYtMnl
 시작일: 추적중
 종료일: 추적중
 발표일: 추적중
-경품명: 추적중
+경품명: 메신저백
 출처: 구글 뉴스(뉴스탭)
 태그: 구매필요
 https://news.google.com/rss/articles/CBMibEFVX3lxTFBlaVdjbVp5MEJBUmFNSXRfcXhmeHpaQVg0aGF3M2w5XzlhWWt3VFNxX3BHanAtMTJ0YXRWdTV0TmZYeWlzSGg4a2JMV01XTzRMWnZjYVBqMG9zMk10ellnN0tZRG9aM2M3NHpYZQ</description>
@@ -490,7 +490,7 @@ https://news.google.com/rss/articles/CBMibEFVX3lxTFBlaVdjbVp5MEJBUmFNSXRfcXhmeHp
       <dropradar:startDate>추적중</dropradar:startDate>
       <dropradar:endDate>추적중</dropradar:endDate>
       <dropradar:announceDate>추적중</dropradar:announceDate>
-      <dropradar:prizeName>추적중</dropradar:prizeName>
+      <dropradar:prizeName>메신저백</dropradar:prizeName>
     </item>
   </channel>
 </rss>
