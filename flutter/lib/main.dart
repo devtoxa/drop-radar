@@ -782,7 +782,7 @@ List<String> categoriesOf(List<PrizeEvent> events) {
 }
 
 /// Search/레이더 공용 필터: 카테고리 칩 + "즐겨찾기만" 토글
-class EventFilterBar extends StatelessWidget {
+class EventFilterBar extends StatefulWidget {
   const EventFilterBar({
     super.key,
     required this.categories,
@@ -807,7 +807,27 @@ class EventFilterBar extends StatelessWidget {
   final bool dark;
 
   @override
+  State<EventFilterBar> createState() => _EventFilterBarState();
+}
+
+class _EventFilterBarState extends State<EventFilterBar> {
+  final _scrollCtrl = ScrollController();
+
+  @override
+  void dispose() {
+    _scrollCtrl.dispose();
+    super.dispose();
+  }
+
+  @override
   Widget build(BuildContext context) {
+    final categories = widget.categories;
+    final category = widget.category;
+    final favoritesOnly = widget.favoritesOnly;
+    final onCategory = widget.onCategory;
+    final onFavoritesOnly = widget.onFavoritesOnly;
+    final showFavorites = widget.showFavorites;
+    final dark = widget.dark;
     Widget chip(String label, bool selected, VoidCallback onTap,
         {IconData? icon}) {
       return Padding(
@@ -843,20 +863,28 @@ class EventFilterBar extends StatelessWidget {
       );
     }
 
+    // 칩이 화면 폭을 넘으면 잘라내지 않고 가로 스크롤로 전부 볼 수 있게,
+    // 스크롤바를 항상 보여 스크롤 가능함을 드러낸다.
     return SizedBox(
-      height: 48,
-      child: ListView(
-        scrollDirection: Axis.horizontal,
-        padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 4),
-        children: [
-          if (showFavorites)
-            chip('즐겨찾기만', favoritesOnly, () => onFavoritesOnly(!favoritesOnly),
-                icon: favoritesOnly ? Icons.star : Icons.star_border),
-          chip('전체', category == null, () => onCategory(null)),
-          for (final c in categories)
-            chip(c, category == c, () => onCategory(c),
-                icon: categoryStyle(c).$1),
-        ],
+      height: 52,
+      child: Scrollbar(
+        controller: _scrollCtrl,
+        thumbVisibility: true,
+        child: ListView(
+          controller: _scrollCtrl,
+          scrollDirection: Axis.horizontal,
+          padding: const EdgeInsets.fromLTRB(16, 4, 16, 12),
+          children: [
+            if (showFavorites)
+              chip(
+                  '즐겨찾기만', favoritesOnly, () => onFavoritesOnly(!favoritesOnly),
+                  icon: favoritesOnly ? Icons.star : Icons.star_border),
+            chip('전체', category == null, () => onCategory(null)),
+            for (final c in categories)
+              chip(c, category == c, () => onCategory(c),
+                  icon: categoryStyle(c).$1),
+          ],
+        ),
       ),
     );
   }
@@ -871,6 +899,8 @@ Future<void> openEventLink(BuildContext context, PrizeEvent e) async {
   final go = await showDialog<bool>(
     context: context,
     builder: (dialogContext) => AlertDialog(
+      // 긴 이벤트명이 작은 화면을 넘으면 스크롤로 전부 볼 수 있게 한다.
+      scrollable: true,
       title: const Text('이벤트 페이지로 이동하시겠습니까?'),
       content: Text(name),
       actions: [
@@ -1142,6 +1172,8 @@ class _HomePageState extends State<HomePage> {
       context: context,
       builder: (ctx) => StatefulBuilder(
         builder: (ctx, setLocal) => AlertDialog(
+          // 키보드가 올라와 세로가 짧아져도 스크롤로 전부 볼 수 있게 한다.
+          scrollable: true,
           title: Text(isSignUp ? '회원가입' : '로그인'),
           content: Column(
             mainAxisSize: MainAxisSize.min,
@@ -1275,21 +1307,25 @@ class _HomePageState extends State<HomePage> {
     if (_exited) {
       return Scaffold(
         body: Center(
-          child: Column(
-            mainAxisSize: MainAxisSize.min,
-            children: [
-              const Icon(Icons.radar, size: 56, color: Color(0xFF03C75A)),
-              const SizedBox(height: 16),
-              const Text('종료되었습니다.',
-                  style: TextStyle(fontSize: 20, fontWeight: FontWeight.bold)),
-              const SizedBox(height: 8),
-              const Text('브라우저 탭을 닫아 종료하세요.'),
-              const SizedBox(height: 20),
-              FilledButton(
-                onPressed: () => setState(() => _exited = false),
-                child: const Text('다시 열기'),
-              ),
-            ],
+          child: SingleChildScrollView(
+            padding: const EdgeInsets.all(24),
+            child: Column(
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                const Icon(Icons.radar, size: 56, color: Color(0xFF03C75A)),
+                const SizedBox(height: 16),
+                const Text('종료되었습니다.',
+                    style:
+                        TextStyle(fontSize: 20, fontWeight: FontWeight.bold)),
+                const SizedBox(height: 8),
+                const Text('브라우저 탭을 닫아 종료하세요.'),
+                const SizedBox(height: 20),
+                FilledButton(
+                  onPressed: () => setState(() => _exited = false),
+                  child: const Text('다시 열기'),
+                ),
+              ],
+            ),
           ),
         ),
       );
@@ -1455,13 +1491,17 @@ class _HomePageState extends State<HomePage> {
           }
           if (snap.hasError) {
             return Center(
-              child: Column(
-                mainAxisSize: MainAxisSize.min,
-                children: [
-                  Text('불러오기 실패\n${snap.error}', textAlign: TextAlign.center),
-                  const SizedBox(height: 12),
-                  FilledButton(onPressed: _refresh, child: const Text('다시 시도')),
-                ],
+              child: SingleChildScrollView(
+                padding: const EdgeInsets.all(24),
+                child: Column(
+                  mainAxisSize: MainAxisSize.min,
+                  children: [
+                    Text('불러오기 실패\n${snap.error}', textAlign: TextAlign.center),
+                    const SizedBox(height: 12),
+                    FilledButton(
+                        onPressed: _refresh, child: const Text('다시 시도')),
+                  ],
+                ),
               ),
             );
           }
@@ -2692,7 +2732,7 @@ class HelpPage extends StatelessWidget {
           _section('캘린더 사용법', Icons.calendar_month, const [
             '상단 탭에서 오늘/주간/월간/연간으로 나눠 볼 수 있습니다. 모든 보기는 잔디 형태로, 칸 색이 진할수록 그날 이벤트가 많습니다. 시작(초록)·마감(빨강)·발표(파랑) 세 종류로 나뉘며, 오늘 탭은 시작/마감/발표 내부 탭을 눌러 아래 목록을 종류별로 바꿔 보고 연간 탭은 연도를 골라 한 해를 세 표로 보여줍니다. 모바일에서 연간 표가 화면보다 넓으면 올해는 이번 달, 다른 해는 선택한 달 위치로 자동 스크롤됩니다. 오늘 탭 목록 행을 누르면 모달 없이 이동 확인 후 이벤트 페이지로 이동하고, 주간/월간/연간 칸을 누르면 그날 이벤트 모달이 해당 종류 필터로 열립니다.',
             '날짜 칸 안에는 이벤트명 글자 없이 색 아이콘만 표시됩니다. 초록은 시작, 빨강은 마감, 파랑은 발표이고, 아이콘이 많으면 "+N건"으로 축약됩니다. 어떤 이벤트인지는 날짜를 눌러 모달에서 확인하세요.',
-            '날짜를 누르면 그날의 이벤트가 표 형태 모달로 열립니다. 모달 위쪽 시작/마감/발표 칩을 눌러 종류별로 걸러 볼 수 있고 목록은 페이지당 8개로 나눠 보며, 오른쪽 위 X 버튼이나 바깥 영역을 눌러 닫을 수 있습니다.',
+            '날짜를 누르면 그날의 이벤트가 표 형태 모달로 열립니다. 모달 위쪽 시작/마감/발표 칩을 눌러 종류별로 걸러 볼 수 있고(필터를 바꾸면 1페이지로 돌아갑니다), 목록은 모달 안에서 페이징으로 나눠 봅니다(모바일 페이지당 5개, 넓은 화면 8개). 오른쪽 위 X 버튼이나 바깥 영역을 눌러 닫을 수 있습니다.',
             '캘린더에는 날짜가 있는 이벤트만 표시됩니다. 시작/마감/발표 중 일부 날짜만 확인된 이벤트는 있는 날짜 칸에 표시되고, 없는 날짜는 기간 표시와 모달 배지에서 ? 추적중/미확인 또는 ! 직접 확인 필요로 구분됩니다. 날짜가 하나도 없는 이벤트는 캘린더에 넣지 않습니다.',
             '로그인하면 나타나는 "즐겨찾기만" 토글을 켜면 즐겨찾기 이벤트만 칸과 목록에 표시됩니다.',
           ]),
@@ -2701,7 +2741,7 @@ class HelpPage extends StatelessWidget {
             '레이더 배경은 검은색이고, 점 색상은 상태 색상(시작 초록·마감 빨강·발표 파랑·?/! 노란색)을 따르고, 지난 이벤트는 레이더에 표시하지 않습니다. 레이더에는 점만 표시됩니다. 상품명·이벤트명은 점을 눌렀을 때 모달에서 확인하세요.',
             '레이더는 검은 배경에 녹색 스캔이 돕니다. 왼쪽 범례(시작/마감/발표/? 추적중/미확인/! 직접 확인 필요)를 누르면 그 상태만 걸러 보고 다시 누르면 해제됩니다. 지난 이벤트는 레이더에 표시하지 않습니다. 범례 오른쪽 전체/즐겨찾기 토글로 전체 이벤트와 즐겨찾기한 이벤트만 보기를 바꿀 수 있습니다(즐겨찾기는 로그인 필요). 왼쪽 위 토글 버튼으로 필터 그룹 패널 전체를 접어 레이더를 넓게 볼 수 있고, 접힌 상태에서는 적용 중 필터 개수가 배지로 표시됩니다.',
             '핀치·마우스 휠로 확대/축소하고 드래그로 이동할 수 있습니다. 확대·이동 중에도 패널 배경색이 화면 전체를 채워 흰 여백이 드러나지 않습니다.',
-            '점을 누르면 모달로 이벤트 상세가 열립니다. 오른쪽 위 X 버튼이나 바깥 영역을 눌러 닫을 수 있고, 모달에서 즐겨찾기와 이벤트 페이지 이동도 할 수 있습니다.',
+            '점을 누르면 모달로 이벤트 상세가 열립니다. 모달 아래 이전/다음 버튼으로 탐지된 이벤트를 페이징해 넘겨 볼 수 있습니다. 오른쪽 위 X 버튼이나 바깥 영역을 눌러 닫을 수 있고, 모달에서 즐겨찾기와 이벤트 페이지 이동도 할 수 있습니다.',
           ]),
           _dateColorSection(),
           _section('미확인(?)과 직접 확인 필요(!)', Icons.help_outline, const [
@@ -2827,6 +2867,7 @@ class _SearchViewState extends State<SearchView> {
 
   final _searchCtrl = TextEditingController();
   final _keywordScrollCtrl = ScrollController();
+  final _scrollCtrl = ScrollController();
   String _query = ''; // 확정된 검색어만 목록에 반영 (입력 중엔 추천 박스만)
   String _typed = ''; // 입력 중인 글자 (추천 박스용)
   String? _category;
@@ -2837,6 +2878,7 @@ class _SearchViewState extends State<SearchView> {
   void dispose() {
     _searchCtrl.dispose();
     _keywordScrollCtrl.dispose();
+    _scrollCtrl.dispose();
     super.dispose();
   }
 
@@ -2857,7 +2899,7 @@ class _SearchViewState extends State<SearchView> {
       child: ConstrainedBox(
         constraints: const BoxConstraints(maxWidth: 720),
         child: SizedBox(
-          height: 44,
+          height: 52,
           child: Listener(
             onPointerSignal: (event) {
               if (event is! PointerScrollEvent ||
@@ -2887,55 +2929,59 @@ class _SearchViewState extends State<SearchView> {
                   PointerDeviceKind.trackpad,
                   PointerDeviceKind.stylus,
                 },
-                scrollbars: false,
               ),
-              child: SingleChildScrollView(
+              // 칩이 화면을 넘으면 스크롤바를 보여 옆으로 넘겨 볼 수 있게 한다.
+              child: Scrollbar(
                 controller: _keywordScrollCtrl,
-                scrollDirection: Axis.horizontal,
-                physics: const BouncingScrollPhysics(),
-                padding: const EdgeInsets.symmetric(horizontal: 2, vertical: 4),
-                child: Row(
-                  children: [
-                    for (var i = 0; i < items.length; i++) ...[
-                      if (i > 0) const SizedBox(width: 8),
-                      // ActionChip은 좁은 화면에서 라벨이 잘려 보여
-                      // 내용 너비대로 늘어나는 커스텀 칩을 쓴다.
-                      Material(
-                        color: Colors.white,
-                        shape: RoundedRectangleBorder(
-                          borderRadius: BorderRadius.circular(20),
-                          side: BorderSide(color: Colors.grey.shade300),
-                        ),
-                        child: InkWell(
-                          borderRadius: BorderRadius.circular(20),
-                          onTap: () => _setQuery(items[i].label),
-                          child: Padding(
-                            padding: const EdgeInsets.symmetric(
-                              horizontal: 12,
-                              vertical: 8,
-                            ),
-                            child: Row(
-                              mainAxisSize: MainAxisSize.min,
-                              children: [
-                                Icon(
-                                  items[i].icon,
-                                  size: 16,
-                                  color: const Color(0xFF0B7A3E),
-                                ),
-                                const SizedBox(width: 6),
-                                Text(
-                                  items[i].label,
-                                  maxLines: 1,
-                                  softWrap: false,
-                                  style: const TextStyle(fontSize: 14),
-                                ),
-                              ],
+                thumbVisibility: true,
+                child: SingleChildScrollView(
+                  controller: _keywordScrollCtrl,
+                  scrollDirection: Axis.horizontal,
+                  physics: const BouncingScrollPhysics(),
+                  padding: const EdgeInsets.fromLTRB(2, 4, 2, 12),
+                  child: Row(
+                    children: [
+                      for (var i = 0; i < items.length; i++) ...[
+                        if (i > 0) const SizedBox(width: 8),
+                        // ActionChip은 좁은 화면에서 라벨이 잘려 보여
+                        // 내용 너비대로 늘어나는 커스텀 칩을 쓴다.
+                        Material(
+                          color: Colors.white,
+                          shape: RoundedRectangleBorder(
+                            borderRadius: BorderRadius.circular(20),
+                            side: BorderSide(color: Colors.grey.shade300),
+                          ),
+                          child: InkWell(
+                            borderRadius: BorderRadius.circular(20),
+                            onTap: () => _setQuery(items[i].label),
+                            child: Padding(
+                              padding: const EdgeInsets.symmetric(
+                                horizontal: 12,
+                                vertical: 8,
+                              ),
+                              child: Row(
+                                mainAxisSize: MainAxisSize.min,
+                                children: [
+                                  Icon(
+                                    items[i].icon,
+                                    size: 16,
+                                    color: const Color(0xFF0B7A3E),
+                                  ),
+                                  const SizedBox(width: 6),
+                                  Text(
+                                    items[i].label,
+                                    maxLines: 1,
+                                    softWrap: false,
+                                    style: const TextStyle(fontSize: 14),
+                                  ),
+                                ],
+                              ),
                             ),
                           ),
                         ),
-                      ),
+                      ],
                     ],
-                  ],
+                  ),
                 ),
               ),
             ),
@@ -3108,114 +3154,120 @@ class _SearchViewState extends State<SearchView> {
             Expanded(
               child: RefreshIndicator(
                 onRefresh: widget.onRefresh,
-                child: CustomScrollView(
-                  physics: const AlwaysScrollableScrollPhysics(),
-                  slivers: [
-                    SliverToBoxAdapter(
-                      child: Column(
-                        children: [
-                          _searchHeader(q, total,
-                              hasRecommendations: recommendations.isNotEmpty),
-                          const SizedBox(height: 6),
-                          EventFilterBar(
-                            categories: categoriesOf(
-                              widget.events
-                                  .where(
-                                    (e) =>
-                                        e.hasActualPrize ||
-                                        (_favoritesOnly &&
-                                            widget.favoriteIds.contains(e.id)),
-                                  )
-                                  .toList(),
-                            ),
-                            category: _category,
-                            favoritesOnly: _favoritesOnly,
-                            showFavorites: widget.isLoggedIn,
-                            onCategory: (c) => setState(() {
-                              _category = c;
-                              _page = 0;
-                            }),
-                            onFavoritesOnly: (v) {
-                              if (v && !widget.isLoggedIn) {
-                                widget.onLogin();
-                                return;
-                              }
-                              setState(() {
-                                _favoritesOnly = v;
+                child: Scrollbar(
+                  controller: _scrollCtrl,
+                  thumbVisibility: true,
+                  child: CustomScrollView(
+                    controller: _scrollCtrl,
+                    physics: const AlwaysScrollableScrollPhysics(),
+                    slivers: [
+                      SliverToBoxAdapter(
+                        child: Column(
+                          children: [
+                            _searchHeader(q, total,
+                                hasRecommendations: recommendations.isNotEmpty),
+                            const SizedBox(height: 6),
+                            EventFilterBar(
+                              categories: categoriesOf(
+                                widget.events
+                                    .where(
+                                      (e) =>
+                                          e.hasActualPrize ||
+                                          (_favoritesOnly &&
+                                              widget.favoriteIds
+                                                  .contains(e.id)),
+                                    )
+                                    .toList(),
+                              ),
+                              category: _category,
+                              favoritesOnly: _favoritesOnly,
+                              showFavorites: widget.isLoggedIn,
+                              onCategory: (c) => setState(() {
+                                _category = c;
                                 _page = 0;
-                              });
-                            },
-                          ),
-                          const SizedBox(height: 12),
-                          if (isCompactWidth(context))
-                            const Padding(
-                              padding: EdgeInsets.fromLTRB(16, 0, 16, 8),
-                              child: Align(
-                                alignment: Alignment.centerLeft,
-                                child: DateLegend(compact: true),
+                              }),
+                              onFavoritesOnly: (v) {
+                                if (v && !widget.isLoggedIn) {
+                                  widget.onLogin();
+                                  return;
+                                }
+                                setState(() {
+                                  _favoritesOnly = v;
+                                  _page = 0;
+                                });
+                              },
+                            ),
+                            const SizedBox(height: 12),
+                            if (isCompactWidth(context))
+                              const Padding(
+                                padding: EdgeInsets.fromLTRB(16, 0, 16, 8),
+                                child: Align(
+                                  alignment: Alignment.centerLeft,
+                                  child: DateLegend(compact: true),
+                                ),
+                              ),
+                            Padding(
+                              padding: EdgeInsets.symmetric(
+                                horizontal: isCompactWidth(context) ? 10 : 16,
+                              ),
+                              child: _listHeader(),
+                            ),
+                          ],
+                        ),
+                      ),
+                      if (pageItems.isEmpty && recommendations.isNotEmpty) ...[
+                        SliverToBoxAdapter(
+                          child: Padding(
+                            padding: const EdgeInsets.fromLTRB(16, 4, 16, 10),
+                            child: Text(
+                              '다른 경품을 추천해줄게요',
+                              style: TextStyle(
+                                fontSize: 15,
+                                fontWeight: FontWeight.w800,
+                                color: Colors.grey.shade800,
                               ),
                             ),
-                          Padding(
-                            padding: EdgeInsets.symmetric(
-                              horizontal: isCompactWidth(context) ? 10 : 16,
-                            ),
-                            child: _listHeader(),
                           ),
-                        ],
-                      ),
-                    ),
-                    if (pageItems.isEmpty && recommendations.isNotEmpty) ...[
-                      SliverToBoxAdapter(
-                        child: Padding(
-                          padding: const EdgeInsets.fromLTRB(16, 4, 16, 10),
-                          child: Text(
-                            '다른 경품을 추천해줄게요',
-                            style: TextStyle(
-                              fontSize: 15,
-                              fontWeight: FontWeight.w800,
-                              color: Colors.grey.shade800,
+                        ),
+                        SliverPadding(
+                          padding: EdgeInsets.symmetric(
+                            horizontal: isCompactWidth(context) ? 10 : 16,
+                          ),
+                          sliver: SliverList(
+                            delegate: SliverChildBuilderDelegate(
+                              (_, i) => _listRow(recommendations[i]),
+                              childCount: recommendations.length,
                             ),
                           ),
                         ),
-                      ),
-                      SliverPadding(
-                        padding: EdgeInsets.symmetric(
-                          horizontal: isCompactWidth(context) ? 10 : 16,
-                        ),
-                        sliver: SliverList(
-                          delegate: SliverChildBuilderDelegate(
-                            (_, i) => _listRow(recommendations[i]),
-                            childCount: recommendations.length,
+                      ] else if (pageItems.isEmpty)
+                        SliverToBoxAdapter(
+                          child: Padding(
+                            padding: const EdgeInsets.all(32),
+                            child: Center(
+                              child: Text(
+                                _favoritesOnly
+                                    ? '즐겨찾기가 없습니다.\n별을 눌러 추가해보세요.'
+                                    : '표시할 이벤트가 없습니다.',
+                                textAlign: TextAlign.center,
+                              ),
+                            ),
                           ),
-                        ),
-                      ),
-                    ] else if (pageItems.isEmpty)
-                      SliverToBoxAdapter(
-                        child: Padding(
-                          padding: const EdgeInsets.all(32),
-                          child: Center(
-                            child: Text(
-                              _favoritesOnly
-                                  ? '즐겨찾기가 없습니다.\n별을 눌러 추가해보세요.'
-                                  : '표시할 이벤트가 없습니다.',
-                              textAlign: TextAlign.center,
+                        )
+                      else
+                        SliverPadding(
+                          padding: EdgeInsets.symmetric(
+                            horizontal: isCompactWidth(context) ? 10 : 16,
+                          ),
+                          sliver: SliverList(
+                            delegate: SliverChildBuilderDelegate(
+                              (_, i) => _listRow(pageItems[i]),
+                              childCount: pageItems.length,
                             ),
                           ),
                         ),
-                      )
-                    else
-                      SliverPadding(
-                        padding: EdgeInsets.symmetric(
-                          horizontal: isCompactWidth(context) ? 10 : 16,
-                        ),
-                        sliver: SliverList(
-                          delegate: SliverChildBuilderDelegate(
-                            (_, i) => _listRow(pageItems[i]),
-                            childCount: pageItems.length,
-                          ),
-                        ),
-                      ),
-                  ],
+                    ],
+                  ),
                 ),
               ),
             ),
@@ -3437,24 +3489,31 @@ class _SearchViewState extends State<SearchView> {
       child: Column(
         mainAxisSize: MainAxisSize.min,
         children: [
-          Row(
-            mainAxisAlignment: MainAxisAlignment.center,
-            children: [
-              IconButton(
-                icon: const Icon(Icons.chevron_left),
-                tooltip: '이전 페이지',
-                onPressed:
-                    page > 0 ? () => setState(() => _page = page - 1) : null,
+          // 좁은 화면에서 페이지 버튼이 넘치면 가로 스크롤로 전부 볼 수 있게 한다.
+          Center(
+            child: SingleChildScrollView(
+              scrollDirection: Axis.horizontal,
+              child: Row(
+                mainAxisSize: MainAxisSize.min,
+                children: [
+                  IconButton(
+                    icon: const Icon(Icons.chevron_left),
+                    tooltip: '이전 페이지',
+                    onPressed: page > 0
+                        ? () => setState(() => _page = page - 1)
+                        : null,
+                  ),
+                  for (var p = first; p <= last; p++) pageButton(p),
+                  IconButton(
+                    icon: const Icon(Icons.chevron_right),
+                    tooltip: '다음 페이지',
+                    onPressed: page < totalPages - 1
+                        ? () => setState(() => _page = page + 1)
+                        : null,
+                  ),
+                ],
               ),
-              for (var p = first; p <= last; p++) pageButton(p),
-              IconButton(
-                icon: const Icon(Icons.chevron_right),
-                tooltip: '다음 페이지',
-                onPressed: page < totalPages - 1
-                    ? () => setState(() => _page = page + 1)
-                    : null,
-              ),
-            ],
+            ),
           ),
           const SizedBox(height: 6),
           Text(
@@ -3499,7 +3558,7 @@ class FavoritesView extends StatelessWidget {
   Widget build(BuildContext context) {
     if (!isLoggedIn) {
       return Center(
-        child: Padding(
+        child: SingleChildScrollView(
           padding: const EdgeInsets.all(32),
           child: Column(
             mainAxisSize: MainAxisSize.min,
@@ -3811,6 +3870,7 @@ class _CalendarViewState extends State<CalendarView> {
   bool _favoritesOnly = false;
   // 연간 잔디 표(시작/마감/발표) 가로 스크롤: 모바일에서 해당 월이
   // 보이도록 자동 이동시키기 위해 표마다 컨트롤러를 둔다.
+  final _scrollCtrl = ScrollController();
   final Map<String, ScrollController> _grassScrollCtrls = {};
   final Map<String, String> _grassScrolledKey = {};
   String _todayType = 'all'; // 오늘 내부 탭: all/start/end/announce
@@ -3826,6 +3886,7 @@ class _CalendarViewState extends State<CalendarView> {
 
   @override
   void dispose() {
+    _scrollCtrl.dispose();
     for (final c in _grassScrollCtrls.values) {
       c.dispose();
     }
@@ -3916,33 +3977,39 @@ class _CalendarViewState extends State<CalendarView> {
     }
     // 달력만 크게 보여주고, 날짜를 누르면 그날 이벤트를 표 모달로 띄운다.
     // (모바일/태블릿/PC 모두 목록이 화면 밖으로 밀려 안 보이는 문제 방지)
-    return SingleChildScrollView(
-      padding: EdgeInsets.fromLTRB(
-        isCompactWidth(context) ? 6 : 12,
-        12,
-        isCompactWidth(context) ? 6 : 12,
-        16,
-      ),
-      child: Center(
-        child: ConstrainedBox(
-          constraints: const BoxConstraints(maxWidth: 920),
-          child: Column(
-            mainAxisSize: MainAxisSize.min,
-            children: [
-              _calendarPanel(context, days, entriesByDay, visibleEvents),
-              const SizedBox(height: 10),
-              Text(
-                _todayMode
-                    ? '행을 누르면 이동 확인 후 원본 이벤트 페이지가 열립니다.'
-                    : _yearly
-                        ? '칸을 누르면 그날의 이벤트가 종류 필터와 함께 모달로 열립니다.'
-                        : '날짜를 누르면 그날의 이벤트가 모달로 열립니다.',
-                style: TextStyle(
-                  fontSize: 12.5,
-                  color: Theme.of(context).colorScheme.onSurfaceVariant,
+    // 내용이 화면 높이를 넘으면 스크롤로 전부 볼 수 있게 스크롤바를 보인다.
+    return Scrollbar(
+      controller: _scrollCtrl,
+      thumbVisibility: true,
+      child: SingleChildScrollView(
+        controller: _scrollCtrl,
+        padding: EdgeInsets.fromLTRB(
+          isCompactWidth(context) ? 6 : 12,
+          12,
+          isCompactWidth(context) ? 6 : 12,
+          16,
+        ),
+        child: Center(
+          child: ConstrainedBox(
+            constraints: const BoxConstraints(maxWidth: 920),
+            child: Column(
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                _calendarPanel(context, days, entriesByDay, visibleEvents),
+                const SizedBox(height: 10),
+                Text(
+                  _todayMode
+                      ? '행을 누르면 이동 확인 후 원본 이벤트 페이지가 열립니다.'
+                      : _yearly
+                          ? '칸을 누르면 그날의 이벤트가 종류 필터와 함께 모달로 열립니다.'
+                          : '날짜를 누르면 그날의 이벤트가 모달로 열립니다.',
+                  style: TextStyle(
+                    fontSize: 12.5,
+                    color: Theme.of(context).colorScheme.onSurfaceVariant,
+                  ),
                 ),
-              ),
-            ],
+              ],
+            ),
           ),
         ),
       ),
@@ -4079,7 +4146,7 @@ class _CalendarViewState extends State<CalendarView> {
                   final cellW = c.maxWidth / 7;
                   final cellH = _weekly
                       ? (cellW * 1.15).clamp(84.0, 122.0)
-                      : (cellW * 1.0).clamp(66.0, 104.0);
+                      : (cellW * 1.0).clamp(72.0, 104.0);
                   return GridView.builder(
                     shrinkWrap: true,
                     physics: const NeverScrollableScrollPhysics(),
@@ -4231,10 +4298,13 @@ class _CalendarViewState extends State<CalendarView> {
       mainAxisSize: MainAxisSize.min,
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        Row(
+        // 좁은 화면에서 제목·범례가 한 줄을 넘으면 잘리지 않게 다음 줄로 넘긴다.
+        Wrap(
+          spacing: 8,
+          runSpacing: 4,
+          crossAxisAlignment: WrapCrossAlignment.center,
           children: [
             _typeChip(color, label),
-            const SizedBox(width: 8),
             Text(
               '$_year년 $label $total건',
               style: TextStyle(
@@ -4242,25 +4312,29 @@ class _CalendarViewState extends State<CalendarView> {
                 color: theme.colorScheme.onSurfaceVariant,
               ),
             ),
-            const Spacer(),
-            Text(
-              '적음',
-              style: TextStyle(
-                fontSize: 11,
-                color: theme.colorScheme.onSurfaceVariant,
-              ),
-            ),
-            const SizedBox(width: 4),
-            for (final n in [0, 1, 2, 3, 5]) ...[
-              Container(width: 10, height: 10, color: cellColor(n)),
-              const SizedBox(width: 2),
-            ],
-            Text(
-              '많음',
-              style: TextStyle(
-                fontSize: 11,
-                color: theme.colorScheme.onSurfaceVariant,
-              ),
+            Row(
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                Text(
+                  '적음',
+                  style: TextStyle(
+                    fontSize: 11,
+                    color: theme.colorScheme.onSurfaceVariant,
+                  ),
+                ),
+                const SizedBox(width: 4),
+                for (final n in [0, 1, 2, 3, 5]) ...[
+                  Container(width: 10, height: 10, color: cellColor(n)),
+                  const SizedBox(width: 2),
+                ],
+                Text(
+                  '많음',
+                  style: TextStyle(
+                    fontSize: 11,
+                    color: theme.colorScheme.onSurfaceVariant,
+                  ),
+                ),
+              ],
             ),
           ],
         ),
@@ -4405,10 +4479,16 @@ class _CalendarViewState extends State<CalendarView> {
                 ctrl.jumpTo(offset.clamp(0.0, ctrl.position.maxScrollExtent));
               });
             }
-            return SingleChildScrollView(
+            // 표가 화면보다 넓으면 스크롤바를 항상 보여 옆으로 넘겨 볼 수 있게 한다.
+            return Scrollbar(
               controller: ctrl,
-              scrollDirection: Axis.horizontal,
-              child: content,
+              thumbVisibility: true,
+              child: SingleChildScrollView(
+                controller: ctrl,
+                scrollDirection: Axis.horizontal,
+                padding: const EdgeInsets.only(bottom: 12),
+                child: content,
+              ),
             );
           },
         ),
@@ -4545,7 +4625,11 @@ class _CalendarViewState extends State<CalendarView> {
           ],
         ),
         const SizedBox(height: 10),
-        Row(
+        // 좁은 화면에서 제목·칩·안내가 한 줄을 넘으면 다음 줄로 넘긴다.
+        Wrap(
+          spacing: 8,
+          runSpacing: 4,
+          crossAxisAlignment: WrapCrossAlignment.center,
           children: [
             Text(
               '오늘 $selectedLabel ${shown.length}건',
@@ -4553,11 +4637,7 @@ class _CalendarViewState extends State<CalendarView> {
                 fontWeight: FontWeight.w800,
               ),
             ),
-            if (_favoritesOnly) ...[
-              const SizedBox(width: 8),
-              _typeChip(Colors.amber.shade700, '즐겨찾기만'),
-            ],
-            const Spacer(),
+            if (_favoritesOnly) _typeChip(Colors.amber.shade700, '즐겨찾기만'),
             Text(
               '행을 누르면 원본으로 이동',
               style: TextStyle(
@@ -4667,38 +4747,44 @@ class _CalendarViewState extends State<CalendarView> {
 
     return Padding(
       padding: const EdgeInsets.only(top: 8),
-      child: Row(
-        mainAxisAlignment: MainAxisAlignment.center,
-        children: [
-          IconButton(
-            icon: const Icon(Icons.chevron_left),
-            tooltip: '이전 페이지',
-            visualDensity: VisualDensity.compact,
-            onPressed: page > 0 ? () => onPage(page - 1) : null,
-          ),
-          for (var idx = 0; idx < pages.length; idx++) ...[
-            if (idx > 0 && pages[idx] > pages[idx - 1] + 1)
-              const Padding(
-                padding: EdgeInsets.symmetric(horizontal: 2),
-                child: Text('…'),
+      // 좁은 화면에서 페이지 버튼이 넘치면 가로 스크롤로 전부 볼 수 있게 한다.
+      child: Center(
+        child: SingleChildScrollView(
+          scrollDirection: Axis.horizontal,
+          child: Row(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              IconButton(
+                icon: const Icon(Icons.chevron_left),
+                tooltip: '이전 페이지',
+                visualDensity: VisualDensity.compact,
+                onPressed: page > 0 ? () => onPage(page - 1) : null,
               ),
-            pageButton(pages[idx]),
-          ],
-          IconButton(
-            icon: const Icon(Icons.chevron_right),
-            tooltip: '다음 페이지',
-            visualDensity: VisualDensity.compact,
-            onPressed: page < pageCount - 1 ? () => onPage(page + 1) : null,
+              for (var idx = 0; idx < pages.length; idx++) ...[
+                if (idx > 0 && pages[idx] > pages[idx - 1] + 1)
+                  const Padding(
+                    padding: EdgeInsets.symmetric(horizontal: 2),
+                    child: Text('…'),
+                  ),
+                pageButton(pages[idx]),
+              ],
+              IconButton(
+                icon: const Icon(Icons.chevron_right),
+                tooltip: '다음 페이지',
+                visualDensity: VisualDensity.compact,
+                onPressed: page < pageCount - 1 ? () => onPage(page + 1) : null,
+              ),
+              const SizedBox(width: 6),
+              Text(
+                '${page + 1}/$pageCount 페이지 · 총 $total건',
+                style: TextStyle(
+                  fontSize: 12.5,
+                  color: theme.colorScheme.onSurfaceVariant,
+                ),
+              ),
+            ],
           ),
-          const SizedBox(width: 6),
-          Text(
-            '총 $total건',
-            style: TextStyle(
-              fontSize: 12.5,
-              color: theme.colorScheme.onSurfaceVariant,
-            ),
-          ),
-        ],
+        ),
       ),
     );
   }
@@ -4917,7 +5003,12 @@ class _CalendarViewState extends State<CalendarView> {
         (typeFilter.contains('end') && _sameDay(e.endDate, day)) ||
         (typeFilter.contains('announce') && _sameDay(e.announceDate, day));
     final shownEvents = dayEvents.where(matchesType).toList();
-    const pageSize = 8;
+    // 모바일/짧은 화면에서는 페이지당 5개로 줄여 모달 안에서
+    // 스크롤에 기대지 않고 페이징으로 넘겨 보게 한다. 넓은 화면은 기존 8개.
+    final pageSize =
+        (isCompactWidth(context) || MediaQuery.sizeOf(context).height < 760)
+            ? 5
+            : 8;
     final pageCount = (shownEvents.length / pageSize).ceil().clamp(1, 999);
     if (modalPage[0] >= pageCount) modalPage[0] = pageCount - 1;
     if (modalPage[0] < 0) modalPage[0] = 0;
@@ -5039,33 +5130,36 @@ class _CalendarViewState extends State<CalendarView> {
               : Column(
                   mainAxisSize: MainAxisSize.min,
                   children: [
-                    Padding(
-                      padding: const EdgeInsets.fromLTRB(12, 10, 12, 0),
-                      child: ClipRRect(
-                        borderRadius: BorderRadius.circular(10),
-                        child: Container(
-                          decoration: BoxDecoration(
-                            border: Border.all(
-                              color: const Color(0xFFBFE6CF),
+                    // 세로가 짧으면 목록만 스크롤되고 페이징 바는 아래에 남는다.
+                    Flexible(
+                      child: Padding(
+                        padding: const EdgeInsets.fromLTRB(12, 10, 12, 0),
+                        child: ClipRRect(
+                          borderRadius: BorderRadius.circular(10),
+                          child: Container(
+                            decoration: BoxDecoration(
+                              border: Border.all(
+                                color: const Color(0xFFBFE6CF),
+                              ),
+                              borderRadius: BorderRadius.circular(10),
                             ),
-                            borderRadius: BorderRadius.circular(10),
-                          ),
-                          child: Column(
-                            mainAxisSize: MainAxisSize.min,
-                            children: [
-                              _modalListHeader(),
-                              Flexible(
-                                child: ListView.builder(
-                                  shrinkWrap: true,
-                                  itemCount: pageEvents.length,
-                                  itemBuilder: (_, i) => _modalListRow(
-                                    day,
-                                    pageEvents[i],
-                                    setModalState,
+                            child: Column(
+                              mainAxisSize: MainAxisSize.min,
+                              children: [
+                                _modalListHeader(),
+                                Flexible(
+                                  child: ListView.builder(
+                                    shrinkWrap: true,
+                                    itemCount: pageEvents.length,
+                                    itemBuilder: (_, i) => _modalListRow(
+                                      day,
+                                      pageEvents[i],
+                                      setModalState,
+                                    ),
                                   ),
                                 ),
-                              ),
-                            ],
+                              ],
+                            ),
                           ),
                         ),
                       ),
@@ -5298,12 +5392,16 @@ class _CalendarViewState extends State<CalendarView> {
         children: [
           SquareDot(color: c, size: 8),
           const SizedBox(width: 5),
-          Text(
-            label,
-            style: TextStyle(
-              fontSize: 12,
-              fontWeight: FontWeight.w600,
-              color: c,
+          Flexible(
+            child: Text(
+              label,
+              maxLines: 1,
+              overflow: TextOverflow.ellipsis,
+              style: TextStyle(
+                fontSize: 12,
+                fontWeight: FontWeight.w600,
+                color: c,
+              ),
             ),
           ),
         ],
@@ -5839,6 +5937,7 @@ class _RadarViewState extends State<RadarView>
   _RadarKind? _kindFilter; // null = 전체 날짜 종류
   _RadarStatus _statusFilter = _RadarStatus.all;
   bool _filterPanelOpen = true; // 상단 토글 필터 그룹 패널 펼침 여부
+  final _filterPanelScrollCtrl = ScrollController();
 
   /// 접힌 패널 배지에 표시할 적용 중 필터 개수
   int get _activeFilterCount =>
@@ -5900,6 +5999,7 @@ class _RadarViewState extends State<RadarView>
   void dispose() {
     _scan.dispose();
     _zoom.dispose();
+    _filterPanelScrollCtrl.dispose();
     super.dispose();
   }
 
@@ -5957,23 +6057,20 @@ class _RadarViewState extends State<RadarView>
 
   /// 레이더 점을 누르면 이벤트 상세를 모달로 띄운다.
   /// 오른쪽 위 X 버튼과 바깥 영역 탭으로 닫을 수 있다.
-  void _openMarkerModal(_RadarMarker marker) {
-    final e = marker.event;
-    var isFavorite = widget.favoriteIds.contains(e.id);
+  /// 모달 안에서 이전/다음 버튼으로 탐지된 이벤트를 페이징해 넘겨 볼 수 있다.
+  void _openMarkerModal(_RadarMarker marker, List<_RadarMarker> markers) {
+    final list = markers.isEmpty ? [marker] : markers;
+    var index = list.indexOf(marker);
+    if (index < 0) index = 0;
+    // 모달 안에서 즐겨찾기를 바꾼 항목은 그 상태를 기억해 페이지를
+    // 오가도 별 표시가 되돌아가지 않게 한다.
+    final favoriteOverrides = <String, bool>{};
     showDialog<void>(
       context: context,
       barrierDismissible: true,
       builder: (dialogContext) {
         final size = MediaQuery.sizeOf(dialogContext);
         final wide = size.width >= 700;
-        final statusText = marker.isTracking
-            ? (e.isUnverified
-                ? '? 미확인 · 응모 방법·기간·경품 근거 부족'
-                : e.robotsBlocked
-                    ? '! 직접 확인 필요 · robots.txt로 수집 제한'
-                    : '추적중 · 날짜 확인 중')
-            : '${marker.kindLabel} · '
-                '${marker.daysLeft == 0 ? '오늘' : 'D-${marker.daysLeft}'}';
         return Dialog(
           insetPadding: EdgeInsets.symmetric(
             horizontal: wide ? 32 : 16,
@@ -5985,117 +6082,166 @@ class _RadarViewState extends State<RadarView>
               maxHeight: size.height * 0.88,
             ),
             child: StatefulBuilder(
-              builder: (context, setModalState) => SingleChildScrollView(
-                child: Padding(
-                  padding: const EdgeInsets.fromLTRB(20, 12, 8, 20),
-                  child: Column(
-                    mainAxisSize: MainAxisSize.min,
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
-                      Row(
-                        children: [
-                          if (marker.isTracking)
-                            Text(
-                              marker.markerChar,
-                              style: TextStyle(
-                                fontSize: 18,
-                                fontWeight: FontWeight.w900,
-                                color: marker.color,
-                              ),
-                            )
-                          else
-                            SquareDot(color: marker.color, size: 11),
-                          const SizedBox(width: 7),
-                          Expanded(
-                            child: Text(
-                              statusText,
-                              style: TextStyle(
-                                fontWeight: FontWeight.w700,
-                                color: marker.color,
-                              ),
-                            ),
-                          ),
-                          IconButton(
-                            icon: Icon(
-                              isFavorite ? Icons.star : Icons.star_border,
-                              color: isFavorite ? Colors.amber : Colors.grey,
-                            ),
-                            tooltip: isFavorite ? '즐겨찾기 삭제' : '즐겨찾기 추가',
-                            onPressed: () {
-                              widget.onToggleFavorite(e);
-                              if (widget.isLoggedIn) {
-                                setModalState(
-                                  () => isFavorite = !isFavorite,
-                                );
-                              }
-                            },
-                          ),
-                          IconButton(
-                            icon: const Icon(Icons.close),
-                            tooltip: '닫기',
-                            onPressed: () => Navigator.of(context).pop(),
-                          ),
-                        ],
-                      ),
-                      const SizedBox(height: 8),
-                      Padding(
-                        padding: const EdgeInsets.only(right: 12),
-                        child: Column(
-                          crossAxisAlignment: CrossAxisAlignment.start,
+              builder: (context, setModalState) {
+                final marker = list[index];
+                final e = marker.event;
+                final isFavorite = favoriteOverrides[e.id] ??
+                    widget.favoriteIds.contains(e.id);
+                final statusText = marker.isTracking
+                    ? (e.isUnverified
+                        ? '? 미확인 · 응모 방법·기간·경품 근거 부족'
+                        : e.robotsBlocked
+                            ? '! 직접 확인 필요 · robots.txt로 수집 제한'
+                            : '추적중 · 날짜 확인 중')
+                    : '${marker.kindLabel} · '
+                        '${marker.daysLeft == 0 ? '오늘' : 'D-${marker.daysLeft}'}';
+                return SingleChildScrollView(
+                  child: Padding(
+                    padding: const EdgeInsets.fromLTRB(20, 12, 8, 20),
+                    child: Column(
+                      mainAxisSize: MainAxisSize.min,
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        Row(
                           children: [
-                            Text(
-                              prizeLabel(e),
-                              style: const TextStyle(
-                                fontSize: 20,
-                                height: 1.35,
-                                fontWeight: FontWeight.w800,
-                              ),
-                            ),
-                            if (e.displayName != prizeLabel(e)) ...[
-                              const SizedBox(height: 6),
+                            if (marker.isTracking)
                               Text(
-                                e.displayName,
+                                marker.markerChar,
                                 style: TextStyle(
-                                  fontSize: 15,
-                                  height: 1.4,
-                                  color: Colors.grey.shade700,
+                                  fontSize: 18,
+                                  fontWeight: FontWeight.w900,
+                                  color: marker.color,
                                 ),
-                              ),
-                            ],
-                            const SizedBox(height: 10),
-                            Text(
-                              e.category,
-                              style: TextStyle(
-                                fontSize: 13,
-                                fontWeight: FontWeight.w600,
-                                color: Colors.grey.shade600,
+                              )
+                            else
+                              SquareDot(color: marker.color, size: 11),
+                            const SizedBox(width: 7),
+                            Expanded(
+                              child: Text(
+                                statusText,
+                                style: TextStyle(
+                                  fontWeight: FontWeight.w700,
+                                  color: marker.color,
+                                ),
                               ),
                             ),
-                            const SizedBox(height: 10),
-                            PeriodLines(event: e, fontSize: 14),
-                            const SizedBox(height: 20),
-                            Row(
-                              mainAxisAlignment: MainAxisAlignment.end,
-                              children: [
-                                TextButton(
-                                  onPressed: () => Navigator.of(context).pop(),
-                                  child: const Text('닫기'),
-                                ),
-                                const SizedBox(width: 8),
-                                FilledButton.icon(
-                                  onPressed: () => openEventLink(context, e),
-                                  icon: const Icon(Icons.open_in_new, size: 18),
-                                  label: const Text('이벤트 페이지로 이동'),
-                                ),
-                              ],
+                            IconButton(
+                              icon: Icon(
+                                isFavorite ? Icons.star : Icons.star_border,
+                                color: isFavorite ? Colors.amber : Colors.grey,
+                              ),
+                              tooltip: isFavorite ? '즐겨찾기 삭제' : '즐겨찾기 추가',
+                              onPressed: () {
+                                widget.onToggleFavorite(e);
+                                if (widget.isLoggedIn) {
+                                  setModalState(
+                                    () => favoriteOverrides[e.id] = !isFavorite,
+                                  );
+                                }
+                              },
+                            ),
+                            IconButton(
+                              icon: const Icon(Icons.close),
+                              tooltip: '닫기',
+                              onPressed: () => Navigator.of(context).pop(),
                             ),
                           ],
                         ),
-                      ),
-                    ],
+                        const SizedBox(height: 8),
+                        Padding(
+                          padding: const EdgeInsets.only(right: 12),
+                          child: Column(
+                            crossAxisAlignment: CrossAxisAlignment.start,
+                            children: [
+                              Text(
+                                prizeLabel(e),
+                                style: const TextStyle(
+                                  fontSize: 20,
+                                  height: 1.35,
+                                  fontWeight: FontWeight.w800,
+                                ),
+                              ),
+                              if (e.displayName != prizeLabel(e)) ...[
+                                const SizedBox(height: 6),
+                                Text(
+                                  e.displayName,
+                                  style: TextStyle(
+                                    fontSize: 15,
+                                    height: 1.4,
+                                    color: Colors.grey.shade700,
+                                  ),
+                                ),
+                              ],
+                              const SizedBox(height: 10),
+                              Text(
+                                e.category,
+                                style: TextStyle(
+                                  fontSize: 13,
+                                  fontWeight: FontWeight.w600,
+                                  color: Colors.grey.shade600,
+                                ),
+                              ),
+                              const SizedBox(height: 10),
+                              PeriodLines(event: e, fontSize: 14),
+                              if (list.length > 1) ...[
+                                const SizedBox(height: 16),
+                                // 탐지된 이벤트 페이징: 이전/다음 + 현재/전체 표시.
+                                // 좁은 화면에서도 버튼이 잘리지 않게 가운데 둔다.
+                                Row(
+                                  mainAxisAlignment: MainAxisAlignment.center,
+                                  children: [
+                                    IconButton(
+                                      icon: const Icon(Icons.chevron_left),
+                                      tooltip: '이전 이벤트',
+                                      onPressed: index > 0
+                                          ? () =>
+                                              setModalState(() => index -= 1)
+                                          : null,
+                                    ),
+                                    Text(
+                                      '${index + 1} / ${list.length}',
+                                      style: TextStyle(
+                                        fontSize: 13,
+                                        color: Colors.grey.shade700,
+                                      ),
+                                    ),
+                                    IconButton(
+                                      icon: const Icon(Icons.chevron_right),
+                                      tooltip: '다음 이벤트',
+                                      onPressed: index < list.length - 1
+                                          ? () =>
+                                              setModalState(() => index += 1)
+                                          : null,
+                                    ),
+                                  ],
+                                ),
+                              ],
+                              const SizedBox(height: 12),
+                              Row(
+                                mainAxisAlignment: MainAxisAlignment.end,
+                                children: [
+                                  TextButton(
+                                    onPressed: () =>
+                                        Navigator.of(context).pop(),
+                                    child: const Text('닫기'),
+                                  ),
+                                  const SizedBox(width: 8),
+                                  FilledButton.icon(
+                                    onPressed: () => openEventLink(context, e),
+                                    icon:
+                                        const Icon(Icons.open_in_new, size: 18),
+                                    label: const Text('이벤트 페이지로 이동'),
+                                  ),
+                                ],
+                              ),
+                            ],
+                          ),
+                        ),
+                      ],
+                    ),
                   ),
-                ),
-              ),
+                );
+              },
             ),
           ),
         );
@@ -6107,12 +6253,12 @@ class _RadarViewState extends State<RadarView>
   /// 패널 가장자리에서 안쪽으로 잡는다. 패널 배경 자체는 화면 전체를 채운다.
   Rect _plotRect(Size size) {
     // 필터 그룹 패널을 접으면 위쪽 여백을 줄여 레이더를 더 넓게 쓴다.
-    final compactHeight = size.height < 400;
-    final top = compactHeight
-        ? 56.0
-        : _filterPanelOpen
-            ? 62.0
-            : 50.0;
+    // 좁은 화면에서는 패널이 두 줄로 접히므로 그만큼 여백을 더 둔다.
+    final top = !_filterPanelOpen
+        ? 50.0
+        : size.width < 520
+            ? 84.0
+            : 62.0;
     const bottom = 14.0;
     final rect = Rect.fromLTRB(10, top, size.width - 10, size.height - bottom);
     // 아주 낮은 화면에서도 영역이 뒤집히지 않게 최소 높이를 보장한다.
@@ -6237,7 +6383,6 @@ class _RadarViewState extends State<RadarView>
       builder: (context, constraints) {
         final size = Size(constraints.maxWidth, constraints.maxHeight);
         final plotRect = _plotRect(size);
-        final showLegendRow = size.height >= 400;
         final markers = buildRadarMarkers(
           filtered,
           _range,
@@ -6281,7 +6426,7 @@ class _RadarViewState extends State<RadarView>
                     }
                     setState(() => _selected = nearest);
                     if (nearest != null) {
-                      _openMarkerModal(nearest);
+                      _openMarkerModal(nearest, markers);
                     }
                   },
                   child: AnimatedBuilder(
@@ -6300,147 +6445,166 @@ class _RadarViewState extends State<RadarView>
                 ),
               ),
             ),
-            // 범례 + 탐지 상태 (위쪽 오버레이, 왼쪽 필터 아이콘 자리 확보)
-            if (showLegendRow)
-              Positioned(
-                left: 12,
-                right: 12,
-                top: 8,
-                child: Row(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    _filterPanelToggle(),
-                    const SizedBox(width: 8),
-                    if (_filterPanelOpen)
-                      Flexible(
-                        child: Align(
-                          alignment: Alignment.centerLeft,
-                          child: _overlayPill(
-                            Wrap(
-                              spacing: size.width < 520 ? 10 : 16,
-                              runSpacing: 4,
-                              crossAxisAlignment: WrapCrossAlignment.center,
-                              children: [
-                                // 왼쪽 범례 자체가 토글 필터다.
-                                // 시작/마감/발표=날짜 종류, ?/!=상태
-                                for (final k in _RadarKind.values)
-                                  _legendToggle(
-                                    marker: SquareDot(color: k.color, size: 9),
-                                    label: k.shortLabel,
-                                    selected: _kindFilter == k,
-                                    color: k.color,
-                                    onTap: () => setState(() {
-                                      _kindFilter = _kindFilter == k ? null : k;
-                                      _statusFilter = _RadarStatus.all;
-                                      _selected = null;
-                                    }),
-                                  ),
-                                _legendToggle(
-                                  marker: const Text('?',
-                                      style: TextStyle(
-                                          fontSize: 14,
-                                          fontWeight: FontWeight.w900,
-                                          color: statusColor)),
-                                  label: '추적중/미확인',
-                                  selected:
-                                      _statusFilter == _RadarStatus.tracking,
-                                  color: statusColor,
-                                  onTap: () => setState(() {
-                                    final on =
-                                        _statusFilter != _RadarStatus.tracking;
-                                    _statusFilter = on
-                                        ? _RadarStatus.tracking
-                                        : _RadarStatus.all;
-                                    if (on) {
-                                      _range = _RadarRange.all;
-                                      _kindFilter = null;
-                                    }
-                                    _selected = null;
-                                  }),
-                                ),
-                                _legendToggle(
-                                  marker: const Text('!',
-                                      style: TextStyle(
-                                          fontSize: 14,
-                                          fontWeight: FontWeight.w900,
-                                          color: statusColor)),
-                                  label: '직접 확인 필요',
-                                  selected:
-                                      _statusFilter == _RadarStatus.robots,
-                                  color: statusColor,
-                                  onTap: () => setState(() {
-                                    final on =
-                                        _statusFilter != _RadarStatus.robots;
-                                    _statusFilter = on
-                                        ? _RadarStatus.robots
-                                        : _RadarStatus.all;
-                                    if (on) {
-                                      _range = _RadarRange.all;
-                                      _kindFilter = null;
-                                    }
-                                    _selected = null;
-                                  }),
-                                ),
-                                // 전체/즐겨찾기 토글
-                                Container(
-                                  width: 1,
-                                  height: 16,
-                                  color: const Color(0xFF1E7A46),
-                                ),
-                                _legendToggle(
-                                  marker: const Icon(Icons.radar,
-                                      size: 13, color: Color(0xFF7FE3A8)),
-                                  label: '전체',
-                                  selected: !_favoritesOnly,
-                                  color: const Color(0xFF03C75A),
-                                  onTap: () => setState(() {
-                                    _favoritesOnly = false;
-                                    _selected = null;
-                                  }),
-                                ),
-                                _legendToggle(
-                                  marker: const Icon(Icons.star,
-                                      size: 13, color: Colors.amber),
-                                  label: '즐겨찾기',
-                                  selected: _favoritesOnly,
-                                  color: Colors.amber,
-                                  onTap: () {
-                                    if (!widget.isLoggedIn) {
-                                      widget.onLogin();
-                                      return;
-                                    }
-                                    setState(() {
-                                      _favoritesOnly = true;
-                                      _selected = null;
-                                    });
-                                  },
-                                ),
-                              ],
-                            ),
-                          ),
-                        ),
-                      ),
-                    if (!_filterPanelOpen) const Spacer(),
-                    const SizedBox(width: 8),
+            // 범례 필터 패널 (위쪽 오버레이). 세로가 짧아도 숨기지 않고,
+            // 패널이 화면을 넘으면 안에서 스크롤해 전부 볼 수 있게 한다.
+            Positioned(
+              left: 12,
+              right: 12,
+              top: 8,
+              child: Row(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  _filterPanelToggle(),
+                  const SizedBox(width: 8),
+                  if (_filterPanelOpen)
                     Flexible(
                       child: Align(
-                        alignment: Alignment.centerRight,
+                        alignment: Alignment.centerLeft,
                         child: _overlayPill(
-                          Text(
-                            statusText,
-                            maxLines: 1,
-                            overflow: TextOverflow.ellipsis,
-                            style: const TextStyle(
-                              color: Color(0xFFD9F7E5),
-                              fontSize: 12,
+                          ConstrainedBox(
+                            constraints: BoxConstraints(
+                              maxHeight: math.min(120.0, size.height * 0.35),
+                            ),
+                            child: Scrollbar(
+                              controller: _filterPanelScrollCtrl,
+                              thumbVisibility: true,
+                              child: SingleChildScrollView(
+                                controller: _filterPanelScrollCtrl,
+                                padding: const EdgeInsets.only(right: 10),
+                                child: Wrap(
+                                  spacing: size.width < 520 ? 10 : 16,
+                                  runSpacing: 4,
+                                  crossAxisAlignment: WrapCrossAlignment.center,
+                                  children: [
+                                    // 왼쪽 범례 자체가 토글 필터다.
+                                    // 시작/마감/발표=날짜 종류, ?/!=상태
+                                    for (final k in _RadarKind.values)
+                                      _legendToggle(
+                                        marker:
+                                            SquareDot(color: k.color, size: 9),
+                                        label: k.shortLabel,
+                                        selected: _kindFilter == k,
+                                        color: k.color,
+                                        onTap: () => setState(() {
+                                          _kindFilter =
+                                              _kindFilter == k ? null : k;
+                                          _statusFilter = _RadarStatus.all;
+                                          _selected = null;
+                                        }),
+                                      ),
+                                    _legendToggle(
+                                      marker: const Text('?',
+                                          style: TextStyle(
+                                              fontSize: 14,
+                                              fontWeight: FontWeight.w900,
+                                              color: statusColor)),
+                                      label: '추적중/미확인',
+                                      selected: _statusFilter ==
+                                          _RadarStatus.tracking,
+                                      color: statusColor,
+                                      onTap: () => setState(() {
+                                        final on = _statusFilter !=
+                                            _RadarStatus.tracking;
+                                        _statusFilter = on
+                                            ? _RadarStatus.tracking
+                                            : _RadarStatus.all;
+                                        if (on) {
+                                          _range = _RadarRange.all;
+                                          _kindFilter = null;
+                                        }
+                                        _selected = null;
+                                      }),
+                                    ),
+                                    _legendToggle(
+                                      marker: const Text('!',
+                                          style: TextStyle(
+                                              fontSize: 14,
+                                              fontWeight: FontWeight.w900,
+                                              color: statusColor)),
+                                      label: '직접 확인 필요',
+                                      selected:
+                                          _statusFilter == _RadarStatus.robots,
+                                      color: statusColor,
+                                      onTap: () => setState(() {
+                                        final on = _statusFilter !=
+                                            _RadarStatus.robots;
+                                        _statusFilter = on
+                                            ? _RadarStatus.robots
+                                            : _RadarStatus.all;
+                                        if (on) {
+                                          _range = _RadarRange.all;
+                                          _kindFilter = null;
+                                        }
+                                        _selected = null;
+                                      }),
+                                    ),
+                                    // 전체/즐겨찾기 토글
+                                    Container(
+                                      width: 1,
+                                      height: 16,
+                                      color: const Color(0xFF1E7A46),
+                                    ),
+                                    _legendToggle(
+                                      marker: const Icon(Icons.radar,
+                                          size: 13, color: Color(0xFF7FE3A8)),
+                                      label: '전체',
+                                      selected: !_favoritesOnly,
+                                      color: const Color(0xFF03C75A),
+                                      onTap: () => setState(() {
+                                        _favoritesOnly = false;
+                                        _selected = null;
+                                      }),
+                                    ),
+                                    _legendToggle(
+                                      marker: const Icon(Icons.star,
+                                          size: 13, color: Colors.amber),
+                                      label: '즐겨찾기',
+                                      selected: _favoritesOnly,
+                                      color: Colors.amber,
+                                      onTap: () {
+                                        if (!widget.isLoggedIn) {
+                                          widget.onLogin();
+                                          return;
+                                        }
+                                        setState(() {
+                                          _favoritesOnly = true;
+                                          _selected = null;
+                                        });
+                                      },
+                                    ),
+                                  ],
+                                ),
+                              ),
                             ),
                           ),
                         ),
                       ),
                     ),
-                  ],
+                ],
+              ),
+            ),
+            // 탐지 상태는 오른쪽 아래에 두고, 길면 가로 스크롤로 전부 볼 수 있게 한다.
+            Positioned(
+              right: 12,
+              bottom: 12,
+              child: ConstrainedBox(
+                constraints: BoxConstraints(maxWidth: size.width * 0.8),
+                child: _overlayPill(
+                  SingleChildScrollView(
+                    scrollDirection: Axis.horizontal,
+                    child: Text(
+                      statusText,
+                      maxLines: 1,
+                      softWrap: false,
+                      style: const TextStyle(
+                        color: Color(0xFFD9F7E5),
+                        fontSize: 12,
+                      ),
+                    ),
+                  ),
                 ),
               ),
+            ),
           ],
         );
       },
