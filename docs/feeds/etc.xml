@@ -5,7 +5,7 @@
     <link>https://devtoxa.github.io/drop_radar/feeds/etc.xml</link>
     <description>기타 경품 응모 이벤트</description>
     <language>ko-KR</language>
-    <lastBuildDate>Fri, 18 Dec 2026 14:56:28 +0900</lastBuildDate>
+    <lastBuildDate>Fri, 18 Dec 2026 15:32:28 +0900</lastBuildDate>
     <image>
       <url>https://devtoxa.github.io/drop_radar/icon.svg</url>
       <title>DropRadar</title>
@@ -14,64 +14,25 @@
       <height>144</height>
     </image>
     <item>
-      <title>경기도, 온라인 여론조사 신규 패널 모집 이벤트 20일까지 접수</title>
-      <link>https://news.google.com/rss/articles/CBMiakFVX3lxTE5SNVpodlUzUW4wSHBHci1iUnZPMjFiUmk3Qks4U3BZU01MbDBpOElVNWlyNUNhZ0dDN3JlRVV5VFZLWUlTMXFWa21TRkdyTGM2SWdWdUpGSnRzVU1kZENtN1dITTJER2RZS0HSAW9BVV95cUxQVDU2czByUlcyamJCWkZIN2ZodjNrOUNOUEUxbktIbEwyS3BiSE1ycGZoU080b0xZUXhHU3NDYkhGVnZvajZ1R3Y0TS1XQzBVdFIyQkZlRTRSbnlEN0EzMFRsQkJzY0s0T0drUlhnLTg</link>
-      <guid isPermaLink="false">google_news:47eedfcd386ab785</guid>
+      <title>소상공인연합회·네이버, 17~20일 부산서 지역 브랜드 판로 확대</title>
+      <link>https://news.google.com/rss/articles/CBMic0FVX3lxTE1vaFR3Sk9GelRDWTUwWjhpRW9hZGtWNDJtbUxJWWotdHBWRWRoTlJsZmIwUGJzOERsUTF6aHQ1X1BzVWNuSjRPU0dSOEVhb0RWUmZSV3NGVl9KTVg5UmV6Nnc4WjdzU09SMkdpUGhvbWcwMjTSAXdBVV95cUxNRGJPVmNhTGVSQ2Nob3pDdHlPYi1VOWlxeDJmVTRucEktb0hJMXJFRENQNEJFM21IdEVsMlY1dzcyODJONTg3VmFiRkk4YnNieERSRkZsTDcyRVVDTDRsM0R2dnNxOW0wWEwxZ0l0eTY4aXdaaWN2SQ</link>
+      <guid isPermaLink="false">google_news:fb617cedea8e0d2d</guid>
       <pubDate>Fri, 18 Dec 2026 09:00:00 +0900</pubDate>
       <atom:updated>2026-12-18T09:00:00+09:00</atom:updated>
-      <description>이벤트명: 경기도, 온라인 여론조사 신규 패널 모집 이벤트 20일까지 접수
-시작일: 추적중
+      <description>이벤트명: 소상공인연합회·네이버, 17~20일 부산서 지역 브랜드 판로 확대
+시작일: 2026-12-17
 종료일: 2026-12-20
 발표일: 추적중
-경품명: 신규 패널
-출처: 구글 뉴스(머니투데이)
-https://news.google.com/rss/articles/CBMiakFVX3lxTE5SNVpodlUzUW4wSHBHci1iUnZPMjFiUmk3Qks4U3BZU01MbDBpOElVNWlyNUNhZ0dDN3JlRVV5VFZLWUlTMXFWa21TRkdyTGM2SWdWdUpGSnRzVU1kZENtN1dITTJER2RZS0HSAW9BVV95cUxQVDU2czByUlcyamJCWkZIN2ZodjNrOUNOUEUxbktIbEwyS3BiSE1ycGZoU080b0xZUXhHU3NDYkhGVnZvajZ1R3Y0TS1XQzBVdFIyQkZlRTRSbnlEN0EzMFRsQkJzY0s0T0drUlhnLTg</description>
+경품명: 추적중
+출처: 구글 뉴스(핀포인트뉴스)
+https://news.google.com/rss/articles/CBMic0FVX3lxTE1vaFR3Sk9GelRDWTUwWjhpRW9hZGtWNDJtbUxJWWotdHBWRWRoTlJsZmIwUGJzOERsUTF6aHQ1X1BzVWNuSjRPU0dSOEVhb0RWUmZSV3NGVl9KTVg5UmV6Nnc4WjdzU09SMkdpUGhvbWcwMjTSAXdBVV95cUxNRGJPVmNhTGVSQ2Nob3pDdHlPYi1VOWlxeDJmVTRucEktb0hJMXJFRENQNEJFM21IdEVsMlY1dzcyODJONTg3VmFiRkk4YnNieERSRkZsTDcyRVVDTDRsM0R2dnNxOW0wWEwxZ0l0eTY4aXdaaWN2SQ</description>
       <category>기타</category>
-      <dropradar:eventName>경기도, 온라인 여론조사 신규 패널 모집 이벤트 20일까지 접수</dropradar:eventName>
-      <dropradar:startDate>추적중</dropradar:startDate>
+      <dropradar:eventName>소상공인연합회·네이버, 17~20일 부산서 지역 브랜드 판로 확대</dropradar:eventName>
+      <dropradar:startDate>2026-12-17</dropradar:startDate>
       <dropradar:endDate>2026-12-20</dropradar:endDate>
       <dropradar:announceDate>추적중</dropradar:announceDate>
-      <dropradar:prizeName>신규 패널</dropradar:prizeName>
-    </item>
-    <item>
-      <title>진안군 고향사랑기부제 '지정기부' 경품 이벤트</title>
-      <link>https://news.google.com/rss/articles/CBMicEFVX3lxTE9kcjhzeF9lRW4wRGY5TnZyM1ZUTXhHUG1JU1FXeHZHZklOZFVXbVlycVc3TjF4N3RGanRpSWplWG5WcDdaYm9KMzR3dFdhYmxzVGczUTFzWXIwYTB4MktaM3g2WC1oTWRzV3hOT1JzTVo</link>
-      <guid isPermaLink="false">google_news:528bd21f202a802b</guid>
-      <pubDate>Fri, 18 Dec 2026 09:00:00 +0900</pubDate>
-      <atom:updated>2026-12-18T09:00:00+09:00</atom:updated>
-      <description>이벤트명: 진안군 고향사랑기부제 '지정기부' 경품 이벤트
-시작일: 추적중
-종료일: 2026-12-24
-발표일: 추적중
-경품명: SK브로드밴드 회사소개, 아이뉴스24, 투데이안
-출처: 구글 뉴스(SK브로드밴드 회사소개)
-https://news.google.com/rss/articles/CBMicEFVX3lxTE9kcjhzeF9lRW4wRGY5TnZyM1ZUTXhHUG1JU1FXeHZHZklOZFVXbVlycVc3TjF4N3RGanRpSWplWG5WcDdaYm9KMzR3dFdhYmxzVGczUTFzWXIwYTB4MktaM3g2WC1oTWRzV3hOT1JzTVo</description>
-      <category>기타</category>
-      <dropradar:eventName>진안군 고향사랑기부제 '지정기부' 경품 이벤트</dropradar:eventName>
-      <dropradar:startDate>추적중</dropradar:startDate>
-      <dropradar:endDate>2026-12-24</dropradar:endDate>
-      <dropradar:announceDate>추적중</dropradar:announceDate>
-      <dropradar:prizeName>SK브로드밴드 회사소개, 아이뉴스24, 투데이안</dropradar:prizeName>
-    </item>
-    <item>
-      <title>하나은행, 2027년 양띠 신생아 전용 적금 출시…내년 1월 5일까지 사전 알림 이벤트</title>
-      <link>https://news.google.com/rss/articles/CBMibEFVX3lxTFBWcnFHWWRmUHpCRF9kQ1lCUHB6UDhOMFZqQlJpNEV6SndHTEJjSHp1b3RDa3VlaXlfRjdHOGhjZ09WeXhuNUpSb0lzb3p3U081R19kWlpCQU14Tjd0Vm8yUGZvbl9hOEtJalBhRA</link>
-      <guid isPermaLink="false">google_news:f2b995d9e234d569</guid>
-      <pubDate>Fri, 18 Dec 2026 09:00:00 +0900</pubDate>
-      <atom:updated>2026-12-18T09:00:00+09:00</atom:updated>
-      <description>이벤트명: 하나은행, 2027년 양띠 신생아 전용 적금 출시…내년 1월 5일까지 사전 알림 이벤트
-시작일: 추적중
-종료일: 2027-01-05
-발표일: 2027-01-05
-경품명: 양띠 신생아 전용 적금
-출처: 구글 뉴스(나눔경제뉴스)
-https://news.google.com/rss/articles/CBMibEFVX3lxTFBWcnFHWWRmUHpCRF9kQ1lCUHB6UDhOMFZqQlJpNEV6SndHTEJjSHp1b3RDa3VlaXlfRjdHOGhjZ09WeXhuNUpSb0lzb3p3U081R19kWlpCQU14Tjd0Vm8yUGZvbl9hOEtJalBhRA</description>
-      <category>기타</category>
-      <dropradar:eventName>하나은행, 2027년 양띠 신생아 전용 적금 출시…내년 1월 5일까지 사전 알림 이벤트</dropradar:eventName>
-      <dropradar:startDate>추적중</dropradar:startDate>
-      <dropradar:endDate>2027-01-05</dropradar:endDate>
-      <dropradar:announceDate>2027-01-05</dropradar:announceDate>
-      <dropradar:prizeName>양띠 신생아 전용 적금</dropradar:prizeName>
+      <dropradar:prizeName>추적중</dropradar:prizeName>
+      <dropradar:searchTags />
     </item>
     <item>
       <title>신라면세점, 1월 10일까지 ‘신라는 세일’…고객 2026명에 경품 증정</title>
@@ -83,7 +44,7 @@ https://news.google.com/rss/articles/CBMibEFVX3lxTFBWcnFHWWRmUHpCRF9kQ1lCUHB6UDh
 시작일: 추적중
 종료일: 2027-01-10
 발표일: 추적중
-경품명: 2026명
+경품명: 추적중
 출처: 구글 뉴스(한국면세뉴스)
 https://news.google.com/rss/articles/CBMiakFVX3lxTE1hLW9DVXEtM3NZOVRrblBTa2xFcThHb1UyQkRLdDlndGFVdzRfR0xNLURSdS1ELWlHZ3k1UFZiQVQ0MzQxRFo1bGxwLUROeHFoVEVheXdLTkhMeHRSOTBPbXhrZVdVU2hjWEE</description>
       <category>기타</category>
@@ -91,7 +52,8 @@ https://news.google.com/rss/articles/CBMiakFVX3lxTE1hLW9DVXEtM3NZOVRrblBTa2xFcTh
       <dropradar:startDate>추적중</dropradar:startDate>
       <dropradar:endDate>2027-01-10</dropradar:endDate>
       <dropradar:announceDate>추적중</dropradar:announceDate>
-      <dropradar:prizeName>2026명</dropradar:prizeName>
+      <dropradar:prizeName>추적중</dropradar:prizeName>
+      <dropradar:searchTags />
     </item>
     <item>
       <title>[12월 2번째 주] 공공기관 경품 이벤트</title>
@@ -103,7 +65,7 @@ https://news.google.com/rss/articles/CBMiakFVX3lxTE1hLW9DVXEtM3NZOVRrblBTa2xFcTh
 시작일: 추적중
 종료일: 추적중
 발표일: 추적중
-경품명: 캐어유 뉴스
+경품명: 추적중
 출처: 구글 뉴스(캐어유 뉴스)
 https://news.google.com/rss/articles/CBMibkFVX3lxTE5tRUM3OUd1M3pKc0p2MXhDRFdqdTZ5b2hmbXhXLTFRRDJfVmxUdGxWaWFRYzVGOFlJSlYzTUhTSzZYdDBMSklpM1FIN1VHOXpPSXN3YXhoVnRCWFlIYnRVT0ZmUUU5bUdlQzdsNVdR</description>
       <category>기타</category>
@@ -111,27 +73,51 @@ https://news.google.com/rss/articles/CBMibkFVX3lxTE5tRUM3OUd1M3pKc0p2MXhDRFdqdTZ
       <dropradar:startDate>추적중</dropradar:startDate>
       <dropradar:endDate>추적중</dropradar:endDate>
       <dropradar:announceDate>추적중</dropradar:announceDate>
-      <dropradar:prizeName>캐어유 뉴스</dropradar:prizeName>
+      <dropradar:prizeName>추적중</dropradar:prizeName>
+      <dropradar:searchTags />
     </item>
     <item>
-      <title>카카오페이손보 가입자 증가, ‘내 건강 카드 공유하기’ 이벤트</title>
-      <link>https://news.google.com/rss/articles/CBMibEFVX3lxTE9uU2VuN1FIUUxSNDhVc1daVTk2b1ZRUGdpQnd6aFhBWmhvWHp0NjJ0bDVKRk41b3o3UVJ3REh5ODJGb1F4Q05wT0hEVThRMFR3WTdNU2JBNFVrVmkwMkdSQ3cxTUZ3WlNLUWNGbw</link>
-      <guid isPermaLink="false">google_news:344bf5743f664b87</guid>
+      <title>사람 모으려 경품 걸었더니 봇이 몰려왔다… 기업들 ‘봇테크’ 비상</title>
+      <link>https://news.google.com/rss/articles/CBMiZkFVX3lxTFBxRkM0UC1JWUFncW9yTmN4cFBkdzZCNDR2V2twT2VxV0lxMnVKdjJvdU1mNGFlWjJEODNLNHRVS1VzSGhLUThxdFEwWmRjTm1TdGYyRVR0eXFkV3p3R1ZzalZKS3ZCUQ</link>
+      <guid isPermaLink="false">google_news:3d5b8e520b4a05bc</guid>
       <pubDate>Fri, 18 Dec 2026 09:00:00 +0900</pubDate>
       <atom:updated>2026-12-18T09:00:00+09:00</atom:updated>
-      <description>이벤트명: 카카오페이손보 가입자 증가, ‘내 건강 카드 공유하기’ 이벤트
+      <description>이벤트명: 사람 모으려 경품 걸었더니 봇이 몰려왔다… 기업들 ‘봇테크’ 비상
 시작일: 추적중
 종료일: 추적중
 발표일: 추적중
-경품명: 카카오페이손보
-출처: 구글 뉴스(뉴스웰)
-https://news.google.com/rss/articles/CBMibEFVX3lxTE9uU2VuN1FIUUxSNDhVc1daVTk2b1ZRUGdpQnd6aFhBWmhvWHp0NjJ0bDVKRk41b3o3UVJ3REh5ODJGb1F4Q05wT0hEVThRMFR3WTdNU2JBNFVrVmkwMkdSQ3cxTUZ3WlNLUWNGbw</description>
+경품명: 추적중
+출처: 구글 뉴스(비즈한국)
+https://news.google.com/rss/articles/CBMiZkFVX3lxTFBxRkM0UC1JWUFncW9yTmN4cFBkdzZCNDR2V2twT2VxV0lxMnVKdjJvdU1mNGFlWjJEODNLNHRVS1VzSGhLUThxdFEwWmRjTm1TdGYyRVR0eXFkV3p3R1ZzalZKS3ZCUQ</description>
       <category>기타</category>
-      <dropradar:eventName>카카오페이손보 가입자 증가, ‘내 건강 카드 공유하기’ 이벤트</dropradar:eventName>
+      <dropradar:eventName>사람 모으려 경품 걸었더니 봇이 몰려왔다… 기업들 ‘봇테크’ 비상</dropradar:eventName>
       <dropradar:startDate>추적중</dropradar:startDate>
       <dropradar:endDate>추적중</dropradar:endDate>
       <dropradar:announceDate>추적중</dropradar:announceDate>
-      <dropradar:prizeName>카카오페이손보</dropradar:prizeName>
+      <dropradar:prizeName>추적중</dropradar:prizeName>
+      <dropradar:searchTags />
+    </item>
+    <item>
+      <title>설문조사도 AI가 대신한다…세금으로 마련한 경품까지 '싹쓸이'?</title>
+      <link>https://news.google.com/rss/articles/CBMigAFBVV95cUxQOVBwaEJMZlZGUmk4WTNGWFU3YnJ3a1M5aDVBcEZvd1RQOTRacFAtdHByVmljcWdWZ0hfeExINTNXSHRBNWFJRUJLSGxqdDI5ZVBnR2YyZmxUWkRubDF2TWFPVGRIaVBoWnZpdzIwUFE5bFJQaHBtb3hEUXFYTmxsSA</link>
+      <guid isPermaLink="false">google_news:26f91e8c4331d57d</guid>
+      <pubDate>Fri, 18 Dec 2026 09:00:00 +0900</pubDate>
+      <atom:updated>2026-12-18T09:00:00+09:00</atom:updated>
+      <description>이벤트명: 설문조사도 AI가 대신한다…세금으로 마련한 경품까지 '싹쓸이'?
+시작일: 추적중
+종료일: 추적중
+발표일: 추적중
+경품명: 추적중
+출처: 구글 뉴스(이데일리)
+태그: 설문
+https://news.google.com/rss/articles/CBMigAFBVV95cUxQOVBwaEJMZlZGUmk4WTNGWFU3YnJ3a1M5aDVBcEZvd1RQOTRacFAtdHByVmljcWdWZ0hfeExINTNXSHRBNWFJRUJLSGxqdDI5ZVBnR2YyZmxUWkRubDF2TWFPVGRIaVBoWnZpdzIwUFE5bFJQaHBtb3hEUXFYTmxsSA</description>
+      <category>기타</category>
+      <dropradar:eventName>설문조사도 AI가 대신한다…세금으로 마련한 경품까지 '싹쓸이'?</dropradar:eventName>
+      <dropradar:startDate>추적중</dropradar:startDate>
+      <dropradar:endDate>추적중</dropradar:endDate>
+      <dropradar:announceDate>추적중</dropradar:announceDate>
+      <dropradar:prizeName>추적중</dropradar:prizeName>
+      <dropradar:searchTags />
     </item>
     <item>
       <title>축제 플랫폼 '왔쑈', 전국 겨울축제 10곳 선정…5주간 경품 추첨 이벤트</title>
@@ -152,6 +138,7 @@ https://news.google.com/rss/articles/CBMiYEFVX3lxTE1xQnlxaUxSeVNqWTBQSkIxYmUtZ09
       <dropradar:endDate>추적중</dropradar:endDate>
       <dropradar:announceDate>추적중</dropradar:announceDate>
       <dropradar:prizeName>추적중</dropradar:prizeName>
+      <dropradar:searchTags />
     </item>
     <item>
       <title>쇼핑하면 선물이 쏟아진다…영주 원도심 살리기 연말 이벤트 시작</title>
@@ -172,6 +159,7 @@ https://news.google.com/rss/articles/CBMickFVX3lxTE15VFlUQWwteG9YZmJoNzlMcDcwUkN
       <dropradar:endDate>추적중</dropradar:endDate>
       <dropradar:announceDate>추적중</dropradar:announceDate>
       <dropradar:prizeName>추적중</dropradar:prizeName>
+      <dropradar:searchTags />
     </item>
     <item>
       <title>로로산타가 전하는 연말 선물...에어로웨이, 새해 응원 댓글 이벤트 진행</title>
@@ -183,7 +171,7 @@ https://news.google.com/rss/articles/CBMickFVX3lxTE15VFlUQWwteG9YZmJoNzlMcDcwUkN
 시작일: 추적중
 종료일: 추적중
 발표일: 추적중
-경품명: 에어로웨이
+경품명: 추적중
 출처: 구글 뉴스(m.thepowernews.co.kr)
 태그: 댓글
 https://news.google.com/rss/articles/CBMifkFVX3lxTE53SXk4NFk0d1F5UlNxS3VEVHQzWHdhODlWekFzYmNNb0UyNjJwQ0NwN3dCdENYZndkVWt6UDF3R3kxNHJqa3c4Z0dtTkhwajFYVEp5RkNXZE4yaC16NF9HR0hoXzBRMWF6ajBBQnF6V0VpSVA4NDRzQ3NZUEJMZw</description>
@@ -192,47 +180,29 @@ https://news.google.com/rss/articles/CBMifkFVX3lxTE53SXk4NFk0d1F5UlNxS3VEVHQzWHd
       <dropradar:startDate>추적중</dropradar:startDate>
       <dropradar:endDate>추적중</dropradar:endDate>
       <dropradar:announceDate>추적중</dropradar:announceDate>
-      <dropradar:prizeName>에어로웨이</dropradar:prizeName>
+      <dropradar:prizeName>추적중</dropradar:prizeName>
+      <dropradar:searchTags />
     </item>
     <item>
-      <title>정원도시 서울 누리집 ‘최애 페이지’ 찾기 이벤트</title>
-      <link>https://news.google.com/rss/articles/CBMiU0FVX3lxTE5ROWFpd1BlY2lpejVXUmJaTzR0MTY5anM1ZXB5OGRES0lSS0NKeERZaWx1T3JCR3M1NnBGQXhjbXRfZFI1XzZ5TzAzZllIRFlTNnJZ</link>
-      <guid isPermaLink="false">google_news:18d2b0e48e0feb02</guid>
+      <title>FPT SIM 카드로 경품을 받으세요.</title>
+      <link>https://news.google.com/rss/articles/CBMiYEFVX3lxTFBLc1JxVXllblNjVWFiczN0OE5xcE5fT3pSaWRlVGpBVXFxdmhiZzFPZEJzcGtmQWFRLVk3NzlteEtFd043Q3NtbWVYVGphTWNKTVdwbHBaUy00R3dlSnA5Rg</link>
+      <guid isPermaLink="false">google_news:e1da815e8172443e</guid>
       <pubDate>Fri, 18 Dec 2026 09:00:00 +0900</pubDate>
       <atom:updated>2026-12-18T09:00:00+09:00</atom:updated>
-      <description>이벤트명: 정원도시 서울 누리집 ‘최애 페이지’ 찾기 이벤트
+      <description>이벤트명: FPT SIM 카드로 경품을 받으세요.
 시작일: 추적중
 종료일: 추적중
 발표일: 추적중
-경품명: 최애 페이지
-출처: 구글 뉴스(m.culturegb.com)
-https://news.google.com/rss/articles/CBMiU0FVX3lxTE5ROWFpd1BlY2lpejVXUmJaTzR0MTY5anM1ZXB5OGRES0lSS0NKeERZaWx1T3JCR3M1NnBGQXhjbXRfZFI1XzZ5TzAzZllIRFlTNnJZ</description>
+경품명: 추적중
+출처: 구글 뉴스(Vietnam.vn)
+https://news.google.com/rss/articles/CBMiYEFVX3lxTFBLc1JxVXllblNjVWFiczN0OE5xcE5fT3pSaWRlVGpBVXFxdmhiZzFPZEJzcGtmQWFRLVk3NzlteEtFd043Q3NtbWVYVGphTWNKTVdwbHBaUy00R3dlSnA5Rg</description>
       <category>기타</category>
-      <dropradar:eventName>정원도시 서울 누리집 ‘최애 페이지’ 찾기 이벤트</dropradar:eventName>
+      <dropradar:eventName>FPT SIM 카드로 경품을 받으세요.</dropradar:eventName>
       <dropradar:startDate>추적중</dropradar:startDate>
       <dropradar:endDate>추적중</dropradar:endDate>
       <dropradar:announceDate>추적중</dropradar:announceDate>
-      <dropradar:prizeName>최애 페이지</dropradar:prizeName>
-    </item>
-    <item>
-      <title>아쿠아플라넷, 크리스마스·겨울방학 맞아 전국 사업장 특별 이벤트 마련</title>
-      <link>https://news.google.com/rss/articles/CBMibkFVX3lxTE1vQ0JvODlyenN1clgxSzU5LTRuaFFXVi1WV1FBbjBrekF4djZfVUZSdTMwV0lvSXExSGVsU0xPV3o4c3NnSl81djVoall0NVJRNVF5TDQyMlE3ZW1nRGxzTlBJMTI2ZXpMcDM5eU530gFyQVVfeXFMUHJ4MXBaN2JSYkN0ZWVKU0ZRUmpLNVY2YjdzZWxWcEVfZUZYTjZNckNrTjRjOWtrM0NIVnctY1RMQlE2S3ZzUnNuZnhxcEM1NXh4cjZMNDNGMkxuU0hPTy0xNjBHOWNVY2pWWUtLejJPLTFR</link>
-      <guid isPermaLink="false">google_news:2418c32a0debc339</guid>
-      <pubDate>Fri, 18 Dec 2026 09:00:00 +0900</pubDate>
-      <atom:updated>2026-12-18T09:00:00+09:00</atom:updated>
-      <description>이벤트명: 아쿠아플라넷, 크리스마스·겨울방학 맞아 전국 사업장 특별 이벤트 마련
-시작일: 추적중
-종료일: 추적중
-발표일: 추적중
-경품명: 아쿠아플라넷
-출처: 구글 뉴스(잡포스트)
-https://news.google.com/rss/articles/CBMibkFVX3lxTE1vQ0JvODlyenN1clgxSzU5LTRuaFFXVi1WV1FBbjBrekF4djZfVUZSdTMwV0lvSXExSGVsU0xPV3o4c3NnSl81djVoall0NVJRNVF5TDQyMlE3ZW1nRGxzTlBJMTI2ZXpMcDM5eU530gFyQVVfeXFMUHJ4MXBaN2JSYkN0ZWVKU0ZRUmpLNVY2YjdzZWxWcEVfZUZYTjZNckNrTjRjOWtrM0NIVnctY1RMQlE2S3ZzUnNuZnhxcEM1NXh4cjZMNDNGMkxuU0hPTy0xNjBHOWNVY2pWWUtLejJPLTFR</description>
-      <category>기타</category>
-      <dropradar:eventName>아쿠아플라넷, 크리스마스·겨울방학 맞아 전국 사업장 특별 이벤트 마련</dropradar:eventName>
-      <dropradar:startDate>추적중</dropradar:startDate>
-      <dropradar:endDate>추적중</dropradar:endDate>
-      <dropradar:announceDate>추적중</dropradar:announceDate>
-      <dropradar:prizeName>아쿠아플라넷</dropradar:prizeName>
+      <dropradar:prizeName>추적중</dropradar:prizeName>
+      <dropradar:searchTags />
     </item>
     <item>
       <title>파인인포, 웹게임 ‘파니의 크리스마스 데이터 구조대’ 경품 이벤트 진행</title>
@@ -244,7 +214,7 @@ https://news.google.com/rss/articles/CBMibkFVX3lxTE1vQ0JvODlyenN1clgxSzU5LTRuaFF
 시작일: 추적중
 종료일: 추적중
 발표일: 추적중
-경품명: 파인인포
+경품명: 추적중
 출처: 구글 뉴스(미디어픽)
 https://news.google.com/rss/articles/CBMia0FVX3lxTE1WQ2E0a2IzVFhUSVdwckNabHFlT3FLMkpLd0J1Y1otbmxXMEdKMU5XbHQyZXdLUGxaNl9nOFhfNnVEcl9SbDJWYl9WYTZOOWYyN1RXRjhLZ0trZDVmckxrTTU0aWc2QUhtcnY0</description>
       <category>기타</category>
@@ -252,7 +222,8 @@ https://news.google.com/rss/articles/CBMia0FVX3lxTE1WQ2E0a2IzVFhUSVdwckNabHFlT3F
       <dropradar:startDate>추적중</dropradar:startDate>
       <dropradar:endDate>추적중</dropradar:endDate>
       <dropradar:announceDate>추적중</dropradar:announceDate>
-      <dropradar:prizeName>파인인포</dropradar:prizeName>
+      <dropradar:prizeName>추적중</dropradar:prizeName>
+      <dropradar:searchTags />
     </item>
     <item>
       <title>이엠텍, 크리스마스 기념 Merry Emtek-mas 진행! 스팀월렛부터 주차별 특별 경품 증정</title>
@@ -264,7 +235,7 @@ https://news.google.com/rss/articles/CBMia0FVX3lxTE1WQ2E0a2IzVFhUSVdwckNabHFlT3F
 시작일: 추적중
 종료일: 추적중
 발표일: 추적중
-경품명: Merry Emtek-mas
+경품명: 추적중
 출처: 구글 뉴스(케이벤치)
 https://news.google.com/rss/articles/CBMiSEFVX3lxTE1USVJ1YmhtZnFkTFdfSnhrRGtLc2x2alo2cThLVEhNUTRWbkdIR2NyZFIybk5fVkRSQ3RNcWl5QU5EYVpRUDFJcw</description>
       <category>기타</category>
@@ -272,7 +243,29 @@ https://news.google.com/rss/articles/CBMiSEFVX3lxTE1USVJ1YmhtZnFkTFdfSnhrRGtLc2x
       <dropradar:startDate>추적중</dropradar:startDate>
       <dropradar:endDate>추적중</dropradar:endDate>
       <dropradar:announceDate>추적중</dropradar:announceDate>
-      <dropradar:prizeName>Merry Emtek-mas</dropradar:prizeName>
+      <dropradar:prizeName>추적중</dropradar:prizeName>
+      <dropradar:searchTags />
+    </item>
+    <item>
+      <title>“떡국 나누고 경품도 듬뿍”... 순창시장 소비촉진 한마당 마무리</title>
+      <link>https://news.google.com/rss/articles/CBMiakFVX3lxTE5qQ2VlblBmVGw2bVVoTFU2T1U3UW9lT0hhR3Q2SzdwdkZRTFpmNFRGRS1FaC15OU1TM2FSSHNVSm9PUlRWT05MTGFoLTNHOVg3ZmZ1MnlmdGs5QkR0TU9OQnQ4WTBCdkFkUGc</link>
+      <guid isPermaLink="false">google_news:6f3eeba99c572e63</guid>
+      <pubDate>Fri, 18 Dec 2026 09:00:00 +0900</pubDate>
+      <atom:updated>2026-12-18T09:00:00+09:00</atom:updated>
+      <description>이벤트명: “떡국 나누고 경품도 듬뿍”... 순창시장 소비촉진 한마당 마무리
+시작일: 추적중
+종료일: 추적중
+발표일: 추적중
+경품명: 추적중
+출처: 구글 뉴스(전북제일신문)
+https://news.google.com/rss/articles/CBMiakFVX3lxTE5qQ2VlblBmVGw2bVVoTFU2T1U3UW9lT0hhR3Q2SzdwdkZRTFpmNFRGRS1FaC15OU1TM2FSSHNVSm9PUlRWT05MTGFoLTNHOVg3ZmZ1MnlmdGs5QkR0TU9OQnQ4WTBCdkFkUGc</description>
+      <category>기타</category>
+      <dropradar:eventName>“떡국 나누고 경품도 듬뿍”... 순창시장 소비촉진 한마당 마무리</dropradar:eventName>
+      <dropradar:startDate>추적중</dropradar:startDate>
+      <dropradar:endDate>추적중</dropradar:endDate>
+      <dropradar:announceDate>추적중</dropradar:announceDate>
+      <dropradar:prizeName>추적중</dropradar:prizeName>
+      <dropradar:searchTags />
     </item>
     <item>
       <title>GTA 6 무료 증정…캘리포니아 경품 이벤트</title>
@@ -284,7 +277,7 @@ https://news.google.com/rss/articles/CBMiSEFVX3lxTE1USVJ1YmhtZnFkTFdfSnhrRGtLc2x
 시작일: 추적중
 종료일: 추적중
 발표일: 추적중
-경품명: GTA 6
+경품명: 추적중
 출처: 구글 뉴스(라디오코리아)
 https://news.google.com/rss/articles/CBMiZEFVX3lxTFBkRlRkcVg3Z0FjWUVQSDhqZkJpZ0tjVkhDakp0ZVlKUnRNZTR1aEJHWlV1Yk9GdFc3cVVwZFlVM0Nncl8tTmpkWlhuMmN1MENCSlZ4WWtSbHV0a2IyMFZQckVkNVI</description>
       <category>기타</category>
@@ -292,27 +285,8 @@ https://news.google.com/rss/articles/CBMiZEFVX3lxTFBkRlRkcVg3Z0FjWUVQSDhqZkJpZ0t
       <dropradar:startDate>추적중</dropradar:startDate>
       <dropradar:endDate>추적중</dropradar:endDate>
       <dropradar:announceDate>추적중</dropradar:announceDate>
-      <dropradar:prizeName>GTA 6</dropradar:prizeName>
-    </item>
-    <item>
-      <title>’치이카와 이벤트’ 눈물의 중단…일본 초밥집의 ’재고 털기’</title>
-      <link>https://news.google.com/rss/articles/CBMiZ0FVX3lxTE5xenVrQmdIT3NJZDZHRTAxWjRsMGtXUFJPNk9abV9oVFVIWGtKVHlNWEpQblNrc0xKUjlMUHNXQXZtbGNWcTRtejg4cjF6d0E5TUhuUGxaMjlJaDgwWkdETnFCM0NZOGs</link>
-      <guid isPermaLink="false">google_news:865c89e15779a2d1</guid>
-      <pubDate>Fri, 18 Dec 2026 09:00:00 +0900</pubDate>
-      <atom:updated>2026-12-18T09:00:00+09:00</atom:updated>
-      <description>이벤트명: ’치이카와 이벤트’ 눈물의 중단…일본 초밥집의 ’재고 털기’
-시작일: 추적중
-종료일: 추적중
-발표일: 추적중
-경품명: 추적중
-출처: 구글 뉴스(연합뉴스TV)
-https://news.google.com/rss/articles/CBMiZ0FVX3lxTE5xenVrQmdIT3NJZDZHRTAxWjRsMGtXUFJPNk9abV9oVFVIWGtKVHlNWEpQblNrc0xKUjlMUHNXQXZtbGNWcTRtejg4cjF6d0E5TUhuUGxaMjlJaDgwWkdETnFCM0NZOGs</description>
-      <category>기타</category>
-      <dropradar:eventName>’치이카와 이벤트’ 눈물의 중단…일본 초밥집의 ’재고 털기’</dropradar:eventName>
-      <dropradar:startDate>추적중</dropradar:startDate>
-      <dropradar:endDate>추적중</dropradar:endDate>
-      <dropradar:announceDate>추적중</dropradar:announceDate>
       <dropradar:prizeName>추적중</dropradar:prizeName>
+      <dropradar:searchTags />
     </item>
     <item>
       <title>인천교통공사, G20 정상회의 인천 유치 퀴즈 이벤트···경품 제공</title>
@@ -324,7 +298,7 @@ https://news.google.com/rss/articles/CBMiZ0FVX3lxTE5xenVrQmdIT3NJZDZHRTAxWjRsMGt
 시작일: 추적중
 종료일: 추적중
 발표일: 추적중
-경품명: 퀴즈
+경품명: 추적중
 출처: 구글 뉴스(인천투데이)
 태그: 퀴즈
 https://news.google.com/rss/articles/CBMicEFVX3lxTFBXUEI5VDlabHpoUDJSSGZBdDVtUlRUZ2FCZHZteFRjUWFhQnRaMFVqUzdwYVBDRS1hOTNUZFlxendNYTRTYW1jazVHZ2tadndiXzY5RnQ2MEZ6QW5DUmgzdTEtTzhDbXdWbjg2RUpWNDY</description>
@@ -333,7 +307,114 @@ https://news.google.com/rss/articles/CBMicEFVX3lxTFBXUEI5VDlabHpoUDJSSGZBdDVtUlR
       <dropradar:startDate>추적중</dropradar:startDate>
       <dropradar:endDate>추적중</dropradar:endDate>
       <dropradar:announceDate>추적중</dropradar:announceDate>
-      <dropradar:prizeName>퀴즈</dropradar:prizeName>
+      <dropradar:prizeName>추적중</dropradar:prizeName>
+      <dropradar:searchTags />
+    </item>
+    <item>
+      <title>㈜한국파크골프, 이은하 런치 앤 디너쇼에 피닉스 파크골프채 경품 협찬</title>
+      <link>https://news.google.com/rss/articles/CBMiZEFVX3lxTFBKZVYxUkx2eExGekp0Z0dTSHAzbVJNVDZnby1TbFZfa201akZXb2RtT0ZrZTNmNzlBMXEwTzFJaU0tZWVQWDdKSjltcE85aENaYTVSRHR5eGJrOXFMU1lUeldaelc</link>
+      <guid isPermaLink="false">google_news:07dc8dbb8e96419b</guid>
+      <pubDate>Fri, 18 Dec 2026 09:00:00 +0900</pubDate>
+      <atom:updated>2026-12-18T09:00:00+09:00</atom:updated>
+      <description>이벤트명: ㈜한국파크골프, 이은하 런치 앤 디너쇼에 피닉스 파크골프채 경품 협찬
+시작일: 추적중
+종료일: 추적중
+발표일: 추적중
+경품명: 추적중
+출처: 구글 뉴스(서울경제TV)
+https://news.google.com/rss/articles/CBMiZEFVX3lxTFBKZVYxUkx2eExGekp0Z0dTSHAzbVJNVDZnby1TbFZfa201akZXb2RtT0ZrZTNmNzlBMXEwTzFJaU0tZWVQWDdKSjltcE85aENaYTVSRHR5eGJrOXFMU1lUeldaelc</description>
+      <category>기타</category>
+      <dropradar:eventName>㈜한국파크골프, 이은하 런치 앤 디너쇼에 피닉스 파크골프채 경품 협찬</dropradar:eventName>
+      <dropradar:startDate>추적중</dropradar:startDate>
+      <dropradar:endDate>추적중</dropradar:endDate>
+      <dropradar:announceDate>추적중</dropradar:announceDate>
+      <dropradar:prizeName>추적중</dropradar:prizeName>
+      <dropradar:searchTags />
+    </item>
+    <item>
+      <title>‘기프트 룰렛부터 치어리더 팬 사인회까지’ 하나은행, 11월 홈 2연전 이벤트 진행</title>
+      <link>https://news.google.com/rss/articles/CBMid0FVX3lxTE11OWxsV3M0OWk3ZjJSNTZBMW56UDZBelhGUEZHbG5VQ2ZTLWNPcXZZQmtHVDB3SkNmamloUDJ0LS1abUh0YmtXUURxSXZhZFVKVlZqWnAxOVZpMkZ4cjJGRGhtTG1TVUJSdXVYbkQ3dEwzRG1RM2pZ</link>
+      <guid isPermaLink="false">google_news:6c4e123be8267992</guid>
+      <pubDate>Fri, 18 Dec 2026 09:00:00 +0900</pubDate>
+      <atom:updated>2026-12-18T09:00:00+09:00</atom:updated>
+      <description>이벤트명: ‘기프트 룰렛부터 치어리더 팬 사인회까지’ 하나은행, 11월 홈 2연전 이벤트 진행
+시작일: 추적중
+종료일: 추적중
+발표일: 추적중
+경품명: 추적중
+출처: 구글 뉴스(점프볼)
+태그: 룰렛
+https://news.google.com/rss/articles/CBMid0FVX3lxTE11OWxsV3M0OWk3ZjJSNTZBMW56UDZBelhGUEZHbG5VQ2ZTLWNPcXZZQmtHVDB3SkNmamloUDJ0LS1abUh0YmtXUURxSXZhZFVKVlZqWnAxOVZpMkZ4cjJGRGhtTG1TVUJSdXVYbkQ3dEwzRG1RM2pZ</description>
+      <category>기타</category>
+      <dropradar:eventName>‘기프트 룰렛부터 치어리더 팬 사인회까지’ 하나은행, 11월 홈 2연전 이벤트 진행</dropradar:eventName>
+      <dropradar:startDate>추적중</dropradar:startDate>
+      <dropradar:endDate>추적중</dropradar:endDate>
+      <dropradar:announceDate>추적중</dropradar:announceDate>
+      <dropradar:prizeName>추적중</dropradar:prizeName>
+      <dropradar:searchTags />
+    </item>
+    <item>
+      <title>[르포] 양손 가득 선물 들고 웃음꽃···'컬리푸드페스타'서 찾은 득템의 재미</title>
+      <link>https://news.google.com/rss/articles/CBMiakFVX3lxTE9yU2Zic2ZPalRjWVpCbWRqQXVPb1dIOTM5QmVKOGJzWHlySjE3UkpMdzRvQUlaS3FveXJ3OXM5ZkUwR1FLaHdRLTNXeFQ4Y3JJdVkxVmNnZHotM2F0c2Y5NTlyYkJrbzNYZ1E</link>
+      <guid isPermaLink="false">google_news:ef51928d456490bc</guid>
+      <pubDate>Fri, 18 Dec 2026 09:00:00 +0900</pubDate>
+      <atom:updated>2026-12-18T09:00:00+09:00</atom:updated>
+      <description>이벤트명: [르포] 양손 가득 선물 들고 웃음꽃···'컬리푸드페스타'서 찾은 득템의 재미
+시작일: 추적중
+종료일: 추적중
+발표일: 추적중
+경품명: 추적중
+출처: 구글 뉴스(서울파이낸스)
+https://news.google.com/rss/articles/CBMiakFVX3lxTE9yU2Zic2ZPalRjWVpCbWRqQXVPb1dIOTM5QmVKOGJzWHlySjE3UkpMdzRvQUlaS3FveXJ3OXM5ZkUwR1FLaHdRLTNXeFQ4Y3JJdVkxVmNnZHotM2F0c2Y5NTlyYkJrbzNYZ1E</description>
+      <category>기타</category>
+      <dropradar:eventName>[르포] 양손 가득 선물 들고 웃음꽃···'컬리푸드페스타'서 찾은 득템의 재미</dropradar:eventName>
+      <dropradar:startDate>추적중</dropradar:startDate>
+      <dropradar:endDate>추적중</dropradar:endDate>
+      <dropradar:announceDate>추적중</dropradar:announceDate>
+      <dropradar:prizeName>추적중</dropradar:prizeName>
+      <dropradar:searchTags />
+    </item>
+    <item>
+      <title>진안군 고향사랑기부제 '지정기부' 경품 이벤트</title>
+      <link>https://news.google.com/rss/articles/CBMicEFVX3lxTE9kcjhzeF9lRW4wRGY5TnZyM1ZUTXhHUG1JU1FXeHZHZklOZFVXbVlycVc3TjF4N3RGanRpSWplWG5WcDdaYm9KMzR3dFdhYmxzVGczUTFzWXIwYTB4MktaM3g2WC1oTWRzV3hOT1JzTVo</link>
+      <guid isPermaLink="false">google_news:528bd21f202a802b</guid>
+      <pubDate>Fri, 18 Dec 2026 09:00:00 +0900</pubDate>
+      <atom:updated>2026-12-18T09:00:00+09:00</atom:updated>
+      <description>이벤트명: 진안군 고향사랑기부제 '지정기부' 경품 이벤트
+시작일: 추적중
+종료일: 추적중
+발표일: 추적중
+경품명: 추적중
+출처: 구글 뉴스(SK브로드밴드 회사소개)
+https://news.google.com/rss/articles/CBMicEFVX3lxTE9kcjhzeF9lRW4wRGY5TnZyM1ZUTXhHUG1JU1FXeHZHZklOZFVXbVlycVc3TjF4N3RGanRpSWplWG5WcDdaYm9KMzR3dFdhYmxzVGczUTFzWXIwYTB4MktaM3g2WC1oTWRzV3hOT1JzTVo</description>
+      <category>기타</category>
+      <dropradar:eventName>진안군 고향사랑기부제 '지정기부' 경품 이벤트</dropradar:eventName>
+      <dropradar:startDate>추적중</dropradar:startDate>
+      <dropradar:endDate>추적중</dropradar:endDate>
+      <dropradar:announceDate>추적중</dropradar:announceDate>
+      <dropradar:prizeName>추적중</dropradar:prizeName>
+      <dropradar:searchTags />
+    </item>
+    <item>
+      <title>"가만히 있어도 돈이 굴러들어와"…공짜 경품 쓸어담는 'AI 딸깍 재테크'에 업체 초비상</title>
+      <link>https://news.google.com/rss/articles/CBMiYEFVX3lxTE9XSi1ITTlURDJ0a0Y2ZndXVUd1VVo2a28tOGpZb0Y0NTczZEdiOVJEdldESnVnTkZLZ3FzSmd0UWZvQWM0eEZtYlRmalJNTEhsclFQdGItenoxVE9PMWEwSA</link>
+      <guid isPermaLink="false">google_news:699aaf58618b468f</guid>
+      <pubDate>Fri, 18 Dec 2026 09:00:00 +0900</pubDate>
+      <atom:updated>2026-12-18T09:00:00+09:00</atom:updated>
+      <description>이벤트명: "가만히 있어도 돈이 굴러들어와"…공짜 경품 쓸어담는 'AI 딸깍 재테크'에 업체 초비상
+시작일: 추적중
+종료일: 추적중
+발표일: 추적중
+경품명: 추적중
+출처: 구글 뉴스(아시아경제)
+https://news.google.com/rss/articles/CBMiYEFVX3lxTE9XSi1ITTlURDJ0a0Y2ZndXVUd1VVo2a28tOGpZb0Y0NTczZEdiOVJEdldESnVnTkZLZ3FzSmd0UWZvQWM0eEZtYlRmalJNTEhsclFQdGItenoxVE9PMWEwSA</description>
+      <category>기타</category>
+      <dropradar:eventName>"가만히 있어도 돈이 굴러들어와"…공짜 경품 쓸어담는 'AI 딸깍 재테크'에 업체 초비상</dropradar:eventName>
+      <dropradar:startDate>추적중</dropradar:startDate>
+      <dropradar:endDate>추적중</dropradar:endDate>
+      <dropradar:announceDate>추적중</dropradar:announceDate>
+      <dropradar:prizeName>추적중</dropradar:prizeName>
+      <dropradar:searchTags />
     </item>
     <item>
       <title>[12월 3번째 주] 공공기관 경품 이벤트</title>
@@ -345,7 +426,7 @@ https://news.google.com/rss/articles/CBMicEFVX3lxTFBXUEI5VDlabHpoUDJSSGZBdDVtUlR
 시작일: 추적중
 종료일: 추적중
 발표일: 추적중
-경품명: 캐어유 뉴스
+경품명: 추적중
 출처: 구글 뉴스(캐어유 뉴스)
 https://news.google.com/rss/articles/CBMibkFVX3lxTE5PMl8zNU11LWl0cXR1R2N0NWJycHNjZG94SGJITXJOTy14OFc0NEszM3JYNjZnUUpobXVMbWRJWE8wS3hFc2NNSkd0VFd0MUNMN1VQVE8wTzMzR2JGYmlPUmZCZ3BnT29pT3pjc3FR</description>
       <category>기타</category>
@@ -353,7 +434,50 @@ https://news.google.com/rss/articles/CBMibkFVX3lxTE5PMl8zNU11LWl0cXR1R2N0NWJycHN
       <dropradar:startDate>추적중</dropradar:startDate>
       <dropradar:endDate>추적중</dropradar:endDate>
       <dropradar:announceDate>추적중</dropradar:announceDate>
-      <dropradar:prizeName>캐어유 뉴스</dropradar:prizeName>
+      <dropradar:prizeName>추적중</dropradar:prizeName>
+      <dropradar:searchTags />
+    </item>
+    <item>
+      <title>가평군 고향사랑 기부 이벤트…네이버페이·피자 선물로 쏜다</title>
+      <link>https://news.google.com/rss/articles/CBMib0FVX3lxTFBmR1RlOE1qOFhrNXlNWjh0cjEwVWVTc0FQbjFoUUxRSmhMS1cxdzZqODR0WHpPSXZOZlQtcy1NQ3ZDSWZzZEQyVXZ2cTVHazdJSVNFcE1MVzJCRWN5eFFPdHVjX1RRTDRvNGhFR1kzOA</link>
+      <guid isPermaLink="false">google_news:1f3ca4bbbb0d51d1</guid>
+      <pubDate>Fri, 18 Dec 2026 09:00:00 +0900</pubDate>
+      <atom:updated>2026-12-18T09:00:00+09:00</atom:updated>
+      <description>이벤트명: 가평군 고향사랑 기부 이벤트…네이버페이·피자 선물로 쏜다
+시작일: 추적중
+종료일: 추적중
+발표일: 추적중
+경품명: 추적중
+출처: 구글 뉴스(기호일보)
+https://news.google.com/rss/articles/CBMib0FVX3lxTFBmR1RlOE1qOFhrNXlNWjh0cjEwVWVTc0FQbjFoUUxRSmhMS1cxdzZqODR0WHpPSXZOZlQtcy1NQ3ZDSWZzZEQyVXZ2cTVHazdJSVNFcE1MVzJCRWN5eFFPdHVjX1RRTDRvNGhFR1kzOA</description>
+      <category>기타</category>
+      <dropradar:eventName>가평군 고향사랑 기부 이벤트…네이버페이·피자 선물로 쏜다</dropradar:eventName>
+      <dropradar:startDate>추적중</dropradar:startDate>
+      <dropradar:endDate>추적중</dropradar:endDate>
+      <dropradar:announceDate>추적중</dropradar:announceDate>
+      <dropradar:prizeName>추적중</dropradar:prizeName>
+      <dropradar:searchTags />
+    </item>
+    <item>
+      <title>화천군, 산천어축제 경품 지역화폐로 지급 ··· 지역경제 기여도 UP</title>
+      <link>https://news.google.com/rss/articles/CBMiekFVX3lxTE9XUm5QY2VmTUc3UVppT210SUZGbzZFMTlrVW5RTVlDMU1RcjJtdUctaS1tck0td3l4ZV9rMzdrQk1nSlV2b3o2U1p3a2lIUndpR0E5V085QV9aYVdLYlcyODk1Z2FKWTNWaURtSTVvUldpMDRYSXE4cVFR0gF_QVVfeXFMUEpFMmFJXzBHV3RUYmpKbUJDZjZzS254eUdhTlhIZmE4aEpvSzljQk9QUlV4MEVhaV9kX3VSWTByRldHSzhDZDdCUDF0aXlHb0ZMUVlqVnF6S2hfamt2RGNSZzZCbXUyMV9aR3FxYUZpZzFOLVkta2x5U0pnWk9RQQ</link>
+      <guid isPermaLink="false">google_news:6a69ea38305f05ad</guid>
+      <pubDate>Fri, 18 Dec 2026 09:00:00 +0900</pubDate>
+      <atom:updated>2026-12-18T09:00:00+09:00</atom:updated>
+      <description>이벤트명: 화천군, 산천어축제 경품 지역화폐로 지급 ··· 지역경제 기여도 UP
+시작일: 추적중
+종료일: 추적중
+발표일: 추적중
+경품명: 추적중
+출처: 구글 뉴스(뉴데일리)
+https://news.google.com/rss/articles/CBMiekFVX3lxTE9XUm5QY2VmTUc3UVppT210SUZGbzZFMTlrVW5RTVlDMU1RcjJtdUctaS1tck0td3l4ZV9rMzdrQk1nSlV2b3o2U1p3a2lIUndpR0E5V085QV9aYVdLYlcyODk1Z2FKWTNWaURtSTVvUldpMDRYSXE4cVFR0gF_QVVfeXFMUEpFMmFJXzBHV3RUYmpKbUJDZjZzS254eUdhTlhIZmE4aEpvSzljQk9QUlV4MEVhaV9kX3VSWTByRldHSzhDZDdCUDF0aXlHb0ZMUVlqVnF6S2hfamt2RGNSZzZCbXUyMV9aR3FxYUZpZzFOLVkta2x5U0pnWk9RQQ</description>
+      <category>기타</category>
+      <dropradar:eventName>화천군, 산천어축제 경품 지역화폐로 지급 ··· 지역경제 기여도 UP</dropradar:eventName>
+      <dropradar:startDate>추적중</dropradar:startDate>
+      <dropradar:endDate>추적중</dropradar:endDate>
+      <dropradar:announceDate>추적중</dropradar:announceDate>
+      <dropradar:prizeName>추적중</dropradar:prizeName>
+      <dropradar:searchTags />
     </item>
     <item>
       <title>bhc, 크리스마스까지 매일 쿠폰 증정…앱 출석 이벤트 진행</title>
@@ -374,6 +498,7 @@ https://news.google.com/rss/articles/CBMicEFVX3lxTE9hM1ZOUVRYaTJSaC1OekRGRjlGRDd
       <dropradar:endDate>추적중</dropradar:endDate>
       <dropradar:announceDate>추적중</dropradar:announceDate>
       <dropradar:prizeName>추적중</dropradar:prizeName>
+      <dropradar:searchTags />
     </item>
     <item>
       <title>퀴즈ㆍ경품 행사ㆍ랜선세미나… 제약사+CSO ‘깐부 마케팅’ 뜬다</title>
@@ -385,7 +510,7 @@ https://news.google.com/rss/articles/CBMicEFVX3lxTE9hM1ZOUVRYaTJSaC1OekRGRjlGRDd
 시작일: 추적중
 종료일: 추적중
 발표일: 추적중
-경품명: 깐부
+경품명: 추적중
 출처: 구글 뉴스(메디소비자뉴스)
 태그: 퀴즈
 https://news.google.com/rss/articles/CBMickFVX3lxTFAyYXhkcVh1RzAzT1lGcEZXcWd2UnhBQVRXc0xyTWRJek5QY1NMQVR5MTR6aURJR0dWVHFwMTlYNGxGQzhkdFJtNXFmRlJPRlRNVWc0MkE0UVpxSTlFVlJocGhyeXYxSGpfZ2Y4REg1bnNSQdIBdkFVX3lxTE1nTWJfTmdNamZ3ajZTZUYxZFNNenpDNzZjYkJJUGExLVItT2RraTZzbWgzT2pmamhUblVwZW5HWHpFSTQyZEx6MGpiQjM2NFJsMnoweGlObkk4S1F4aFd2Q0UzYk5LZ3RWYTdEQ2JEX3dtc0NWZlE</description>
@@ -394,7 +519,8 @@ https://news.google.com/rss/articles/CBMickFVX3lxTFAyYXhkcVh1RzAzT1lGcEZXcWd2Unh
       <dropradar:startDate>추적중</dropradar:startDate>
       <dropradar:endDate>추적중</dropradar:endDate>
       <dropradar:announceDate>추적중</dropradar:announceDate>
-      <dropradar:prizeName>깐부</dropradar:prizeName>
+      <dropradar:prizeName>추적중</dropradar:prizeName>
+      <dropradar:searchTags />
     </item>
     <item>
       <title>충주의료원, 연말 맞이 SNS 이벤트...지역주민 30명에 경품</title>
@@ -415,6 +541,7 @@ https://news.google.com/rss/articles/CBMia0FVX3lxTE5WTmx5ZjlQYlVIdjIzbmFHR3NRNE9
       <dropradar:endDate>추적중</dropradar:endDate>
       <dropradar:announceDate>추적중</dropradar:announceDate>
       <dropradar:prizeName>추적중</dropradar:prizeName>
+      <dropradar:searchTags />
     </item>
     <item>
       <title>아에르웍스, 연말 이벤트 ‘산타페스타’...경품 7종 선물</title>
@@ -426,7 +553,7 @@ https://news.google.com/rss/articles/CBMia0FVX3lxTE5WTmx5ZjlQYlVIdjIzbmFHR3NRNE9
 시작일: 추적중
 종료일: 추적중
 발표일: 추적중
-경품명: 산타페스타
+경품명: 추적중
 출처: 구글 뉴스(싱글리스트)
 https://news.google.com/rss/articles/CBMiZkFVX3lxTE02VnhDWlZTdmpEUXFrUmpWNVlrd1E5cE9VbFZxQ3lvcV9SVGdfTWk4T0FPU21mSDNnUENHMmpIQVNPa0h6aEJlNU01S3JKRUZrY19NcDUtc0s2dmxDS2N5WFd4aUFNZw</description>
       <category>기타</category>
@@ -434,7 +561,8 @@ https://news.google.com/rss/articles/CBMiZkFVX3lxTE02VnhDWlZTdmpEUXFrUmpWNVlrd1E
       <dropradar:startDate>추적중</dropradar:startDate>
       <dropradar:endDate>추적중</dropradar:endDate>
       <dropradar:announceDate>추적중</dropradar:announceDate>
-      <dropradar:prizeName>산타페스타</dropradar:prizeName>
+      <dropradar:prizeName>추적중</dropradar:prizeName>
+      <dropradar:searchTags />
     </item>
     <item>
       <title>bhc, ‘2026 연말 감사제’→타코벨, ‘렛 잇 드립’ 경품 행사 진행</title>
@@ -446,7 +574,7 @@ https://news.google.com/rss/articles/CBMiZkFVX3lxTE02VnhDWlZTdmpEUXFrUmpWNVlrd1E
 시작일: 추적중
 종료일: 추적중
 발표일: 추적중
-경품명: 타코벨
+경품명: 추적중
 출처: 구글 뉴스(싱글리스트)
 https://news.google.com/rss/articles/CBMiZkFVX3lxTE1jTlUxa0xhamVuYjFXb1R5dUZVaWRPcUlJdlA5ZldoMjN0d08zM0gwUkNTSVd0eXNFWHl4VUR6cEpEUEp2clhEMXZGYUVDSVFibHNrWUhYeFdKYmlhZm5OTHA3UldSdw</description>
       <category>기타</category>
@@ -454,47 +582,71 @@ https://news.google.com/rss/articles/CBMiZkFVX3lxTE1jTlUxa0xhamVuYjFXb1R5dUZVaWR
       <dropradar:startDate>추적중</dropradar:startDate>
       <dropradar:endDate>추적중</dropradar:endDate>
       <dropradar:announceDate>추적중</dropradar:announceDate>
-      <dropradar:prizeName>타코벨</dropradar:prizeName>
+      <dropradar:prizeName>추적중</dropradar:prizeName>
+      <dropradar:searchTags />
     </item>
     <item>
-      <title>터치소울, 서울드래곤시티 연말 행사 협업 브랜드로 참여</title>
-      <link>https://news.google.com/rss/articles/CBMiWkFVX3lxTE9TMkdKWlhqRUVIZG5MeG4xdnd4R0tLbV9JMUhlMzZoVWNqU3hjOHhJVFpGR205YjZ3dTJHREpiX01kVHVkV3VId3J0SkQ4VGtxR0xiZ0ZhVDc4dw</link>
-      <guid isPermaLink="false">google_news:6480650afdbe3448</guid>
+      <title>Vikki Digital Bank와 함께 현명하게 쇼핑하고, 다양한 할인 혜택과 경품을 누리세요.</title>
+      <link>https://news.google.com/rss/articles/CBMimgFBVV95cUxQd3Q3ampoYWpSWEVKcGh1SHk0X3dBV2w1WjRxWUZwQWo0SnVHc0dQWGVCQVhJWDFjSExheDd6MlZqcjEzQVQwTnZaNU16Sm5JZ0t6LUVjUERTQ0RZOWM1UjM2cGVmU2phLTJ2M3MtMUh5RFA0VVpFMzJBQVhpQy0xZWxHTFd6a1l1YTdWN0VtYTVuWWtGRm1Lbk1n</link>
+      <guid isPermaLink="false">google_news:e37fab7a3842f5c5</guid>
       <pubDate>Fri, 18 Dec 2026 09:00:00 +0900</pubDate>
       <atom:updated>2026-12-18T09:00:00+09:00</atom:updated>
-      <description>이벤트명: 터치소울, 서울드래곤시티 연말 행사 협업 브랜드로 참여
+      <description>이벤트명: Vikki Digital Bank와 함께 현명하게 쇼핑하고, 다양한 할인 혜택과 경품을 누리세요.
 시작일: 추적중
 종료일: 추적중
 발표일: 추적중
-경품명: 터치소울
-출처: 구글 뉴스(한국경제)
-https://news.google.com/rss/articles/CBMiWkFVX3lxTE9TMkdKWlhqRUVIZG5MeG4xdnd4R0tLbV9JMUhlMzZoVWNqU3hjOHhJVFpGR205YjZ3dTJHREpiX01kVHVkV3VId3J0SkQ4VGtxR0xiZ0ZhVDc4dw</description>
+경품명: 추적중
+출처: 구글 뉴스(Vietnam.vn)
+https://news.google.com/rss/articles/CBMimgFBVV95cUxQd3Q3ampoYWpSWEVKcGh1SHk0X3dBV2w1WjRxWUZwQWo0SnVHc0dQWGVCQVhJWDFjSExheDd6MlZqcjEzQVQwTnZaNU16Sm5JZ0t6LUVjUERTQ0RZOWM1UjM2cGVmU2phLTJ2M3MtMUh5RFA0VVpFMzJBQVhpQy0xZWxHTFd6a1l1YTdWN0VtYTVuWWtGRm1Lbk1n</description>
       <category>기타</category>
-      <dropradar:eventName>터치소울, 서울드래곤시티 연말 행사 협업 브랜드로 참여</dropradar:eventName>
+      <dropradar:eventName>Vikki Digital Bank와 함께 현명하게 쇼핑하고, 다양한 할인 혜택과 경품을 누리세요.</dropradar:eventName>
       <dropradar:startDate>추적중</dropradar:startDate>
       <dropradar:endDate>추적중</dropradar:endDate>
       <dropradar:announceDate>추적중</dropradar:announceDate>
-      <dropradar:prizeName>터치소울</dropradar:prizeName>
+      <dropradar:prizeName>추적중</dropradar:prizeName>
+      <dropradar:searchTags />
     </item>
     <item>
-      <title>‘성균인 친구 찾기’ 이벤트 개최… SKKU-LINE으로 동문 네트워크 활성화</title>
-      <link>https://news.google.com/rss/articles/CBMibkFVX3lxTFBWNHk3WW9pRlEwTW5fUEQ4b2tILXhvano5dWpZdXQ5WFp3Nl95Uk9NTlIyMEZkQWdHdjNteG4wMVIySTM1YzFMWnI0dHoxM0p0RHF2LUV4OV9IZ2N1b2U5dmlyaElXOWl2TV93MG1R</link>
-      <guid isPermaLink="false">google_news:cb908b047ad56748</guid>
+      <title>ABBank와 함께 설날을 축하하세요: Jaecoo J5 오토바이 3대와 수천 가지의 다양한 선물을 받을 수 있는 기회!</title>
+      <link>https://news.google.com/rss/articles/CBMiqAFBVV95cUxQZmtxRjRINTh2blo3bWh4em5OMTRnZlMyWnA4SUYycWpBRXk5S283Q1dtbHd0aUVRV1hqZTdMZU9MZTg3WlFFb0tkbWRkRXMzRWwtb2QwdVJ1NmozY3JZNThUMHhiS1BSQ3ptcDE3RzVzRFFYWnM5eGhpVDFzY2dzSzBNd185WldzU3ZBTXFzNGEwdG9GdjctR1VOQkNSTGp3MXUxSVJySm4</link>
+      <guid isPermaLink="false">google_news:a1b8061733568013</guid>
       <pubDate>Fri, 18 Dec 2026 09:00:00 +0900</pubDate>
       <atom:updated>2026-12-18T09:00:00+09:00</atom:updated>
-      <description>이벤트명: ‘성균인 친구 찾기’ 이벤트 개최… SKKU-LINE으로 동문 네트워크 활성화
+      <description>이벤트명: ABBank와 함께 설날을 축하하세요: Jaecoo J5 오토바이 3대와 수천 가지의 다양한 선물을 받을 수 있는 기회!
 시작일: 추적중
 종료일: 추적중
 발표일: 추적중
-경품명: 성균인 친구 찾기
-출처: 구글 뉴스(www.spressnews.com)
-https://news.google.com/rss/articles/CBMibkFVX3lxTFBWNHk3WW9pRlEwTW5fUEQ4b2tILXhvano5dWpZdXQ5WFp3Nl95Uk9NTlIyMEZkQWdHdjNteG4wMVIySTM1YzFMWnI0dHoxM0p0RHF2LUV4OV9IZ2N1b2U5dmlyaElXOWl2TV93MG1R</description>
+경품명: 추적중
+출처: 구글 뉴스(Vietnam.vn)
+https://news.google.com/rss/articles/CBMiqAFBVV95cUxQZmtxRjRINTh2blo3bWh4em5OMTRnZlMyWnA4SUYycWpBRXk5S283Q1dtbHd0aUVRV1hqZTdMZU9MZTg3WlFFb0tkbWRkRXMzRWwtb2QwdVJ1NmozY3JZNThUMHhiS1BSQ3ptcDE3RzVzRFFYWnM5eGhpVDFzY2dzSzBNd185WldzU3ZBTXFzNGEwdG9GdjctR1VOQkNSTGp3MXUxSVJySm4</description>
       <category>기타</category>
-      <dropradar:eventName>‘성균인 친구 찾기’ 이벤트 개최… SKKU-LINE으로 동문 네트워크 활성화</dropradar:eventName>
+      <dropradar:eventName>ABBank와 함께 설날을 축하하세요: Jaecoo J5 오토바이 3대와 수천 가지의 다양한 선물을 받을 수 있는 기회!</dropradar:eventName>
       <dropradar:startDate>추적중</dropradar:startDate>
       <dropradar:endDate>추적중</dropradar:endDate>
       <dropradar:announceDate>추적중</dropradar:announceDate>
-      <dropradar:prizeName>성균인 친구 찾기</dropradar:prizeName>
+      <dropradar:prizeName>추적중</dropradar:prizeName>
+      <dropradar:searchTags />
+    </item>
+    <item>
+      <title>제주를 이해하고 AI 역량 키우고…무료 교육에 경품까지</title>
+      <link>https://news.google.com/rss/articles/CBMibEFVX3lxTE5xLUN1Rmpwc2NUVmlzTFRtVWtBVHpUT2x1OHN3c2Q0Y1pnNXVJd3owQXVZN0Y5XzRKRUhTTjZOSXluYnozZUliemNHbWNqbDJjOTNRbkd5cGVPQXRCUlcycnpoQm9LUGpQQ1p6RQ</link>
+      <guid isPermaLink="false">google_news:2232da10c6ea5d7f</guid>
+      <pubDate>Fri, 18 Dec 2026 09:00:00 +0900</pubDate>
+      <atom:updated>2026-12-18T09:00:00+09:00</atom:updated>
+      <description>이벤트명: 제주를 이해하고 AI 역량 키우고…무료 교육에 경품까지
+시작일: 추적중
+종료일: 추적중
+발표일: 추적중
+경품명: 추적중
+출처: 구글 뉴스(일간제주)
+https://news.google.com/rss/articles/CBMibEFVX3lxTE5xLUN1Rmpwc2NUVmlzTFRtVWtBVHpUT2x1OHN3c2Q0Y1pnNXVJd3owQXVZN0Y5XzRKRUhTTjZOSXluYnozZUliemNHbWNqbDJjOTNRbkd5cGVPQXRCUlcycnpoQm9LUGpQQ1p6RQ</description>
+      <category>기타</category>
+      <dropradar:eventName>제주를 이해하고 AI 역량 키우고…무료 교육에 경품까지</dropradar:eventName>
+      <dropradar:startDate>추적중</dropradar:startDate>
+      <dropradar:endDate>추적중</dropradar:endDate>
+      <dropradar:announceDate>추적중</dropradar:announceDate>
+      <dropradar:prizeName>추적중</dropradar:prizeName>
+      <dropradar:searchTags />
     </item>
     <item>
       <title>'듄: 파트 3' 개봉 1주 차 특전 공개... 극장별 특전·증정 일정은?</title>
@@ -506,7 +658,7 @@ https://news.google.com/rss/articles/CBMibkFVX3lxTFBWNHk3WW9pRlEwTW5fUEQ4b2tILXh
 시작일: 추적중
 종료일: 추적중
 발표일: 추적중
-경품명: 듄: 파트 3
+경품명: 추적중
 출처: 구글 뉴스(금강일보)
 https://news.google.com/rss/articles/CBMiakFVX3lxTE85ZUJtU285Q3UtbWM3d2c2c0RCQVJYYWpZNTNnVlFlMFhJNVRTVll6bnFHRXBETGROcmUxY1Yyczd0VUJtcGZ1dkhwcVNvY1JpUzE3VU5EOHc5YTNrQmFtaUNkM1EyTUp4OUE</description>
       <category>기타</category>
@@ -514,69 +666,8 @@ https://news.google.com/rss/articles/CBMiakFVX3lxTE85ZUJtU285Q3UtbWM3d2c2c0RCQVJ
       <dropradar:startDate>추적중</dropradar:startDate>
       <dropradar:endDate>추적중</dropradar:endDate>
       <dropradar:announceDate>추적중</dropradar:announceDate>
-      <dropradar:prizeName>듄: 파트 3</dropradar:prizeName>
-    </item>
-    <item>
-      <title>남해군, 제3회 남해보물초 시금치 축제 기념 SNS 댓글 이벤트 진행</title>
-      <link>https://news.google.com/rss/articles/CBMiREFVX3lxTE5TSHhjNWhidDVfY2ZZYkQ4Q1lfU2t4N2pKcFhNWEZZbUpRaFBtQ3RmSnlpdkE5alhPQno2ajdyNW1vTHd2</link>
-      <guid isPermaLink="false">google_news:11add5dc0b359aaf</guid>
-      <pubDate>Fri, 18 Dec 2026 09:00:00 +0900</pubDate>
-      <atom:updated>2026-12-18T09:00:00+09:00</atom:updated>
-      <description>이벤트명: 남해군, 제3회 남해보물초 시금치 축제 기념 SNS 댓글 이벤트 진행
-시작일: 추적중
-종료일: 추적중
-발표일: 추적중
-경품명: SNS 댓글
-출처: 구글 뉴스(이트레블뉴스)
-태그: 댓글
-https://news.google.com/rss/articles/CBMiREFVX3lxTE5TSHhjNWhidDVfY2ZZYkQ4Q1lfU2t4N2pKcFhNWEZZbUpRaFBtQ3RmSnlpdkE5alhPQno2ajdyNW1vTHd2</description>
-      <category>기타</category>
-      <dropradar:eventName>남해군, 제3회 남해보물초 시금치 축제 기념 SNS 댓글 이벤트 진행</dropradar:eventName>
-      <dropradar:startDate>추적중</dropradar:startDate>
-      <dropradar:endDate>추적중</dropradar:endDate>
-      <dropradar:announceDate>추적중</dropradar:announceDate>
-      <dropradar:prizeName>SNS 댓글</dropradar:prizeName>
-    </item>
-    <item>
-      <title>Q가 없는 QnA 그리고 구독자 이벤트</title>
-      <link>https://news.google.com/rss/articles/CBMiO0FVX3lxTE1ZUnBCeE54SE5kRHVGQjBlR0NFakFxdlpnZzh1SFI3eHJVbmRRUXRBVFZ5NzJHQ0JaTElz</link>
-      <guid isPermaLink="false">google_news:99a4c9f1262b1953</guid>
-      <pubDate>Fri, 18 Dec 2026 09:00:00 +0900</pubDate>
-      <atom:updated>2026-12-18T09:00:00+09:00</atom:updated>
-      <description>이벤트명: Q가 없는 QnA 그리고 구독자 이벤트
-시작일: 추적중
-종료일: 추적중
-발표일: 추적중
-경품명: 추적중
-출처: 구글 뉴스(Howl.Link)
-https://news.google.com/rss/articles/CBMiO0FVX3lxTE1ZUnBCeE54SE5kRHVGQjBlR0NFakFxdlpnZzh1SFI3eHJVbmRRUXRBVFZ5NzJHQ0JaTElz</description>
-      <category>기타</category>
-      <dropradar:eventName>Q가 없는 QnA 그리고 구독자 이벤트</dropradar:eventName>
-      <dropradar:startDate>추적중</dropradar:startDate>
-      <dropradar:endDate>추적중</dropradar:endDate>
-      <dropradar:announceDate>추적중</dropradar:announceDate>
       <dropradar:prizeName>추적중</dropradar:prizeName>
-    </item>
-    <item>
-      <title>명륜진사갈비, 연말 모임 ‘결제자 룰렛’ 이벤트 진행</title>
-      <link>https://news.google.com/rss/articles/CBMickFVX3lxTE9tQzVHZ24wZXhRVEdEa21sYWVhblNBVC1HcjZ0dG9Qa1UyVElmSThiTURocTRjaDhfcU1SQW00cDBKQ0xEVm44WmpVYWF5QzBBSzJOd3FpRnNUVXdUbGlraGNtYTNuSEdIOWxRQWtJcTA1Z9IBckFVX3lxTE9tQzVHZ24wZXhRVEdEa21sYWVhblNBVC1HcjZ0dG9Qa1UyVElmSThiTURocTRjaDhfcU1SQW00cDBKQ0xEVm44WmpVYWF5QzBBSzJOd3FpRnNUVXdUbGlraGNtYTNuSEdIOWxRQWtJcTA1Zw</link>
-      <guid isPermaLink="false">google_news:bc5921cab76b5b33</guid>
-      <pubDate>Fri, 18 Dec 2026 09:00:00 +0900</pubDate>
-      <atom:updated>2026-12-18T09:00:00+09:00</atom:updated>
-      <description>이벤트명: 명륜진사갈비, 연말 모임 ‘결제자 룰렛’ 이벤트 진행
-시작일: 추적중
-종료일: 추적중
-발표일: 추적중
-경품명: 명륜진사갈비
-출처: 구글 뉴스(메가경제)
-태그: 구매필요, 룰렛
-https://news.google.com/rss/articles/CBMickFVX3lxTE9tQzVHZ24wZXhRVEdEa21sYWVhblNBVC1HcjZ0dG9Qa1UyVElmSThiTURocTRjaDhfcU1SQW00cDBKQ0xEVm44WmpVYWF5QzBBSzJOd3FpRnNUVXdUbGlraGNtYTNuSEdIOWxRQWtJcTA1Z9IBckFVX3lxTE9tQzVHZ24wZXhRVEdEa21sYWVhblNBVC1HcjZ0dG9Qa1UyVElmSThiTURocTRjaDhfcU1SQW00cDBKQ0xEVm44WmpVYWF5QzBBSzJOd3FpRnNUVXdUbGlraGNtYTNuSEdIOWxRQWtJcTA1Zw</description>
-      <category>기타</category>
-      <dropradar:eventName>명륜진사갈비, 연말 모임 ‘결제자 룰렛’ 이벤트 진행</dropradar:eventName>
-      <dropradar:startDate>추적중</dropradar:startDate>
-      <dropradar:endDate>추적중</dropradar:endDate>
-      <dropradar:announceDate>추적중</dropradar:announceDate>
-      <dropradar:prizeName>명륜진사갈비</dropradar:prizeName>
+      <dropradar:searchTags />
     </item>
   </channel>
 </rss>

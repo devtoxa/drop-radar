@@ -5,7 +5,7 @@
     <link>https://devtoxa.github.io/drop_radar/feeds/travel.xml</link>
     <description>여행·숙박 경품 응모 이벤트</description>
     <language>ko-KR</language>
-    <lastBuildDate>Fri, 18 Dec 2026 14:56:28 +0900</lastBuildDate>
+    <lastBuildDate>Fri, 18 Dec 2026 15:32:28 +0900</lastBuildDate>
     <image>
       <url>https://devtoxa.github.io/drop_radar/icon.svg</url>
       <title>DropRadar</title>
@@ -23,7 +23,7 @@
 시작일: 추적중
 종료일: 추적중
 발표일: 추적중
-경품명: 리모, 캐리어
+경품명: 추적중
 출처: 구글 뉴스(뉴스후플러스)
 https://news.google.com/rss/articles/CBMibkFVX3lxTFBoS2FsbWFZMllRTmJ2RURjN0xDTXVJd2h2QWNWVWdqQm5LbXlnbVg0N25YbXl1aFhjaks0TWtlbkM0ZGl1QmtlVkIzN3djNW14MlVXQ3B3S3hyY25MdHk5ckJGX2pqMWVNNnVCc3JR</description>
       <category>여행·숙박</category>
@@ -31,67 +31,29 @@ https://news.google.com/rss/articles/CBMibkFVX3lxTFBoS2FsbWFZMllRTmJ2RURjN0xDTXV
       <dropradar:startDate>추적중</dropradar:startDate>
       <dropradar:endDate>추적중</dropradar:endDate>
       <dropradar:announceDate>추적중</dropradar:announceDate>
-      <dropradar:prizeName>리모, 캐리어</dropradar:prizeName>
+      <dropradar:prizeName>추적중</dropradar:prizeName>
+      <dropradar:searchTags />
     </item>
     <item>
-      <title>롯데호텔 제주 크리스마스·연말연시 특별 이벤트</title>
-      <link>https://news.google.com/rss/articles/CBMiZ0FVX3lxTE56a0hILXFtaEQtM0NMTWZvdk9vd2ZlMXlKTFVEdFlaa2ROWXIwTVQwQWVVLVJITmhvbXN4U28zbDRQWlVqeVJLaVJaMm5YUVpHYlVfZG14MS1nZE9VdjlDdTdCMnduckk</link>
-      <guid isPermaLink="false">google_news:273645ab3de68ab4</guid>
+      <title>'아침마당' 이세영 "커플호텔권 경품 놓쳤다, 너무 아쉬워"</title>
+      <link>https://news.google.com/rss/articles/CBMiT0FVX3lxTFB4cXZuNlJTZ2NqZ2dYU1hkRWJNZ0ZxRjRzTm1FTnBBNXhCbTNpQzNRaFA1TnRVRjFHT00yZTFNUGNjZzdRSnVqQ1JjbmdzWTg</link>
+      <guid isPermaLink="false">google_news:7abb5de391ba6883</guid>
       <pubDate>Fri, 18 Dec 2026 09:00:00 +0900</pubDate>
       <atom:updated>2026-12-18T09:00:00+09:00</atom:updated>
-      <description>이벤트명: 롯데호텔 제주 크리스마스·연말연시 특별 이벤트
+      <description>이벤트명: '아침마당' 이세영 "커플호텔권 경품 놓쳤다, 너무 아쉬워"
 시작일: 추적중
 종료일: 추적중
 발표일: 추적중
 경품명: 추적중
-출처: 구글 뉴스(제민일보)
-https://news.google.com/rss/articles/CBMiZ0FVX3lxTE56a0hILXFtaEQtM0NMTWZvdk9vd2ZlMXlKTFVEdFlaa2ROWXIwTVQwQWVVLVJITmhvbXN4U28zbDRQWlVqeVJLaVJaMm5YUVpHYlVfZG14MS1nZE9VdjlDdTdCMnduckk</description>
+출처: 구글 뉴스(조이뉴스24)
+https://news.google.com/rss/articles/CBMiT0FVX3lxTFB4cXZuNlJTZ2NqZ2dYU1hkRWJNZ0ZxRjRzTm1FTnBBNXhCbTNpQzNRaFA1TnRVRjFHT00yZTFNUGNjZzdRSnVqQ1JjbmdzWTg</description>
       <category>여행·숙박</category>
-      <dropradar:eventName>롯데호텔 제주 크리스마스·연말연시 특별 이벤트</dropradar:eventName>
+      <dropradar:eventName>'아침마당' 이세영 "커플호텔권 경품 놓쳤다, 너무 아쉬워"</dropradar:eventName>
       <dropradar:startDate>추적중</dropradar:startDate>
       <dropradar:endDate>추적중</dropradar:endDate>
       <dropradar:announceDate>추적중</dropradar:announceDate>
       <dropradar:prizeName>추적중</dropradar:prizeName>
-    </item>
-    <item>
-      <title>"호텔·셰프 요리부터 인기 간편식까지"…신세계라이브쇼핑, 연말 '미식' 행사</title>
-      <link>https://news.google.com/rss/articles/CBMicEFVX3lxTE9XSmZLbElZSHRHZUNqSlcyS3Bid0FKNk5LVHNCblhzUnVFMkhNZHlmOFEyb3kxUzVqQTVFVXg0S2xyejlJb0lBWEZjVXV4R0x1aU9GUnNraUtHSHRwNVRZVHcyR3l2dzN1dnIzem5neGU</link>
-      <guid isPermaLink="false">google_news:61164106d12919b8</guid>
-      <pubDate>Fri, 18 Dec 2026 09:00:00 +0900</pubDate>
-      <atom:updated>2026-12-18T09:00:00+09:00</atom:updated>
-      <description>이벤트명: "호텔·셰프 요리부터 인기 간편식까지"…신세계라이브쇼핑, 연말 '미식' 행사
-시작일: 추적중
-종료일: 추적중
-발표일: 추적중
-경품명: 미식
-출처: 구글 뉴스(신아일보)
-https://news.google.com/rss/articles/CBMicEFVX3lxTE9XSmZLbElZSHRHZUNqSlcyS3Bid0FKNk5LVHNCblhzUnVFMkhNZHlmOFEyb3kxUzVqQTVFVXg0S2xyejlJb0lBWEZjVXV4R0x1aU9GUnNraUtHSHRwNVRZVHcyR3l2dzN1dnIzem5neGU</description>
-      <category>여행·숙박</category>
-      <dropradar:eventName>"호텔·셰프 요리부터 인기 간편식까지"…신세계라이브쇼핑, 연말 '미식' 행사</dropradar:eventName>
-      <dropradar:startDate>추적중</dropradar:startDate>
-      <dropradar:endDate>추적중</dropradar:endDate>
-      <dropradar:announceDate>추적중</dropradar:announceDate>
-      <dropradar:prizeName>미식</dropradar:prizeName>
-    </item>
-    <item>
-      <title>비엣뱅크는 매달 진행되는 "즐거움 쌓기 - 즐거움 가득한 여행" 이벤트의 당첨자 20명을 선정했습니다.</title>
-      <link>https://news.google.com/rss/articles/CBMioAFBVV95cUxPdkoyN0Z1eXcyUTM4TEx6RFplQjRFd2lmSHlFcUtYZEk1R2gxb29veDE5dWNiTnZWM0V5LUlBTVBVTVI3NVBHZHYtUlpMU0ZtaUc3MTFtWVhZOFJpNHQzcGdqbi1kQWhuXzBuMHI2ZDB2OWdjd3E2b281YlQtRnh6d2kyQk56TXFHOEZpQVB0cVE2cnFVd1hwdGM1bDVpRnh0</link>
-      <guid isPermaLink="false">google_news:7bfbc79ba2f10028</guid>
-      <pubDate>Fri, 18 Dec 2026 09:00:00 +0900</pubDate>
-      <atom:updated>2026-12-18T09:00:00+09:00</atom:updated>
-      <description>이벤트명: 비엣뱅크는 매달 진행되는 "즐거움 쌓기 - 즐거움 가득한 여행" 이벤트의 당첨자 20명을 선정했습니다.
-시작일: 추적중
-종료일: 추적중
-발표일: 추적중
-경품명: 즐거움 가득한 여행
-출처: 구글 뉴스(Vietnam.vn)
-https://news.google.com/rss/articles/CBMioAFBVV95cUxPdkoyN0Z1eXcyUTM4TEx6RFplQjRFd2lmSHlFcUtYZEk1R2gxb29veDE5dWNiTnZWM0V5LUlBTVBVTVI3NVBHZHYtUlpMU0ZtaUc3MTFtWVhZOFJpNHQzcGdqbi1kQWhuXzBuMHI2ZDB2OWdjd3E2b281YlQtRnh6d2kyQk56TXFHOEZpQVB0cVE2cnFVd1hwdGM1bDVpRnh0</description>
-      <category>여행·숙박</category>
-      <dropradar:eventName>비엣뱅크는 매달 진행되는 "즐거움 쌓기 - 즐거움 가득한 여행" 이벤트의 당첨자 20명을 선정했습니다.</dropradar:eventName>
-      <dropradar:startDate>추적중</dropradar:startDate>
-      <dropradar:endDate>추적중</dropradar:endDate>
-      <dropradar:announceDate>추적중</dropradar:announceDate>
-      <dropradar:prizeName>즐거움 가득한 여행</dropradar:prizeName>
+      <dropradar:searchTags />
     </item>
   </channel>
 </rss>

@@ -55,6 +55,10 @@ MODEL_FILE = "qwen2.5-1.5b-instruct-q4_k_m.gguf"
 MODEL_DIR = Path(os.environ.get(
     "DROPRADAR_MODEL_DIR", Path.home() / ".cache" / "drop-radar" / "models"))
 FIELDS = ("start_date", "end_date", "announce_date", "prize_name")
+SEARCH_TAGS_MAX = 8
+# 검색 태그로 쓸모없는 일반어 (단독 태그로는 버린다)
+GENERIC_SEARCH_TAGS = {"경품", "이벤트", "행사", "추첨", "응모", "증정", "당첨",
+                       "선물", "혜택", "프로모션", "캠페인", "참여", "고객"}
 GENERIC_PRIZES = {"경품", "선물", "이벤트", "상품", "혜택", "쿠폰", "포인트",
                   "미정", "추적중"}  # 빈 값 표시 문구는 경품명이 아니다
 # 모델 컨텍스트(n_ctx=2048)를 넘지 않게 입력 길이를 제한한다.
@@ -148,11 +152,21 @@ def needs_link_fetch(item: dict, today: date) -> bool:
     return checked is None or (today - checked).days >= LINK_RETRY_DAYS
 
 
+def needs_search_tags(item: dict) -> bool:
+    """검색 태그가 아직 없거나, 내용이 바뀌어 다시 뽑을 차례인지."""
+    if item.get("search_tags"):
+        return item.get("search_tags_hash") != semantic_hash(item)
+    return item.get("search_tags_hash") != semantic_hash(item)
+
+
 def needs_enrichment(item: dict, today: date | None = None) -> bool:
-    """빈 칸이 있고, 제목/내용이 바뀌었거나 원본 링크 확인 차례인 항목만."""
-    if not missing_fields(item):
+    """빈 칸이 있거나 검색 태그가 필요한 항목 중, 내용이 바뀌었거나
+    원본 링크 확인 차례인 것만."""
+    if not missing_fields(item) and not needs_search_tags(item):
         return False
     if item.get("semantic_hash") != semantic_hash(item):
+        return True
+    if needs_search_tags(item):
         return True
     return today is not None and needs_link_fetch(item, today)
 
@@ -242,13 +256,14 @@ def apply_rule_extraction(item: dict, body: str, today: date) -> int:
 
 SYSTEM_PROMPT = """너는 경품 이벤트 제목과 내용에서 RSS 피드 항목 필드를 추출하는 도구다.
 출력은 RSS 항목에 그대로 들어가는 아래 JSON 객체 하나뿐이다. 다른 키, 설명, 마크다운, 코드 블록을 절대 붙이지 마라.
-{"start_date": "YYYY-MM-DD" 또는 null, "end_date": "YYYY-MM-DD" 또는 null, "announce_date": "YYYY-MM-DD" 또는 null, "prize_name": "경품명" 또는 null}
+{"start_date": "YYYY-MM-DD" 또는 null, "end_date": "YYYY-MM-DD" 또는 null, "announce_date": "YYYY-MM-DD" 또는 null, "prize_name": "경품명" 또는 null, "search_tags": ["검색 키워드", ...]}
 
 필드와 RSS 컬럼의 대응:
 - start_date: RSS "시작일" 컬럼. 이벤트/응모가 시작되는 날.
 - end_date: RSS "종료일" 컬럼. 응모 마감일. "~까지", "마감" 표현의 날짜가 여기 들어간다.
 - announce_date: RSS "발표일" 컬럼. 당첨자 발표일. 마감일과 혼동하지 마라.
 - prize_name: RSS "경품명" 컬럼에 그대로 표시될 짧은 경품 이름.
+- search_tags: 이 이벤트를 찾을 때 쓸 한국어 검색 키워드 최대 8개. 상품 종류(예: 치킨, 노트북), 브랜드, 카테고리(예: 외식, 가전), 동의어(예: 상품권과 기프티콘)를 포함해라. 제목과 내용에 근거한 것만 넣고, "경품/이벤트/행사" 같은 일반어는 넣지 마라.
 
 규칙:
 - 제목과 내용에 근거가 있는 값만 채우고, 근거가 없으면 null로 둬라. 추측하지 마라.
@@ -262,11 +277,11 @@ SYSTEM_PROMPT = """너는 경품 이벤트 제목과 내용에서 RSS 피드 항
 
 예시:
 제목과 내용: "bhc, 크리스마스까지 매일 치킨 쿠폰 증정 이벤트" (기준일 2026-12-18)
-답: {"start_date": null, "end_date": "2026-12-25", "announce_date": null, "prize_name": "치킨 쿠폰"}
+답: {"start_date": null, "end_date": "2026-12-25", "announce_date": null, "prize_name": "치킨 쿠폰", "search_tags": ["치킨", "쿠폰", "bhc", "외식", "기프티콘"]}
 제목과 내용: "연말까지 네이버페이 경품 응모, 당첨 발표는 내년 1월 5일" (기준일 2026-12-18)
-답: {"start_date": null, "end_date": "2026-12-31", "announce_date": "2027-01-05", "prize_name": "네이버페이"}
+답: {"start_date": null, "end_date": "2026-12-31", "announce_date": "2027-01-05", "prize_name": "네이버페이", "search_tags": ["네이버페이", "포인트", "페이", "상품권"]}
 제목과 내용: "겨울 경품 이벤트 진행 중" (기준일 2026-12-18)
-답: {"start_date": null, "end_date": null, "announce_date": null, "prize_name": null}"""
+답: {"start_date": null, "end_date": null, "announce_date": null, "prize_name": null, "search_tags": []}"""
 
 
 def build_prompt(item: dict, today: date) -> str:
@@ -277,7 +292,7 @@ def build_prompt(item: dict, today: date) -> str:
         f"이미 알고 있는 값: {json.dumps(known, ensure_ascii=False)}\n"
         f"이벤트 제목과 내용:\n{item_text(item)}\n\n"
         "위 제목과 내용에서 RSS 컬럼 값(시작일 start_date, 종료일/응모 마감일 end_date, "
-        "발표일/당첨자 발표일 announce_date, 경품명 prize_name)을 추출해 "
+        "발표일/당첨자 발표일 announce_date, 경품명 prize_name, 검색 태그 search_tags)을 추출해 "
         "지정된 JSON 객체 하나로만 답해라. 빈 값은 \"미정\"/\"추적중\"이 아니라 null이다."
     )
 
@@ -438,6 +453,32 @@ def validate_result(result: dict, item: dict, today: date) -> dict:
             joined = ", ".join(names)
             if joined and len(joined) <= 120:
                 accepted["prize_name"] = joined
+
+    # 검색 태그: 상품 종류·브랜드·카테고리·동의어 최대 8개.
+    # 동의어는 원문에 없을 수 있어 부분 문자열 검증을 하지 않되,
+    # 길이·일반어·중복만 거른다. 나중에 임베딩 벡터를 붙일 때도
+    # 이 태그를 입력으로 쓸 수 있게 search_tags 필드로 분리해 둔다.
+    raw_tags = result.get("search_tags")
+    if isinstance(raw_tags, list):
+        tags: list[str] = []
+        seen: set[str] = set()
+        for raw in raw_tags:
+            if not isinstance(raw, str):
+                continue
+            tag = re.sub(r"\s+", " ", raw).strip(" ,·#")
+            if not (1 <= len(tag) <= 20):
+                continue
+            if tag in GENERIC_SEARCH_TAGS:
+                continue
+            key = _normalize(tag)
+            if not key or key in seen:
+                continue
+            seen.add(key)
+            tags.append(tag)
+            if len(tags) >= SEARCH_TAGS_MAX:
+                break
+        if tags and tags != list(item.get("search_tags") or []):
+            accepted["search_tags"] = tags
     return accepted
 
 
@@ -494,9 +535,11 @@ class LocalModel:
 # ---------------------------------------------------------------- 보강 실행
 
 def _is_target(item: dict, today: date, fetch_link) -> bool:
-    if not missing_fields(item):
+    if not missing_fields(item) and not needs_search_tags(item):
         return False
     if item.get("semantic_hash") != semantic_hash(item):
+        return True
+    if needs_search_tags(item):
         return True
     return bool(fetch_link) and needs_link_fetch(item, today)
 
@@ -682,12 +725,12 @@ def enrich_items(items: list[dict], infer, today: date,
                     content_changed = True
                 item["description"], item["content"] = description, content
                 filled += apply_rule_extraction(item, body, today)
-        if not missing_fields(item):
+        if not missing_fields(item) and not needs_search_tags(item):
             item["semantic_hash"] = semantic_hash(item)
             item["semantic_checked_at"] = today.isoformat()
             durations.append(clock() - item_started)
             continue
-        if not hash_changed and not content_changed:
+        if not hash_changed and not content_changed and not needs_search_tags(item):
             # 링크만 확인하러 온 항목인데 새 본문이 없으면 모델을 다시 돌리지 않는다.
             durations.append(clock() - item_started)
             continue
@@ -708,6 +751,7 @@ def enrich_items(items: list[dict], infer, today: date,
             item["updated_at"] = today.isoformat()
             log(f"[enrich] {item.get('title', '')[:40]} -> {accepted}")
         item["semantic_hash"] = semantic_hash(item)
+        item["search_tags_hash"] = semantic_hash(item)
         item["semantic_checked_at"] = today.isoformat()
         durations.append(clock() - item_started)
         if deadline is not None and pos + 1 < len(selected) and checked % 10 == 0:
@@ -728,7 +772,9 @@ def feed_has_stale_placeholder(rss_path: Path) -> bool:
 
 
 def fill_stats(items: list[dict]) -> dict:
-    return {f: sum(1 for i in items if i.get(f)) for f in FIELDS}
+    stats = {f: sum(1 for i in items if i.get(f)) for f in FIELDS}
+    stats["search_tags"] = sum(1 for i in items if i.get("search_tags"))
+    return stats
 
 
 def main(argv=None) -> int:
@@ -763,6 +809,7 @@ def main(argv=None) -> int:
     log(f"[enrich] 전체 {len(items)}건, 분석 대상 {len(targets)}건"
         f"(링크 분석 대상 {len(link_targets)}건), 채움 {before}")
     stale_feed = feed_has_stale_placeholder(ROOT / "docs" / "rss.xml")
+    feed_before = crawler.feed_guids(items, today)
     if args.dry_run:
         return 0
     if not targets:
@@ -780,7 +827,9 @@ def main(argv=None) -> int:
     after = fill_stats(items)
     log(f"[enrich] 분석 {checked}건, 채워진 필드 {filled}개, 채움 {before} -> {after}")
 
-    if filled or stale_feed:
+    # 채워진 필드가 없어도, 분석 후 약한 항목이 피드에서 숨겨지는 등
+    # 피드 포함 집합이 바뀌었으면 재생성한다.
+    if filled or stale_feed or crawler.feed_guids(items, today) != feed_before:
         crawler.write_outputs(items, config, now)
     else:
         # semantic_hash만 갱신된 경우 피드는 건드리지 않고 아카이브만 저장

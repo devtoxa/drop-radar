@@ -5,7 +5,7 @@
     <link>https://devtoxa.github.io/drop_radar/feeds/home-digital.xml</link>
     <description>가전·디지털 경품 응모 이벤트</description>
     <language>ko-KR</language>
-    <lastBuildDate>Fri, 18 Dec 2026 14:56:28 +0900</lastBuildDate>
+    <lastBuildDate>Fri, 18 Dec 2026 15:32:28 +0900</lastBuildDate>
     <image>
       <url>https://devtoxa.github.io/drop_radar/icon.svg</url>
       <title>DropRadar</title>
@@ -23,7 +23,7 @@
 시작일: 추적중
 종료일: 추적중
 발표일: 추적중
-경품명: 자동차, TV, 세탁기
+경품명: 추적중
 출처: 구글 뉴스(Vietnam.vn)
 https://news.google.com/rss/articles/CBMiswFBVV95cUxPR0lWbm1vMXpKX2pQUXZsM2FCYlBwUUJSNFZnZm53RFFTMDNHbEFMdElyTHBGbFdHQ3RIQXlTYzl1a0VrYWxacTZQeVlEeUs0SXpKWTdUeXQ4UTc1ODNJQl9oRWFjXzJFVUFKdXc5OFBIZWd4TU96OU9oNmZHNFp0Sk5SZGh6U2NKcEtLVHJFb01hQUk4N3NOSE5GYVU0N3JheFc4YzhKOEdnelVYMWNXS2pzUQ</description>
       <category>가전·디지털</category>
@@ -31,27 +31,29 @@ https://news.google.com/rss/articles/CBMiswFBVV95cUxPR0lWbm1vMXpKX2pQUXZsM2FCYlB
       <dropradar:startDate>추적중</dropradar:startDate>
       <dropradar:endDate>추적중</dropradar:endDate>
       <dropradar:announceDate>추적중</dropradar:announceDate>
-      <dropradar:prizeName>자동차, TV, 세탁기</dropradar:prizeName>
+      <dropradar:prizeName>추적중</dropradar:prizeName>
+      <dropradar:searchTags />
     </item>
     <item>
-      <title>엘리하이, 신규 TV 광고 온에어 및 이벤트 진행</title>
-      <link>https://news.google.com/rss/articles/CBMiYEFVX3lxTFB4ZDZycDZxR252cW5FM3ZQbllSTnlKWUhmSU5SZmh6SkNiSno5bkctZk1XREM0UE5HRGdQVU5HM3dmTzA4b0tqOXlRZnhBcDV2VDg3R3VuT0FWbzZCajBPeg</link>
-      <guid isPermaLink="false">google_news:b312883b8dfd5506</guid>
+      <title>컬러풀, 888g 초경량 고성능 AI 노트북 ‘Epoch Air 14 SE’ 출시</title>
+      <link>https://news.google.com/rss/articles/CBMiYEFVX3lxTE55ekpEVzZ4UlNkUEZpRk5WTG42ekJVUUkxR2pCQlpEMjhDbmdDWHlleTJwMFZWd1F1U2NQX2RfdXlRT1BzVHRla28zX0pIdGdid05PempKOWtfeDdER04yNA</link>
+      <guid isPermaLink="false">google_news:29b162c7031fcccc</guid>
       <pubDate>Fri, 18 Dec 2026 09:00:00 +0900</pubDate>
       <atom:updated>2026-12-18T09:00:00+09:00</atom:updated>
-      <description>이벤트명: 엘리하이, 신규 TV 광고 온에어 및 이벤트 진행
+      <description>이벤트명: 컬러풀, 888g 초경량 고성능 AI 노트북 ‘Epoch Air 14 SE’ 출시
 시작일: 추적중
 종료일: 추적중
 발표일: 추적중
-경품명: TV 광고
-출처: 구글 뉴스(마이데일리)
-https://news.google.com/rss/articles/CBMiYEFVX3lxTFB4ZDZycDZxR252cW5FM3ZQbllSTnlKWUhmSU5SZmh6SkNiSno5bkctZk1XREM0UE5HRGdQVU5HM3dmTzA4b0tqOXlRZnhBcDV2VDg3R3VuT0FWbzZCajBPeg</description>
+경품명: 추적중
+출처: 구글 뉴스(올포칩)
+https://news.google.com/rss/articles/CBMiYEFVX3lxTE55ekpEVzZ4UlNkUEZpRk5WTG42ekJVUUkxR2pCQlpEMjhDbmdDWHlleTJwMFZWd1F1U2NQX2RfdXlRT1BzVHRla28zX0pIdGdid05PempKOWtfeDdER04yNA</description>
       <category>가전·디지털</category>
-      <dropradar:eventName>엘리하이, 신규 TV 광고 온에어 및 이벤트 진행</dropradar:eventName>
+      <dropradar:eventName>컬러풀, 888g 초경량 고성능 AI 노트북 ‘Epoch Air 14 SE’ 출시</dropradar:eventName>
       <dropradar:startDate>추적중</dropradar:startDate>
       <dropradar:endDate>추적중</dropradar:endDate>
       <dropradar:announceDate>추적중</dropradar:announceDate>
-      <dropradar:prizeName>TV 광고</dropradar:prizeName>
+      <dropradar:prizeName>추적중</dropradar:prizeName>
+      <dropradar:searchTags />
     </item>
   </channel>
 </rss>

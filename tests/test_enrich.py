@@ -160,7 +160,33 @@ class EnrichItemsTest(unittest.TestCase):
 
     def test_full_item_skipped(self):
         item = make(start_date="2026-12-18", end_date="2026-12-24",
+                    announce_date="2026-12-28", prize_name="네이버페이",
+                    search_tags=["네이버페이", "포인트"])
+        item["search_tags_hash"] = enrich.semantic_hash(item)
+        self.assertFalse(enrich.needs_enrichment(item))
+
+    def test_search_tags_extracted_and_validated(self):
+        item = make("bhc, 크리스마스까지 매일 치킨 쿠폰 증정 이벤트")
+        accepted = enrich.validate_result(
+            {"search_tags": ["치킨", "쿠폰", "bhc", "외식", "기프티콘",
+                             "경품", "이벤트", "치킨", "아주긴태그입니다아주긴태그입니다아주긴태그",
+                             "닭", "배달", "음식", "추가"]},
+            item, TODAY)
+        self.assertEqual(accepted["search_tags"],
+                         ["치킨", "쿠폰", "bhc", "외식", "기프티콘",
+                          "닭", "배달", "음식"])  # 일반어/중복/긴 태그 제외, 최대 8개
+
+    def test_missing_search_tags_makes_item_target(self):
+        item = make(start_date="2026-12-18", end_date="2026-12-24",
                     announce_date="2026-12-28", prize_name="네이버페이")
+        # 날짜/상품명이 다 있어도 검색 태그가 없으면 분석 대상
+        self.assertTrue(enrich.needs_enrichment(item))
+        def fake_infer(it, today):
+            return json.dumps({"search_tags": ["네이버페이", "포인트"]},
+                              ensure_ascii=False)
+        checked, filled = enrich.enrich_items([item], fake_infer, TODAY)
+        self.assertEqual((checked, filled), (1, 1))
+        self.assertEqual(item["search_tags"], ["네이버페이", "포인트"])
         self.assertFalse(enrich.needs_enrichment(item))
 
 
@@ -188,6 +214,7 @@ class ContentInputTest(unittest.TestCase):
     def test_content_change_makes_item_reanalyzable(self):
         item = make("테스트 경품 이벤트")
         item["semantic_hash"] = enrich.semantic_hash(item)
+        item["search_tags_hash"] = enrich.semantic_hash(item)
         self.assertFalse(enrich.needs_enrichment(item))
         # 다음 수집에서 내용이 채워지면 해시가 바뀌어 재분석 대상이 된다
         item["content"] = "응모 기간은 12월 28일까지입니다."
@@ -214,7 +241,7 @@ class ContentInputTest(unittest.TestCase):
 
     def test_prompt_specifies_rss_columns_and_null_for_empty(self):
         system = enrich.SYSTEM_PROMPT
-        for token in ("start_date", "end_date", "announce_date", "prize_name",
+        for token in ("start_date", "end_date", "announce_date", "prize_name", "search_tags",
                       "시작일", "종료일", "발표일", "경품명",
                       "응모 마감일", "당첨자 발표일", "YYYY-MM-DD", "null"):
             self.assertIn(token, system)

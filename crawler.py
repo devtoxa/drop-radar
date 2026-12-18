@@ -70,6 +70,8 @@ EXCLUDE_PATTERNS = [
     r"당첨\s*(안내|명단|결과)",
     r"이벤트\s*종료",
     r"종료된\s*이벤트",
+    r"이벤트.{0,10}중단",
+    r"당첨자.{0,10}선정",
     r"채용",
     r"공모전",
     r"입찰",
@@ -77,6 +79,21 @@ EXCLUDE_PATTERNS = [
 ]
 PRIZE_SIGNALS = ["경품", "추첨", "응모", "증정", "당첨", "선물", "룰렛", "퀴즈", "댓글", "설문", "체험단", "구매왕", "후기", "래플", "이벤트"]
 SALE_ONLY = ["특가", "할인", "세일", "프로모션", "기획전", "창고대방출", "적립"]
+# 상품명(또는 상품명 리스트)이 나올 가능성이 있는 강한 경품 신호.
+# "이벤트/행사" 같은 일반어만으로는 피드에 올리지 않는다.
+STRONG_PRIZE_SIGNALS = ["경품", "추첨", "응모", "증정", "당첨", "선물", "룰렛", "래플"]
+# 제목/설명에 있으면 상품명을 뽑을 수 있을 것으로 보는 상품 후보어.
+# 호텔/TV처럼 브랜드명과 겹치는 단어는 넣지 않는다.
+PRODUCT_CANDIDATE_KEYWORDS = [
+    "상품권", "쿠폰", "포인트", "기프티콘", "네이버페이", "페이백", "캐시백",
+    "적립금", "마일리지", "항공권", "숙박권", "입장권", "관람권", "교환권",
+    "이용권", "그래픽카드", "키보드", "마우스", "모니터", "SSD", "노트북",
+    "태블릿", "스마트폰", "이어폰", "헤드폰", "헤드셋", "케이스", "쿨러",
+    "냉장고", "세탁기", "에어컨", "청소기", "자동차", "전기차", "커피",
+    "치킨", "화장품", "향수", "캐리어", "메신저백", "스팀월렛", "럭키박스",
+    "온누리", "아이패드", "에어팟", "갤럭시", "아이폰", "플레이스테이션",
+    "닌텐도", "엑스박스", "사은품",
+]
 
 
 # ---------------------------------------------------------------- 유틸
@@ -399,6 +416,39 @@ def is_excluded(title: str) -> bool:
     return False
 
 
+def has_prize_potential(title: str, description: str = "", prize: str = "") -> bool:
+    """상품명(리스트)이 나올 수 있는 항목인지 판단한다.
+
+    이미 상품명이 있거나, 강한 경품 신호(경품/추첨/응모/증정 등)나
+    상품 후보어(상품권/쿠폰/노트북 등)가 제목·설명에 있으면 통과.
+    "감사 이벤트", "특별 행사"처럼 일반어만 있으면 통과하지 못한다.
+    """
+    if (prize or "").strip():
+        return True
+    text = f"{title or ''} {description or ''}"
+    if any(s in text for s in STRONG_PRIZE_SIGNALS):
+        return True
+    return any(kw in text for kw in PRODUCT_CANDIDATE_KEYWORDS)
+
+
+def is_weak_prize_item(item: dict) -> bool:
+    """피드에서 숨길 약한 항목인지 판단한다.
+
+    구조화된 다나와 항목은 유지하고, 구글 뉴스 항목 중 의미분석까지
+    마쳤는데도 상품명이 비어 있고 경품 신호가 약한 것만 숨긴다.
+    아카이브(data.json)에서는 지우지 않으므로 guid 참조는 깨지지 않고,
+    나중에 상품명이 채워지면 다시 피드에 나타난다.
+    """
+    if item.get("source_key") != "google_news":
+        return False
+    if item.get("prize_name") or item.get("prize"):
+        return False
+    analyzed = bool(item.get("semantic_hash") or item.get("link_checked_at"))
+    if not analyzed:
+        return False
+    return not has_prize_potential(item.get("title", ""), item.get("description", ""))
+
+
 def new_item(source, source_name, source_id, title, url, start=None, end=None,
              announce=None, prize="", default_category="etc", extra_tags_text="",
              description="", content=""):
@@ -423,6 +473,7 @@ def new_item(source, source_name, source_id, title, url, start=None, end=None,
         "content": content,
         "merged_guids": [],
         "merged_titles": [],
+        "search_tags": [],  # 의미분석이 채우는 검색용 태그 (최대 8개)
         "updated_at": None,
     }
 
@@ -677,8 +728,11 @@ def collect_google_news(cfg: dict, existing: dict, today: date) -> list[dict]:
             title = re.sub(r"\s+-\s+[^-]{1,30}$", "", title).strip()
             if is_excluded(title):
                 continue
-            # '경품'만 언급한 일반 기사를 거르기 위해 행사 신호를 요구한다.
-            if not any(s in title for s in ["이벤트", "추첨", "응모", "증정", "행사", "퀴즈", "룰렛", "체험단"]):
+            # 상품명(리스트)이 나올 수 있는 항목만 받는다.
+            # 강한 경품 신호나 상품 후보어가 없는 일반 행사 기사는 거른다.
+            # 이미 아카이브에 있는 항목은 갱신을 위해 통과시킨다.
+            if make_guid("google_news", "", link) not in existing and not has_prize_potential(
+                    title, description):
                 continue
             guid = make_guid("google_news", "", link)
             if guid in seen_guids:
@@ -1008,7 +1062,7 @@ def _representative_key(item: dict) -> tuple:
 
 CONTENT_FIELDS = ("title", "event_name", "url", "source", "start_date", "end_date",
                   "announce_date", "prize", "prize_name", "category", "tags",
-                  "description", "content")
+                  "search_tags", "description", "content")
 
 
 def merge_group(items: list[dict]) -> dict:
@@ -1051,6 +1105,12 @@ def merge_group(items: list[dict]) -> dict:
             if tag not in tags:
                 tags.append(tag)
     rep["tags"] = tags
+    search_tags: list[str] = []
+    for item in ranked:
+        for tag in item.get("search_tags", []):
+            if tag not in search_tags:
+                search_tags.append(tag)
+    rep["search_tags"] = search_tags[:8]
     first_seen = [i["first_seen"] for i in items if i.get("first_seen")]
     if first_seen:
         rep["first_seen"] = min(first_seen)
@@ -1160,6 +1220,14 @@ def ensure_item_fields(item: dict) -> dict:
     item["merged_guids"] = sorted(set(item.get("merged_guids", [])) - {item.get("guid")})
     item["merged_titles"] = [t for t in item.get("merged_titles", [])
                              if t and t != item.get("title")][:30]
+    # 검색용 태그는 의미분석이 채운다. 나중에 search_embedding(벡터)을
+    # 같은 항목에 붙일 수 있게 필드만 분리해 둔다.
+    seen_tags: list[str] = []
+    for tag in item.get("search_tags") or []:
+        tag = str(tag).strip()
+        if tag and tag not in seen_tags:
+            seen_tags.append(tag)
+    item["search_tags"] = seen_tags[:8]
     item["updated_at"] = (item.get("updated_at") or item.get("last_seen")
                           or item.get("first_seen"))
     return item
@@ -1222,6 +1290,11 @@ def _update_in_place(old: dict, new: dict, today: date, same_guid: bool) -> dict
     updated["description"], updated["content"] = trim_description_content(
         description, content)
     updated["event_name"] = updated.get("title", "")
+    search_tags = list(updated.get("search_tags", []))
+    for tag in new.get("search_tags", []):
+        if tag not in search_tags:
+            search_tags.append(tag)
+    updated["search_tags"] = search_tags[:8]
     merged_guids = set(updated.get("merged_guids", [])) | set(new.get("merged_guids", []))
     if new.get("guid") and new["guid"] != updated["guid"]:
         merged_guids.add(new["guid"])
@@ -1289,11 +1362,22 @@ def merge_items(existing: dict, collected: list[dict], today: date) -> dict:
 
 
 def in_feed(item: dict, today: date) -> bool:
-    """오늘 <= (발표일 또는 마감일)+14일. 날짜 없으면 first_seen+14일."""
+    """오늘 <= (발표일 또는 마감일)+14일. 날짜 없으면 first_seen+14일.
+
+    의미분석 후에도 상품명이 없고 경품 신호가 약한 구글 뉴스 항목은
+    아카이브에는 남기되 피드에서는 숨긴다(is_weak_prize_item).
+    """
+    if is_weak_prize_item(item):
+        return False
     base = parse_date(item.get("announce_date") or "") or parse_date(item.get("end_date") or "")
     if base is None:
         base = parse_date(item.get("first_seen") or "") or today
     return today <= base + timedelta(days=RETENTION_DAYS)
+
+
+def feed_guids(items: list[dict], today: date) -> set[str]:
+    """현재 기준으로 피드에 포함되는 guid 집합 (변경 감지용)."""
+    return {i["guid"] for i in items if in_feed(i, today)}
 
 
 def item_description(item: dict) -> str:
@@ -1307,6 +1391,8 @@ def item_description(item: dict) -> str:
     ]
     if item.get("tags"):
         lines.append("태그: " + ", ".join(item["tags"]))
+    if item.get("search_tags"):
+        lines.append("검색태그: " + ", ".join(item["search_tags"]))
     lines.append(item["url"])
     return "\n".join(lines)
 
@@ -1348,6 +1434,8 @@ def build_rss(items: list[dict], title: str, link: str, description: str, now: d
         ET.SubElement(node, f"{{{DROPRADAR_NS}}}announceDate").text = item.get("announce_date") or "추적중"
         ET.SubElement(node, f"{{{DROPRADAR_NS}}}prizeName").text = (
             item.get("prize_name") or item.get("prize") or "추적중")
+        ET.SubElement(node, f"{{{DROPRADAR_NS}}}searchTags").text = (
+            ", ".join(item.get("search_tags") or []))
     ET.indent(rss, space="  ")
     return ET.tostring(rss, encoding="utf-8", xml_declaration=True)
 
@@ -1424,6 +1512,10 @@ def write_outputs(all_items: list[dict], config: dict, now: datetime,
     today = now.date()
     all_items = sort_items([ensure_item_fields(i) for i in all_items])
     feed_items = [i for i in all_items if in_feed(i, today)]
+    hidden = [i for i in all_items if is_weak_prize_item(i)]
+    if hidden:
+        log(f"[filter] 상품명 없고 경품 신호 약해 피드에서 숨김 {len(hidden)}건 "
+            f"(아카이브에는 보관)")
 
     base_url = config.get("base_url", "").rstrip("/") + "/"
     site_title = config.get("title", "DropRadar")

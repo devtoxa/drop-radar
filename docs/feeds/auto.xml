@@ -1,11 +1,11 @@
 <?xml version='1.0' encoding='utf-8'?>
-<rss version="2.0">
+<rss xmlns:atom="http://www.w3.org/2005/Atom" xmlns:dropradar="https://devtoxa.github.io/drop_radar/ns" version="2.0">
   <channel>
     <title>DropRadar - 자동차·모빌리티</title>
     <link>https://devtoxa.github.io/drop_radar/feeds/auto.xml</link>
     <description>자동차·모빌리티 경품 응모 이벤트</description>
     <language>ko-KR</language>
-    <lastBuildDate>Fri, 18 Dec 2026 14:56:28 +0900</lastBuildDate>
+    <lastBuildDate>Fri, 18 Dec 2026 15:32:28 +0900</lastBuildDate>
     <image>
       <url>https://devtoxa.github.io/drop_radar/icon.svg</url>
       <title>DropRadar</title>
@@ -13,5 +13,26 @@
       <width>144</width>
       <height>144</height>
     </image>
+    <item>
+      <title>12월에 Vincom에서 VinFast 전기차 계약금을 걸고 VF 2를 받을 수 있는 기회를 잡으세요.</title>
+      <link>https://news.google.com/rss/articles/CBMiogFBVV95cUxNV3NuUzcyRVFWVkRjTklIbWtVMUYtbGlsdGZZLWp3V2FiQ3BmVmFFQ2dRcWNiMTQyQThUOW9ISlhYdnlWLUxIblZaMzlKbS1ZODd3clZ4Z3ZnUzJJQ1hlQVg5OUVpX2hNOTNRc0tWc2Foak9ZbjItWFVEX1ZMRTg4R2R1Mk1wQ0xzZU5uUnB1cmtjNU1HeEVmRDhvb2R3RWh0NVE</link>
+      <guid isPermaLink="false">google_news:95da389ece32edf4</guid>
+      <pubDate>Fri, 18 Dec 2026 09:00:00 +0900</pubDate>
+      <atom:updated>2026-12-18T09:00:00+09:00</atom:updated>
+      <description>이벤트명: 12월에 Vincom에서 VinFast 전기차 계약금을 걸고 VF 2를 받을 수 있는 기회를 잡으세요.
+시작일: 추적중
+종료일: 추적중
+발표일: 추적중
+경품명: 추적중
+출처: 구글 뉴스(Vietnam.vn)
+https://news.google.com/rss/articles/CBMiogFBVV95cUxNV3NuUzcyRVFWVkRjTklIbWtVMUYtbGlsdGZZLWp3V2FiQ3BmVmFFQ2dRcWNiMTQyQThUOW9ISlhYdnlWLUxIblZaMzlKbS1ZODd3clZ4Z3ZnUzJJQ1hlQVg5OUVpX2hNOTNRc0tWc2Foak9ZbjItWFVEX1ZMRTg4R2R1Mk1wQ0xzZU5uUnB1cmtjNU1HeEVmRDhvb2R3RWh0NVE</description>
+      <category>자동차·모빌리티</category>
+      <dropradar:eventName>12월에 Vincom에서 VinFast 전기차 계약금을 걸고 VF 2를 받을 수 있는 기회를 잡으세요.</dropradar:eventName>
+      <dropradar:startDate>추적중</dropradar:startDate>
+      <dropradar:endDate>추적중</dropradar:endDate>
+      <dropradar:announceDate>추적중</dropradar:announceDate>
+      <dropradar:prizeName>추적중</dropradar:prizeName>
+      <dropradar:searchTags />
+    </item>
   </channel>
 </rss>
