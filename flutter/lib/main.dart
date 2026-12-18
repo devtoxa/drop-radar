@@ -64,6 +64,7 @@ class PrizeEvent {
     this.prizeName,
     this.pubDate,
     this.description,
+    this.searchTags = const [],
   });
 
   final String id; // RSS guid (고정 ID, 즐겨찾기 키)
@@ -77,6 +78,7 @@ class PrizeEvent {
   final String? prizeName;
   final DateTime? pubDate;
   final String? description;
+  final List<String> searchTags; // 사전 분석 태그 (없으면 빈 목록)
 
   String get displayName =>
       (eventName != null && eventName!.isNotEmpty) ? eventName! : title;
@@ -154,6 +156,7 @@ Future<List<PrizeEvent>> fetchEvents() async {
         'prizeName': textOf(item, 'prizeName'),
         'pubDate': textOf(item, 'pubDate'),
         'description': textOf(item, 'description'),
+        'searchTags': textOf(item, 'searchTags') ?? textOf(item, 'search_tags'),
       },
   ];
 
@@ -173,6 +176,11 @@ Future<List<PrizeEvent>> fetchEvents() async {
           announceDate: DateTime.tryParse(j['announceDate'] ?? ''),
           pubDate: _parseRfc822(j['pubDate']),
           description: j['description'],
+          searchTags: (j['searchTags'] ?? '')
+              .split(RegExp(r'[,|]'))
+              .map((t) => t.trim())
+              .where((t) => t.isNotEmpty)
+              .toList(),
         ),
       )
       .toList();
@@ -1034,7 +1042,13 @@ List<SearchResult> semanticSearch(List<PrizeEvent> events, String query) {
     var matchedTokens = 0;
     for (final token in tokens) {
       final terms = _expand(token);
-      final s = _fieldScore(e.prizeName, terms, 12) +
+      // 사전 분석 태그가 있으면 가장 강하게 반영
+      final tagScore = e.searchTags.isEmpty
+          ? 0.0
+          : _fieldScore(e.searchTags.join(' '), terms, 16) +
+              (e.searchTags.any((t) => _norm(t) == _norm(token)) ? 6 : 0);
+      final s = tagScore +
+          _fieldScore(e.prizeName, terms, 12) +
           _fieldScore(e.displayName, terms, 8) +
           _fieldScore(e.category, terms, 6) +
           _fieldScore(e.description, terms, 3);
