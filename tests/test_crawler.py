@@ -145,6 +145,45 @@ class FilterTest(unittest.TestCase):
             self.assertTrue(crawler.is_hidden_no_prize_item(item))
 
 
+    def test_judge_is_event_article_vs_entry(self):
+        # 경품 키워드만 있는 단순 기사는 이벤트가 아니다
+        for title in ("컬러풀, 초경량 AI 노트북 출시",
+                      "사람 모으려 경품 걸었더니 봇이 몰려왔다… 기업들 비상",
+                      "㈜한국파크골프, 런치쇼에 파크골프채 경품 협찬",
+                      "겨울 경품 이벤트 진행 중"):
+            item = make(title=title)
+            item.update({"source_key": "google_news", "description": "",
+                         "start_date": None, "end_date": None,
+                         "announce_date": None})
+            is_event, _ = crawler.judge_is_event(item, model_is_event=True)
+            self.assertFalse(is_event, title)
+        # 응모 방법이 있으면 실제 이벤트다
+        for title in ("bhc, 크리스마스까지 매일 쿠폰 증정…앱 출석 이벤트 진행",
+                      "조텍 그래픽카드 구매 후기 남기면 메신저백 선착순 증정",
+                      "네이버페이 경품 응모, 당첨 발표는 1월 5일"):
+            item = make(title=title)
+            item.update({"source_key": "google_news", "description": ""})
+            is_event, signals = crawler.judge_is_event(item)
+            self.assertTrue(is_event, title)
+            self.assertIn("entry_method", signals)
+        # 구조화된 이벤트 게시판(다나와)은 그대로 인정한다
+        danawa = make(title="MSI 케이스 체험단")
+        is_event, signals = crawler.judge_is_event(danawa, model_is_event=False)
+        self.assertTrue(is_event)
+        self.assertEqual(signals, ["structured_source"])
+
+    def test_non_event_hidden_from_feed_but_archived(self):
+        item = make(title="신제품 노트북 출시 경품 협찬")
+        item.update({"source_key": "google_news", "prize_name": "노트북",
+                     "prize": "노트북", "is_event": False})
+        self.assertTrue(crawler.is_hidden_non_event_item(item))
+        self.assertFalse(crawler.in_feed(item, TODAY))
+        # 판정 전에는 숨기지 않는다
+        item["is_event"] = None
+        self.assertFalse(crawler.is_hidden_non_event_item(item))
+        self.assertTrue(crawler.in_feed(item, TODAY))
+
+
 class ParserTest(unittest.TestCase):
     def test_quasarzone_detail_table(self):
         html_doc = """

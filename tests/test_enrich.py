@@ -25,9 +25,18 @@ def make(title="롯데칠성 경품 행사…이달 28일까지", **kw):
         "category": "etc", "tags": [], "merged_titles": [],
         "description": "", "content": "",
         "first_seen": "2026-12-18", "last_seen": "2026-12-18",
+        "is_event": True, "event_signals": ["entry_period"],
     }
     item.update(kw)
+    if "event_judged_hash" not in kw:
+        item["event_judged_hash"] = enrich.semantic_hash(item)
     return item
+
+
+def fields(accepted):
+    """판정 필드를 뺀 추출 필드만 (기존 검증 테스트용)."""
+    return {k: v for k, v in accepted.items()
+            if k not in ("is_event", "event_signals")}
 
 
 class ParseModelJsonTest(unittest.TestCase):
@@ -52,7 +61,7 @@ class ValidateResultTest(unittest.TestCase):
         accepted = enrich.validate_result(
             {"start_date": "2026-12-18", "end_date": "2026-12-24",
              "announce_date": "2026-12-28", "prize_name": None}, item, TODAY)
-        self.assertEqual(accepted, {
+        self.assertEqual(fields(accepted), {
             "start_date": "2026-12-18", "end_date": "2026-12-24",
             "announce_date": "2026-12-28"})
 
@@ -60,20 +69,17 @@ class ValidateResultTest(unittest.TestCase):
         item = make("연말 경품 이벤트 진행")
         accepted = enrich.validate_result(
             {"end_date": "2026-12-31"}, item, TODAY)
-        self.assertEqual(accepted, {})
+        self.assertEqual(fields(accepted), {})
 
     def test_relative_expressions_accepted(self):
         self.assertEqual(
-            enrich.validate_result({"end_date": "2026-12-31"},
-                                   make("연말까지 경품 응모"), TODAY),
+            fields(enrich.validate_result({"end_date": "2026-12-31"}, make("연말까지 경품 응모"), TODAY)),
             {"end_date": "2026-12-31"})
         self.assertEqual(
-            enrich.validate_result({"end_date": "2026-12-25"},
-                                   make("크리스마스까지 쿠폰 증정"), TODAY),
+            fields(enrich.validate_result({"end_date": "2026-12-25"}, make("크리스마스까지 쿠폰 증정"), TODAY)),
             {"end_date": "2026-12-25"})
         self.assertEqual(
-            enrich.validate_result({"end_date": "2026-12-31"},
-                                   make("이달 말까지 이벤트"), TODAY),
+            fields(enrich.validate_result({"end_date": "2026-12-31"}, make("이달 말까지 이벤트"), TODAY)),
             {"end_date": "2026-12-31"})
 
     def test_day_only_range_accepted(self):
@@ -81,13 +87,13 @@ class ValidateResultTest(unittest.TestCase):
         accepted = enrich.validate_result(
             {"start_date": "2026-12-16", "end_date": "2026-12-20"},
             item, TODAY)
-        self.assertEqual(len(accepted), 2)
+        self.assertEqual(len(fields(accepted)), 2)
 
     def test_out_of_range_and_bad_format_rejected(self):
         item = make("12월 28일까지 경품 행사")
         for bad in ("2020-12-28", "2030-12-28", "2026/12/28", "12월 28일"):
             self.assertEqual(
-                enrich.validate_result({"end_date": bad}, item, TODAY), {},
+                fields(enrich.validate_result({"end_date": bad}, item, TODAY)), {},
                 bad)
 
     def test_start_after_end_rejected(self):
@@ -95,7 +101,7 @@ class ValidateResultTest(unittest.TestCase):
         accepted = enrich.validate_result(
             {"start_date": "2026-12-24", "end_date": "2026-12-18"},
             item, TODAY)
-        self.assertEqual(accepted, {})
+        self.assertEqual(fields(accepted), {})
 
     def test_existing_value_not_overwritten(self):
         item = make("12월 28일까지 경품 행사", end_date="2026-12-28")
@@ -106,27 +112,28 @@ class ValidateResultTest(unittest.TestCase):
     def test_prize_must_exist_in_text(self):
         item = make("네이버페이 1만원권 경품 이벤트")
         self.assertEqual(
-            enrich.validate_result({"prize_name": "네이버페이 1만원권"},
-                                   item, TODAY),
+            fields(enrich.validate_result({"prize_name": "네이버페이 1만원권"},
+                                   item, TODAY)),
             {"prize_name": "네이버페이 1만원권"})
         self.assertEqual(
-            enrich.validate_result({"prize_name": "아이폰 17"}, item, TODAY),
+            fields(enrich.validate_result({"prize_name": "아이폰 17"}, item, TODAY)),
             {})
         self.assertEqual(
-            enrich.validate_result({"prize_name": "경품"}, item, TODAY), {})
+            fields(enrich.validate_result({"prize_name": "경품"}, item, TODAY)), {})
+
     def test_multiple_main_prizes_listed(self):
         # 메인 상품 여러 개는 최대 3개까지 쉼표 나열 허용
         item = make("아이패드, 에어팟, 스타벅스 쿠폰, 볼펜 경품 응모")
         accepted = enrich.validate_result(
             {"prize_name": "아이패드, 에어팟, 스타벅스 쿠폰, 볼펜"}, item, TODAY)
-        self.assertEqual(accepted, {"prize_name": "아이패드, 에어팟, 스타벅스 쿠폰"})
+        self.assertEqual(fields(accepted), {"prize_name": "아이패드, 에어팟, 스타벅스 쿠폰"})
 
     def test_unsupported_prize_in_list_dropped(self):
         # 나열 중 원문에 없는 상품만 빼고 나머지는 채택
         item = make("아이패드와 에어팟 경품 응모")
         accepted = enrich.validate_result(
             {"prize_name": "아이패드, 갤럭시 워치, 에어팟"}, item, TODAY)
-        self.assertEqual(accepted, {"prize_name": "아이패드, 에어팟"})
+        self.assertEqual(fields(accepted), {"prize_name": "아이패드, 에어팟"})
         self.assertIn("최대 3개", enrich.SYSTEM_PROMPT)
 
 
@@ -228,7 +235,7 @@ class ContentInputTest(unittest.TestCase):
             {"start_date": "2026-12-18", "end_date": "2026-12-28",
              "announce_date": "2026-12-30", "prize_name": "네이버페이 1만원권"},
             item, TODAY)
-        self.assertEqual(accepted, {
+        self.assertEqual(fields(accepted), {
             "start_date": "2026-12-18", "end_date": "2026-12-28",
             "announce_date": "2026-12-30", "prize_name": "네이버페이 1만원권"})
 
@@ -257,14 +264,14 @@ class ContentInputTest(unittest.TestCase):
         item = make("추적중 미정 경품 이벤트 12월 28일까지")
         for bad in ("미정", "추적중", "추적중입니다", "미정이에요"):
             self.assertEqual(
-                enrich.validate_result({"prize_name": bad}, item, TODAY), {},
+                fields(enrich.validate_result({"prize_name": bad}, item, TODAY)), {},
                 bad)
         # 날짜 필드에 표시 문구가 와도 형식 검증에서 거부된다
         self.assertEqual(
-            enrich.validate_result(
+            fields(enrich.validate_result(
                 {"start_date": "추적중", "end_date": "미정",
                  "announce_date": "추적중", "prize_name": "추적중"},
-                item, TODAY),
+                item, TODAY)),
             {})
 
 
@@ -399,6 +406,7 @@ class LinkFetchTest(unittest.TestCase):
         self.assertTrue(enrich.needs_link_fetch(item, TODAY))
         # 내용이 충분하면 링크를 열지 않는다
         item["content"] = "경품 안내 " * 100
+        item["event_judged_hash"] = enrich.semantic_hash(item)
         self.assertFalse(enrich.needs_link_fetch(item, TODAY))
 
 
@@ -635,3 +643,38 @@ class PoliteFetchTest(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class EventJudgmentTest(unittest.TestCase):
+    def test_prompt_asks_is_event(self):
+        self.assertIn("is_event", enrich.SYSTEM_PROMPT)
+        self.assertIn("event_signals", enrich.SYSTEM_PROMPT)
+        self.assertIn("단순 기사", enrich.SYSTEM_PROMPT)
+
+    def test_model_true_without_signals_excluded(self):
+        item = make("겨울 경품 이벤트 진행 중", is_event=None)
+        accepted = enrich.validate_result(
+            {"is_event": True, "event_signals": ["entry_method"]}, item, TODAY)
+        self.assertFalse(accepted["is_event"])  # 원문 근거 없는 신호는 버린다
+
+    def test_entry_method_kept_even_if_model_false(self):
+        item = make("댓글 남기면 치킨 쿠폰 추첨, 12월 28일까지 응모",
+                    is_event=None)
+        accepted = enrich.validate_result(
+            {"is_event": False, "event_signals": []}, item, TODAY)
+        self.assertTrue(accepted["is_event"])
+        self.assertIn("entry_method", accepted["event_signals"])
+
+    def test_unjudged_item_is_target_and_gets_judged(self):
+        item = make("신제품 노트북 출시 경품 협찬", is_event=None,
+                    start_date="2026-12-18", end_date="2026-12-24",
+                    announce_date="2026-12-28", prize_name="노트북",
+                    search_tags=["노트북"])
+        item["search_tags_hash"] = enrich.semantic_hash(item)
+        item.pop("event_judged_hash", None)
+        self.assertTrue(enrich.needs_enrichment(item))
+        def fake_infer(it, today):
+            return json.dumps({"is_event": False, "event_signals": []})
+        enrich.enrich_items([item], fake_infer, TODAY)
+        self.assertFalse(item["is_event"])
+        self.assertFalse(enrich.needs_enrichment(item))

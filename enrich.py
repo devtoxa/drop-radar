@@ -141,9 +141,20 @@ def _content_insufficient(item: dict) -> bool:
     return not item.get("prize_name") and not _PRIZE_SIGNAL_RE.search(stored)
 
 
+def needs_event_judgment(item: dict) -> bool:
+    """실제 응모 이벤트 판정이 아직 없거나 내용이 바뀌어 재판정할 차례인지."""
+    if item.get("is_event") not in (True, False):
+        return True
+    return item.get("event_judged_hash") != semantic_hash(item)
+
+
 def needs_link_fetch(item: dict, today: date) -> bool:
     """원본 링크를 열어 본문을 보강할 차례인지 (재시도 간격 포함)."""
-    if not missing_fields(item) or not _content_insufficient(item):
+    if not missing_fields(item) and not needs_event_judgment(item):
+        return False
+    if not _content_insufficient(item) and not (
+            needs_event_judgment(item)
+            and not crawler.entry_signals(item)):
         return False
     url = item.get("url") or ""
     if not url.startswith(("http://", "https://")):
@@ -162,11 +173,12 @@ def needs_search_tags(item: dict) -> bool:
 def needs_enrichment(item: dict, today: date | None = None) -> bool:
     """빈 칸이 있거나 검색 태그가 필요한 항목 중, 내용이 바뀌었거나
     원본 링크 확인 차례인 것만."""
-    if not missing_fields(item) and not needs_search_tags(item):
+    if (not missing_fields(item) and not needs_search_tags(item)
+            and not needs_event_judgment(item)):
         return False
     if item.get("semantic_hash") != semantic_hash(item):
         return True
-    if needs_search_tags(item):
+    if needs_search_tags(item) or needs_event_judgment(item):
         return True
     return today is not None and needs_link_fetch(item, today)
 
@@ -256,7 +268,7 @@ def apply_rule_extraction(item: dict, body: str, today: date) -> int:
 
 SYSTEM_PROMPT = """너는 경품 이벤트 제목과 내용에서 RSS 피드 항목 필드를 추출하는 도구다.
 출력은 RSS 항목에 그대로 들어가는 아래 JSON 객체 하나뿐이다. 다른 키, 설명, 마크다운, 코드 블록을 절대 붙이지 마라.
-{"start_date": "YYYY-MM-DD" 또는 null, "end_date": "YYYY-MM-DD" 또는 null, "announce_date": "YYYY-MM-DD" 또는 null, "prize_name": "경품명" 또는 null, "search_tags": ["검색 키워드", ...]}
+{"start_date": "YYYY-MM-DD" 또는 null, "end_date": "YYYY-MM-DD" 또는 null, "announce_date": "YYYY-MM-DD" 또는 null, "prize_name": "경품명" 또는 null, "search_tags": ["검색 키워드", ...], "is_event": true 또는 false, "event_signals": ["entry_method", ...]}
 
 필드와 RSS 컬럼의 대응:
 - start_date: RSS "시작일" 컬럼. 이벤트/응모가 시작되는 날.
@@ -264,6 +276,8 @@ SYSTEM_PROMPT = """너는 경품 이벤트 제목과 내용에서 RSS 피드 항
 - announce_date: RSS "발표일" 컬럼. 당첨자 발표일. 마감일과 혼동하지 마라.
 - prize_name: RSS "경품명" 컬럼에 그대로 표시될 짧은 경품 이름.
 - search_tags: 이 이벤트를 찾을 때 쓸 한국어 검색 키워드 최대 8개. 상품 종류(예: 치킨, 노트북), 브랜드, 카테고리(예: 외식, 가전), 동의어(예: 상품권과 기프티콘)를 포함해라. 제목과 내용에 근거한 것만 넣고, "경품/이벤트/행사" 같은 일반어는 넣지 마라.
+- is_event: 실제로 응모/신청/참여할 수 있는 경품 이벤트인지 판정해라. 응모 방법, 응모 기간, 당첨자 발표, 이벤트 페이지 안내가 있으면 true다. 경품 키워드만 있는 단순 기사(행사 보도, 제품 소개/출시, 기부·캠페인 소식, 협찬, 이미 끝난 행사 후기)는 false다.
+- event_signals: 판정 근거 신호 목록. entry_method(응모/신청/참여 방법), entry_period(응모 기간/마감), announce(당첨자 발표/추첨 절차), event_page(이벤트 페이지 안내) 중에서 원문에 실제로 있는 것만 넣어라.
 
 규칙:
 - 제목과 내용에 근거가 있는 값만 채우고, 근거가 없으면 null로 둬라. 추측하지 마라.
@@ -277,11 +291,13 @@ SYSTEM_PROMPT = """너는 경품 이벤트 제목과 내용에서 RSS 피드 항
 
 예시:
 제목과 내용: "bhc, 크리스마스까지 매일 치킨 쿠폰 증정 이벤트" (기준일 2026-12-18)
-답: {"start_date": null, "end_date": "2026-12-25", "announce_date": null, "prize_name": "치킨 쿠폰", "search_tags": ["치킨", "쿠폰", "bhc", "외식", "기프티콘"]}
+답: {"start_date": null, "end_date": "2026-12-25", "announce_date": null, "prize_name": "치킨 쿠폰", "search_tags": ["치킨", "쿠폰", "bhc", "외식", "기프티콘"], "is_event": true, "event_signals": ["entry_period"]}
 제목과 내용: "연말까지 네이버페이 경품 응모, 당첨 발표는 내년 1월 5일" (기준일 2026-12-18)
-답: {"start_date": null, "end_date": "2026-12-31", "announce_date": "2027-01-05", "prize_name": "네이버페이", "search_tags": ["네이버페이", "포인트", "페이", "상품권"]}
+답: {"start_date": null, "end_date": "2026-12-31", "announce_date": "2027-01-05", "prize_name": "네이버페이", "search_tags": ["네이버페이", "포인트", "페이", "상품권"], "is_event": true, "event_signals": ["entry_method", "entry_period", "announce"]}
 제목과 내용: "겨울 경품 이벤트 진행 중" (기준일 2026-12-18)
-답: {"start_date": null, "end_date": null, "announce_date": null, "prize_name": null, "search_tags": []}"""
+답: {"start_date": null, "end_date": null, "announce_date": null, "prize_name": null, "search_tags": [], "is_event": false, "event_signals": []}
+제목과 내용: "신제품 노트북 출시, 구매 고객 경품 협찬 소식" (기준일 2026-12-18)
+답: {"start_date": null, "end_date": null, "announce_date": null, "prize_name": null, "search_tags": [], "is_event": false, "event_signals": []}"""
 
 
 def build_prompt(item: dict, today: date) -> str:
@@ -292,7 +308,8 @@ def build_prompt(item: dict, today: date) -> str:
         f"이미 알고 있는 값: {json.dumps(known, ensure_ascii=False)}\n"
         f"이벤트 제목과 내용:\n{item_text(item)}\n\n"
         "위 제목과 내용에서 RSS 컬럼 값(시작일 start_date, 종료일/응모 마감일 end_date, "
-        "발표일/당첨자 발표일 announce_date, 경품명 prize_name, 검색 태그 search_tags)을 추출해 "
+        "발표일/당첨자 발표일 announce_date, 경품명 prize_name, 검색 태그 search_tags, "
+        "실제 응모 이벤트 판정 is_event와 근거 event_signals)을 추출해 "
         "지정된 JSON 객체 하나로만 답해라. 빈 값은 \"미정\"/\"추적중\"/\"직접 확인 필요\"가 아니라 null이다."
     )
 
@@ -479,6 +496,19 @@ def validate_result(result: dict, item: dict, today: date) -> dict:
                 break
         if tags and tags != list(item.get("search_tags") or []):
             accepted["search_tags"] = tags
+
+    # 실제 응모 이벤트 판정: 모델 판정과 규칙 신호를 결합한다.
+    # 응모 신호가 전혀 없으면 경품 키워드만 있는 기사로 보고 제외한다.
+    model_is_event = result.get("is_event")
+    if not isinstance(model_is_event, bool):
+        model_is_event = None
+    model_signals = result.get("event_signals")
+    if not isinstance(model_signals, list):
+        model_signals = []
+    is_event, signals = crawler.judge_is_event(
+        item, model_is_event=model_is_event, model_signals=model_signals)
+    accepted["is_event"] = is_event
+    accepted["event_signals"] = signals
     return accepted
 
 
@@ -535,11 +565,12 @@ class LocalModel:
 # ---------------------------------------------------------------- 보강 실행
 
 def _is_target(item: dict, today: date, fetch_link) -> bool:
-    if not missing_fields(item) and not needs_search_tags(item):
+    if (not missing_fields(item) and not needs_search_tags(item)
+            and not needs_event_judgment(item)):
         return False
     if item.get("semantic_hash") != semantic_hash(item):
         return True
-    if needs_search_tags(item):
+    if needs_search_tags(item) or needs_event_judgment(item):
         return True
     return bool(fetch_link) and needs_link_fetch(item, today)
 
@@ -731,12 +762,15 @@ def enrich_items(items: list[dict], infer, today: date,
                     content_changed = True
                 item["description"], item["content"] = description, content
                 filled += apply_rule_extraction(item, body, today)
-        if not missing_fields(item) and not needs_search_tags(item):
+        if (not missing_fields(item) and not needs_search_tags(item)
+                and not needs_event_judgment(item)):
             item["semantic_hash"] = semantic_hash(item)
             item["semantic_checked_at"] = today.isoformat()
             durations.append(clock() - item_started)
             continue
-        if not hash_changed and not content_changed and not needs_search_tags(item):
+        if (not hash_changed and not content_changed
+                and not needs_search_tags(item)
+                and not needs_event_judgment(item)):
             # 링크만 확인하러 온 항목인데 새 본문이 없으면 모델을 다시 돌리지 않는다.
             durations.append(clock() - item_started)
             continue
@@ -748,9 +782,14 @@ def enrich_items(items: list[dict], infer, today: date,
             continue
         result = parse_model_json(raw)
         accepted = validate_result(result, item, today) if result else {}
+        if "is_event" not in accepted:
+            is_event, signals = crawler.judge_is_event(item)
+            accepted["is_event"] = is_event
+            accepted["event_signals"] = signals
         for field, value in accepted.items():
             item[field] = value
-            filled += 1
+            if field not in ("is_event", "event_signals"):
+                filled += 1
         if accepted.get("prize_name"):
             item["prize"] = accepted["prize_name"]
         if accepted:
@@ -758,6 +797,7 @@ def enrich_items(items: list[dict], infer, today: date,
             log(f"[enrich] {item.get('title', '')[:40]} -> {accepted}")
         item["semantic_hash"] = semantic_hash(item)
         item["search_tags_hash"] = semantic_hash(item)
+        item["event_judged_hash"] = semantic_hash(item)
         item["semantic_checked_at"] = today.isoformat()
         durations.append(clock() - item_started)
         if deadline is not None and pos + 1 < len(selected) and checked % 10 == 0:
@@ -780,6 +820,8 @@ def feed_has_stale_placeholder(rss_path: Path) -> bool:
 def fill_stats(items: list[dict]) -> dict:
     stats = {f: sum(1 for i in items if i.get(f)) for f in FIELDS}
     stats["search_tags"] = sum(1 for i in items if i.get("search_tags"))
+    stats["is_event"] = sum(1 for i in items if i.get("is_event") is True)
+    stats["non_event"] = sum(1 for i in items if i.get("is_event") is False)
     return stats
 
 

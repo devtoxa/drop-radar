@@ -553,6 +553,152 @@ def is_weak_prize_item(item: dict) -> bool:
     return is_hidden_no_prize_item(item)
 
 
+# ------------------------------------------------ 실제 응모 이벤트 판정
+# 경품 키워드만 있는 단순 기사(행사 보도·제품 소개·기부 소식 등)를
+# 실제 응모 가능한 이벤트와 구분한다. 의미분석(Qwen)의 is_event 판정과
+# 아래 규칙 기반 신호를 결합하고, 응모 신호가 전혀 없으면 보수적으로
+# 이벤트가 아닌 것으로 본다.
+
+STRUCTURED_EVENT_SOURCES = {"danawa", "quasarzone", "compuzone"}
+
+# 실제 응모/참여 방법이 적혀 있다는 신호
+ENTRY_METHOD_PATTERNS = [
+    r"응모\s*(방법|하기|하면|하세요|기간|페이지|링크)",
+    r"신청\s*(방법|하면|하세요|기간|페이지)",
+    r"참여\s*(방법|하면|하세요|기간|페이지|링크)",
+    r"댓글\s*(을|를)?\s*(남기|달|작성)",
+    r"퀴즈\s*(풀|정답|맞히|맞추)",
+    r"설문\s*(조사)?\s*(참여|응답|하면)",
+    r"출석\s*(체크|이벤트|하면)",
+    r"투표\s*(하면|참여|이벤트)",
+    r"후기\s*(를)?\s*(남기|작성|올리)",
+    r"구매\s*후기",
+    r"룰렛\s*(을|를)?\s*(돌리|돌려|참여)",
+    r"즉석\s*복권|스크래치\s*(쿠폰|카드)",
+    r"선착순\s*(증정|지급|제공)",
+    r"체험단\s*(모집|신청)",
+    r"이벤트\s*페이지|응모\s*페이지|참여\s*링크|신청\s*링크",
+    r"홈페이지\s*(에서|를\s*통해)\s*(응모|신청|참여)",
+    r"앱\s*(에서|을\s*통해)\s*(응모|신청|참여|출석)",
+    r"(응모|신청|참여)해\s*(주세요|보세요)",
+    r"남기면\s*.{0,20}(추첨|증정|지급|드립니다)",
+    r"하면\s*.{0,20}(추첨|증정|지급|드립니다|받을\s*수)",
+    r"(댓글|퀴즈|설문|출석|투표)\s*이벤트",
+    r"구매\s*(고객|시|하면).{0,30}(증정|추첨|경품|쿠폰)",
+    r"(회원|투숙객|방문객|이용객)\s*대상.{0,20}(이벤트|추첨|증정|경품)",
+    r"기부\s*(하면|시).{0,30}(선물|경품|상품권|네이버페이)",
+    r"응모|신청하세요|참여하세요",
+]
+# 응모 기간/마감이 적혀 있다는 신호
+ENTRY_PERIOD_PATTERNS = [
+    r"응모\s*기간|참여\s*기간|신청\s*기간|이벤트\s*기간",
+    r"\d{1,2}\s*월\s*\d{1,2}\s*일\s*(까지|마감)",
+    r"\d{1,2}\s*일\s*까지",
+    r"(연말|이달\s*말|이번\s*달\s*말|크리스마스)까지",
+    r"마감\s*(일|은|까지)",
+]
+# 당첨자 발표/추첨 절차 신호
+ANNOUNCE_PATTERNS = [
+    r"당첨자\s*발표|당첨\s*발표|발표일",
+    r"추첨\s*(을\s*통해|으로|해|하여)",
+    r"당첨\s*(시|자에게|되면)",
+]
+# 단순 기사로 보이는 신호 (행사 보도·제품 소개·기부/정책 소식 등)
+ARTICLE_ONLY_PATTERNS = [
+    r"협찬",
+    r"마무리|성료|성황리",
+    r"\[르포\]|\(종합\)",
+    r"출시|공개했다|선보였다",
+    r"선정(했다|됐다|되어)",
+    r"비상|초비상|쓸어담|싹쓸이|놓쳤다",
+    r"매입|현금화|되찾는\s*법",
+    r"봇이\s*몰려|AI가\s*대신|딸깍\s*재테크|돈\s*버는\s*게",
+    r"답례품에\s*.{0,20}추가|혜택\s*확대|지역화폐로\s*지급|입장료.{0,10}올려",
+    r"마케팅\s*뜬다|판로\s*확대",
+    r"특전\s*공개|증정\s*일정은",
+    r"모인다|찾은\s*득템",
+    r"기부(이벤트|제).{0,30}(답례품|상품권\s*추가)",
+]
+EVENT_SIGNAL_GROUPS = (
+    ("entry_method", ENTRY_METHOD_PATTERNS),
+    ("entry_period", ENTRY_PERIOD_PATTERNS),
+    ("announce", ANNOUNCE_PATTERNS),
+)
+KNOWN_EVENT_SIGNALS = {name for name, _ in EVENT_SIGNAL_GROUPS} | {"event_page"}
+
+
+def event_signal_text(item: dict) -> str:
+    parts = [item.get("title", "")] + list(item.get("merged_titles", []))
+    parts += [item.get("description", ""), item.get("content", "")]
+    return re.sub(r"\s+", " ", " ".join(p for p in parts if p)).strip()
+
+
+def entry_signals(item: dict) -> list[str]:
+    """규칙 기반으로 찾은 실제 응모 신호 목록."""
+    text = event_signal_text(item)
+    signals = []
+    for name, patterns in EVENT_SIGNAL_GROUPS:
+        if any(re.search(p, text) for p in patterns):
+            signals.append(name)
+    url = (item.get("url") or "").lower()
+    if re.search(r"/event[s]?[/_-]|event\.", url) and "news.google" not in url:
+        signals.append("event_page")
+    # 구조화된 날짜(시작+마감 또는 발표일)가 있으면 기간 신호로 본다.
+    if (item.get("start_date") and item.get("end_date")) or item.get("announce_date"):
+        if "entry_period" not in signals:
+            signals.append("entry_period")
+    return signals
+
+
+def article_only_signals(item: dict) -> list[str]:
+    text = event_signal_text(item)
+    return [p for p in ARTICLE_ONLY_PATTERNS if re.search(p, text)]
+
+
+def judge_is_event(item: dict, model_is_event=None,
+                   model_signals=None) -> tuple[bool, list[str]]:
+    """실제 응모 가능한 이벤트인지 판정한다. (판정, 근거 신호) 반환.
+
+    - 다나와 등 구조화된 이벤트 게시판 소스는 이벤트로 인정한다.
+    - 응모 방법 신호가 있으면 모델 판정과 무관하게 이벤트로 본다
+      (실제 이벤트를 과하게 거르지 않기 위함).
+    - 단순 기사 신호가 있고 응모 방법이 없으면 모델이 이벤트라고 해도
+      제외한다.
+    - 응모 신호가 전혀 없으면(경품 키워드만 있는 기사) 보수적으로
+      이벤트가 아닌 것으로 본다. 모델 신호는 원문 근거가 확인된 것만
+      규칙 신호와 합친다.
+    """
+    source_key = item.get("source_key") or str(item.get("guid", "")).split(":", 1)[0]
+    if source_key in STRUCTURED_EVENT_SOURCES:
+        return True, ["structured_source"]
+    signals = entry_signals(item)
+    for signal in model_signals or []:
+        if signal in KNOWN_EVENT_SIGNALS and signal in signals:
+            continue  # 원문 근거 없는 모델 신호는 채택하지 않는다
+    article_only = article_only_signals(item)
+    if "entry_method" in signals:
+        return True, signals
+    if article_only:
+        return False, signals
+    if model_is_event is True and signals:
+        return True, signals
+    if model_is_event is False:
+        return False, signals
+    # 모델 판정이 없을 때: 기간+발표처럼 신호가 2개 이상 겹치면 인정,
+    # 그 외(신호 없음/하나뿐)는 경품 키워드만 있는 기사로 보고 제외한다.
+    return len(signals) >= 2, signals
+
+
+def is_hidden_non_event_item(item: dict) -> bool:
+    """이벤트가 아니라고 판정된 항목은 피드/앱에서 숨긴다.
+
+    아카이브에는 남겨 guid를 유지하고, 내용이 바뀌어 재판정되면
+    다시 나타날 수 있다. 아직 판정 전(is_event 없음)인 항목은
+    의미분석 기회를 주기 위해 숨기지 않는다.
+    """
+    return item.get("is_event") is False
+
+
 def new_item(source, source_name, source_id, title, url, start=None, end=None,
              announce=None, prize="", default_category="etc", extra_tags_text="",
              description="", content=""):
@@ -578,6 +724,8 @@ def new_item(source, source_name, source_id, title, url, start=None, end=None,
         "merged_guids": [],
         "merged_titles": [],
         "search_tags": [],  # 의미분석이 채우는 검색용 태그 (최대 8개)
+        "is_event": None,  # 실제 응모 이벤트 판정 (의미분석 전에는 None)
+        "event_signals": [],
         "robots_blocked": False,
         "updated_at": None,
     }
@@ -1223,6 +1371,17 @@ def merge_group(items: list[dict]) -> dict:
                 search_tags.append(tag)
     rep["search_tags"] = search_tags[:8]
     rep["robots_blocked"] = any(i.get("robots_blocked") for i in items)
+    # 묶음 중 하나라도 이벤트로 판정됐으면 이벤트로, 전부 아니라고
+    # 판정됐을 때만 비이벤트로 둔다. 판정 전이면 None으로 재판정한다.
+    verdicts = [i.get("is_event") for i in items]
+    rep["is_event"] = True if any(v is True for v in verdicts) else (
+        False if verdicts and all(v is False for v in verdicts) else None)
+    signals: list[str] = []
+    for item in items:
+        for signal in item.get("event_signals") or []:
+            if signal not in signals:
+                signals.append(signal)
+    rep["event_signals"] = signals
     first_seen = [i["first_seen"] for i in items if i.get("first_seen")]
     if first_seen:
         rep["first_seen"] = min(first_seen)
@@ -1357,6 +1516,9 @@ def ensure_item_fields(item: dict) -> dict:
             seen_tags.append(tag)
     item["search_tags"] = seen_tags[:8]
     item["robots_blocked"] = bool(item.get("robots_blocked"))
+    if item.get("is_event") not in (True, False):
+        item["is_event"] = None
+    item["event_signals"] = [str(s) for s in item.get("event_signals") or []]
     item["status"] = item_status(item)
     item["updated_at"] = (item.get("updated_at") or item.get("last_seen")
                           or item.get("first_seen"))
@@ -1497,7 +1659,7 @@ def in_feed(item: dict, today: date) -> bool:
     의미분석 후에도 실제 상품명이 없는 항목은 소스와 관계없이
     아카이브에는 남기되 피드에서는 숨긴다(is_hidden_no_prize_item).
     """
-    if is_hidden_no_prize_item(item):
+    if is_hidden_no_prize_item(item) or is_hidden_non_event_item(item):
         return False
     base = parse_date(item.get("announce_date") or "") or parse_date(item.get("end_date") or "")
     if base is None:
@@ -1569,6 +1731,11 @@ def build_rss(items: list[dict], title: str, link: str, description: str, now: d
         ET.SubElement(node, f"{{{DROPRADAR_NS}}}robotsBlocked").text = (
             "true" if item.get("robots_blocked") else "false")
         ET.SubElement(node, f"{{{DROPRADAR_NS}}}status").text = item_status(item)
+        ET.SubElement(node, f"{{{DROPRADAR_NS}}}isEvent").text = (
+            "true" if item.get("is_event") is True else
+            "false" if item.get("is_event") is False else "")
+        ET.SubElement(node, f"{{{DROPRADAR_NS}}}eventSignals").text = (
+            ", ".join(item.get("event_signals") or []))
     ET.indent(rss, space="  ")
     return ET.tostring(rss, encoding="utf-8", xml_declaration=True)
 
@@ -1649,6 +1816,10 @@ def write_outputs(all_items: list[dict], config: dict, now: datetime,
     if hidden:
         log(f"[filter] 의미분석 후에도 실제 상품명 없어 피드에서 숨김 {len(hidden)}건 "
             f"(아카이브에는 보관)")
+    non_events = [i for i in all_items if is_hidden_non_event_item(i)]
+    if non_events:
+        log(f"[filter] 실제 응모 이벤트가 아니라고 판정돼 피드에서 숨김 "
+            f"{len(non_events)}건 (아카이브에는 보관)")
 
     base_url = config.get("base_url", "").rstrip("/") + "/"
     site_title = config.get("title", "DropRadar")
