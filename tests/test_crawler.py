@@ -579,6 +579,26 @@ class RobotsTest(unittest.TestCase):
         with self.assertRaises(crawler.RobotsDisallowedError):
             crawler.fetch("https://example.com/event/x", delay=0)
 
+    def test_google_news_rss_feed_exempt_but_article_link_not(self):
+        # news.google.com robots가 전체 Disallow여도 검색 RSS 피드
+        # 경로는 읽으라고 공개된 피드라 예외로 허용한다.
+        crawler._fetch_robots_text = lambda url, timeout=10: (
+            200, "User-agent: *\nDisallow: /\n")
+        feed = ("https://news.google.com/rss/search?q=%EA%B2%BD%ED%92%88"
+                "&hl=ko&gl=KR&ceid=KR:ko")
+        self.assertTrue(crawler.is_google_news_rss_feed(feed))
+        self.assertTrue(crawler.robots_allows(feed))
+        # 기사 원본 링크와 다른 경로는 예외가 아니라 robots를 따른다.
+        article = "https://news.google.com/rss/articles/ABC123"
+        self.assertFalse(crawler.is_google_news_rss_feed(article))
+        self.assertFalse(crawler.robots_allows(article))
+        self.assertFalse(crawler.robots_allows(
+            "https://news.google.com/search?q=x"))
+        self.assertFalse(crawler.is_google_news_rss_feed(
+            "http://news.google.com/rss/search?q=x"))
+        self.assertFalse(crawler.is_google_news_rss_feed(
+            "https://example.com/rss/search?q=x"))
+
     def test_status_and_display_split(self):
         tracking = make(announce=None, end=None)
         tracking.update({"start_date": None, "prize": "", "prize_name": ""})
