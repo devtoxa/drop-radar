@@ -1311,7 +1311,7 @@ class HelpPage extends StatelessWidget {
           _section('캘린더 사용법', Icons.calendar_month, const [
             '주간/월간으로 전환할 수 있습니다.',
             '날짜 아래 사각형 점은 그날 시작·마감·발표되는 이벤트가 있다는 뜻입니다.',
-            '날짜를 누르면 아래에 그날의 이벤트만 목록으로 나옵니다.',
+            '날짜를 누르면 그날의 이벤트만 목록으로 나옵니다. 넓은 화면에서는 달력과 목록이 나란히 보입니다.',
             '"즐겨찾기만" 토글을 켜면 즐겨찾기 이벤트의 날짜 점과 목록만 표시됩니다.',
           ]),
           _section('레이더 사용법', Icons.radar, const [
@@ -2022,6 +2022,19 @@ class _CalendarViewState extends State<CalendarView> {
               .where((e) => widget.favoriteIds.contains(e.id))
               .toList()
         : widget.events;
+    // 날짜별 시작/마감/발표 개수를 미리 세어 셀마다 전체를 다시 훑지 않는다.
+    final counts = <String, List<int>>{};
+    void bump(DateTime? d, int slot) {
+      if (d == null) return;
+      final key = '${d.year}-${d.month}-${d.day}';
+      (counts[key] ??= [0, 0, 0])[slot]++;
+    }
+
+    for (final e in visibleEvents) {
+      bump(e.startDate, 0);
+      bump(e.endDate, 1);
+      bump(e.announceDate, 2);
+    }
     final dayEvents =
         visibleEvents
             .where(
@@ -2033,237 +2046,402 @@ class _CalendarViewState extends State<CalendarView> {
             .toList()
           ..sort(compareByEnd); // 마감 임박순 (즐겨찾기 우선 배치 없음)
 
-    return Column(
+    return LayoutBuilder(
+      builder: (context, constraints) {
+        // 넓은 화면(태블릿/데스크톱)은 달력과 목록을 나란히, 모바일은 세로 배치.
+        final wide = constraints.maxWidth >= 900;
+        final calendar = _calendarPanel(context, days, counts);
+        final list = _dayList(context, dayEvents);
+        if (wide) {
+          return Padding(
+            padding: const EdgeInsets.fromLTRB(16, 12, 16, 0),
+            child: Row(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Expanded(flex: 6, child: SingleChildScrollView(child: calendar)),
+                const SizedBox(width: 16),
+                Expanded(flex: 5, child: list),
+              ],
+            ),
+          );
+        }
+        return Column(
           children: [
             Padding(
-              padding: const EdgeInsets.fromLTRB(16, 14, 16, 0),
-              child: Row(
-                children: [
-                  SegmentedButton<bool>(
-                    style: SegmentedButton.styleFrom(
-                      minimumSize: const Size(76, 38),
-                      padding: const EdgeInsets.symmetric(horizontal: 14),
-                    ),
-                    segments: const [
-                      ButtonSegment(
-                        value: true,
-                        label: Text('주간', softWrap: false),
-                      ),
-                      ButtonSegment(
-                        value: false,
-                        label: Text('월간', softWrap: false),
-                      ),
-                    ],
-                    selected: {_weekly},
-                    onSelectionChanged: (s) =>
-                        setState(() => _weekly = s.first),
-                  ),
-                  const Spacer(),
-                  TextButton(
-                    onPressed: () => setState(() {
-                      final now = DateTime.now();
-                      _selected = DateTime(now.year, now.month, now.day);
-                    }),
-                    child: const Text('오늘'),
-                  ),
-                ],
-              ),
+              padding: const EdgeInsets.fromLTRB(12, 10, 12, 0),
+              child: calendar,
             ),
-            Padding(
-              padding: const EdgeInsets.fromLTRB(16, 12, 16, 0),
-              child: Row(
-                children: [
-                  const DateLegend(),
-                  const Spacer(),
-                  // Grid/레이더와 같은 "즐겨찾기만" 토글
-                  _favoritesOnly
-                      ? FilledButton.icon(
-                          onPressed: () =>
-                              setState(() => _favoritesOnly = false),
-                          style: FilledButton.styleFrom(
-                            backgroundColor: Colors.black,
-                            minimumSize: const Size(0, 34),
-                            padding: const EdgeInsets.symmetric(
-                              horizontal: 12,
-                            ),
-                          ),
-                          icon: const Icon(Icons.star, size: 15),
-                          label: const Text('즐겨찾기만'),
-                        )
-                      : OutlinedButton.icon(
-                          onPressed: () {
-                            if (!widget.isLoggedIn) {
-                              widget.onLogin();
-                              return;
-                            }
-                            setState(() => _favoritesOnly = true);
-                          },
-                          style: OutlinedButton.styleFrom(
-                            minimumSize: const Size(0, 34),
-                            padding: const EdgeInsets.symmetric(
-                              horizontal: 12,
-                            ),
-                          ),
-                          icon: const Icon(Icons.star_border, size: 15),
-                          label: const Text('즐겨찾기만'),
-                        ),
-                ],
-              ),
-            ),
-            const SizedBox(height: 8),
-            Padding(
-              padding: const EdgeInsets.symmetric(horizontal: 8),
-              child: Row(
-              mainAxisAlignment: MainAxisAlignment.spaceBetween,
+            const SizedBox(height: 10),
+            const Divider(height: 1),
+            Expanded(child: list),
+          ],
+        );
+      },
+    );
+  }
+
+  /// 컨트롤(제목/이동/주간·월간/오늘/즐겨찾기/범례)과 날짜 격자를 한 카드에 모은다.
+  Widget _calendarPanel(
+    BuildContext context,
+    List<DateTime?> days,
+    Map<String, List<int>> counts,
+  ) {
+    final theme = Theme.of(context);
+    return Card(
+      margin: EdgeInsets.zero,
+      child: Padding(
+        padding: const EdgeInsets.fromLTRB(12, 8, 12, 12),
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            Row(
               children: [
                 IconButton(
                   icon: const Icon(Icons.chevron_left),
+                  tooltip: _weekly ? '지난주' : '지난달',
+                  visualDensity: VisualDensity.compact,
                   onPressed: () => _move(-1),
                 ),
-                Text(_title, style: Theme.of(context).textTheme.titleMedium),
+                Expanded(
+                  child: Text(
+                    _title,
+                    textAlign: TextAlign.center,
+                    style: theme.textTheme.titleMedium?.copyWith(
+                      fontWeight: FontWeight.bold,
+                    ),
+                  ),
+                ),
                 IconButton(
                   icon: const Icon(Icons.chevron_right),
+                  tooltip: _weekly ? '다음주' : '다음달',
+                  visualDensity: VisualDensity.compact,
                   onPressed: () => _move(1),
                 ),
               ],
-              ),
             ),
             const SizedBox(height: 4),
+            Wrap(
+              alignment: WrapAlignment.center,
+              crossAxisAlignment: WrapCrossAlignment.center,
+              spacing: 8,
+              runSpacing: 6,
+              children: [
+                SegmentedButton<bool>(
+                  style: SegmentedButton.styleFrom(
+                    minimumSize: const Size(64, 34),
+                    padding: const EdgeInsets.symmetric(horizontal: 12),
+                    visualDensity: VisualDensity.compact,
+                  ),
+                  segments: const [
+                    ButtonSegment(
+                      value: true,
+                      label: Text('주간', softWrap: false),
+                    ),
+                    ButtonSegment(
+                      value: false,
+                      label: Text('월간', softWrap: false),
+                    ),
+                  ],
+                  selected: {_weekly},
+                  onSelectionChanged: (s) =>
+                      setState(() => _weekly = s.first),
+                ),
+                OutlinedButton(
+                  onPressed: () => setState(() {
+                    final now = DateTime.now();
+                    _selected = DateTime(now.year, now.month, now.day);
+                  }),
+                  style: OutlinedButton.styleFrom(
+                    minimumSize: const Size(0, 34),
+                    padding: const EdgeInsets.symmetric(horizontal: 12),
+                    visualDensity: VisualDensity.compact,
+                  ),
+                  child: const Text('오늘'),
+                ),
+                _favoritesButton(),
+              ],
+            ),
+            const SizedBox(height: 8),
+            const DateLegend(),
+            const SizedBox(height: 10),
             Row(
               children: [
-                for (final d in ['일', '월', '화', '수', '목', '금', '토'])
+                for (final (i, d) in ['일', '월', '화', '수', '목', '금', '토'].indexed)
                   Expanded(
                     child: Center(
                       child: Text(
                         d,
-                        style: const TextStyle(fontWeight: FontWeight.bold),
+                        style: TextStyle(
+                          fontSize: 13,
+                          fontWeight: FontWeight.bold,
+                          color: i == 0
+                              ? endColor
+                              : i == 6
+                              ? announceColor
+                              : theme.colorScheme.onSurfaceVariant,
+                        ),
                       ),
                     ),
                   ),
               ],
             ),
-            const SizedBox(height: 8),
-            // 월간이 세로로 길게 넘치지 않게: 7열 격자 + 칸 높이 고정 비율
-            GridView.builder(
-              shrinkWrap: true,
-              physics: const NeverScrollableScrollPhysics(),
-              padding: const EdgeInsets.symmetric(horizontal: 12),
-              gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
-                crossAxisCount: 7,
-                mainAxisExtent: _weekly ? 64 : 50,
-              ),
-              itemCount: days.length,
-              itemBuilder: (_, i) {
-                final day = days[i];
-                if (day == null) return const SizedBox.shrink();
-                final hasStart = visibleEvents.any(
-                  (e) => _sameDay(e.startDate, day),
-                );
-                final hasEnd = visibleEvents.any(
-                  (e) => _sameDay(e.endDate, day),
-                );
-                final hasAnnounce = visibleEvents.any(
-                  (e) => _sameDay(e.announceDate, day),
-                );
-                final isSelected = _sameDay(day, _selected);
-                final isToday = _sameDay(day, DateTime.now());
-                final dimmed = _weekly && day.month != _selected.month;
-                return InkWell(
-                  onTap: () => setState(() => _selected = day),
-                  child: Container(
-                    margin: const EdgeInsets.all(2),
-                    decoration: BoxDecoration(
-                      color: isSelected
-                          ? Theme.of(context).colorScheme.primaryContainer
-                          : null,
-                      border: isToday
-                          ? Border.all(
-                              color: Theme.of(context).colorScheme.primary,
-                            )
-                          : null,
-                    ),
-                    child: Column(
-                      mainAxisAlignment: MainAxisAlignment.center,
-                      mainAxisSize: MainAxisSize.min,
-                      children: [
-                        Text(
-                          '${day.day}',
-                          style: TextStyle(
-                            color: dimmed ? Colors.grey : null,
-                            fontWeight: isToday
-                                ? FontWeight.bold
-                                : FontWeight.normal,
-                          ),
-                        ),
-                        const SizedBox(height: 3),
-                        SizedBox(
-                          height: 7,
-                          child: Row(
-                            mainAxisAlignment: MainAxisAlignment.center,
-                            children: [
-                              if (hasStart) _marker(startColor),
-                              if (hasEnd) _marker(endColor),
-                              if (hasAnnounce) _marker(announceColor),
-                            ],
-                          ),
-                        ),
-                      ],
-                    ),
+            const SizedBox(height: 6),
+            LayoutBuilder(
+              builder: (context, c) {
+                // 셀 높이를 너비에 맞춰 반응형으로: 모바일은 촘촘하게, 넓으면 여유 있게.
+                final cellW = c.maxWidth / 7;
+                final cellH = _weekly
+                    ? (cellW * 0.95).clamp(58.0, 84.0)
+                    : (cellW * 0.78).clamp(46.0, 68.0);
+                return GridView.builder(
+                  shrinkWrap: true,
+                  physics: const NeverScrollableScrollPhysics(),
+                  gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
+                    crossAxisCount: 7,
+                    mainAxisExtent: cellH,
                   ),
+                  itemCount: days.length,
+                  itemBuilder: (_, i) =>
+                      _dayCell(context, days[i], counts),
                 );
               },
             ),
-            const SizedBox(height: 8),
-            const Divider(height: 1),
-            Expanded(
-              child: dayEvents.isEmpty
-                  ? Center(
-                      child: Text(
-                        _favoritesOnly
-                            ? '${_selected.month}월 ${_selected.day}일 즐겨찾기 이벤트가 없습니다.'
-                            : '${_selected.month}월 ${_selected.day}일 시작/마감/발표 이벤트가 없습니다.',
-                      ),
-                    )
-                  : ListView.builder(
-                      padding: const EdgeInsets.symmetric(vertical: 10),
-                      itemCount: dayEvents.length,
-                      itemBuilder: (_, i) {
-                        final e = dayEvents[i];
-                        return Column(
-                          crossAxisAlignment: CrossAxisAlignment.start,
-                          children: [
-                            Padding(
-                              padding: const EdgeInsets.fromLTRB(16, 8, 16, 2),
-                              child: Wrap(
-                                spacing: 6,
-                                children: [
-                                  if (_sameDay(e.startDate, _selected))
-                                    _typeChip(startColor, '시작'),
-                                  if (_sameDay(e.endDate, _selected))
-                                    _typeChip(endColor, '마감'),
-                                  if (_sameDay(e.announceDate, _selected))
-                                    _typeChip(announceColor, '발표'),
-                                ],
-                              ),
-                            ),
-                            EventCard(
-                              event: e,
-                              isFavorite: widget.favoriteIds.contains(e.id),
-                              onToggleFavorite: () =>
-                                  widget.onToggleFavorite(e),
-                            ),
-                          ],
-                        );
-                      },
-                    ),
-            ),
           ],
+        ),
+      ),
+    );
+  }
+
+  Widget _favoritesButton() {
+    // Grid/레이더와 같은 "즐겨찾기만" 토글
+    if (_favoritesOnly) {
+      return FilledButton.icon(
+        onPressed: () => setState(() => _favoritesOnly = false),
+        style: FilledButton.styleFrom(
+          backgroundColor: Colors.black,
+          minimumSize: const Size(0, 34),
+          padding: const EdgeInsets.symmetric(horizontal: 12),
+          visualDensity: VisualDensity.compact,
+        ),
+        icon: const Icon(Icons.star, size: 15),
+        label: const Text('즐겨찾기만'),
+      );
+    }
+    return OutlinedButton.icon(
+      onPressed: () {
+        if (!widget.isLoggedIn) {
+          widget.onLogin();
+          return;
+        }
+        setState(() => _favoritesOnly = true);
+      },
+      style: OutlinedButton.styleFrom(
+        minimumSize: const Size(0, 34),
+        padding: const EdgeInsets.symmetric(horizontal: 12),
+        visualDensity: VisualDensity.compact,
+      ),
+      icon: const Icon(Icons.star_border, size: 15),
+      label: const Text('즐겨찾기만'),
+    );
+  }
+
+  Widget _dayCell(
+    BuildContext context,
+    DateTime? day,
+    Map<String, List<int>> counts,
+  ) {
+    if (day == null) return const SizedBox.shrink();
+    final theme = Theme.of(context);
+    final c = counts['${day.year}-${day.month}-${day.day}'] ?? const [0, 0, 0];
+    final total = c[0] + c[1] + c[2];
+    final isSelected = _sameDay(day, _selected);
+    final isToday = _sameDay(day, DateTime.now());
+    final dimmed = _weekly && day.month != _selected.month;
+    final weekendColor = day.weekday == DateTime.sunday
+        ? endColor
+        : day.weekday == DateTime.saturday
+        ? announceColor
+        : null;
+    return Padding(
+      padding: const EdgeInsets.all(2),
+      child: InkWell(
+        onTap: () => setState(() => _selected = day),
+        borderRadius: BorderRadius.circular(10),
+        child: Container(
+          decoration: BoxDecoration(
+            color: isSelected
+                ? theme.colorScheme.primaryContainer
+                : isToday
+                ? theme.colorScheme.surfaceContainerHighest
+                : null,
+            borderRadius: BorderRadius.circular(10),
+            border: isSelected
+                ? Border.all(color: theme.colorScheme.primary, width: 1.6)
+                : isToday
+                ? Border.all(color: theme.colorScheme.primary)
+                : null,
+          ),
+          child: Column(
+            mainAxisAlignment: MainAxisAlignment.center,
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              Text(
+                '${day.day}',
+                style: TextStyle(
+                  fontSize: 15,
+                  height: 1.1,
+                  color: dimmed
+                      ? theme.colorScheme.onSurfaceVariant.withValues(
+                          alpha: 0.45,
+                        )
+                      : weekendColor,
+                  fontWeight: (isToday || isSelected)
+                      ? FontWeight.bold
+                      : FontWeight.normal,
+                ),
+              ),
+              const SizedBox(height: 4),
+              SizedBox(
+                height: 8,
+                child: Row(
+                  mainAxisAlignment: MainAxisAlignment.center,
+                  children: [
+                    if (c[0] > 0) _marker(startColor),
+                    if (c[1] > 0) _marker(endColor),
+                    if (c[2] > 0) _marker(announceColor),
+                  ],
+                ),
+              ),
+              if (_weekly && total > 0)
+                Text(
+                  '$total건',
+                  style: TextStyle(
+                    fontSize: 10,
+                    height: 1.2,
+                    color: theme.colorScheme.onSurfaceVariant,
+                  ),
+                ),
+            ],
+          ),
+        ),
+      ),
+    );
+  }
+
+  /// 선택 날짜 목록: 날짜 헤더 + 종류 요약 + 카드 목록
+  Widget _dayList(BuildContext context, List<PrizeEvent> dayEvents) {
+    final theme = Theme.of(context);
+    const weekdays = ['월', '화', '수', '목', '금', '토', '일'];
+    final startCount = dayEvents
+        .where((e) => _sameDay(e.startDate, _selected))
+        .length;
+    final endCount = dayEvents
+        .where((e) => _sameDay(e.endDate, _selected))
+        .length;
+    final announceCount = dayEvents
+        .where((e) => _sameDay(e.announceDate, _selected))
+        .length;
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        Padding(
+          padding: const EdgeInsets.fromLTRB(16, 12, 16, 4),
+          child: Row(
+            crossAxisAlignment: CrossAxisAlignment.baseline,
+            textBaseline: TextBaseline.alphabetic,
+            children: [
+              Text(
+                '${_selected.month}월 ${_selected.day}일 (${weekdays[_selected.weekday - 1]})',
+                style: theme.textTheme.titleMedium?.copyWith(
+                  fontWeight: FontWeight.bold,
+                ),
+              ),
+              const SizedBox(width: 8),
+              Text(
+                dayEvents.isEmpty ? '이벤트 없음' : '${dayEvents.length}건',
+                style: TextStyle(
+                  color: theme.colorScheme.onSurfaceVariant,
+                  fontSize: 13,
+                ),
+              ),
+            ],
+          ),
+        ),
+        if (dayEvents.isNotEmpty)
+          Padding(
+            padding: const EdgeInsets.fromLTRB(16, 2, 16, 6),
+            child: Wrap(
+              spacing: 6,
+              children: [
+                if (startCount > 0) _typeChip(startColor, '시작 $startCount'),
+                if (endCount > 0) _typeChip(endColor, '마감 $endCount'),
+                if (announceCount > 0)
+                  _typeChip(announceColor, '발표 $announceCount'),
+              ],
+            ),
+          ),
+        Expanded(
+          child: dayEvents.isEmpty
+              ? Center(
+                  child: Column(
+                    mainAxisSize: MainAxisSize.min,
+                    children: [
+                      Icon(
+                        Icons.event_busy,
+                        size: 36,
+                        color: theme.colorScheme.onSurfaceVariant,
+                      ),
+                      const SizedBox(height: 8),
+                      Text(
+                        _favoritesOnly
+                            ? '이 날짜 즐겨찾기 이벤트가 없습니다.'
+                            : '이 날짜 시작/마감/발표 이벤트가 없습니다.',
+                        style: TextStyle(
+                          color: theme.colorScheme.onSurfaceVariant,
+                        ),
+                      ),
+                    ],
+                  ),
+                )
+              : ListView.builder(
+                  padding: const EdgeInsets.only(bottom: 12),
+                  itemCount: dayEvents.length,
+                  itemBuilder: (_, i) {
+                    final e = dayEvents[i];
+                    return Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        Padding(
+                          padding: const EdgeInsets.fromLTRB(16, 8, 16, 2),
+                          child: Wrap(
+                            spacing: 6,
+                            children: [
+                              if (_sameDay(e.startDate, _selected))
+                                _typeChip(startColor, '시작'),
+                              if (_sameDay(e.endDate, _selected))
+                                _typeChip(endColor, '마감'),
+                              if (_sameDay(e.announceDate, _selected))
+                                _typeChip(announceColor, '발표'),
+                            ],
+                          ),
+                        ),
+                        EventCard(
+                          event: e,
+                          isFavorite: widget.favoriteIds.contains(e.id),
+                          onToggleFavorite: () => widget.onToggleFavorite(e),
+                        ),
+                      ],
+                    );
+                  },
+                ),
+        ),
+      ],
     );
   }
 
   Widget _marker(Color c) => Container(
-    width: 7,
-    height: 7,
+    width: 8,
+    height: 8,
     margin: const EdgeInsets.symmetric(horizontal: 1.5),
     color: c,
   );
