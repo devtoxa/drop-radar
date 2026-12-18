@@ -2201,7 +2201,7 @@ class HelpPage extends StatelessWidget {
           ]),
           _section('캘린더 사용법', Icons.calendar_month, const [
             '주간/월간으로 전환할 수 있습니다.',
-            '날짜 칸 안에 그날 이벤트가 리스트 형식으로 표시됩니다. 행마다 색 사각형 아이콘과 짧게 줄인 이벤트명(주최/상품 핵심 단어)이 왼쪽 정렬로 나오고, 초록은 시작, 빨강은 마감, 파랑은 발표입니다. 칸에 다 안 들어가면 "+N건"으로 축약되며, 전체 이름은 날짜를 눌러 여는 모달에서 확인하세요.',
+            '날짜 칸 안에 그날 이벤트가 리스트 형식으로 표시됩니다. 행마다 색 사각형 아이콘과 짧게 줄인 이벤트명(주최/상품 핵심 단어)이 왼쪽 정렬로 나오고, 초록은 시작, 빨강은 마감, 파랑은 발표입니다. 모바일 월간에서는 칸이 좁아 색 점만 표시되고 이름은 주간 보기와 날짜 모달에서 확인할 수 있습니다. 칸에 다 안 들어가면 "+N건"으로 축약됩니다.',
             '날짜를 누르면 그날의 이벤트가 표 형태 모달로 열립니다. 오른쪽 위 X 버튼이나 바깥 영역을 눌러 닫을 수 있습니다.',
             '"즐겨찾기만" 토글을 켜면 즐겨찾기 이벤트만 칸과 목록에 표시됩니다.',
           ]),
@@ -2398,12 +2398,41 @@ class _SearchViewState extends State<SearchView> {
                   children: [
                     for (var i = 0; i < items.length; i++) ...[
                       if (i > 0) const SizedBox(width: 8),
-                      ActionChip(
-                        avatar: Icon(items[i].icon, size: 16),
-                        label: Text(items[i].label, maxLines: 1),
-                        labelPadding:
-                            const EdgeInsets.symmetric(horizontal: 2),
-                        onPressed: () => _setQuery(items[i].label),
+                      // ActionChip은 좁은 화면에서 라벨이 잘려 보여
+                      // 내용 너비대로 늘어나는 커스텀 칩을 쓴다.
+                      Material(
+                        color: Colors.white,
+                        shape: RoundedRectangleBorder(
+                          borderRadius: BorderRadius.circular(20),
+                          side: BorderSide(color: Colors.grey.shade300),
+                        ),
+                        child: InkWell(
+                          borderRadius: BorderRadius.circular(20),
+                          onTap: () => _setQuery(items[i].label),
+                          child: Padding(
+                            padding: const EdgeInsets.symmetric(
+                              horizontal: 12,
+                              vertical: 8,
+                            ),
+                            child: Row(
+                              mainAxisSize: MainAxisSize.min,
+                              children: [
+                                Icon(
+                                  items[i].icon,
+                                  size: 16,
+                                  color: const Color(0xFF0B7A3E),
+                                ),
+                                const SizedBox(width: 6),
+                                Text(
+                                  items[i].label,
+                                  maxLines: 1,
+                                  softWrap: false,
+                                  style: const TextStyle(fontSize: 14),
+                                ),
+                              ],
+                            ),
+                          ),
+                        ),
                       ),
                     ],
                   ],
@@ -3550,6 +3579,9 @@ class _CalendarViewState extends State<CalendarView> {
     final nameColor = dimmed
         ? theme.colorScheme.onSurfaceVariant.withValues(alpha: 0.45)
         : theme.colorScheme.onSurface;
+    // 모바일 월간 칸은 너무 좁아 이름이 한두 글자만 보인다.
+    // 이때는 색 점만 찍고, 이름은 주간 보기와 날짜 모달에서 본다.
+    final dotsOnly = isCompactWidth(context) && !_weekly;
     return Padding(
       padding: const EdgeInsets.all(2),
       child: InkWell(
@@ -3589,6 +3621,31 @@ class _CalendarViewState extends State<CalendarView> {
                 ),
               ),
               const SizedBox(height: 3),
+              if (dotsOnly && entries.isNotEmpty) ...[
+                Wrap(
+                  spacing: 3,
+                  runSpacing: 3,
+                  children: [
+                    for (final (_, color) in entries.take(8))
+                      SquareDot(
+                        color: dimmed ? color.withValues(alpha: 0.45) : color,
+                        size: 8,
+                      ),
+                  ],
+                ),
+                if (entries.length > 8) ...[
+                  const SizedBox(height: 3),
+                  Text(
+                    '+${entries.length - 8}건',
+                    style: TextStyle(
+                      fontSize: fontSize,
+                      height: 1.2,
+                      fontWeight: FontWeight.w600,
+                      color: theme.colorScheme.onSurfaceVariant,
+                    ),
+                  ),
+                ],
+              ] else
               // 리스트 형식: 연한 배경 행마다 아이콘(색 사각형) + 짧게 줄인
               // 이벤트명을 왼쪽 정렬로 표시. 시작 초록 / 마감 빨강 / 발표 파랑.
               // 전체 이름은 날짜 클릭 모달에서 확인한다.
@@ -3611,7 +3668,10 @@ class _CalendarViewState extends State<CalendarView> {
                       SizedBox(width: cellW < 58 ? 2 : 4),
                       Expanded(
                         child: Text(
-                          shortCalendarName(event),
+                          // 모바일 주간 칸도 좁아 첫 단어만 보여준다.
+                          isCompactWidth(context)
+                              ? shortCalendarName(event).split(' ').first
+                              : shortCalendarName(event),
                           maxLines: 1,
                           overflow: TextOverflow.ellipsis,
                           style: TextStyle(
@@ -3624,7 +3684,7 @@ class _CalendarViewState extends State<CalendarView> {
                     ],
                   ),
                 ),
-              if (overflow)
+              if (overflow && !dotsOnly)
                 SizedBox(
                   height: rowH,
                   child: Text(
