@@ -100,6 +100,22 @@ class PrizeEvent {
   String? get statusMarker => robotsBlocked || status == 'robots_blocked'
       ? '!'
       : (status == 'tracking' ? '?' : null);
+  /// 알려진 날짜가 하나라도 있는지. 캘린더에는 날짜 있는 항목만 넣는다.
+  bool get hasAnyDate =>
+      startDate != null || endDate != null || announceDate != null;
+
+  /// 누락된 날짜 종류 이름 (시작/마감/발표 중 없는 것).
+  List<String> get missingDateLabels => [
+    if (startDate == null) '시작',
+    if (endDate == null) '마감',
+    if (announceDate == null) '발표',
+  ];
+
+  bool get hasMissingDate => missingDateLabels.isNotEmpty;
+
+  /// 누락 날짜 구분 기호: robots 차단이면 !, 아니면 ?(추적중).
+  String get missingDateMarker =>
+      robotsBlocked || status == 'robots_blocked' ? '!' : '?';
   final bool? isEvent; // 실제 응모 이벤트 판정 (null이면 판정 전)
   final List<String> mergedIds; // 병합으로 흡수된 동일 이벤트의 다른 guid
 
@@ -669,24 +685,43 @@ class PeriodLines extends StatelessWidget {
     final compact = isCompactWidth(context);
     Widget line(Color c, String label, DateTime? d) {
       final past = dimmed || isPastDate(d);
+      // 누락 날짜는 ? 추적중 / ! 직접 확인으로 구분한다.
+      final missing = d == null;
+      final missingColor = const Color(0xFFB26A00);
+      final marker = event.missingDateMarker;
+      final missingText = marker == '!' ? '! 직접 확인' : '? 추적중';
       return Padding(
       padding: const EdgeInsets.symmetric(vertical: 1.5),
       child: Row(
         mainAxisSize: MainAxisSize.min,
         children: [
-          SquareDot(color: past ? Colors.grey.shade400 : c, size: 8),
+          SquareDot(
+            color: past
+                ? Colors.grey.shade400
+                : missing
+                ? missingColor
+                : c,
+            size: 8,
+          ),
           const SizedBox(width: 5),
           Flexible(
             child: Text(
-              compact
-                  ? fmtDateShort(d, robotsBlocked: event.robotsBlocked)
-                  : '$label: ${fmtDate(d, robotsBlocked: event.robotsBlocked)}',
+              missing
+                  ? (compact ? missingText : '$label: $missingText')
+                  : compact
+                  ? fmtDateShort(d)
+                  : '$label: ${fmtDate(d)}',
               maxLines: 1,
               overflow: TextOverflow.ellipsis,
               style: TextStyle(
                 fontSize: fontSize,
                 height: 1.3,
-                color: past ? Colors.grey.shade500 : c,
+                fontWeight: missing && !past ? FontWeight.w700 : null,
+                color: past
+                    ? Colors.grey.shade500
+                    : missing
+                    ? missingColor
+                    : c,
                 decoration: past ? TextDecoration.lineThrough : null,
               ),
             ),
@@ -2492,6 +2527,7 @@ class HelpPage extends StatelessWidget {
             '상단 탭에서 오늘/주간/월간/연간으로 나눠 볼 수 있습니다. 모든 보기는 잔디 형태로, 칸 색이 진할수록 그날 이벤트가 많습니다. 시작(초록)·마감(빨강)·발표(파랑) 세 종류로 나뉘며, 오늘 탭은 시작/마감/발표 내부 탭을 눌러 아래 목록을 종류별로 바꿔 보고 연간 탭은 연도를 골라 한 해를 세 표로 보여줍니다. 오늘 탭 목록 행을 누르면 모달 없이 이동 확인 후 이벤트 페이지로 이동하고, 주간/월간/연간 칸을 누르면 그날 이벤트 모달이 해당 종류 필터로 열립니다.',
             '날짜 칸 안에는 이벤트명 글자 없이 색 아이콘만 표시됩니다. 초록은 시작, 빨강은 마감, 파랑은 발표이고, 아이콘이 많으면 "+N건"으로 축약됩니다. 어떤 이벤트인지는 날짜를 눌러 모달에서 확인하세요.',
             '날짜를 누르면 그날의 이벤트가 표 형태 모달로 열립니다. 모달 위쪽 시작/마감/발표 칩을 눌러 종류별로 걸러 볼 수 있고 목록은 페이지당 8개로 나눠 보며, 오른쪽 위 X 버튼이나 바깥 영역을 눌러 닫을 수 있습니다.',
+            '캘린더에는 날짜가 있는 이벤트만 표시됩니다. 시작/마감/발표 중 일부 날짜만 확인된 이벤트는 있는 날짜 칸에 표시되고, 없는 날짜는 기간 표시와 모달 배지에서 ? 추적중 또는 ! 직접 확인으로 구분됩니다. 날짜가 하나도 없는 이벤트는 캘린더에 넣지 않습니다.',
             '로그인하면 나타나는 "즐겨찾기만" 토글을 켜면 즐겨찾기 이벤트만 칸과 목록에 표시됩니다.',
           ]),
           _section('레이더 사용법', Icons.radar, const [
@@ -3631,11 +3667,14 @@ class _CalendarViewState extends State<CalendarView> {
   Widget build(BuildContext context) {
     final days = _visibleDays();
     // "즐겨찾기만" 켜면 날짜 점과 선택 날짜 목록 모두 즐겨찾기만 표시
+    // 캘린더에는 날짜 있는 항목만 표시한다. 날짜가 하나도 없는 항목은
+    // 넣지 않고, 일부 날짜만 있는 항목은 있는 날짜로 표시한다.
+    final datedEvents = widget.events.where((e) => e.hasAnyDate).toList();
     final visibleEvents = _favoritesOnly
-        ? widget.events
+        ? datedEvents
               .where((e) => widget.favoriteIds.contains(e.id))
               .toList()
-        : widget.events;
+        : datedEvents;
     // 날짜별 (이벤트, 날짜 종류 색) 목록을 미리 모아 셀마다 전체를 다시 훑지 않는다.
     // 셀 안에는 이 목록을 색 아이콘만으로 보여준다 (이름은 모달에서 확인).
     final entriesByDay = <String, List<(PrizeEvent, Color)>>{};
@@ -4879,21 +4918,37 @@ class _CalendarViewState extends State<CalendarView> {
                       // 그날 시작/마감/발표가 겹치는 이벤트만 구분 배지를 남긴다.
                       // 하나만 해당하면 요약 칩과 기간 표시로 충분해 중복 배지를 뺀다.
                       if ([
-                            _sameDay(e.startDate, day),
-                            _sameDay(e.endDate, day),
-                            _sameDay(e.announceDate, day),
-                          ].where((v) => v).length >
-                          1) ...[
+                                _sameDay(e.startDate, day),
+                                _sameDay(e.endDate, day),
+                                _sameDay(e.announceDate, day),
+                              ].where((v) => v).length >
+                              1 ||
+                          e.hasMissingDate) ...[
                         Wrap(
                           spacing: 6,
                           runSpacing: 4,
                           children: [
-                            if (_sameDay(e.startDate, day))
-                              _typeChip(expired || _isPastDay(day) ? expiredColor : startColor, '시작'),
-                            if (_sameDay(e.endDate, day))
-                              _typeChip(expired || _isPastDay(day) ? expiredColor : endColor, '마감'),
-                            if (_sameDay(e.announceDate, day))
-                              _typeChip(expired || _isPastDay(day) ? expiredColor : announceColor, '발표'),
+                            if ([
+                                  _sameDay(e.startDate, day),
+                                  _sameDay(e.endDate, day),
+                                  _sameDay(e.announceDate, day),
+                                ].where((v) => v).length >
+                                1) ...[
+                              if (_sameDay(e.startDate, day))
+                                _typeChip(expired || _isPastDay(day) ? expiredColor : startColor, '시작'),
+                              if (_sameDay(e.endDate, day))
+                                _typeChip(expired || _isPastDay(day) ? expiredColor : endColor, '마감'),
+                              if (_sameDay(e.announceDate, day))
+                                _typeChip(expired || _isPastDay(day) ? expiredColor : announceColor, '발표'),
+                            ],
+                            // 일부 날짜만 있는 항목은 누락 종류를 ?/!로 구분한다.
+                            if (e.hasMissingDate)
+                              _typeChip(
+                                expired
+                                    ? expiredColor
+                                    : const Color(0xFFB26A00),
+                                '${e.missingDateMarker} ${e.missingDateLabels.join('·')} 누락',
+                              ),
                           ],
                         ),
                         const SizedBox(height: 5),
