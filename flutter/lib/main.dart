@@ -570,6 +570,36 @@ String prizeLabel(PrizeEvent e) {
   return e.hasActualPrize ? e.prizeName!.trim() : e.displayName;
 }
 
+/// 캘린더 칸 리스트용 짧은 이름: 주최/상품 핵심 단어만 남긴다.
+/// 대괄호 머리말·괄호·구분자 뒤 설명과 "체험단/이벤트/룰렛" 같은
+/// 일반어를 걷어내고 앞쪽 토큰 3개(최대 약 16자)까지만 쓴다.
+/// 전체 이름은 날짜를 눌러 여는 모달에서 확인한다.
+String shortCalendarName(PrizeEvent e) {
+  var s = e.displayName.trim();
+  s = s.replaceAll(RegExp(r'^\[[^\]]*\]\s*'), '');
+  for (final sep in ['…', '...', '|', '·', ' - ', ' : ']) {
+    final i = s.indexOf(sep);
+    if (i > 0) s = s.substring(0, i);
+  }
+  s = s.replaceAll(RegExp(r'\([^)]*\)'), ' ');
+  const generic = {
+    '체험단', '이벤트', '룰렛', '제품찾기', '경품', '행사', '증정',
+    '응모', '추첨', '당첨', '선착순', '특별', '감사', '프로모션',
+  };
+  final picked = <String>[];
+  var length = 0;
+  for (final token in s.split(RegExp(r'\s+'))) {
+    final t = token.replaceAll(RegExp(r'[!?,.]+$'), '');
+    if (t.isEmpty || generic.contains(t)) continue;
+    if (picked.isNotEmpty && (picked.length >= 3 || length + t.length > 16)) {
+      break;
+    }
+    picked.add(t);
+    length += t.length + 1;
+  }
+  return picked.isEmpty ? e.displayName : picked.join(' ');
+}
+
 /// 이벤트 목록에서 카테고리 이름들을 등장 순서대로 뽑는다.
 List<String> categoriesOf(List<PrizeEvent> events) {
   final seen = <String>{};
@@ -2122,7 +2152,7 @@ class HelpPage extends StatelessWidget {
           ]),
           _section('캘린더 사용법', Icons.calendar_month, const [
             '주간/월간으로 전환할 수 있습니다.',
-            '날짜 칸 안에 그날 이벤트가 색 사각형 아이콘+이벤트명 행으로 왼쪽 정렬돼 여러 줄 표시됩니다. 초록은 시작, 빨강은 마감, 파랑은 발표이고, 칸에 다 안 들어가면 "+N건"으로 축약됩니다.',
+            '날짜 칸 안에 그날 이벤트가 리스트 형식으로 표시됩니다. 행마다 색 사각형 아이콘과 짧게 줄인 이벤트명(주최/상품 핵심 단어)이 왼쪽 정렬로 나오고, 초록은 시작, 빨강은 마감, 파랑은 발표입니다. 칸에 다 안 들어가면 "+N건"으로 축약되며, 전체 이름은 날짜를 눌러 여는 모달에서 확인하세요.',
             '날짜를 누르면 그날의 이벤트가 표 형태 모달로 열립니다. 오른쪽 위 X 버튼이나 바깥 영역을 눌러 닫을 수 있습니다.',
             '"즐겨찾기만" 토글을 켜면 즐겨찾기 이벤트만 칸과 목록에 표시됩니다.',
           ]),
@@ -3423,7 +3453,7 @@ class _CalendarViewState extends State<CalendarView> {
         : cellW < 92
         ? 11.0
         : 12.0;
-    final rowH = fontSize * 1.45;
+    final rowH = fontSize * 1.45 + 3; // 리스트 행 배경·간격 포함
     // 날짜 숫자 줄(약 22px)을 빼고 셀 높이에 들어가는 행 수.
     // 넘치면 마지막 줄을 "+N건" 축약으로 바꾼다.
     final maxRows = ((cellH - 30) / rowH).floor().clamp(1, 7);
@@ -3472,11 +3502,19 @@ class _CalendarViewState extends State<CalendarView> {
                 ),
               ),
               const SizedBox(height: 3),
-              // 아이콘(색 사각형) + 이벤트명 행을 왼쪽 정렬로 여러 줄 표시.
-              // 시작 초록 / 마감 빨강 / 발표 파랑 규칙 유지.
+              // 리스트 형식: 연한 배경 행마다 아이콘(색 사각형) + 짧게 줄인
+              // 이벤트명을 왼쪽 정렬로 표시. 시작 초록 / 마감 빨강 / 발표 파랑.
+              // 전체 이름은 날짜 클릭 모달에서 확인한다.
               for (final (event, color) in entries.take(shown))
-                SizedBox(
-                  height: rowH,
+                Container(
+                  height: rowH - 3,
+                  margin: const EdgeInsets.only(bottom: 3),
+                  padding: const EdgeInsets.symmetric(horizontal: 3),
+                  decoration: BoxDecoration(
+                    color: theme.colorScheme.surfaceContainerHighest
+                        .withValues(alpha: dimmed ? 0.3 : 0.55),
+                    borderRadius: BorderRadius.circular(4),
+                  ),
                   child: Row(
                     children: [
                       SquareDot(
@@ -3486,7 +3524,7 @@ class _CalendarViewState extends State<CalendarView> {
                       const SizedBox(width: 4),
                       Expanded(
                         child: Text(
-                          event.displayName,
+                          shortCalendarName(event),
                           maxLines: 1,
                           overflow: TextOverflow.ellipsis,
                           style: TextStyle(
