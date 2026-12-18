@@ -83,7 +83,7 @@ EXCLUDE_PATTERNS = [
     r"입찰",
     r"설명회",
 ]
-PRIZE_SIGNALS = ["경품", "추첨", "응모", "증정", "당첨", "선물", "룰렛", "퀴즈", "댓글", "설문", "체험단", "구매왕", "후기", "래플", "이벤트"]
+PRIZE_SIGNALS = ["경품", "추첨", "응모", "증정", "당첨", "선물", "룰렛", "퀴즈", "댓글", "설문", "구매왕", "후기", "래플", "이벤트"]
 SALE_ONLY = ["특가", "할인", "세일", "프로모션", "기획전", "창고대방출", "적립"]
 # 상품명(또는 상품명 리스트)이 나올 가능성이 있는 강한 경품 신호.
 # "이벤트/행사" 같은 일반어만으로는 피드에 올리지 않는다.
@@ -595,7 +595,6 @@ ENTRY_METHOD_PATTERNS = [
     r"룰렛\s*(을|를)?\s*(돌리|돌려|참여)",
     r"즉석\s*복권|스크래치\s*(쿠폰|카드)",
     r"선착순\s*(증정|지급|제공)",
-    r"체험단\s*(모집|신청)",
     r"이벤트\s*페이지|응모\s*페이지|참여\s*링크|신청\s*링크",
     r"홈페이지\s*(에서|를\s*통해)\s*(응모|신청|참여)",
     r"앱\s*(에서|을\s*통해)\s*(응모|신청|참여|출석)",
@@ -689,6 +688,8 @@ def judge_is_event(item: dict, model_is_event=None,
       이벤트가 아닌 것으로 본다. 모델 신호는 원문 근거가 확인된 것만
       규칙 신호와 합친다.
     """
+    if is_trial_item(item):
+        return False, []
     source_key = item.get("source_key") or str(item.get("guid", "")).split(":", 1)[0]
     if source_key in STRUCTURED_EVENT_SOURCES:
         return True, ["structured_source"]
@@ -765,7 +766,7 @@ def is_hidden_non_event_item(item: dict) -> bool:
     이유로 경품 키워드만 있는 단순 기사가 피드에 그대로 노출되는
     것을 막기 위함이다. 구조화된 이벤트 게시판(다나와 등)은 인정한다.
     """
-    if item.get("is_event") is False:
+    if item.get("is_event") is False or is_trial_item(item):
         return True
     source_key = item.get("source_key") or str(item.get("guid", "")).split(":", 1)[0]
     if source_key in STRUCTURED_EVENT_SOURCES:
@@ -833,12 +834,13 @@ def collect_danawa(cfg: dict, existing: dict, today: date) -> list[dict]:
             if source_id in seen_ids:
                 continue
             seen_ids.add(source_id)
+            # 체험단/체험형은 상세 페이지를 열기 전에 제외한다.
+            if ev_type == "체험단" or is_trial_event_text(title):
+                continue
             start, end = parse_period(period)
             item = new_item("danawa", "다나와", source_id, title, detail_url,
                             start, end, parse_date(announce),
                             default_category="pc-it", extra_tags_text=ev_type)
-            if ev_type == "체험단" and "체험단" not in item["tags"]:
-                item["tags"].append("체험단")
             page_items.append(item)
         if not page_items:
             break
@@ -870,7 +872,7 @@ def collect_danawa(cfg: dict, existing: dict, today: date) -> list[dict]:
                     item["description"], content_excerpt(clean_text(detail)))
         except Exception as e:  # noqa: BLE001 - 한 건 실패해도 계속
             log(f"[danawa] 상세 실패 {item['url']}: {e}")
-    return [i for i in items if not is_excluded(i["title"])]
+    return [i for i in items if not is_excluded(i["title"]) and not is_trial_item(i)]
 
 
 def extract_danawa_prize(detail_html: str) -> str:
@@ -903,7 +905,7 @@ def collect_quasarzone(cfg: dict, existing: dict, today: date) -> list[dict]:
             log(f"[quasarzone] 상세 실패 {url}: {e}")
             continue
         item = parse_quasarzone_detail(detail, post_id, url, today)
-        if item and not is_excluded(item["title"]):
+        if item and not is_excluded(item["title"]) and not is_trial_item(item):
             items.append(item)
     return items
 
@@ -967,7 +969,7 @@ def collect_compuzone(cfg: dict, existing: dict, today: date) -> list[dict]:
         url = f"https://www.compuzone.co.kr/event_zone/eventzone_view.htm?EventNo={event_no}"
         guid = make_guid("compuzone", event_no, url)
         old = existing.get(guid)
-        if old and old.get("title"):
+        if old and old.get("title") and not is_trial_event_text(old["title"]):
             item = new_item("compuzone", "컴퓨존", event_no, old["title"], url, start, end,
                             parse_date(old.get("announce_date") or ""), prize=old.get("prize", ""),
                             default_category="pc-it", extra_tags_text=" ".join(old.get("tags", [])),
@@ -994,6 +996,8 @@ def parse_compuzone_detail(detail_html: str, event_no: str, url: str, start, end
     title = clean_text(title_m.group(1)) if title_m else ""
     title = re.sub(r"\s*:\s*컴퓨존\s*$", "", title).strip()
     if not title or any(re.search(p, title) for p in EXCLUDE_PATTERNS):
+        return None
+    if is_trial_event_text(title):
         return None
     # 행사규정 종류로 경품성 이벤트인지 판단: [이용후기 행사 규정], [구매왕 행사 규정] 등
     rule_m = re.search(r"\[([^\]]{2,30}?)\s*행사\s*규정\]", detail_html)
@@ -1129,6 +1133,60 @@ def is_blog_item(item: dict) -> bool:
     return is_blog_page(item.get("source", ""), item.get("url", ""))
 
 
+# 체험단/체험형 이벤트는 제외한다. 체험 후 리뷰 의무가 있거나 나중에
+# 구매해야 하는 경우가 있어, 순수 경품 응모와 성격이 다르다.
+# - 강한 신호(체험단·리뷰 체험·리뷰어 모집 등)는 "추첨으로 체험단
+#   선정"처럼 추첨 문구가 함께 있어도 체험 의무가 본체라 제외한다.
+# - 약한 신호(체험 이벤트/행사·무료 체험)는 경품 추첨이 함께 적혀
+#   있으면(팝업 체험 + 경품 추첨 등) 응모 가치가 있어 남기고,
+#   체험만 내세우면 제외한다. 체험 프로그램/체험존 같은 현장 체험
+#   표현만으로는 제외하지 않는다.
+TRIAL_STRONG_PATTERNS = [
+    r"체험단",
+    r"체험\s*(리뷰|후기)",
+    r"(리뷰|후기)\s*체험",
+    r"리뷰어\s*(모집|신청|선정)",
+    r"체험\s*(모집|신청|선정|단원)",
+    r"무료\s*체험\s*(신청|모집)",
+    r"체험\s*후\s*(구매|결제)",
+    r"체험하고\s*(구매|결제)",
+]
+TRIAL_WEAK_PATTERNS = [
+    r"체험\s*(이벤트|행사|프로모션|캠페인)",
+    r"무료\s*체험",
+    r"체험\s*$",
+]
+PRIZE_DRAW_PATTERNS = [
+    r"경품\s*추첨",
+    r"추첨.{0,20}(경품|증정|지급|드립니다)",
+    r"(경품|선물).{0,20}추첨",
+    r"럭키\s*드로우|래플|룰렛",
+]
+
+
+def is_trial_event_text(title: str = "", description: str = "",
+                        tags=None) -> bool:
+    """체험단/체험형 이벤트로 보이면 True."""
+    if tags and "체험단" in tags:
+        return True
+    text = f"{title or ''} {description or ''}"
+    if any(re.search(p, text) for p in TRIAL_STRONG_PATTERNS):
+        return True
+    if any(re.search(p, text) or re.search(p, title or "")
+           for p in TRIAL_WEAK_PATTERNS):
+        # 경품 추첨이 함께 있으면 체험 행사라도 남긴다.
+        return not any(re.search(p, text) for p in PRIZE_DRAW_PATTERNS)
+    return False
+
+
+def is_trial_item(item: dict) -> bool:
+    titles = [item.get("title", ""), item.get("event_name", "")]
+    titles += list(item.get("merged_titles", []))
+    return is_trial_event_text(" ".join(t for t in titles if t),
+                               item.get("description", ""),
+                               item.get("tags"))
+
+
 def collect_news_rss(cfg: dict, existing: dict, today: date, source_key: str,
                      label: str, feed_url) -> list[dict]:
     """뉴스 검색 RSS(구글/빙) 공통 수집기. robots·간격·필터 규칙 동일."""
@@ -1179,6 +1237,9 @@ def collect_news_rss(cfg: dict, existing: dict, today: date, source_key: str,
                 continue
             # 실제 기사가 블로그 페이지면 제외한다.
             if is_blog_page(source_name, link):
+                continue
+            # 체험단/체험형 이벤트는 제외한다(원본을 열기 전에 거른다).
+            if is_trial_event_text(title, description):
                 continue
             # 상품명(리스트)이 나올 수 있는 항목만 받는다.
             # 강한 경품 신호나 상품 후보어가 없는 일반 행사 기사는 거른다.
@@ -2023,7 +2084,8 @@ def in_feed(item: dict, today: date) -> bool:
     의미분석 후에도 실제 상품명이 없는 항목은 소스와 관계없이
     아카이브에는 남기되 피드에서는 숨긴다(is_hidden_no_prize_item).
     """
-    if is_hidden_no_prize_item(item) or is_hidden_non_event_item(item):
+    if (is_trial_item(item) or is_hidden_no_prize_item(item)
+            or is_hidden_non_event_item(item)):
         return False
     base = parse_date(item.get("announce_date") or "") or parse_date(item.get("end_date") or "")
     if base is None:
@@ -2268,6 +2330,10 @@ def write_outputs(all_items: list[dict], config: dict, now: datetime,
     if len(non_blog) != len(domestic):
         log(f"[filter] 블로그 페이지 항목 {len(domestic) - len(non_blog)}건 제거")
     domestic = non_blog
+    non_trial = [i for i in domestic if not is_trial_item(i)]
+    if len(non_trial) != len(domestic):
+        log(f"[filter] 체험단/체험형 항목 {len(domestic) - len(non_trial)}건 제거")
+    domestic = non_trial
     deduped, dup_groups = dedupe_items(
         [ensure_item_fields(i) for i in domestic])
     if dup_groups:

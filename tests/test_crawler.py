@@ -168,7 +168,8 @@ class FilterTest(unittest.TestCase):
             self.assertTrue(is_event, title)
             self.assertIn("entry_method", signals)
         # 구조화된 이벤트 게시판(다나와)은 그대로 인정한다
-        danawa = make(title="MSI 케이스 체험단")
+        # (체험단/체험형은 소스와 관계없이 제외한다)
+        danawa = make(title="MSI 케이스 룰렛 이벤트")
         is_event, signals = crawler.judge_is_event(danawa, model_is_event=False)
         self.assertTrue(is_event)
         self.assertEqual(signals, ["structured_source"])
@@ -893,6 +894,45 @@ class DomesticOnlyTest(unittest.TestCase):
         self.assertTrue(crawler.is_blog_item(
             {"source_key": "google_news", "source": "구글 뉴스(Naver Blog)",
              "url": "https://news.google.com/rss/articles/x"}))
+
+    def test_trial_events_filtered(self):
+        # 체험단/리뷰 체험은 추첨 문구가 함께 있어도 제외한다
+        # (추첨으로 체험단을 선정하는 경우와 구분할 수 없고,
+        #  체험 후 리뷰·구매 의무가 본체다).
+        for title, desc in (
+                ("MSI MPG 케이스 체험단", ""),
+                ("신제품 체험단 모집, 추첨으로 10명 선정", ""),
+                ("화장품 리뷰 체험 신청하세요", ""),
+                ("체험 후기 남기면 포인트 지급", ""),
+                ("리뷰어 모집 이벤트", ""),
+                ("무료 체험 이벤트 진행", ""),
+                ("신제품 체험 행사 개최", ""),
+                ("케이스 체험", ""),
+                ("연말 경품 이벤트", "체험단 모집도 함께 진행한다")):
+            self.assertTrue(
+                crawler.is_trial_event_text(title, desc), title)
+        self.assertTrue(crawler.is_trial_item(
+            {"title": "케이스 이벤트", "tags": ["체험단"]}))
+
+    def test_trial_with_prize_draw_kept(self):
+        # 체험 행사에 경품 추첨이 함께 있으면 남긴다.
+        for title, desc in (
+                ("팝업 체험 이벤트, 추첨으로 에어팟 증정", ""),
+                ("신제품 체험 행사와 경품 추첨 진행", ""),
+                ("크리스마스 빌리지 팝업 운영",
+                 "전기차 기술 체험 프로그램, 경품 추첨 등이 마련됐다"),
+                ("호텔 연말 경품 행사",
+                 "럭키 드로우와 겨울방학 체험 프로그램을 마련했다"),
+                ("체험판 게임 경품 응모 이벤트", "")):
+            self.assertFalse(
+                crawler.is_trial_event_text(title, desc), title)
+
+    def test_trial_hidden_from_feed_and_judged_non_event(self):
+        item = make(title="MSI 케이스 체험단")
+        self.assertTrue(crawler.is_trial_item(item))
+        self.assertFalse(crawler.in_feed(item, TODAY))
+        is_event, _ = crawler.judge_is_event(item)
+        self.assertFalse(is_event)
 
     def test_official_blog_and_news_kept(self):
         self.assertFalse(crawler.is_blog_page("삼성전자 공식 블로그"))
