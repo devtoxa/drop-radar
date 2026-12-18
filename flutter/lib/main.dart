@@ -306,10 +306,19 @@ class PeriodLines extends StatelessWidget {
   }
 }
 
-/// 경품명이 있으면 경품명, 없거나 '추적중'이면 이벤트명
+/// 경품명이 있으면 경품명, 없거나 '추적중'이면 이벤트명 (Grid/목록용 전체 나열)
 String prizeLabel(PrizeEvent e) {
   final p = e.prizeName;
   if (p != null && p.isNotEmpty && p != '추적중') return p;
+  return e.displayName;
+}
+
+/// 레이더 레이블용: 쉼표 나열 중 첫 번째 대표 상품만 짧게
+String radarPrizeLabel(PrizeEvent e) {
+  final p = e.prizeName;
+  if (p != null && p.isNotEmpty && p != '추적중') {
+    return p.split(',').first.trim();
+  }
   return e.displayName;
 }
 
@@ -1909,7 +1918,7 @@ class _RadarPainter extends CustomPainter {
 
       // 상품명 레이블: 스캔 범위 안이거나 즐겨찾기/선택일 때 진하게
       if (glow > 0.45 || isFav || isSelected) {
-        var label = prizeLabel(m.event);
+        var label = radarPrizeLabel(m.event);
         if (label.length > 9) label = '${label.substring(0, 9)}…';
         final labelAlpha = isFav || isSelected ? 1.0 : (0.35 + 0.65 * glow);
         final tp = TextPainter(
