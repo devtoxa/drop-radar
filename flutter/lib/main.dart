@@ -18,8 +18,8 @@ import 'package:xml/xml.dart';
 //   supabasePublishableKey : publishable key (sb_publishable_...)
 // secret key(sb_secret_...)는 절대 앱에 넣지 마세요.
 // ─────────────────────────────────────────────────────────────
-const supabaseUrl = 'https://vsnxiflwjdhrkofzvejc.supabase.co';
-const supabasePublishableKey = 'sb_publishable_GBqSRLqtw5Wp_6wTE1GFNQ_JZ6Uz0VX';
+const supabaseUrl = 'https://ydtkwwcukrfpyflkkoie.supabase.co';
+const supabasePublishableKey = 'sb_publishable_xMCnWxbZ0KrcBKDNxyXv0g_W2EaYvZG';
 
 const rssUrl = 'https://devtoxa.github.io/drop_radar/rss.xml';
 
