@@ -239,7 +239,7 @@ Future<List<PrizeEvent>> fetchEvents() async {
   // 표시 단계 중복 제거: 같은 링크이거나, 이벤트명+상품명+마감일이
   // 같으면 하나로만 보여준다(수집기 병합을 빠져나온 중복 방어).
   String normKey(String s) =>
-      s.toLowerCase().replaceAll(RegExp(r'[^0-9a-z가-힣]'), '');
+      s.toLowerCase().replaceAll(RegExp(r'[^0-9a-z가-힣ㄱ-ㅎ]'), '');
   final seenKeys = <String>{};
   events.retainWhere((e) {
     final linkKey = e.link.trim().isEmpty ? '' : 'link:${e.link.trim()}';
@@ -1085,23 +1085,89 @@ class SearchResult {
 
 const _synonymGroups = <List<String>>[
   ['폰', '스마트폰', '휴대폰', '핸드폰', '아이폰', '갤럭시', '모바일'],
-  ['상품권', '기프트카드', '쿠폰', '포인트', '페이', '네이버페이', '온누리'],
-  ['치킨', '음식', '식품', '먹거리', '배달', '피자', '햄버거'],
-  ['커피', '카페', '스타벅스', '아메리카노', '음료'],
-  ['노트북', '랩탑', '맥북', '컴퓨터', 'pc', '데스크탑'],
+  ['상품권', '기프트카드', '쿠폰', '포인트', '페이', '네이버페이', '온누리',
+   '모바일상품권', '문화상품권', '백화점상품권'],
+  ['치킨', '음식', '식품', '먹거리', '배달', '피자', '햄버거', '버거',
+   'bhc', '교촌', '굽네', 'bbq', '맘스터치', '맥도날드', '롯데리아'],
+  ['커피', '카페', '스타벅스', '아메리카노', '음료', '투썸', '메가커피',
+   '컴포즈', '이디야', '할리스', '베이커리', '디저트', '케이크'],
+  ['노트북', '랩탑', '맥북', '컴퓨터', 'pc', '데스크탑', '그램'],
   ['태블릿', '아이패드', '갤럭시탭', '패드'],
-  ['이어폰', '에어팟', '버즈', '헤드폰', '헤드셋', '오디오'],
-  ['시계', '워치', '스마트워치', '애플워치'],
+  ['이어폰', '에어팟', '버즈', '헤드폰', '헤드셋', '오디오', '스피커'],
+  ['시계', '워치', '스마트워치', '애플워치', '갤럭시워치'],
   ['tv', '티비', '텔레비전', '모니터', '디스플레이'],
-  ['숙박', '호텔', '리조트', '펜션', '여행', '항공', '비행기'],
-  ['화장품', '뷰티', '스킨케어', '메이크업', '향수'],
-  ['옷', '패션', '의류', '신발', '운동화', '가방'],
-  ['게임', '플스', '플레이스테이션', '닌텐도', '스위치', '콘솔'],
-  ['자동차', '차', '전기차', 'suv'],
-  ['냉장고', '세탁기', '에어컨', '청소기', '가전'],
-  ['영화', '티켓', '공연', '콘서트', '뮤지컬', '문화'],
+  ['숙박', '호텔', '리조트', '펜션', '여행', '항공', '비행기', '항공권'],
+  ['화장품', '뷰티', '스킨케어', '메이크업', '향수', '립스틱'],
+  ['옷', '패션', '의류', '신발', '운동화', '가방', '백팩'],
+  ['게임', '플스', '플레이스테이션', '닌텐도', '스위치', '콘솔', 'ps5'],
+  ['자동차', '차량', '전기차', 'suv'],
+  ['냉장고', '세탁기', '에어컨', '청소기', '가전', '로봇청소기', '건조기'],
+  ['영화', '티켓', '공연', '콘서트', '뮤지컬', '문화', 'cgv', '롯데시네마'],
   ['돈', '현금', '상금', '지원금', '페이백', '캐시백', '환급'],
+  // 브랜드 ↔ 제품
+  ['애플', '아이폰', '아이패드', '에어팟', '맥북', '애플워치'],
+  ['삼성', '갤럭시', '갤럭시탭', '버즈', '갤럭시워치'],
+  ['네이버', '네이버페이'],
+  ['편의점', 'cu', 'gs25', '세븐일레븐', '이마트24'],
+  // PC 부품
+  ['키보드', '마우스', '그래픽카드', 'ssd', '메모리', '메인보드', '쿨러',
+   '케이스', '파워', '모니터암', '컴퓨터부품'],
 ];
+
+/// 동의어는 아니지만 함께 찾는 연관어 (비슷한 검색어 추천용).
+/// 태그가 없어도 "아이패드 → 태블릿·에어팟", "치킨 → 음식·상품권"
+/// 처럼 비슷한 것을 추천하기 위한 사전이다.
+const _relatedTerms = <String, List<String>>{
+  '아이패드': ['태블릿', '에어팟', '애플', '노트북', '스마트폰', '애플워치'],
+  '태블릿': ['아이패드', '갤럭시탭', '에어팟', '노트북', '스마트폰'],
+  '에어팟': ['이어폰', '아이패드', '아이폰', '애플', '버즈'],
+  '이어폰': ['에어팟', '버즈', '헤드폰', '스마트폰'],
+  '스마트폰': ['아이폰', '갤럭시', '에어팟', '스마트워치', '태블릿'],
+  '아이폰': ['스마트폰', '에어팟', '애플워치', '아이패드', '애플'],
+  '갤럭시': ['스마트폰', '버즈', '갤럭시탭', '갤럭시워치', '삼성'],
+  '노트북': ['맥북', '태블릿', '모니터', '키보드', '마우스', '컴퓨터'],
+  '컴퓨터': ['노트북', '모니터', '키보드', '마우스', '그래픽카드', 'ssd'],
+  '모니터': ['노트북', '컴퓨터', '키보드', '마우스', 'tv'],
+  '치킨': ['음식', '상품권', '피자', '햄버거', '커피', '배달', '맘스터치'],
+  '음식': ['치킨', '피자', '햄버거', '커피', '상품권', '배달'],
+  '햄버거': ['맘스터치', '치킨', '음식', '상품권', '커피'],
+  '커피': ['스타벅스', '카페', '상품권', '치킨', '디저트'],
+  '상품권': ['네이버페이', '포인트', '쿠폰', '기프트카드', '편의점', '커피', '치킨'],
+  '포인트': ['네이버페이', '상품권', '쿠폰', '현금'],
+  '쿠폰': ['상품권', '포인트', '커피', '치킨'],
+  '네이버페이': ['포인트', '상품권', '쿠폰', '네이버'],
+  '편의점': ['cu', 'gs25', '상품권', '커피', '음식'],
+  '숙박': ['호텔', '여행', '항공권', '리조트'],
+  '여행': ['숙박', '항공권', '호텔', '상품권'],
+  '게임': ['플레이스테이션', '닌텐도', '스위치', '컴퓨터', '그래픽카드'],
+  '가전': ['냉장고', '세탁기', '에어컨', '청소기', 'tv'],
+  '화장품': ['뷰티', '향수', '스킨케어', '상품권'],
+  '패션': ['옷', '신발', '운동화', '가방', '상품권'],
+  '영화': ['티켓', '공연', '콘서트', '문화'],
+  '현금': ['상금', '포인트', '상품권', '페이백'],
+  '자동차': ['전기차', 'suv', '상품권'],
+};
+
+/// 카테고리 슬러그/이름 → 연관 검색어 (태그가 없어도 카테고리로 추천)
+const _categoryTerms = <String, List<String>>{
+  'pc-it': ['컴퓨터', '노트북', '모니터', '키보드', '스마트폰', '태블릿'],
+  'home-digital': ['가전', 'tv', '냉장고', '청소기', '에어컨'],
+  'life-food': ['음식', '치킨', '커피', '상품권', '편의점'],
+  'beauty-fashion': ['화장품', '뷰티', '패션', '옷', '신발'],
+  'travel': ['여행', '숙박', '호텔', '항공권'],
+  'culture': ['영화', '티켓', '공연', '콘서트'],
+  'auto': ['자동차', '전기차'],
+  'etc': ['상품권', '포인트', '쿠폰'],
+  // RSS 카테고리 표시 이름
+  'PC/IT': ['컴퓨터', '노트북', '모니터', '키보드', '스마트폰', '태블릿'],
+  '가전·디지털': ['가전', 'tv', '냉장고', '청소기', '에어컨'],
+  '생활·식품': ['음식', '치킨', '커피', '상품권', '편의점'],
+  '뷰티·패션': ['화장품', '뷰티', '패션', '옷', '신발'],
+  '여행·숙박': ['여행', '숙박', '호텔', '항공권'],
+  '문화·티켓': ['영화', '티켓', '공연', '콘서트'],
+  '자동차·모빌리티': ['자동차', '전기차'],
+  '기타': ['상품권', '포인트', '쿠폰'],
+};
 
 const _stopWords = {
   '경품', '이벤트', '응모', '당첨', '추첨', '증정', '무료', '행사', '참여', '신청',
@@ -1109,21 +1175,83 @@ const _stopWords = {
 };
 
 String _norm(String s) =>
-    s.toLowerCase().replaceAll(RegExp(r'[^0-9a-z가-힣]'), '');
+    s.toLowerCase().replaceAll(RegExp(r'[^0-9a-z가-힣ㄱ-ㅎ]'), '');
 
 List<String> _tokens(String s) => s
     .toLowerCase()
-    .split(RegExp(r'[^0-9a-z가-힣]+'))
+    .split(RegExp(r'[^0-9a-z가-힣ㄱ-ㅎ]+'))
     .where((t) => t.isNotEmpty)
     .toList();
+
+bool _termMatches(String token, String word) {
+  if (token == word) return true;
+  // 1글자 단어('차', '돈')가 부분일치로 엉뚱하게 확장되지 않게 한다.
+  if (token.length < 2 || word.length < 2) return false;
+  return token.contains(word) || word.contains(token);
+}
 
 Set<String> _expand(String token) {
   final out = {token};
   for (final group in _synonymGroups) {
-    if (group.any((w) => w == token || token.contains(w) || w.contains(token))) {
+    if (group.any((w) => _termMatches(token, w))) {
       out.addAll(group);
     }
   }
+  return out;
+}
+
+/// 검색어와 비슷한 연관어 목록 (순서 = 추천 우선순위)
+List<String> relatedTermsFor(String token) {
+  final out = <String>[];
+  void push(String w) {
+    if (w != token && !out.contains(w)) out.add(w);
+  }
+
+  for (final entry in _relatedTerms.entries) {
+    if (_termMatches(token, entry.key)) entry.value.forEach(push);
+  }
+  // 동의어 그룹의 다른 단어도 연관어로 본다 (폰 → 스마트폰 등)
+  for (final w in _expand(token)) {
+    push(w);
+  }
+  return out;
+}
+
+/// 한글 초성 추출 (ㅇㅇㅍㄷ → 아이패드 검색용)
+String _choseong(String s) {
+  const initials = [
+    'ㄱ', 'ㄲ', 'ㄴ', 'ㄷ', 'ㄸ', 'ㄹ', 'ㅁ', 'ㅂ', 'ㅃ', 'ㅅ',
+    'ㅆ', 'ㅇ', 'ㅈ', 'ㅉ', 'ㅊ', 'ㅋ', 'ㅌ', 'ㅍ', 'ㅎ',
+  ];
+  final buf = StringBuffer();
+  for (final rune in s.runes) {
+    if (rune >= 0xAC00 && rune <= 0xD7A3) {
+      buf.write(initials[(rune - 0xAC00) ~/ 588]);
+    } else {
+      buf.writeCharCode(rune);
+    }
+  }
+  return buf.toString();
+}
+
+bool _isChoseongQuery(String q) =>
+    q.isNotEmpty && q.runes.every((r) => r >= 0x3131 && r <= 0x314E);
+
+/// 사전에 있는 개념어 중 이 이벤트 본문에 실제로 등장하는 것들.
+/// 태그가 없어도 상품명·이벤트명·설명에서 개념을 뽑아 추천에 쓴다.
+Set<String> _eventConcepts(PrizeEvent e) {
+  final text = _norm(
+      '${e.prizeName ?? ''} ${e.displayName} ${e.category} ${e.description ?? ''} ${e.searchTags.join(' ')}');
+  final out = <String>{};
+  for (final group in _synonymGroups) {
+    for (final w in group) {
+      if (w.length >= 2 && text.contains(_norm(w))) out.add(w);
+    }
+  }
+  for (final w in _relatedTerms.keys) {
+    if (w.length >= 2 && text.contains(_norm(w))) out.add(w);
+  }
+  out.addAll(_categoryTerms[e.category] ?? const []);
   return out;
 }
 
@@ -1182,6 +1310,7 @@ List<SearchResult> semanticSearch(List<PrizeEvent> events, String query) {
   for (final e in events) {
     var score = 0.0;
     var matchedTokens = 0;
+    final concepts = _eventConcepts(e);
     for (final token in tokens) {
       final terms = _expand(token);
       // 사전 분석 태그가 있으면 가장 강하게 반영
@@ -1189,11 +1318,30 @@ List<SearchResult> semanticSearch(List<PrizeEvent> events, String query) {
           ? 0.0
           : _fieldScore(e.searchTags.join(' '), terms, 16) +
               (e.searchTags.any((t) => _norm(t) == _norm(token)) ? 6 : 0);
-      final s = tagScore +
+      var s = tagScore +
           _fieldScore(e.prizeName, terms, 12) +
           _fieldScore(e.displayName, terms, 8) +
           _fieldScore(e.category, terms, 6) +
           _fieldScore(e.description, terms, 3);
+      // 태그가 없어도 본문에서 뽑은 개념이 검색어/동의어와 맞으면 가산
+      if (concepts.any((c) => terms.any((t) => _termMatches(t, c)))) {
+        s += 4;
+      }
+      // 비슷한 연관어(아이패드→에어팟, 치킨→상품권)는 약하게 반영해
+      // 정확히 맞는 이벤트 아래에 비슷한 이벤트가 따라오게 한다.
+      final related = relatedTermsFor(token).toSet();
+      if (related.isNotEmpty) {
+        s += _fieldScore(e.prizeName, related, 3.5) +
+            _fieldScore(e.displayName, related, 2) +
+            _fieldScore(e.category, related, 1.5);
+        if (concepts.any(related.contains)) s += 1.5;
+      }
+      // 초성 검색 (ㅇㅇㅍㄷ → 아이패드)
+      if (_isChoseongQuery(token) &&
+          _choseong(_norm('${e.prizeName ?? ''} ${e.displayName}'))
+              .contains(token)) {
+        s += 8;
+      }
       if (s > 0) matchedTokens++;
       score += s;
     }
@@ -1230,6 +1378,20 @@ const popularSearchKeywords = [
   '상품권', '치킨', '아이패드', '에어팟', '커피', '숙박', '스마트폰', '마감 임박',
 ];
 
+/// 추천 후보용 토큰 정리: 수량·금액 같은 숫자 토큰과 일반어는 버린다.
+bool _isUsefulToken(String t) {
+  if (t.length < 2 || t.length > 14) return false;
+  if (_stopWords.contains(t)) return false;
+  if (RegExp(r'^[0-9]+$').hasMatch(t)) return false;
+  if (RegExp(r'^[0-9]+(만원권|천원권|원권|만원|원|명|개|회차|차)$').hasMatch(t)) {
+    return false;
+  }
+  if (const {'제품찾기', '룰렛', '댓글', '퀴즈', '즉석복권', '히트브랜드', '세번째', '두번째', '하반기', '상반기'}.contains(t)) {
+    return false;
+  }
+  return true;
+}
+
 List<String> searchSuggestions(
   List<PrizeEvent> events,
   String query, {
@@ -1253,12 +1415,30 @@ List<String> searchSuggestions(
     if (e.hasActualPrize) {
       for (final part in e.prizeName!.split(',')) {
         add(part, 5);
+        // 상품명 전체 문구만이 아니라 토큰으로도 추천한다.
+        // 예: "네이버페이 포인트 1만원권 10 명" → 네이버페이, 포인트
+        for (final t in _tokens(part)) {
+          if (_isUsefulToken(t)) add(t, 5);
+        }
       }
     }
     for (final tag in e.searchTags) {
       add(tag, 6);
     }
+    // 태그가 없어도 본문에서 뽑은 개념어와 토큰을 후보로 쓴다.
+    for (final c in _eventConcepts(e)) {
+      add(c, 6);
+    }
+    for (final t in _tokens(e.displayName)) {
+      if (_isUsefulToken(t)) add(t, 3);
+    }
+    for (final t in _tokens(e.description ?? '')) {
+      if (_isUsefulToken(t)) add(t, 1.5);
+    }
     add(e.category, 4);
+    for (final t in _categoryTerms[e.category] ?? const <String>[]) {
+      add(t, 4);
+    }
     if (e.displayName.length <= 24) add(e.displayName, 2);
   }
   for (final k in popularSearchKeywords) {
@@ -1279,25 +1459,56 @@ List<String> searchSuggestions(
     return first;
   }
 
-  final terms = _expand(_tokens(query).isEmpty ? query : _tokens(query).last);
+  final lastToken = _tokens(query).isEmpty ? query : _tokens(query).last;
+  final terms = _expand(lastToken);
+  final related = relatedTermsFor(lastToken);
+  final relatedRank = {for (var i = 0; i < related.length; i++) _norm(related[i]): i};
+  final choseongQuery = _isChoseongQuery(q);
   final scored = <(String, double)>[];
+  final seen = <String>{};
   for (final entry in pool.entries) {
     final key = entry.key;
     if (key == q) continue; // 이미 다 친 단어는 추천에서 제외
     final (label, weight, freq) = entry.value;
     double score;
-    if (key.startsWith(q)) {
+    if (choseongQuery && _choseong(key).startsWith(q)) {
+      score = 85; // 초성 일치 (ㅇㅇㅍㄷ → 아이패드)
+    } else if (key.startsWith(q)) {
       score = 80;
     } else if (key.contains(q)) {
-      score = 60;
-    } else if (terms.any((t) => _norm(t).isNotEmpty && key.contains(_norm(t)))) {
-      score = 40; // 동의어 일치 (예: 폰 -> 스마트폰)
+      score = 62;
+    } else if (terms.any((t) {
+      final nt = _norm(t);
+      if (nt.isEmpty) return false;
+      // 'pc' 같은 짧은 영문은 정확히 일치할 때만 (deepcool 오탐 방지)
+      if (nt.length < 3 && RegExp(r'^[a-z0-9]+$').hasMatch(nt)) {
+        return key == nt;
+      }
+      return key.contains(nt);
+    })) {
+      score = 56; // 동의어 일치 (예: 폰 -> 스마트폰)
+    } else if (relatedRank.containsKey(key)) {
+      // 비슷한 연관어 (아이패드 -> 태블릿·에어팟, 치킨 -> 상품권)
+      score = 52 - math.min(relatedRank[key]!, 10) * 1.5;
+    } else if (related.any((t) => key.contains(_norm(t)))) {
+      score = 44;
     } else {
       final sim = _similarity(q, key);
       if (sim < 0.35) continue;
       score = sim * 30;
     }
-    scored.add((label, score + weight + math.min(freq, 5)));
+    seen.add(key);
+    scored.add((label,
+        score + weight + math.min(freq, 5) * 0.6 -
+            math.max(0, label.length - 12) * 0.8));
+  }
+  // 후보 풀에 없어도 연관어 자체는 비슷한 검색어로 보여준다.
+  // (검색하면 동의어·연관어 확장으로 관련 이벤트가 따라온다)
+  for (var i = 0; i < related.length && i < 6; i++) {
+    final w = related[i];
+    final key = _norm(w);
+    if (key == q || seen.contains(key)) continue;
+    scored.add((w, 57 - i * 2));
   }
   scored.sort((a, b) {
     final c = b.$2.compareTo(a.$2);
@@ -1411,7 +1622,13 @@ class _SearchAutocompleteFieldState extends State<SearchAutocompleteField> {
       text,
       extra: widget.extraSuggestions,
     );
-    final showBox = _focus.hasFocus && !_dismissed && suggestions.isNotEmpty;
+    // 비슷한 검색어와 함께 실제 관련 이벤트도 최대 3건 보여준다.
+    final relatedEvents = text.trim().isEmpty
+        ? const <SearchResult>[]
+        : semanticSearch(widget.events, text.trim()).take(3).toList();
+    final showBox = _focus.hasFocus &&
+        !_dismissed &&
+        (suggestions.isNotEmpty || relatedEvents.isNotEmpty);
 
     final field = TextField(
       controller: widget.controller,
@@ -1499,7 +1716,17 @@ class _SearchAutocompleteFieldState extends State<SearchAutocompleteField> {
             ),
             child: Column(
               mainAxisSize: MainAxisSize.min,
+              crossAxisAlignment: CrossAxisAlignment.stretch,
               children: [
+                if (text.trim().isNotEmpty && suggestions.isNotEmpty)
+                  Padding(
+                    padding: const EdgeInsets.fromLTRB(16, 10, 16, 2),
+                    child: Text('비슷한 검색어',
+                        style: TextStyle(
+                            fontSize: 11.5,
+                            fontWeight: FontWeight.bold,
+                            color: Colors.grey.shade500)),
+                  ),
                 for (var i = 0; i < suggestions.length; i++)
                   InkWell(
                     borderRadius: BorderRadius.circular(14),
@@ -1540,6 +1767,60 @@ class _SearchAutocompleteFieldState extends State<SearchAutocompleteField> {
                       ),
                     ),
                   ),
+                if (relatedEvents.isNotEmpty) ...[
+                  const Divider(height: 1, indent: 16, endIndent: 16),
+                  Padding(
+                    padding: const EdgeInsets.fromLTRB(16, 10, 16, 2),
+                    child: Text('관련 이벤트',
+                        style: TextStyle(
+                            fontSize: 11.5,
+                            fontWeight: FontWeight.bold,
+                            color: Colors.grey.shade500)),
+                  ),
+                  for (final r in relatedEvents)
+                    InkWell(
+                      borderRadius: BorderRadius.circular(14),
+                      onTap: () {
+                        setState(() {
+                          _dismissed = true;
+                          _highlight = -1;
+                        });
+                        _focus.unfocus();
+                        openEventLink(context, r.event);
+                      },
+                      child: Padding(
+                        padding: const EdgeInsets.symmetric(
+                            horizontal: 16, vertical: 9),
+                        child: Row(
+                          children: [
+                            const Icon(Icons.card_giftcard,
+                                size: 17, color: Color(0xFF03C75A)),
+                            const SizedBox(width: 10),
+                            Expanded(
+                              child: Column(
+                                crossAxisAlignment: CrossAxisAlignment.start,
+                                children: [
+                                  Text(prizeLabel(r.event),
+                                      maxLines: 1,
+                                      overflow: TextOverflow.ellipsis,
+                                      style: const TextStyle(
+                                          fontSize: 14,
+                                          fontWeight: FontWeight.w600)),
+                                  Text(r.event.displayName,
+                                      maxLines: 1,
+                                      overflow: TextOverflow.ellipsis,
+                                      style: TextStyle(
+                                          fontSize: 12,
+                                          color: Colors.grey.shade600)),
+                                ],
+                              ),
+                            ),
+                          ],
+                        ),
+                      ),
+                    ),
+                  const SizedBox(height: 6),
+                ],
               ],
             ),
           ),
@@ -1709,10 +1990,27 @@ class _SearchHomeViewState extends State<SearchHomeView> {
             ] else ...[
               Text(
                 results.isEmpty
-                    ? '"$q" 관련 이벤트가 없습니다. 다른 단어로 검색해보세요.'
+                    ? '"$q" 관련 이벤트가 없습니다. 비슷한 검색어로 찾아보세요.'
                     : '"$q" 관련 ${allResults.length}건 · 관련도 순 상위 ${results.length}건',
                 style: TextStyle(fontSize: 13.5, color: Colors.grey.shade600),
               ),
+              if (results.isEmpty) ...[
+                const SizedBox(height: 12),
+                Wrap(
+                  spacing: 8,
+                  runSpacing: 8,
+                  children: [
+                    for (final w in relatedTermsFor(
+                            _tokens(q).isEmpty ? q : _tokens(q).last)
+                        .take(6))
+                      ActionChip(
+                        avatar: const Icon(Icons.search, size: 16),
+                        label: Text(w),
+                        onPressed: () => _setQuery(w),
+                      ),
+                  ],
+                ),
+              ],
               const SizedBox(height: 12),
               for (final r in results)
                 EventCard(
@@ -1817,7 +2115,7 @@ class HelpPage extends StatelessWidget {
           ]),
           _section('Grid 사용법', Icons.table_chart, const [
             '표 형태로 경품명/이벤트명과 기간을 한눈에 봅니다. 마감 임박 순으로 정렬됩니다.',
-            '검색창에 입력하면 구글처럼 아래 작은 박스에 추천 검색어가 뜹니다. 추천을 누르거나 엔터를 눌러야 검색이 실행되고, 입력 중에는 결과가 전부 다시 나열되지 않습니다. 검색은 상품명·이벤트명·카테고리·설명을 의미분석해 관련도 순 상위 10건까지 보여줍니다. 예를 들어 "폰"으로 검색하면 스마트폰 경품도, "상품권"으로 검색하면 쿠폰·기프트카드도 함께 나옵니다. Grid 검색도 같은 방식이며, 카테고리 칩과 "즐겨찾기만" 토글로 좁힐 수 있습니다.',
+            '검색창에 입력하면 구글처럼 아래 작은 박스에 추천 검색어가 뜹니다. 추천을 누르거나 엔터를 눌러야 검색이 실행되고, 입력 중에는 결과가 전부 다시 나열되지 않습니다. 검색은 상품명·이벤트명·카테고리·설명을 의미분석해 관련도 순 상위 10건까지 보여줍니다. 추천 박스에는 비슷한 검색어와 실제 관련 이벤트가 함께 뜨고, 초성(ㅇㅇㅍㄷ)으로 입력해도 아이패드 같은 단어를 추천합니다. 예를 들어 "아이패드"를 입력하면 태블릿·에어팟이, "치킨"을 입력하면 음식·상품권이 추천되고, "폰"으로 검색하면 스마트폰 경품도, "상품권"으로 검색하면 쿠폰·기프트카드도 함께 나옵니다. 검색 태그가 없는 이벤트도 상품명·이벤트명·설명에서 뽑은 단어로 추천됩니다. Grid 검색도 같은 방식이며, 카테고리 칩과 "즐겨찾기만" 토글로 좁힐 수 있습니다.',
             '아래 페이지 번호로 넘기며 봅니다(페이지당 8개). 행을 누르면 이동 확인 후 원본 이벤트 페이지가 열립니다.',
           ]),
           _section('캘린더 사용법', Icons.calendar_month, const [
