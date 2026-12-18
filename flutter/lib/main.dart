@@ -632,36 +632,6 @@ String prizeLabel(PrizeEvent e) {
   return e.hasActualPrize ? e.prizeName!.trim() : e.displayName;
 }
 
-/// 캘린더 칸 리스트용 짧은 이름: 주최/상품 핵심 단어만 남긴다.
-/// 대괄호 머리말·괄호·구분자 뒤 설명과 "체험단/이벤트/룰렛" 같은
-/// 일반어를 걷어내고 앞쪽 토큰 3개(최대 약 16자)까지만 쓴다.
-/// 전체 이름은 날짜를 눌러 여는 모달에서 확인한다.
-String shortCalendarName(PrizeEvent e) {
-  var s = e.displayName.trim();
-  s = s.replaceAll(RegExp(r'^\[[^\]]*\]\s*'), '');
-  for (final sep in ['…', '...', '|', '·', ' - ', ' : ']) {
-    final i = s.indexOf(sep);
-    if (i > 0) s = s.substring(0, i);
-  }
-  s = s.replaceAll(RegExp(r'\([^)]*\)'), ' ');
-  const generic = {
-    '체험단', '이벤트', '룰렛', '제품찾기', '경품', '행사', '증정',
-    '응모', '추첨', '당첨', '선착순', '특별', '감사', '프로모션',
-  };
-  final picked = <String>[];
-  var length = 0;
-  for (final token in s.split(RegExp(r'\s+'))) {
-    final t = token.replaceAll(RegExp(r'[!?,.]+$'), '');
-    if (t.isEmpty || generic.contains(t)) continue;
-    if (picked.isNotEmpty && (picked.length >= 3 || length + t.length > 16)) {
-      break;
-    }
-    picked.add(t);
-    length += t.length + 1;
-  }
-  return picked.isEmpty ? e.displayName : picked.join(' ');
-}
-
 /// 이벤트 목록에서 카테고리 이름들을 등장 순서대로 뽑는다.
 List<String> categoriesOf(List<PrizeEvent> events) {
   final seen = <String>{};
@@ -2417,9 +2387,9 @@ class HelpPage extends StatelessWidget {
             '아래 페이지 번호로 넘기며 봅니다(페이지당 8개). 행을 누르면 이동 확인 후 원본 이벤트 페이지가 열립니다. 모바일에서는 기간이 범례 색(■ 시작 ■ 마감 ■ 발표)과 짧은 날짜(예: 12.18)로 표시됩니다.',
           ]),
           _section('캘린더 사용법', Icons.calendar_month, const [
-            '주간/월간으로 전환할 수 있습니다.',
-            '날짜 칸 안에 그날 이벤트가 리스트 형식으로 표시됩니다. 행마다 색 사각형 아이콘과 짧게 줄인 이벤트명(주최/상품 핵심 단어)이 왼쪽 정렬로 나오고, 초록은 시작, 빨강은 마감, 파랑은 발표입니다. 모바일 월간에서는 칸이 좁아 색 점만 표시되고 이름은 주간 보기와 날짜 모달에서 확인할 수 있습니다. 칸에 다 안 들어가면 "+N건"으로 축약됩니다.',
-            '날짜를 누르면 그날의 이벤트가 표 형태 모달로 열립니다. 오른쪽 위 X 버튼이나 바깥 영역을 눌러 닫을 수 있습니다.',
+            '상단 탭에서 주간/월간/오늘로 나눠 볼 수 있습니다. 오늘 탭은 오늘 시작·마감·발표 이벤트 목록을 바로 보여줍니다.',
+            '날짜 칸 안에는 이벤트명 글자 없이 색 아이콘만 표시됩니다. 초록은 시작, 빨강은 마감, 파랑은 발표이고, 아이콘이 많으면 "+N건"으로 축약됩니다. 어떤 이벤트인지는 날짜를 눌러 모달에서 확인하세요.',
+            '날짜를 누르면 그날의 이벤트가 표 형태 모달로 열립니다. 모달 위쪽 시작/마감/발표 칩을 눌러 종류별로 걸러 볼 수 있고 목록은 페이지당 8개로 나눠 보며, 오른쪽 위 X 버튼이나 바깥 영역을 눌러 닫을 수 있습니다.',
             '로그인하면 나타나는 "즐겨찾기만" 토글을 켜면 즐겨찾기 이벤트만 칸과 목록에 표시됩니다.',
           ]),
           _section('레이더 사용법', Icons.radar, const [
@@ -3467,8 +3437,10 @@ class FavoritesView extends StatelessWidget {
 }
 
 // ─────────────────────────────────────────────────────────────
-// 3) 캘린더 뷰: 주간/월간 토글, 셀 안에 아이콘+이벤트명 행 여러 줄 표시
+// 3) 캘린더 뷰: 주간/월간/오늘 탭, 셀 안에는 색 아이콘만 표시
 // ─────────────────────────────────────────────────────────────
+enum _CalendarMode { weekly, monthly, today }
+
 class CalendarView extends StatefulWidget {
   const CalendarView({
     super.key,
@@ -3491,7 +3463,10 @@ class CalendarView extends StatefulWidget {
 
 class _CalendarViewState extends State<CalendarView> {
   late DateTime _selected;
-  bool _weekly = false; // false=월간, true=주간
+  _CalendarMode _mode = _CalendarMode.monthly;
+
+  bool get _weekly => _mode == _CalendarMode.weekly;
+  bool get _todayMode => _mode == _CalendarMode.today;
   bool _favoritesOnly = false;
 
   @override
@@ -3512,6 +3487,7 @@ class _CalendarViewState extends State<CalendarView> {
       a != null && a.year == b.year && a.month == b.month && a.day == b.day;
 
   void _move(int dir) {
+    if (_todayMode) return;
     setState(() {
       _selected = _weekly
           ? _selected.add(Duration(days: 7 * dir))
@@ -3540,6 +3516,10 @@ class _CalendarViewState extends State<CalendarView> {
   }
 
   String get _title {
+    if (_todayMode) {
+      final now = DateTime.now();
+      return '오늘 ${now.month}월 ${now.day}일';
+    }
     if (!_weekly) return '${_selected.year}년 ${_selected.month}월';
     final days = _visibleDays();
     final a = days.first!, b = days.last!;
@@ -3556,7 +3536,7 @@ class _CalendarViewState extends State<CalendarView> {
               .toList()
         : widget.events;
     // 날짜별 (이벤트, 날짜 종류 색) 목록을 미리 모아 셀마다 전체를 다시 훑지 않는다.
-    // 셀 안에는 이 목록을 아이콘+이벤트명 행으로 왼쪽 정렬해 여러 줄 보여준다.
+    // 셀 안에는 이 목록을 색 아이콘만으로 보여준다 (이름은 모달에서 확인).
     final entriesByDay = <String, List<(PrizeEvent, Color)>>{};
     void addEntry(DateTime? d, PrizeEvent e, Color c) {
       if (d == null) return;
@@ -3588,7 +3568,9 @@ class _CalendarViewState extends State<CalendarView> {
               _calendarPanel(context, days, entriesByDay, visibleEvents),
               const SizedBox(height: 10),
               Text(
-                '날짜를 누르면 그날의 이벤트가 모달로 열립니다.',
+                _todayMode
+                    ? '행을 누르면 이동 확인 후 원본 이벤트 페이지가 열립니다.'
+                    : '날짜를 누르면 그날의 이벤트가 모달로 열립니다.',
                 style: TextStyle(
                   fontSize: 12.5,
                   color: Theme.of(context).colorScheme.onSurfaceVariant,
@@ -3601,7 +3583,7 @@ class _CalendarViewState extends State<CalendarView> {
     );
   }
 
-  /// 컨트롤(제목/이동/주간·월간/오늘/즐겨찾기/범례)과 날짜 격자를 한 카드에 모은다.
+  /// 컨트롤(제목/이동/주간·월간·오늘 탭/즐겨찾기/범례)과 날짜 격자를 한 카드에 모은다.
   Widget _calendarPanel(
     BuildContext context,
     List<DateTime?> days,
@@ -3622,7 +3604,7 @@ class _CalendarViewState extends State<CalendarView> {
                   icon: const Icon(Icons.chevron_left),
                   tooltip: _weekly ? '지난주' : '지난달',
                   visualDensity: VisualDensity.compact,
-                  onPressed: () => _move(-1),
+                  onPressed: _todayMode ? null : () => _move(-1),
                 ),
                 Expanded(
                   child: Text(
@@ -3637,7 +3619,7 @@ class _CalendarViewState extends State<CalendarView> {
                   icon: const Icon(Icons.chevron_right),
                   tooltip: _weekly ? '다음주' : '다음달',
                   visualDensity: VisualDensity.compact,
-                  onPressed: () => _move(1),
+                  onPressed: _todayMode ? null : () => _move(1),
                 ),
               ],
             ),
@@ -3648,37 +3630,34 @@ class _CalendarViewState extends State<CalendarView> {
               spacing: 8,
               runSpacing: 6,
               children: [
-                SegmentedButton<bool>(
+                SegmentedButton<_CalendarMode>(
                   style: SegmentedButton.styleFrom(
-                    minimumSize: const Size(64, 34),
-                    padding: const EdgeInsets.symmetric(horizontal: 12),
+                    minimumSize: const Size(58, 34),
+                    padding: const EdgeInsets.symmetric(horizontal: 10),
                     visualDensity: VisualDensity.compact,
                   ),
                   segments: const [
                     ButtonSegment(
-                      value: true,
+                      value: _CalendarMode.weekly,
                       label: Text('주간', softWrap: false),
                     ),
                     ButtonSegment(
-                      value: false,
+                      value: _CalendarMode.monthly,
                       label: Text('월간', softWrap: false),
                     ),
+                    ButtonSegment(
+                      value: _CalendarMode.today,
+                      label: Text('오늘', softWrap: false),
+                    ),
                   ],
-                  selected: {_weekly},
-                  onSelectionChanged: (s) =>
-                      setState(() => _weekly = s.first),
-                ),
-                OutlinedButton(
-                  onPressed: () => setState(() {
-                    final now = DateTime.now();
-                    _selected = DateTime(now.year, now.month, now.day);
+                  selected: {_mode},
+                  onSelectionChanged: (s) => setState(() {
+                    _mode = s.first;
+                    if (_todayMode) {
+                      final now = DateTime.now();
+                      _selected = DateTime(now.year, now.month, now.day);
+                    }
                   }),
-                  style: OutlinedButton.styleFrom(
-                    minimumSize: const Size(0, 34),
-                    padding: const EdgeInsets.symmetric(horizontal: 12),
-                    visualDensity: VisualDensity.compact,
-                  ),
-                  child: const Text('오늘'),
                 ),
                 _favoritesButton(),
               ],
@@ -3686,6 +3665,9 @@ class _CalendarViewState extends State<CalendarView> {
             const SizedBox(height: 8),
             DateLegend(compact: isCompactWidth(context)),
             const SizedBox(height: 10),
+            if (_todayMode)
+              _todayList(visibleEvents)
+            else ...[
             Row(
               children: [
                 for (final (i, d) in ['일', '월', '화', '수', '목', '금', '토'].indexed)
@@ -3710,12 +3692,11 @@ class _CalendarViewState extends State<CalendarView> {
             const SizedBox(height: 6),
             LayoutBuilder(
               builder: (context, c) {
-                // 셀 안에 이벤트명 행이 여러 줄 들어가도록 셀을 세로로 길게 잡는다.
-                // 모바일에서도 글자가 10px 아래로 내려가지 않게 최소 높이를 보장한다.
+                // 셀 안에는 색 아이콘만 들어가므로 높이를 낮춰 화면을 최적화한다.
                 final cellW = c.maxWidth / 7;
                 final cellH = _weekly
-                    ? (cellW * 1.9).clamp(104.0, 172.0)
-                    : (cellW * 1.7).clamp(96.0, 138.0);
+                    ? (cellW * 1.15).clamp(84.0, 122.0)
+                    : (cellW * 1.0).clamp(66.0, 104.0);
                 return GridView.builder(
                   shrinkWrap: true,
                   physics: const NeverScrollableScrollPhysics(),
@@ -3735,9 +3716,75 @@ class _CalendarViewState extends State<CalendarView> {
                 );
               },
             ),
+            ],
           ],
         ),
       ),
+    );
+  }
+
+  /// 오늘 탭: 오늘 시작/마감/발표 이벤트 목록을 바로 보여준다.
+  Widget _todayList(List<PrizeEvent> visibleEvents) {
+    final now = DateTime.now();
+    final today = DateTime(now.year, now.month, now.day);
+    final dayEvents =
+        visibleEvents
+            .where(
+              (e) =>
+                  _sameDay(e.startDate, today) ||
+                  _sameDay(e.endDate, today) ||
+                  _sameDay(e.announceDate, today),
+            )
+            .toList()
+          ..sort(compareByEnd);
+    final theme = Theme.of(context);
+    if (dayEvents.isEmpty) {
+      return Padding(
+        padding: const EdgeInsets.symmetric(vertical: 36),
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            Icon(
+              Icons.event_busy,
+              size: 36,
+              color: theme.colorScheme.onSurfaceVariant,
+            ),
+            const SizedBox(height: 8),
+            Text(
+              _favoritesOnly
+                  ? '오늘 즐겨찾기 이벤트가 없습니다.'
+                  : '오늘 시작/마감/발표 이벤트가 없습니다.',
+              style: TextStyle(color: theme.colorScheme.onSurfaceVariant),
+            ),
+          ],
+        ),
+      );
+    }
+    final startCount = dayEvents.where((e) => _sameDay(e.startDate, today)).length;
+    final endCount = dayEvents.where((e) => _sameDay(e.endDate, today)).length;
+    final announceCount = dayEvents
+        .where((e) => _sameDay(e.announceDate, today))
+        .length;
+    return Column(
+      mainAxisSize: MainAxisSize.min,
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        Wrap(
+          spacing: 6,
+          runSpacing: 6,
+          children: [
+            if (startCount > 0) _typeChip(startColor, '시작 $startCount건'),
+            if (endCount > 0) _typeChip(endColor, '마감 $endCount건'),
+            if (announceCount > 0)
+              _typeChip(announceColor, '발표 $announceCount건'),
+            if (_favoritesOnly) _typeChip(Colors.amber.shade700, '즐겨찾기만'),
+          ],
+        ),
+        const SizedBox(height: 10),
+        _modalListHeader(),
+        for (final e in dayEvents)
+          _modalListRow(today, e, (fn) => setState(fn)),
+      ],
     );
   }
 
@@ -3797,25 +3844,13 @@ class _CalendarViewState extends State<CalendarView> {
         : day.weekday == DateTime.saturday
         ? announceColor
         : null;
-    // 반응형 글자 크기: 모바일 최소 10px, 넓은 화면은 12px까지.
-    final fontSize = cellW < 58
-        ? 10.0
-        : cellW < 92
-        ? 11.0
-        : 12.0;
-    final rowH = fontSize * 1.45 + 3; // 리스트 행 배경·간격 포함
-    // 날짜 숫자 줄(약 22px)을 빼고 셀 높이에 들어가는 행 수.
-    // 넘치면 마지막 줄을 "+N건" 축약으로 바꾼다.
-    final maxRows = ((cellH - 30) / rowH).floor().clamp(1, 7);
-    final overflow = entries.length > maxRows;
-    final shown = overflow ? maxRows - 1 : entries.length;
-    final hiddenCount = entries.length - shown;
-    final nameColor = dimmed
-        ? theme.colorScheme.onSurfaceVariant.withValues(alpha: 0.45)
-        : theme.colorScheme.onSurface;
-    // 모바일 월간 칸은 너무 좁아 이름이 한두 글자만 보인다.
-    // 이때는 색 점만 찍고, 이름은 주간 보기와 날짜 모달에서 본다.
-    final dotsOnly = isCompactWidth(context) && !_weekly;
+    // 셀 안에는 이벤트명 없이 색 아이콘만 표시한다. 상세는 날짜 모달에서 확인.
+    final iconSize = cellW < 58 ? 9.0 : 11.0;
+    final perRow = ((cellW - 10) / (iconSize + 3)).floor().clamp(2, 8);
+    final maxRows = ((cellH - 34) / (iconSize + 3)).floor().clamp(1, 6);
+    final maxIcons = perRow * maxRows;
+    final overflow = entries.length > maxIcons;
+    final shown = overflow ? maxIcons - 1 : entries.length;
     return Padding(
       padding: const EdgeInsets.all(2),
       child: InkWell(
@@ -3854,82 +3889,28 @@ class _CalendarViewState extends State<CalendarView> {
                       : FontWeight.normal,
                 ),
               ),
-              const SizedBox(height: 3),
-              if (dotsOnly && entries.isNotEmpty) ...[
+              const SizedBox(height: 4),
+              if (entries.isNotEmpty)
                 Wrap(
                   spacing: 3,
                   runSpacing: 3,
                   children: [
-                    for (final (_, color) in entries.take(8))
+                    for (final (_, color) in entries.take(shown))
                       SquareDot(
                         color: dimmed ? color.withValues(alpha: 0.45) : color,
-                        size: 8,
+                        size: iconSize,
                       ),
-                  ],
-                ),
-                if (entries.length > 8) ...[
-                  const SizedBox(height: 3),
-                  Text(
-                    '+${entries.length - 8}건',
-                    style: TextStyle(
-                      fontSize: fontSize,
-                      height: 1.2,
-                      fontWeight: FontWeight.w600,
-                      color: theme.colorScheme.onSurfaceVariant,
-                    ),
-                  ),
-                ],
-              ] else
-              // 리스트 형식: 연한 배경 행마다 아이콘(색 사각형) + 짧게 줄인
-              // 이벤트명을 왼쪽 정렬로 표시. 시작 초록 / 마감 빨강 / 발표 파랑.
-              // 전체 이름은 날짜 클릭 모달에서 확인한다.
-              for (final (event, color) in entries.take(shown))
-                Container(
-                  height: rowH - 3,
-                  margin: const EdgeInsets.only(bottom: 3),
-                  padding: const EdgeInsets.symmetric(horizontal: 3),
-                  decoration: BoxDecoration(
-                    color: theme.colorScheme.surfaceContainerHighest
-                        .withValues(alpha: dimmed ? 0.3 : 0.55),
-                    borderRadius: BorderRadius.circular(4),
-                  ),
-                  child: Row(
-                    children: [
-                      SquareDot(
-                        color: dimmed ? color.withValues(alpha: 0.45) : color,
-                        size: fontSize - 3,
-                      ),
-                      SizedBox(width: cellW < 58 ? 2 : 4),
-                      Expanded(
-                        child: Text(
-                          // 모바일 주간 칸도 좁아 첫 단어만 보여준다.
-                          isCompactWidth(context)
-                              ? shortCalendarName(event).split(' ').first
-                              : shortCalendarName(event),
-                          maxLines: 1,
-                          overflow: TextOverflow.ellipsis,
-                          style: TextStyle(
-                            fontSize: fontSize,
-                            height: 1.2,
-                            color: nameColor,
-                          ),
+                    if (overflow)
+                      Text(
+                        '+${entries.length - shown}',
+                        style: TextStyle(
+                          fontSize: 10.5,
+                          height: 1.1,
+                          fontWeight: FontWeight.w700,
+                          color: theme.colorScheme.onSurfaceVariant,
                         ),
                       ),
-                    ],
-                  ),
-                ),
-              if (overflow && !dotsOnly)
-                SizedBox(
-                  height: rowH,
-                  child: Text(
-                    '+$hiddenCount건',
-                    style: TextStyle(
-                      fontSize: fontSize,
-                      height: 1.2,
-                      fontWeight: FontWeight.w600,
-                      color: theme.colorScheme.onSurfaceVariant,
-                    ),
-                  ),
+                  ],
                 ),
             ],
           ),
@@ -3952,6 +3933,9 @@ class _CalendarViewState extends State<CalendarView> {
             )
             .toList()
           ..sort(compareByEnd); // 마감 임박순 (즐겨찾기 우선 배치 없음)
+    // 모달 안에서 시작/발표/마감 종류로 걸러 볼 수 있게 한다 (빈 집합 = 전체).
+    final typeFilter = <String>{};
+    final modalPage = [0]; // 모달 페이징 현재 페이지 (0부터)
     showDialog<void>(
       context: context,
       barrierDismissible: true,
@@ -3970,7 +3954,7 @@ class _CalendarViewState extends State<CalendarView> {
             ),
             child: StatefulBuilder(
               builder: (context, setModalState) =>
-                  _dayModalContent(context, day, dayEvents, setModalState),
+                  _dayModalContent(context, day, dayEvents, setModalState, typeFilter, modalPage),
             ),
           ),
         );
@@ -3983,6 +3967,8 @@ class _CalendarViewState extends State<CalendarView> {
     DateTime day,
     List<PrizeEvent> dayEvents,
     StateSetter setModalState,
+    Set<String> typeFilter,
+    List<int> modalPage,
   ) {
     final theme = Theme.of(context);
     const weekdays = ['월', '화', '수', '목', '금', '토', '일'];
@@ -3991,6 +3977,39 @@ class _CalendarViewState extends State<CalendarView> {
     final announceCount = dayEvents
         .where((e) => _sameDay(e.announceDate, day))
         .length;
+    bool matchesType(PrizeEvent e) =>
+        typeFilter.isEmpty ||
+        (typeFilter.contains('start') && _sameDay(e.startDate, day)) ||
+        (typeFilter.contains('end') && _sameDay(e.endDate, day)) ||
+        (typeFilter.contains('announce') && _sameDay(e.announceDate, day));
+    final shownEvents = dayEvents.where(matchesType).toList();
+    const pageSize = 8;
+    final pageCount = (shownEvents.length / pageSize).ceil().clamp(1, 999);
+    if (modalPage[0] >= pageCount) modalPage[0] = pageCount - 1;
+    if (modalPage[0] < 0) modalPage[0] = 0;
+    final pageEvents = shownEvents
+        .skip(modalPage[0] * pageSize)
+        .take(pageSize)
+        .toList();
+    Widget filterChip(String key, Color color, String label, int count) {
+      final selected = typeFilter.contains(key);
+      return FilterChip(
+        selected: selected,
+        showCheckmark: false,
+        avatar: SquareDot(color: color, size: 9),
+        label: Text('$label $count건', softWrap: false),
+        visualDensity: VisualDensity.compact,
+        onSelected: (v) => setModalState(() {
+          modalPage[0] = 0;
+          if (v) {
+            typeFilter.add(key);
+          } else {
+            typeFilter.remove(key);
+          }
+        }),
+      );
+    }
+
     return Column(
       mainAxisSize: MainAxisSize.min,
       crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -4029,10 +4048,11 @@ class _CalendarViewState extends State<CalendarView> {
               spacing: 6,
               runSpacing: 6,
               children: [
-                if (startCount > 0) _typeChip(startColor, '시작 $startCount건'),
-                if (endCount > 0) _typeChip(endColor, '마감 $endCount건'),
+                if (startCount > 0)
+                  filterChip('start', startColor, '시작', startCount),
+                if (endCount > 0) filterChip('end', endColor, '마감', endCount),
                 if (announceCount > 0)
-                  _typeChip(announceColor, '발표 $announceCount건'),
+                  filterChip('announce', announceColor, '발표', announceCount),
                 if (_favoritesOnly) _typeChip(Colors.amber.shade700, '즐겨찾기만'),
               ],
             ),
@@ -4044,7 +4064,7 @@ class _CalendarViewState extends State<CalendarView> {
           ),
         const Divider(height: 1),
         Flexible(
-          child: dayEvents.isEmpty
+          child: shownEvents.isEmpty
               ? Padding(
                   padding: const EdgeInsets.symmetric(vertical: 36),
                   child: Column(
@@ -4057,7 +4077,9 @@ class _CalendarViewState extends State<CalendarView> {
                       ),
                       const SizedBox(height: 8),
                       Text(
-                        _favoritesOnly
+                        typeFilter.isNotEmpty
+                            ? '선택한 종류의 이벤트가 없습니다.'
+                            : _favoritesOnly
                             ? '이 날짜 즐겨찾기 이벤트가 없습니다.'
                             : '이 날짜 시작/마감/발표 이벤트가 없습니다.',
                         style: TextStyle(
@@ -4074,14 +4096,73 @@ class _CalendarViewState extends State<CalendarView> {
                     Flexible(
                       child: ListView.builder(
                         shrinkWrap: true,
-                        itemCount: dayEvents.length,
+                        itemCount: pageEvents.length,
                         itemBuilder: (_, i) => _modalListRow(
                           day,
-                          dayEvents[i],
+                          pageEvents[i],
                           setModalState,
                         ),
                       ),
                     ),
+                    if (pageCount > 1)
+                      Padding(
+                        padding: const EdgeInsets.symmetric(vertical: 6),
+                        child: Row(
+                          mainAxisAlignment: MainAxisAlignment.center,
+                          children: [
+                            IconButton(
+                              icon: const Icon(Icons.chevron_left),
+                              tooltip: '이전 페이지',
+                              visualDensity: VisualDensity.compact,
+                              onPressed: modalPage[0] > 0
+                                  ? () => setModalState(() => modalPage[0]--)
+                                  : null,
+                            ),
+                            for (var i = 0; i < pageCount; i++)
+                              Padding(
+                                padding: const EdgeInsets.symmetric(
+                                  horizontal: 2,
+                                ),
+                                child: i == modalPage[0]
+                                    ? FilledButton(
+                                        onPressed: () {},
+                                        style: FilledButton.styleFrom(
+                                          minimumSize: const Size(34, 34),
+                                          padding: EdgeInsets.zero,
+                                          visualDensity: VisualDensity.compact,
+                                        ),
+                                        child: Text('${i + 1}'),
+                                      )
+                                    : OutlinedButton(
+                                        onPressed: () =>
+                                            setModalState(() => modalPage[0] = i),
+                                        style: OutlinedButton.styleFrom(
+                                          minimumSize: const Size(34, 34),
+                                          padding: EdgeInsets.zero,
+                                          visualDensity: VisualDensity.compact,
+                                        ),
+                                        child: Text('${i + 1}'),
+                                      ),
+                              ),
+                            IconButton(
+                              icon: const Icon(Icons.chevron_right),
+                              tooltip: '다음 페이지',
+                              visualDensity: VisualDensity.compact,
+                              onPressed: modalPage[0] < pageCount - 1
+                                  ? () => setModalState(() => modalPage[0]++)
+                                  : null,
+                            ),
+                            const SizedBox(width: 6),
+                            Text(
+                              '총 ${shownEvents.length}건',
+                              style: TextStyle(
+                                fontSize: 12.5,
+                                color: theme.colorScheme.onSurfaceVariant,
+                              ),
+                            ),
+                          ],
+                        ),
+                      ),
                   ],
                 ),
         ),
