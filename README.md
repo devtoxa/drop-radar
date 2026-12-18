@@ -2,6 +2,11 @@
 
 경품 이벤트 RSS 피드입니다.
 
+> 2026-12-18 기준 정리. 이후 규칙이 바뀌면 이 문서를 함께 업데이트합니다.
+> 이 저장소는 수집·의미분석·RSS 생성을 담당하고, 화면은 Flutter 앱 저장소
+> [devtoxa/drop_radar_flutter](https://github.com/devtoxa/drop_radar_flutter)
+> (앱 주소 https://devtoxa.github.io/drop_radar_flutter/)가 담당합니다.
+
 사람들이 좋아할 만한 경품 응모 이벤트를 여러 웹에서 모아 RSS 피드로 만드는 프로젝트입니다.
 GitHub Actions가 3시간마다 수집해 GitHub Pages(`docs/`)에 정적 파일로 배포합니다.
 Python 표준 라이브러리만 사용하므로 외부 패키지 설치가 필요 없습니다.
@@ -117,5 +122,43 @@ python3 -m unittest discover -s tests -v   # 단위 테스트
 - 환각 방지: 모델이 낸 날짜는 원문에 월/일 숫자나 상대 표현(연말까지,
   크리스마스까지, 이달 말 등) 근거가 있을 때만 채택하고, 경품명은
   원문에 실제로 있는 문자열일 때만 채택합니다. 기존 값은 덮지 않습니다.
+- 프롬프트는 RSS 컬럼(시작일/종료일/발표일/경품명)에 맞는 JSON 객체
+  하나만 출력하도록 지정돼 있고, 빈 값은 `null`입니다. "미정"/"추적중"
+  같은 표시 문구는 모델 출력이 아니라 피드를 만들 때 붙입니다.
+- **링크 본문 분석**: 상품명(경품명)이 비어 있거나 저장된 본문이 부족한
+  항목은 의미분석 시점에 원본 링크를 직접 열어 본문을 분석합니다.
+  구글 뉴스 링크는 canonical/og:url/meta refresh가 가리키는 원본 기사
+  주소까지 따라갑니다. 본문에서 규칙으로 찾을 수 있는 값은 모델 없이
+  먼저 채우고, 나머지는 경품 키워드 주변 발췌를 모델 입력에 넣습니다.
+- **대상 서버 부담 최소화**: 링크 fetch는 동시 4개 이하, 같은 도메인은
+  2개 이하에 요청 시작 간격 최소 1초로 제한합니다. 403/429 응답이면
+  재시도하지 않고 그 도메인은 이번 실행에서 중단합니다(우회 없음).
+  이미 본문이 저장된 항목은 링크를 다시 열지 않고, 링크 확인 후
+  7일 안에는 다시 열지 않습니다(`link_checked_at`).
+- **동적 시간 관리**: 항목별 평균 처리 시간을 재서, 시간 예산
+  (기본 20분, 워크플로 제한 30분 안쪽)을 넘길 것 같은 항목은
+  시작하지 않고 다음 실행으로 넘깁니다. 처리한 만큼은 저장·피드
+  재생성하고 정상 종료합니다.
 - 로컬 실행: `pip install -r requirements-enrich.txt` 후
   `python3 enrich.py` (`--dry-run`으로 대상만 확인 가능).
+
+## 파일 구조
+
+```
+crawler.py              수집기 (표준 라이브러리만). 소스 수집·중복 제거·피드 생성
+enrich.py               의미분석 보강 (링크 본문 분석 + 로컬 LLM 추출)
+config.json             소스 on/off, 구글 뉴스 검색어, 수집 간격 등 설정
+requirements-enrich.txt 의미분석 의존성 (llama-cpp-python, huggingface-hub)
+tests/                  단위 테스트 (test_crawler.py, test_enrich.py)
+docs/                   GitHub Pages 배포물 (rss.xml, feeds/*.xml, data.json, 로고/아이콘)
+.github/workflows/      update.yml(수집 3시간), enrich.yml(의미분석 6시간)
+```
+
+테스트는 2026-12-18 기준 77개가 통과합니다
+(`python3 -m unittest discover -s tests`).
+
+## 비용
+
+전부 무료 범위에서 동작합니다. 공개 저장소 GitHub Actions/Pages,
+허깅페이스 공개 모델 다운로드(토큰 불필요, API 호출 없음)만 사용하며
+유료 플랜 전환이나 결제수단 등록은 없습니다.
