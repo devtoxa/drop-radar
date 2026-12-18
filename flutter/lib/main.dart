@@ -875,7 +875,9 @@ class _HomePageState extends State<HomePage> {
                 key: ValueKey('cal-$_resetCounter'),
                 events: events,
                 favoriteIds: _favoriteIds,
+                isLoggedIn: _user != null,
                 onToggleFavorite: _toggleFavorite,
+                onLogin: _showAuthDialog,
               ),
               RadarView(
                 key: ValueKey('radar-$_resetCounter'),
@@ -958,6 +960,7 @@ class HelpPage extends StatelessWidget {
             '주간/월간으로 전환할 수 있습니다.',
             '날짜 아래 사각형 점은 그날 시작·마감·발표되는 이벤트가 있다는 뜻입니다.',
             '날짜를 누르면 아래에 그날의 이벤트만 목록으로 나옵니다.',
+            '"즐겨찾기만" 토글을 켜면 즐겨찾기 이벤트의 날짜 점과 목록만 표시됩니다.',
           ]),
           _section('레이더 사용법', Icons.radar, const [
             '점 하나가 이벤트 하나입니다. 날짜가 속한 링 구간이 가까울수록 날짜가 가깝고, 같은 구간 안에서는 점들이 구간 전체에 골고루 퍼져 표시됩니다.',
@@ -980,7 +983,7 @@ class HelpPage extends StatelessWidget {
           _section('즐겨찾기와 로그인', Icons.star, const [
             '별 아이콘을 누르면 즐겨찾기에 추가/해제됩니다. 로그인이 필요합니다.',
             '로그인은 이메일/비밀번호 직접 입력 또는 Google 로그인을 쓸 수 있습니다.',
-            'Grid와 레이더에서 "즐겨찾기만" 토글을 켜면 즐겨찾기한 이벤트만 보입니다.',
+            'Grid·캘린더·레이더에서 "즐겨찾기만" 토글을 켜면 즐겨찾기한 이벤트만 보입니다.',
             '피드에서 사라진 즐겨찾기는 Grid에서 회색 "만료됨" 배지로 표시됩니다.',
           ]),
           Card(
@@ -1590,12 +1593,16 @@ class CalendarView extends StatefulWidget {
     super.key,
     required this.events,
     required this.favoriteIds,
+    required this.isLoggedIn,
     required this.onToggleFavorite,
+    required this.onLogin,
   });
 
   final List<PrizeEvent> events;
   final Set<String> favoriteIds;
+  final bool isLoggedIn;
   final void Function(PrizeEvent) onToggleFavorite;
+  final VoidCallback onLogin;
 
   @override
   State<CalendarView> createState() => _CalendarViewState();
@@ -1604,6 +1611,7 @@ class CalendarView extends StatefulWidget {
 class _CalendarViewState extends State<CalendarView> {
   late DateTime _selected;
   bool _weekly = false; // false=월간, true=주간
+  bool _favoritesOnly = false;
 
   @override
   void initState() {
@@ -1653,8 +1661,14 @@ class _CalendarViewState extends State<CalendarView> {
   @override
   Widget build(BuildContext context) {
     final days = _visibleDays();
+    // "즐겨찾기만" 켜면 날짜 점과 선택 날짜 목록 모두 즐겨찾기만 표시
+    final visibleEvents = _favoritesOnly
+        ? widget.events
+              .where((e) => widget.favoriteIds.contains(e.id))
+              .toList()
+        : widget.events;
     final dayEvents =
-        widget.events
+        visibleEvents
             .where(
               (e) =>
                   _sameDay(e.startDate, _selected) ||
@@ -1662,12 +1676,7 @@ class _CalendarViewState extends State<CalendarView> {
                   _sameDay(e.announceDate, _selected),
             )
             .toList()
-          ..sort((a, b) {
-            final af = widget.favoriteIds.contains(a.id) ? 0 : 1;
-            final bf = widget.favoriteIds.contains(b.id) ? 0 : 1;
-            if (af != bf) return af - bf; // 즐겨찾기 우선
-            return compareByEnd(a, b);
-          });
+          ..sort(compareByEnd); // 마감 임박순 (즐겨찾기 우선 배치 없음)
 
     return Column(
           children: [
@@ -1705,11 +1714,45 @@ class _CalendarViewState extends State<CalendarView> {
                 ],
               ),
             ),
-            const Padding(
-              padding: EdgeInsets.fromLTRB(12, 8, 12, 0),
-              child: Align(
-                alignment: Alignment.centerLeft,
-                child: DateLegend(),
+            Padding(
+              padding: const EdgeInsets.fromLTRB(12, 8, 12, 0),
+              child: Row(
+                children: [
+                  const DateLegend(),
+                  const Spacer(),
+                  // Grid/레이더와 같은 "즐겨찾기만" 토글
+                  _favoritesOnly
+                      ? FilledButton.icon(
+                          onPressed: () =>
+                              setState(() => _favoritesOnly = false),
+                          style: FilledButton.styleFrom(
+                            backgroundColor: Colors.black,
+                            minimumSize: const Size(0, 34),
+                            padding: const EdgeInsets.symmetric(
+                              horizontal: 12,
+                            ),
+                          ),
+                          icon: const Icon(Icons.star, size: 15),
+                          label: const Text('즐겨찾기만'),
+                        )
+                      : OutlinedButton.icon(
+                          onPressed: () {
+                            if (!widget.isLoggedIn) {
+                              widget.onLogin();
+                              return;
+                            }
+                            setState(() => _favoritesOnly = true);
+                          },
+                          style: OutlinedButton.styleFrom(
+                            minimumSize: const Size(0, 34),
+                            padding: const EdgeInsets.symmetric(
+                              horizontal: 12,
+                            ),
+                          ),
+                          icon: const Icon(Icons.star_border, size: 15),
+                          label: const Text('즐겨찾기만'),
+                        ),
+                ],
               ),
             ),
             Row(
@@ -1753,13 +1796,13 @@ class _CalendarViewState extends State<CalendarView> {
               itemBuilder: (_, i) {
                 final day = days[i];
                 if (day == null) return const SizedBox.shrink();
-                final hasStart = widget.events.any(
+                final hasStart = visibleEvents.any(
                   (e) => _sameDay(e.startDate, day),
                 );
-                final hasEnd = widget.events.any(
+                final hasEnd = visibleEvents.any(
                   (e) => _sameDay(e.endDate, day),
                 );
-                final hasAnnounce = widget.events.any(
+                final hasAnnounce = visibleEvents.any(
                   (e) => _sameDay(e.announceDate, day),
                 );
                 final isSelected = _sameDay(day, _selected);
@@ -1815,7 +1858,9 @@ class _CalendarViewState extends State<CalendarView> {
               child: dayEvents.isEmpty
                   ? Center(
                       child: Text(
-                        '${_selected.month}월 ${_selected.day}일 시작/마감/발표 이벤트가 없습니다.',
+                        _favoritesOnly
+                            ? '${_selected.month}월 ${_selected.day}일 즐겨찾기 이벤트가 없습니다.'
+                            : '${_selected.month}월 ${_selected.day}일 시작/마감/발표 이벤트가 없습니다.',
                       ),
                     )
                   : ListView.builder(
@@ -2433,7 +2478,6 @@ class _RadarViewState extends State<RadarView>
                                       size: size,
                                       painter: _RadarPainter(
                                         markers: markers,
-                                        favoriteIds: widget.favoriteIds,
                                         selected: _selected,
                                         rings: _range.rings,
                                         sweepAngle:
@@ -2620,14 +2664,12 @@ class _RadarOverlayButton extends StatelessWidget {
 class _RadarPainter extends CustomPainter {
   const _RadarPainter({
     required this.markers,
-    required this.favoriteIds,
     required this.selected,
     required this.rings,
     required this.sweepAngle,
   });
 
   final List<_RadarMarker> markers;
-  final Set<String> favoriteIds;
   final _RadarMarker? selected;
   final List<(double, String)> rings;
   final double sweepAngle;
@@ -2718,10 +2760,9 @@ class _RadarPainter extends CustomPainter {
       var diff = (sweepAngle - m.angle) % (2 * math.pi);
       if (diff < 0) diff += 2 * math.pi;
       final glow = math.exp(-diff * 1.1); // 스윕 직후 1, 멀어지면 0
-      final isFav = favoriteIds.contains(m.event.id);
       final isSelected = identical(m, selected);
       final alpha = (0.30 + 0.70 * glow).clamp(0.0, 1.0);
-      final markerSize = 7.0 + 4.0 * glow + (isFav ? 2.0 : 0.0);
+      final markerSize = 7.0 + 4.0 * glow; // 즐겨찾기 강조 없음
 
       if (isSelected) {
         canvas.drawRect(
@@ -2743,7 +2784,7 @@ class _RadarPainter extends CustomPainter {
             text: '?',
             style: TextStyle(
               color: m.color.withValues(alpha: alpha),
-              fontSize: 15 + 5 * glow + (isFav ? 2 : 0),
+              fontSize: 15 + 5 * glow,
               fontWeight: FontWeight.w900,
               height: 1,
             ),
@@ -2774,6 +2815,5 @@ class _RadarPainter extends CustomPainter {
       old.sweepAngle != sweepAngle ||
       old.markers != markers ||
       old.selected != selected ||
-      old.rings != rings ||
-      old.favoriteIds != favoriteIds;
+      old.rings != rings;
 }
