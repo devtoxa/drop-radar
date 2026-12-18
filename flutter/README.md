@@ -54,7 +54,7 @@ Flutter 안에서 JSON 구조로 변환해 보여주는 학습용 앱입니다.
    - Google을 켜려면 Google Cloud Console에서 OAuth 클라이언트 ID를 만들어야 합니다.
      1. [Google Cloud Console](https://console.cloud.google.com/apis/credentials) → **사용자 인증 정보 만들기 → OAuth 클라이언트 ID → 웹 애플리케이션**
      2. **승인된 리디렉션 URI**에 Supabase 콜백 주소 입력:
-        `https://<본인 프로젝트>.supabase.co/auth/v1/callback`
+        `https://vsnxiflwjdhrkofzvejc.supabase.co/auth/v1/callback`
         (정확한 주소는 Supabase Google Provider 설정 화면에 표시됩니다)
      3. 발급된 **Client ID**와 **Client Secret**을 Supabase Google Provider 설정에 입력하고 저장
    - Client Secret은 Supabase 설정 화면에만 넣고, 코드나 저장소에는 넣지 마세요.
@@ -68,7 +68,7 @@ Flutter 안에서 JSON 구조로 변환해 보여주는 학습용 앱입니다.
 `lib/main.dart` 맨 위 두 줄을 본인 값으로 교체하세요.
 
 ```dart
-const supabaseUrl = 'https://xxxx.supabase.co';
+const supabaseUrl = 'https://vsnxiflwjdhrkofzvejc.supabase.co'; // 서울 리전 프로젝트
 const supabasePublishableKey = 'sb_publishable_...';
 ```
 

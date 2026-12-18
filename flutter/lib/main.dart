@@ -18,8 +18,8 @@ import 'package:xml/xml.dart';
 //   supabasePublishableKey : publishable key (sb_publishable_...)
 // secret key(sb_secret_...)는 절대 앱에 넣지 마세요.
 // ─────────────────────────────────────────────────────────────
-const supabaseUrl = 'https://ydtkwwcukrfpyflkkoie.supabase.co';
-const supabasePublishableKey = 'sb_publishable_xMCnWxbZ0KrcBKDNxyXv0g_W2EaYvZG';
+const supabaseUrl = 'https://vsnxiflwjdhrkofzvejc.supabase.co';
+const supabasePublishableKey = 'sb_publishable_GBqSRLqtw5Wp_6wTE1GFNQ_JZ6Uz0VX';
 
 const rssUrl = 'https://devtoxa.github.io/drop_radar/rss.xml';
 
@@ -1359,6 +1359,47 @@ class HelpPage extends StatelessWidget {
     );
   }
 
+  /// 날짜 색상 규칙: 네모 기호 자체에 시작 초록/마감 빨강/발표 파랑 적용
+  Widget _dateColorSection() {
+    Widget rule(Color c, String label) => Padding(
+      padding: const EdgeInsets.only(bottom: 8),
+      child: Row(
+        children: [
+          SquareDot(color: c, size: 11),
+          const SizedBox(width: 8),
+          Text(label, style: TextStyle(height: 1.45, color: c)),
+        ],
+      ),
+    );
+    return Card(
+      margin: const EdgeInsets.only(bottom: 16),
+      child: Padding(
+        padding: const EdgeInsets.all(18),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            const Row(children: [
+              Icon(Icons.palette, color: Color(0xFF03C75A), size: 20),
+              SizedBox(width: 8),
+              Text('날짜 색상 규칙',
+                  style: TextStyle(
+                      fontSize: 16, fontWeight: FontWeight.bold)),
+            ]),
+            const SizedBox(height: 12),
+            rule(startColor, '초록: 시작일'),
+            rule(endColor, '빨강: 마감일'),
+            rule(announceColor, '파랑: 발표일'),
+            const Padding(
+              padding: EdgeInsets.only(bottom: 8),
+              child: Text('전 뷰 공통 규칙입니다.',
+                  style: TextStyle(height: 1.45)),
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+
   @override
   Widget build(BuildContext context) {
     return Scaffold(
@@ -1389,12 +1430,7 @@ class HelpPage extends StatelessWidget {
             '핀치·마우스 휠·+/- 버튼으로 확대/축소하고, 드래그로 이동, 초기화 버튼으로 원래대로 돌립니다.',
             '점을 누르면 아래에 이벤트 상세가 나옵니다.',
           ]),
-          _section('날짜 색상 규칙', Icons.palette, const [
-            '■ 초록: 시작일',
-            '■ 빨강: 마감일',
-            '■ 파랑: 발표일',
-            '전 뷰 공통 규칙입니다.',
-          ]),
+          _dateColorSection(),
           _section('추적중(?)과 직접 확인 필요(!)', Icons.help_outline, const [
             '날짜나 경품명을 아직 확인하지 못한 항목은 "추적중"으로 표시되고, 레이더 "전체" 범위에서는 노란 ? 마커로 나옵니다.',
             '원본 사이트가 robots.txt로 수집을 막은 항목은 억지로 가져오지 않고 "직접 확인 필요"로 표시되며, 레이더에서는 ! 마커로 나옵니다. 링크를 눌러 직접 확인하세요.',
