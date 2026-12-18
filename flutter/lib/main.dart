@@ -2479,7 +2479,7 @@ class HelpPage extends StatelessWidget {
           ]),
           _dateColorSection(),
           _section('추적중(?)과 직접 확인 필요(!)', Icons.help_outline, const [
-            '실제 경품명이 확인된 이벤트와 함께, 추적중(?)/직접 확인 필요(!) 항목도 레이더 마커와 Search 검색 결과에 상태 표시로 함께 나옵니다. ?/! 마커는 레이더 필터와 무관하게 항상 표시됩니다.',
+            '실제 경품명이 확인된 이벤트와 함께, 추적중(?)/직접 확인 필요(!) 항목도 레이더 마커와 Search 검색 결과에 상태 표시로 함께 나옵니다. 상태 필터에서 ?를 고르면 추적중만, !를 고르면 직접 확인 필요만 바로 표시됩니다.',
             '경품명은 확인됐지만 날짜를 robots.txt 제한으로 확인하지 못한 항목은 "직접 확인 필요"로 표시되며, 레이더에서는 ! 마커로 나옵니다. 링크를 눌러 직접 확인하세요.',
             '의미분석이 주기적으로 원본을 읽어 빈 날짜·상품명을 채워 나갑니다.',
           ]),
@@ -4936,7 +4936,7 @@ class _RadarMarker {
   bool get isTracking => kind == null && !expired;
 
   /// 날짜 없음: robots 차단이면 !, 아니면 ? (추적중)
-  String get markerChar => event.robotsBlocked ? '!' : '?';
+  String get markerChar => event.statusMarker ?? '?';
 
   Color get color => expired
       ? expiredColor
@@ -5087,10 +5087,12 @@ List<_RadarMarker> buildRadarMarkers(
     }
     final expired = isExpiredEvent(e, feedIds, today);
     if (statusFilter != _RadarStatus.all) {
-      // ?/! 마커는 상태 필터와 무관하게 항상 레이더에 표시한다.
+      // 상태 필터를 고르면 선택한 ?(추적중) 또는 !(직접 확인 필요)만 남긴다.
+      // 둘 다 isTrackingOrBlocked라 상태 기호까지 비교해야 즉시 구분된다.
       final hasAnyEventDate =
           e.startDate != null || e.endDate != null || e.announceDate != null;
-      final matches = !hasAnyEventDate && e.isTrackingOrBlocked;
+      final matches =
+          !hasAnyEventDate && e.statusMarker == statusFilter.label;
       if (matches) {
         final (band, inner, outer, _) = _RadarRange.all.bandFor(null);
         candidates.add(
@@ -5722,6 +5724,8 @@ class _RadarViewState extends State<RadarView>
                   _kindFilter = null;
                 }
                 _selected = null;
+                // 패널이 레이더를 가려 적용 여부가 안 보이므로 선택 즉시 닫는다.
+                _filtersOpen = false;
               }),
             ),
         ]);
