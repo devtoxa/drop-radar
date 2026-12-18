@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-18T21:48:16.147493+09:00",
+  "generated_at": "2026-12-18T21:53:03.361358+09:00",
   "count": 107,
   "items": [
     {
@@ -27,7 +27,9 @@
       "updated_at": "2026-12-18",
       "status": "tracking",
       "first_seen": "2026-12-18",
-      "last_seen": "2026-12-18"
+      "last_seen": "2026-12-18",
+      "unverified_reasons": [],
+      "unverified": false
     },
     {
       "guid": "bing_news:a62e7bcee138c44b",
@@ -54,7 +56,9 @@
       "updated_at": "2026-12-18",
       "status": "tracking",
       "first_seen": "2026-12-18",
-      "last_seen": "2026-12-18"
+      "last_seen": "2026-12-18",
+      "unverified_reasons": [],
+      "unverified": false
     },
     {
       "guid": "danawa:msi_261215",
@@ -83,7 +87,9 @@
       "robots_blocked": false,
       "status": "tracking",
       "is_event": null,
-      "event_signals": []
+      "event_signals": [],
+      "unverified_reasons": [],
+      "unverified": false
     },
     {
       "guid": "danawa:danawa2_261102",
@@ -112,7 +118,9 @@
       "robots_blocked": false,
       "status": "tracking",
       "is_event": null,
-      "event_signals": []
+      "event_signals": [],
+      "unverified_reasons": [],
+      "unverified": false
     },
     {
       "guid": "google_news:2cf8e2bd5e9dede1",
@@ -157,7 +165,9 @@
       "robots_blocked": true,
       "status": "robots_blocked",
       "is_event": false,
-      "event_signals": []
+      "event_signals": [],
+      "unverified_reasons": [],
+      "unverified": false
     },
     {
       "guid": "google_news:fb617cedea8e0d2d",
@@ -197,7 +207,9 @@
       "semantic_hash": "2aedc1af49604cbc",
       "search_tags_hash": "2aedc1af49604cbc",
       "event_judged_hash": "2aedc1af49604cbc",
-      "semantic_checked_at": "2026-12-18"
+      "semantic_checked_at": "2026-12-18",
+      "unverified_reasons": [],
+      "unverified": false
     },
     {
       "guid": "bing_news:1395564e881d361f",
@@ -224,7 +236,9 @@
       "updated_at": "2026-12-18",
       "status": "tracking",
       "first_seen": "2026-12-18",
-      "last_seen": "2026-12-18"
+      "last_seen": "2026-12-18",
+      "unverified_reasons": [],
+      "unverified": false
     },
     {
       "guid": "danawa:msi2_261215",
@@ -253,7 +267,9 @@
       "robots_blocked": false,
       "status": "tracking",
       "is_event": null,
-      "event_signals": []
+      "event_signals": [],
+      "unverified_reasons": [],
+      "unverified": false
     },
     {
       "guid": "danawa:pineinfoa_261215",
@@ -282,7 +298,9 @@
       "robots_blocked": false,
       "status": "complete",
       "is_event": null,
-      "event_signals": []
+      "event_signals": [],
+      "unverified_reasons": [],
+      "unverified": false
     },
     {
       "guid": "danawa:jch1_261215",
@@ -311,7 +329,9 @@
       "robots_blocked": false,
       "status": "complete",
       "is_event": null,
-      "event_signals": []
+      "event_signals": [],
+      "unverified_reasons": [],
+      "unverified": false
     },
     {
       "guid": "danawa:dwcts_261218",
@@ -340,7 +360,9 @@
       "robots_blocked": false,
       "status": "tracking",
       "is_event": null,
-      "event_signals": []
+      "event_signals": [],
+      "unverified_reasons": [],
+      "unverified": false
     },
     {
       "guid": "danawa:bravotec4_261216",
@@ -369,7 +391,9 @@
       "robots_blocked": false,
       "status": "complete",
       "is_event": null,
-      "event_signals": []
+      "event_signals": [],
+      "unverified_reasons": [],
+      "unverified": false
     },
     {
       "guid": "danawa:bravotec3_261216",
@@ -398,7 +422,9 @@
       "robots_blocked": false,
       "status": "complete",
       "is_event": null,
-      "event_signals": []
+      "event_signals": [],
+      "unverified_reasons": [],
+      "unverified": false
     },
     {
       "guid": "danawa:bravotec2_261216",
@@ -427,7 +453,9 @@
       "robots_blocked": false,
       "status": "complete",
       "is_event": null,
-      "event_signals": []
+      "event_signals": [],
+      "unverified_reasons": [],
+      "unverified": false
     },
     {
       "guid": "danawa:pineinfo1_261216",
@@ -456,7 +484,9 @@
       "robots_blocked": false,
       "status": "complete",
       "is_event": null,
-      "event_signals": []
+      "event_signals": [],
+      "unverified_reasons": [],
+      "unverified": false
     },
     {
       "guid": "danawa:bravotec1_261216",
@@ -485,7 +515,9 @@
       "robots_blocked": false,
       "status": "complete",
       "is_event": null,
-      "event_signals": []
+      "event_signals": [],
+      "unverified_reasons": [],
+      "unverified": false
     },
     {
       "guid": "danawa:stcomb_261216",
@@ -514,7 +546,9 @@
       "robots_blocked": false,
       "status": "complete",
       "is_event": null,
-      "event_signals": []
+      "event_signals": [],
+      "unverified_reasons": [],
+      "unverified": false
     },
     {
       "guid": "danawa:stcoma_261216",
@@ -543,7 +577,9 @@
       "robots_blocked": false,
       "status": "complete",
       "is_event": null,
-      "event_signals": []
+      "event_signals": [],
+      "unverified_reasons": [],
+      "unverified": false
     },
     {
       "guid": "danawa:jcha_261216",
@@ -572,7 +608,9 @@
       "robots_blocked": false,
       "status": "complete",
       "is_event": null,
-      "event_signals": []
+      "event_signals": [],
+      "unverified_reasons": [],
+      "unverified": false
     },
     {
       "guid": "danawa:seagate1_261217",
@@ -601,7 +639,9 @@
       "robots_blocked": false,
       "status": "complete",
       "is_event": null,
-      "event_signals": []
+      "event_signals": [],
+      "unverified_reasons": [],
+      "unverified": false
     },
     {
       "guid": "danawa:sandisk1_261217",
@@ -630,7 +670,9 @@
       "robots_blocked": false,
       "status": "complete",
       "is_event": null,
-      "event_signals": []
+      "event_signals": [],
+      "unverified_reasons": [],
+      "unverified": false
     },
     {
       "guid": "danawa:dndcoma_261217",
@@ -659,7 +701,9 @@
       "robots_blocked": false,
       "status": "complete",
       "is_event": null,
-      "event_signals": []
+      "event_signals": [],
+      "unverified_reasons": [],
+      "unverified": false
     },
     {
       "guid": "danawa:emteka_261218",
@@ -688,7 +732,9 @@
       "robots_blocked": false,
       "status": "complete",
       "is_event": null,
-      "event_signals": []
+      "event_signals": [],
+      "unverified_reasons": [],
+      "unverified": false
     },
     {
       "guid": "danawa:zalmanc_261218",
@@ -717,7 +763,9 @@
       "robots_blocked": false,
       "status": "complete",
       "is_event": null,
-      "event_signals": []
+      "event_signals": [],
+      "unverified_reasons": [],
+      "unverified": false
     },
     {
       "guid": "danawa:zalmanb_261218",
@@ -746,7 +794,9 @@
       "robots_blocked": false,
       "status": "complete",
       "is_event": null,
-      "event_signals": []
+      "event_signals": [],
+      "unverified_reasons": [],
+      "unverified": false
     },
     {
       "guid": "danawa:zalmana_261218",
@@ -775,7 +825,9 @@
       "robots_blocked": false,
       "status": "complete",
       "is_event": null,
-      "event_signals": []
+      "event_signals": [],
+      "unverified_reasons": [],
+      "unverified": false
     },
     {
       "guid": "danawa:seolina_261218",
@@ -804,7 +856,9 @@
       "robots_blocked": false,
       "status": "complete",
       "is_event": null,
-      "event_signals": []
+      "event_signals": [],
+      "unverified_reasons": [],
+      "unverified": false
     },
     {
       "guid": "danawa:msi_lotto_261218",
@@ -831,7 +885,9 @@
       "robots_blocked": false,
       "status": "complete",
       "is_event": null,
-      "event_signals": []
+      "event_signals": [],
+      "unverified_reasons": [],
+      "unverified": false
     },
     {
       "guid": "google_news:528bd21f202a802b",
@@ -874,7 +930,9 @@
       "semantic_hash": "c58c1cbbc486a4f3",
       "search_tags_hash": "c58c1cbbc486a4f3",
       "event_judged_hash": "c58c1cbbc486a4f3",
-      "semantic_checked_at": "2026-12-18"
+      "semantic_checked_at": "2026-12-18",
+      "unverified_reasons": [],
+      "unverified": false
     },
     {
       "guid": "google_news:a9cb9750c730e89e",
@@ -917,7 +975,9 @@
       "semantic_hash": "74d42b60342f75ff",
       "search_tags_hash": "74d42b60342f75ff",
       "event_judged_hash": "74d42b60342f75ff",
-      "semantic_checked_at": "2026-12-18"
+      "semantic_checked_at": "2026-12-18",
+      "unverified_reasons": [],
+      "unverified": false
     },
     {
       "guid": "google_news:7bb321b3af46f92c",
@@ -959,7 +1019,9 @@
       "robots_blocked": false,
       "status": "tracking",
       "is_event": null,
-      "event_signals": []
+      "event_signals": [],
+      "unverified_reasons": [],
+      "unverified": false
     },
     {
       "guid": "bing_news:1b3baa0af0c2850a",
@@ -990,7 +1052,9 @@
       "updated_at": "2026-12-18",
       "status": "tracking",
       "first_seen": "2026-12-18",
-      "last_seen": "2026-12-18"
+      "last_seen": "2026-12-18",
+      "unverified_reasons": [],
+      "unverified": false
     },
     {
       "guid": "bing_news:8d93d38233dde074",
@@ -1017,7 +1081,9 @@
       "updated_at": "2026-12-18",
       "status": "tracking",
       "first_seen": "2026-12-18",
-      "last_seen": "2026-12-18"
+      "last_seen": "2026-12-18",
+      "unverified_reasons": [],
+      "unverified": false
     },
     {
       "guid": "google_news:018806ff362e1b2c",
@@ -1079,7 +1145,9 @@
       "robots_blocked": false,
       "status": "tracking",
       "is_event": null,
-      "event_signals": []
+      "event_signals": [],
+      "unverified_reasons": [],
+      "unverified": false
     },
     {
       "guid": "danawa:micronics_261217",
@@ -1108,7 +1176,9 @@
       "robots_blocked": false,
       "status": "tracking",
       "is_event": null,
-      "event_signals": []
+      "event_signals": [],
+      "unverified_reasons": [],
+      "unverified": false
     },
     {
       "guid": "danawa:danawa1_261201",
@@ -1135,7 +1205,9 @@
       "robots_blocked": false,
       "status": "tracking",
       "is_event": null,
-      "event_signals": []
+      "event_signals": [],
+      "unverified_reasons": [],
+      "unverified": false
     },
     {
       "guid": "google_news:73c67b20bebad592",
@@ -1172,7 +1244,9 @@
       "semantic_hash": "c121fe88889f882e",
       "search_tags_hash": "c121fe88889f882e",
       "event_judged_hash": "c121fe88889f882e",
-      "semantic_checked_at": "2026-12-18"
+      "semantic_checked_at": "2026-12-18",
+      "unverified_reasons": [],
+      "unverified": false
     },
     {
       "guid": "google_news:930c1d42d64aa1f7",
@@ -1213,7 +1287,9 @@
       "semantic_hash": "442ddfd48dd230cb",
       "search_tags_hash": "442ddfd48dd230cb",
       "event_judged_hash": "442ddfd48dd230cb",
-      "semantic_checked_at": "2026-12-18"
+      "semantic_checked_at": "2026-12-18",
+      "unverified_reasons": [],
+      "unverified": false
     },
     {
       "guid": "google_news:89fb352b63cb63d2",
@@ -1242,7 +1318,9 @@
       "updated_at": "2026-12-18",
       "status": "robots_blocked",
       "first_seen": "2026-12-18",
-      "last_seen": "2026-12-18"
+      "last_seen": "2026-12-18",
+      "unverified_reasons": [],
+      "unverified": false
     },
     {
       "guid": "bing_news:94238737099e55f7",
@@ -1269,7 +1347,9 @@
       "updated_at": "2026-12-18",
       "status": "tracking",
       "first_seen": "2026-12-18",
-      "last_seen": "2026-12-18"
+      "last_seen": "2026-12-18",
+      "unverified_reasons": [],
+      "unverified": false
     },
     {
       "guid": "bing_news:215556fe4dc6ce61",
@@ -1296,7 +1376,9 @@
       "updated_at": "2026-12-18",
       "status": "tracking",
       "first_seen": "2026-12-18",
-      "last_seen": "2026-12-18"
+      "last_seen": "2026-12-18",
+      "unverified_reasons": [],
+      "unverified": false
     },
     {
       "guid": "google_news:7b53ce13a546688d",
@@ -1345,7 +1427,9 @@
       "semantic_hash": "b7d3e74c2a59a53a",
       "search_tags_hash": "b7d3e74c2a59a53a",
       "event_judged_hash": "b7d3e74c2a59a53a",
-      "semantic_checked_at": "2026-12-18"
+      "semantic_checked_at": "2026-12-18",
+      "unverified_reasons": [],
+      "unverified": false
     },
     {
       "guid": "danawa:2026hit3_261209",
@@ -1374,7 +1458,9 @@
       "robots_blocked": false,
       "status": "complete",
       "is_event": null,
-      "event_signals": []
+      "event_signals": [],
+      "unverified_reasons": [],
+      "unverified": false
     },
     {
       "guid": "danawa:2026hit2_261209",
@@ -1401,7 +1487,9 @@
       "robots_blocked": false,
       "status": "complete",
       "is_event": null,
-      "event_signals": []
+      "event_signals": [],
+      "unverified_reasons": [],
+      "unverified": false
     },
     {
       "guid": "google_news:0516323ff460a7c3",
@@ -1440,7 +1528,9 @@
       "semantic_hash": "22b2a76a6c1b1408",
       "search_tags_hash": "22b2a76a6c1b1408",
       "event_judged_hash": "22b2a76a6c1b1408",
-      "semantic_checked_at": "2026-12-18"
+      "semantic_checked_at": "2026-12-18",
+      "unverified_reasons": [],
+      "unverified": false
     },
     {
       "guid": "bing_news:096e1666bfcc44a6",
@@ -1467,7 +1557,9 @@
       "updated_at": "2026-12-18",
       "status": "tracking",
       "first_seen": "2026-12-18",
-      "last_seen": "2026-12-18"
+      "last_seen": "2026-12-18",
+      "unverified_reasons": [],
+      "unverified": false
     },
     {
       "guid": "bing_news:0ed582e88da010f3",
@@ -1494,7 +1586,9 @@
       "updated_at": "2026-12-18",
       "status": "tracking",
       "first_seen": "2026-12-18",
-      "last_seen": "2026-12-18"
+      "last_seen": "2026-12-18",
+      "unverified_reasons": [],
+      "unverified": false
     },
     {
       "guid": "bing_news:d27c5baf6ac99eb8",
@@ -1521,7 +1615,9 @@
       "updated_at": "2026-12-18",
       "status": "tracking",
       "first_seen": "2026-12-18",
-      "last_seen": "2026-12-18"
+      "last_seen": "2026-12-18",
+      "unverified_reasons": [],
+      "unverified": false
     },
     {
       "guid": "bing_news:b49f312288e4467c",
@@ -1548,7 +1644,9 @@
       "updated_at": "2026-12-18",
       "status": "tracking",
       "first_seen": "2026-12-18",
-      "last_seen": "2026-12-18"
+      "last_seen": "2026-12-18",
+      "unverified_reasons": [],
+      "unverified": false
     },
     {
       "guid": "google_news:6ef6b1dabcab9cfd",
@@ -1583,7 +1681,9 @@
       "semantic_hash": "212ebe89544c3be5",
       "search_tags_hash": "212ebe89544c3be5",
       "event_judged_hash": "212ebe89544c3be5",
-      "semantic_checked_at": "2026-12-18"
+      "semantic_checked_at": "2026-12-18",
+      "unverified_reasons": [],
+      "unverified": false
     },
     {
       "guid": "google_news:3d5b8e520b4a05bc",
@@ -1615,7 +1715,9 @@
       "semantic_hash": "cebe8079564c7da0",
       "search_tags_hash": "cebe8079564c7da0",
       "event_judged_hash": "cebe8079564c7da0",
-      "semantic_checked_at": "2026-12-18"
+      "semantic_checked_at": "2026-12-18",
+      "unverified_reasons": [],
+      "unverified": false
     },
     {
       "guid": "google_news:26f91e8c4331d57d",
@@ -1652,7 +1754,9 @@
       "semantic_hash": "800cfbd0a2b5ae7c",
       "search_tags_hash": "800cfbd0a2b5ae7c",
       "event_judged_hash": "800cfbd0a2b5ae7c",
-      "semantic_checked_at": "2026-12-18"
+      "semantic_checked_at": "2026-12-18",
+      "unverified_reasons": [],
+      "unverified": false
     },
     {
       "guid": "google_news:d9258faa4da7aea9",
@@ -1689,7 +1793,9 @@
       "semantic_hash": "87df3d337fedc038",
       "search_tags_hash": "87df3d337fedc038",
       "event_judged_hash": "87df3d337fedc038",
-      "semantic_checked_at": "2026-12-18"
+      "semantic_checked_at": "2026-12-18",
+      "unverified_reasons": [],
+      "unverified": false
     },
     {
       "guid": "google_news:b3d15463b010358b",
@@ -1725,7 +1831,9 @@
       "semantic_hash": "0a35fd9cc3acd648",
       "search_tags_hash": "0a35fd9cc3acd648",
       "event_judged_hash": "0a35fd9cc3acd648",
-      "semantic_checked_at": "2026-12-18"
+      "semantic_checked_at": "2026-12-18",
+      "unverified_reasons": [],
+      "unverified": false
     },
     {
       "guid": "google_news:66e6064fbb609eff",
@@ -1761,7 +1869,9 @@
       "semantic_hash": "b4a95c82ea070dc4",
       "search_tags_hash": "b4a95c82ea070dc4",
       "event_judged_hash": "b4a95c82ea070dc4",
-      "semantic_checked_at": "2026-12-18"
+      "semantic_checked_at": "2026-12-18",
+      "unverified_reasons": [],
+      "unverified": false
     },
     {
       "guid": "google_news:579994443309bf73",
@@ -1801,7 +1911,9 @@
       "semantic_hash": "f6ea50d115007f22",
       "search_tags_hash": "f6ea50d115007f22",
       "event_judged_hash": "f6ea50d115007f22",
-      "semantic_checked_at": "2026-12-18"
+      "semantic_checked_at": "2026-12-18",
+      "unverified_reasons": [],
+      "unverified": false
     },
     {
       "guid": "google_news:b0f388b25a24679a",
@@ -1836,7 +1948,9 @@
       "semantic_hash": "840ec12e0cb414a2",
       "search_tags_hash": "840ec12e0cb414a2",
       "event_judged_hash": "840ec12e0cb414a2",
-      "semantic_checked_at": "2026-12-18"
+      "semantic_checked_at": "2026-12-18",
+      "unverified_reasons": [],
+      "unverified": false
     },
     {
       "guid": "google_news:6f3eeba99c572e63",
@@ -1873,7 +1987,9 @@
       "semantic_hash": "f407923795bfe7a5",
       "search_tags_hash": "f407923795bfe7a5",
       "event_judged_hash": "f407923795bfe7a5",
-      "semantic_checked_at": "2026-12-18"
+      "semantic_checked_at": "2026-12-18",
+      "unverified_reasons": [],
+      "unverified": false
     },
     {
       "guid": "google_news:9f1a0bd62fbc21e9",
@@ -1907,7 +2023,9 @@
       "semantic_hash": "3c1beff8033f9b1c",
       "search_tags_hash": "3c1beff8033f9b1c",
       "event_judged_hash": "3c1beff8033f9b1c",
-      "semantic_checked_at": "2026-12-18"
+      "semantic_checked_at": "2026-12-18",
+      "unverified_reasons": [],
+      "unverified": false
     },
     {
       "guid": "google_news:e09f3a34d621da08",
@@ -1949,7 +2067,9 @@
       "semantic_hash": "2d977a3cefff2e08",
       "search_tags_hash": "2d977a3cefff2e08",
       "event_judged_hash": "2d977a3cefff2e08",
-      "semantic_checked_at": "2026-12-18"
+      "semantic_checked_at": "2026-12-18",
+      "unverified_reasons": [],
+      "unverified": false
     },
     {
       "guid": "google_news:07dc8dbb8e96419b",
@@ -1987,7 +2107,9 @@
       "semantic_hash": "b22091cda528e13a",
       "search_tags_hash": "b22091cda528e13a",
       "event_judged_hash": "b22091cda528e13a",
-      "semantic_checked_at": "2026-12-18"
+      "semantic_checked_at": "2026-12-18",
+      "unverified_reasons": [],
+      "unverified": false
     },
     {
       "guid": "google_news:6c4e123be8267992",
@@ -2025,7 +2147,9 @@
       "semantic_hash": "765a7464569a0f90",
       "search_tags_hash": "765a7464569a0f90",
       "event_judged_hash": "765a7464569a0f90",
-      "semantic_checked_at": "2026-12-18"
+      "semantic_checked_at": "2026-12-18",
+      "unverified_reasons": [],
+      "unverified": false
     },
     {
       "guid": "google_news:ef51928d456490bc",
@@ -2060,7 +2184,9 @@
       "semantic_hash": "4827c958f57bd7b8",
       "search_tags_hash": "4827c958f57bd7b8",
       "event_judged_hash": "4827c958f57bd7b8",
-      "semantic_checked_at": "2026-12-18"
+      "semantic_checked_at": "2026-12-18",
+      "unverified_reasons": [],
+      "unverified": false
     },
     {
       "guid": "google_news:29b162c7031fcccc",
@@ -2097,7 +2223,9 @@
       "semantic_hash": "8ba590de3e93b80a",
       "search_tags_hash": "8ba590de3e93b80a",
       "event_judged_hash": "8ba590de3e93b80a",
-      "semantic_checked_at": "2026-12-18"
+      "semantic_checked_at": "2026-12-18",
+      "unverified_reasons": [],
+      "unverified": false
     },
     {
       "guid": "google_news:699aaf58618b468f",
@@ -2139,7 +2267,9 @@
       "semantic_hash": "39b003b841bd0168",
       "search_tags_hash": "39b003b841bd0168",
       "event_judged_hash": "39b003b841bd0168",
-      "semantic_checked_at": "2026-12-18"
+      "semantic_checked_at": "2026-12-18",
+      "unverified_reasons": [],
+      "unverified": false
     },
     {
       "guid": "google_news:6767f8340307517c",
@@ -2177,7 +2307,9 @@
       "semantic_hash": "265a2b31ef6b3852",
       "search_tags_hash": "265a2b31ef6b3852",
       "event_judged_hash": "265a2b31ef6b3852",
-      "semantic_checked_at": "2026-12-18"
+      "semantic_checked_at": "2026-12-18",
+      "unverified_reasons": [],
+      "unverified": false
     },
     {
       "guid": "google_news:99db10218ebd1f2b",
@@ -2217,7 +2349,9 @@
       "semantic_hash": "c6ae19e79848395c",
       "search_tags_hash": "c6ae19e79848395c",
       "event_judged_hash": "c6ae19e79848395c",
-      "semantic_checked_at": "2026-12-18"
+      "semantic_checked_at": "2026-12-18",
+      "unverified_reasons": [],
+      "unverified": false
     },
     {
       "guid": "google_news:1f3ca4bbbb0d51d1",
@@ -2257,7 +2391,9 @@
       "semantic_hash": "495ba46f27b5571d",
       "search_tags_hash": "495ba46f27b5571d",
       "event_judged_hash": "495ba46f27b5571d",
-      "semantic_checked_at": "2026-12-18"
+      "semantic_checked_at": "2026-12-18",
+      "unverified_reasons": [],
+      "unverified": false
     },
     {
       "guid": "google_news:6a69ea38305f05ad",
@@ -2294,7 +2430,9 @@
       "semantic_hash": "a59d32abf3581c60",
       "search_tags_hash": "a59d32abf3581c60",
       "event_judged_hash": "a59d32abf3581c60",
-      "semantic_checked_at": "2026-12-18"
+      "semantic_checked_at": "2026-12-18",
+      "unverified_reasons": [],
+      "unverified": false
     },
     {
       "guid": "google_news:e2a149544f7a4dcf",
@@ -2326,7 +2464,9 @@
       "semantic_hash": "d8f47abb9be093e7",
       "search_tags_hash": "d8f47abb9be093e7",
       "event_judged_hash": "d8f47abb9be093e7",
-      "semantic_checked_at": "2026-12-18"
+      "semantic_checked_at": "2026-12-18",
+      "unverified_reasons": [],
+      "unverified": false
     },
     {
       "guid": "google_news:bef3855a2b34da26",
@@ -2367,7 +2507,9 @@
       "semantic_hash": "9ecb783bfbf3d2a9",
       "search_tags_hash": "9ecb783bfbf3d2a9",
       "event_judged_hash": "9ecb783bfbf3d2a9",
-      "semantic_checked_at": "2026-12-18"
+      "semantic_checked_at": "2026-12-18",
+      "unverified_reasons": [],
+      "unverified": false
     },
     {
       "guid": "google_news:fa6e1771d4ed5e64",
@@ -2399,7 +2541,9 @@
       "semantic_hash": "ba7a3bf92c4dd447",
       "search_tags_hash": "ba7a3bf92c4dd447",
       "event_judged_hash": "ba7a3bf92c4dd447",
-      "semantic_checked_at": "2026-12-18"
+      "semantic_checked_at": "2026-12-18",
+      "unverified_reasons": [],
+      "unverified": false
     },
     {
       "guid": "google_news:6b7f67fd57498cd7",
@@ -2439,7 +2583,9 @@
       "semantic_hash": "b2f3f87dc0ba48c0",
       "search_tags_hash": "b2f3f87dc0ba48c0",
       "event_judged_hash": "b2f3f87dc0ba48c0",
-      "semantic_checked_at": "2026-12-18"
+      "semantic_checked_at": "2026-12-18",
+      "unverified_reasons": [],
+      "unverified": false
     },
     {
       "guid": "google_news:b2a99232835eac7e",
@@ -2477,7 +2623,9 @@
       "semantic_hash": "6c271e25ef9ecac5",
       "search_tags_hash": "6c271e25ef9ecac5",
       "event_judged_hash": "6c271e25ef9ecac5",
-      "semantic_checked_at": "2026-12-18"
+      "semantic_checked_at": "2026-12-18",
+      "unverified_reasons": [],
+      "unverified": false
     },
     {
       "guid": "google_news:a037ec589858a1ec",
@@ -2516,7 +2664,9 @@
       "semantic_hash": "6fc641f2b85cdd32",
       "search_tags_hash": "6fc641f2b85cdd32",
       "event_judged_hash": "6fc641f2b85cdd32",
-      "semantic_checked_at": "2026-12-18"
+      "semantic_checked_at": "2026-12-18",
+      "unverified_reasons": [],
+      "unverified": false
     },
     {
       "guid": "google_news:d65e3625c398f37a",
@@ -2552,7 +2702,9 @@
       "semantic_hash": "38b6698b5709f25e",
       "search_tags_hash": "38b6698b5709f25e",
       "event_judged_hash": "38b6698b5709f25e",
-      "semantic_checked_at": "2026-12-18"
+      "semantic_checked_at": "2026-12-18",
+      "unverified_reasons": [],
+      "unverified": false
     },
     {
       "guid": "google_news:d947e4a9da026939",
@@ -2584,7 +2736,9 @@
       "semantic_hash": "2105ec7957f21122",
       "search_tags_hash": "2105ec7957f21122",
       "event_judged_hash": "2105ec7957f21122",
-      "semantic_checked_at": "2026-12-18"
+      "semantic_checked_at": "2026-12-18",
+      "unverified_reasons": [],
+      "unverified": false
     },
     {
       "guid": "google_news:de5bd53ad6a059e7",
@@ -2618,7 +2772,9 @@
       "semantic_hash": "ad8af420e03cf536",
       "search_tags_hash": "ad8af420e03cf536",
       "event_judged_hash": "ad8af420e03cf536",
-      "semantic_checked_at": "2026-12-18"
+      "semantic_checked_at": "2026-12-18",
+      "unverified_reasons": [],
+      "unverified": false
     },
     {
       "guid": "google_news:c3cba7a5709ca34e",
@@ -2653,7 +2809,9 @@
       "semantic_hash": "517f9eafe4881f6d",
       "search_tags_hash": "517f9eafe4881f6d",
       "event_judged_hash": "517f9eafe4881f6d",
-      "semantic_checked_at": "2026-12-18"
+      "semantic_checked_at": "2026-12-18",
+      "unverified_reasons": [],
+      "unverified": false
     },
     {
       "guid": "google_news:7abb5de391ba6883",
@@ -2689,7 +2847,9 @@
       "semantic_hash": "1949705da515d975",
       "search_tags_hash": "1949705da515d975",
       "event_judged_hash": "1949705da515d975",
-      "semantic_checked_at": "2026-12-18"
+      "semantic_checked_at": "2026-12-18",
+      "unverified_reasons": [],
+      "unverified": false
     },
     {
       "guid": "google_news:579c56bb4b47918d",
@@ -2726,7 +2886,9 @@
       "semantic_hash": "3f9d039d05ec9078",
       "search_tags_hash": "3f9d039d05ec9078",
       "event_judged_hash": "3f9d039d05ec9078",
-      "semantic_checked_at": "2026-12-18"
+      "semantic_checked_at": "2026-12-18",
+      "unverified_reasons": [],
+      "unverified": false
     },
     {
       "guid": "google_news:57d285d339b9e165",
@@ -2763,7 +2925,9 @@
       "semantic_hash": "8919a45afb338339",
       "search_tags_hash": "8919a45afb338339",
       "event_judged_hash": "8919a45afb338339",
-      "semantic_checked_at": "2026-12-18"
+      "semantic_checked_at": "2026-12-18",
+      "unverified_reasons": [],
+      "unverified": false
     },
     {
       "guid": "google_news:2232da10c6ea5d7f",
@@ -2790,7 +2954,9 @@
       "robots_blocked": false,
       "status": "tracking",
       "is_event": null,
-      "event_signals": []
+      "event_signals": [],
+      "unverified_reasons": [],
+      "unverified": false
     },
     {
       "guid": "google_news:ddb308c682a09db0",
@@ -2817,7 +2983,9 @@
       "robots_blocked": false,
       "status": "tracking",
       "is_event": null,
-      "event_signals": []
+      "event_signals": [],
+      "unverified_reasons": [],
+      "unverified": false
     },
     {
       "guid": "google_news:71520b7a9dfb4985",
@@ -2844,7 +3012,9 @@
       "robots_blocked": false,
       "status": "tracking",
       "is_event": null,
-      "event_signals": []
+      "event_signals": [],
+      "unverified_reasons": [],
+      "unverified": false
     },
     {
       "guid": "google_news:c8cb74601ff70ba7",
@@ -2871,7 +3041,9 @@
       "updated_at": "2026-12-18",
       "status": "tracking",
       "first_seen": "2026-12-18",
-      "last_seen": "2026-12-18"
+      "last_seen": "2026-12-18",
+      "unverified_reasons": [],
+      "unverified": false
     },
     {
       "guid": "google_news:a214aa5bd5fa9757",
@@ -2898,7 +3070,9 @@
       "updated_at": "2026-12-18",
       "status": "tracking",
       "first_seen": "2026-12-18",
-      "last_seen": "2026-12-18"
+      "last_seen": "2026-12-18",
+      "unverified_reasons": [],
+      "unverified": false
     },
     {
       "guid": "google_news:fcacc3c9492be4fd",
@@ -2925,7 +3099,9 @@
       "updated_at": "2026-12-18",
       "status": "tracking",
       "first_seen": "2026-12-18",
-      "last_seen": "2026-12-18"
+      "last_seen": "2026-12-18",
+      "unverified_reasons": [],
+      "unverified": false
     },
     {
       "guid": "google_news:f890d8c3547270e7",
@@ -2954,7 +3130,9 @@
       "updated_at": "2026-12-18",
       "status": "tracking",
       "first_seen": "2026-12-18",
-      "last_seen": "2026-12-18"
+      "last_seen": "2026-12-18",
+      "unverified_reasons": [],
+      "unverified": false
     },
     {
       "guid": "google_news:f19a056cc6adf176",
@@ -2981,7 +3159,9 @@
       "updated_at": "2026-12-18",
       "status": "tracking",
       "first_seen": "2026-12-18",
-      "last_seen": "2026-12-18"
+      "last_seen": "2026-12-18",
+      "unverified_reasons": [],
+      "unverified": false
     },
     {
       "guid": "google_news:36e5f654b43dc3ff",
@@ -3008,7 +3188,9 @@
       "updated_at": "2026-12-18",
       "status": "tracking",
       "first_seen": "2026-12-18",
-      "last_seen": "2026-12-18"
+      "last_seen": "2026-12-18",
+      "unverified_reasons": [],
+      "unverified": false
     },
     {
       "guid": "google_news:c278a4d86e6b4543",
@@ -3035,7 +3217,9 @@
       "updated_at": "2026-12-18",
       "status": "tracking",
       "first_seen": "2026-12-18",
-      "last_seen": "2026-12-18"
+      "last_seen": "2026-12-18",
+      "unverified_reasons": [],
+      "unverified": false
     },
     {
       "guid": "google_news:fe1a41e38f47990f",
@@ -3062,7 +3246,9 @@
       "updated_at": "2026-12-18",
       "status": "tracking",
       "first_seen": "2026-12-18",
-      "last_seen": "2026-12-18"
+      "last_seen": "2026-12-18",
+      "unverified_reasons": [],
+      "unverified": false
     },
     {
       "guid": "bing_news:44c6a43b12ee4416",
@@ -3089,7 +3275,9 @@
       "updated_at": "2026-12-18",
       "status": "tracking",
       "first_seen": "2026-12-18",
-      "last_seen": "2026-12-18"
+      "last_seen": "2026-12-18",
+      "unverified_reasons": [],
+      "unverified": false
     },
     {
       "guid": "bing_news:b510733035cba63d",
@@ -3116,7 +3304,9 @@
       "updated_at": "2026-12-18",
       "status": "tracking",
       "first_seen": "2026-12-18",
-      "last_seen": "2026-12-18"
+      "last_seen": "2026-12-18",
+      "unverified_reasons": [],
+      "unverified": false
     },
     {
       "guid": "bing_news:4d567b0bac8e6108",
@@ -3145,7 +3335,9 @@
       "updated_at": "2026-12-18",
       "status": "tracking",
       "first_seen": "2026-12-18",
-      "last_seen": "2026-12-18"
+      "last_seen": "2026-12-18",
+      "unverified_reasons": [],
+      "unverified": false
     },
     {
       "guid": "bing_news:ded9e728bd3bd229",
@@ -3172,7 +3364,9 @@
       "updated_at": "2026-12-18",
       "status": "tracking",
       "first_seen": "2026-12-18",
-      "last_seen": "2026-12-18"
+      "last_seen": "2026-12-18",
+      "unverified_reasons": [],
+      "unverified": false
     },
     {
       "guid": "bing_news:ae2c6eddee535a0c",
@@ -3201,7 +3395,9 @@
       "updated_at": "2026-12-18",
       "status": "tracking",
       "first_seen": "2026-12-18",
-      "last_seen": "2026-12-18"
+      "last_seen": "2026-12-18",
+      "unverified_reasons": [],
+      "unverified": false
     },
     {
       "guid": "bing_news:66c28300edf3c6de",
@@ -3228,7 +3424,9 @@
       "updated_at": "2026-12-18",
       "status": "tracking",
       "first_seen": "2026-12-18",
-      "last_seen": "2026-12-18"
+      "last_seen": "2026-12-18",
+      "unverified_reasons": [],
+      "unverified": false
     },
     {
       "guid": "bing_news:ce31283d36cfdc6f",
@@ -3255,7 +3453,9 @@
       "updated_at": "2026-12-18",
       "status": "tracking",
       "first_seen": "2026-12-18",
-      "last_seen": "2026-12-18"
+      "last_seen": "2026-12-18",
+      "unverified_reasons": [],
+      "unverified": false
     },
     {
       "guid": "bing_news:403a9d719ce1641f",
@@ -3282,7 +3482,9 @@
       "updated_at": "2026-12-18",
       "status": "tracking",
       "first_seen": "2026-12-18",
-      "last_seen": "2026-12-18"
+      "last_seen": "2026-12-18",
+      "unverified_reasons": [],
+      "unverified": false
     },
     {
       "guid": "bing_news:bab97df85f130e31",
@@ -3309,7 +3511,9 @@
       "updated_at": "2026-12-18",
       "status": "tracking",
       "first_seen": "2026-12-18",
-      "last_seen": "2026-12-18"
+      "last_seen": "2026-12-18",
+      "unverified_reasons": [],
+      "unverified": false
     },
     {
       "guid": "bing_news:ad7fa04dc824531c",
@@ -3336,7 +3540,9 @@
       "updated_at": "2026-12-18",
       "status": "tracking",
       "first_seen": "2026-12-18",
-      "last_seen": "2026-12-18"
+      "last_seen": "2026-12-18",
+      "unverified_reasons": [],
+      "unverified": false
     },
     {
       "guid": "bing_news:94ce4f6e42cd0ae1",
@@ -3363,7 +3569,9 @@
       "updated_at": "2026-12-18",
       "status": "tracking",
       "first_seen": "2026-12-18",
-      "last_seen": "2026-12-18"
+      "last_seen": "2026-12-18",
+      "unverified_reasons": [],
+      "unverified": false
     },
     {
       "guid": "bing_news:d43695bb2beceaa3",
@@ -3390,7 +3598,9 @@
       "updated_at": "2026-12-18",
       "status": "tracking",
       "first_seen": "2026-12-18",
-      "last_seen": "2026-12-18"
+      "last_seen": "2026-12-18",
+      "unverified_reasons": [],
+      "unverified": false
     },
     {
       "guid": "bing_news:5b7df178aeeb1668",
@@ -3417,7 +3627,9 @@
       "updated_at": "2026-12-18",
       "status": "robots_blocked",
       "first_seen": "2026-12-18",
-      "last_seen": "2026-12-18"
+      "last_seen": "2026-12-18",
+      "unverified_reasons": [],
+      "unverified": false
     },
     {
       "guid": "google_news:259a3b64853de942",
@@ -3444,7 +3656,9 @@
       "updated_at": "2026-12-18",
       "status": "robots_blocked",
       "first_seen": "2026-12-18",
-      "last_seen": "2026-12-18"
+      "last_seen": "2026-12-18",
+      "unverified_reasons": [],
+      "unverified": false
     }
   ]
 }

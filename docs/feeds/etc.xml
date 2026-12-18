@@ -5,7 +5,7 @@
     <link>https://devtoxa.github.io/drop_radar/feeds/etc.xml</link>
     <description>기타 경품 응모 이벤트</description>
     <language>ko-KR</language>
-    <lastBuildDate>Fri, 18 Dec 2026 21:48:16 +0900</lastBuildDate>
+    <lastBuildDate>Fri, 18 Dec 2026 21:53:03 +0900</lastBuildDate>
     <image>
       <url>https://devtoxa.github.io/drop_radar/icon.svg</url>
       <title>DropRadar</title>
@@ -37,6 +37,8 @@ https://news.google.com/rss/articles/CBMicEFVX3lxTFBncy04aGt3b0RUQWZuNFNmS2YzU3h
       <dropradar:status>tracking</dropradar:status>
       <dropradar:isEvent />
       <dropradar:eventSignals />
+      <dropradar:unverified>false</dropradar:unverified>
+      <dropradar:unverifiedReasons />
       <dropradar:mergedGuids>bing_news:af2cea1d3395a960, bing_news:d3cb8b7d55341db4, bing_news:d65c3690044bcf25, bing_news:fe5ae011ca9bf108, google_news:42889ecd8d2b193c, google_news:93147b9a6971cb53, google_news:99c58aa3d8656fbd, google_news:c508193a954bb2ee, google_news:f98038c272d19280</dropradar:mergedGuids>
     </item>
     <item>
@@ -46,23 +48,25 @@ https://news.google.com/rss/articles/CBMicEFVX3lxTFBncy04aGt3b0RUQWZuNFNmS2YzU3h
       <pubDate>Fri, 18 Dec 2026 09:00:00 +0900</pubDate>
       <atom:updated>2026-12-18T09:00:00+09:00</atom:updated>
       <description>이벤트명: 쿠우쿠우, 연말 고객 의견 수렴 이벤트 진행…식사권 등 120명 경품
-시작일: 직접 확인 필요
+시작일: 확인 필요
 종료일: 2026-12-31
 발표일: 2027-01-20
-경품명: 직접 확인 필요
+경품명: 확인 필요
 출처: 구글 뉴스(신아일보)
 https://news.google.com/rss/articles/CBMicEFVX3lxTE40MFBwdklvY1B1MDh4REJxaGdycFJhYVp0YXJlZXl1VlJxVWdJZG1KN0dPRnFxXy1SUk1FTTZ1YnE3SVVhLU11VWVzejhHTHRNeDhTejVwaU1oOWRvSmVRTjZscE41cl9ZUXI2UGR6Zkw</description>
       <category>기타</category>
       <dropradar:eventName>쿠우쿠우, 연말 고객 의견 수렴 이벤트 진행…식사권 등 120명 경품</dropradar:eventName>
-      <dropradar:startDate>직접 확인 필요</dropradar:startDate>
+      <dropradar:startDate>확인 필요</dropradar:startDate>
       <dropradar:endDate>2026-12-31</dropradar:endDate>
       <dropradar:announceDate>2027-01-20</dropradar:announceDate>
-      <dropradar:prizeName>직접 확인 필요</dropradar:prizeName>
+      <dropradar:prizeName>확인 필요</dropradar:prizeName>
       <dropradar:searchTags />
       <dropradar:robotsBlocked>true</dropradar:robotsBlocked>
       <dropradar:status>robots_blocked</dropradar:status>
       <dropradar:isEvent />
       <dropradar:eventSignals />
+      <dropradar:unverified>false</dropradar:unverified>
+      <dropradar:unverifiedReasons />
       <dropradar:mergedGuids>bing_news:278502a224290b49</dropradar:mergedGuids>
     </item>
     <item>
@@ -72,24 +76,26 @@ https://news.google.com/rss/articles/CBMicEFVX3lxTE40MFBwdklvY1B1MDh4REJxaGdycFJ
       <pubDate>Fri, 18 Dec 2026 09:00:00 +0900</pubDate>
       <atom:updated>2026-12-18T09:00:00+09:00</atom:updated>
       <description>이벤트명: 신라면세점, 1월 10일까지 ‘신라는 세일’…고객 2026명에 경품 증정
-시작일: 직접 확인 필요
+시작일: 확인 필요
 종료일: 2027-01-10
-발표일: 직접 확인 필요
+발표일: 확인 필요
 경품명: 상품권
 출처: 구글 뉴스(한국면세뉴스)
 검색태그: 상품권, 신라免, 연말감사세일
 https://news.google.com/rss/articles/CBMiakFVX3lxTE1hLW9DVXEtM3NZOVRrblBTa2xFcThHb1UyQkRLdDlndGFVdzRfR0xNLURSdS1ELWlHZ3k1UFZiQVQ0MzQxRFo1bGxwLUROeHFoVEVheXdLTkhMeHRSOTBPbXhrZVdVU2hjWEE</description>
       <category>기타</category>
       <dropradar:eventName>신라면세점, 1월 10일까지 ‘신라는 세일’…고객 2026명에 경품 증정</dropradar:eventName>
-      <dropradar:startDate>직접 확인 필요</dropradar:startDate>
+      <dropradar:startDate>확인 필요</dropradar:startDate>
       <dropradar:endDate>2027-01-10</dropradar:endDate>
-      <dropradar:announceDate>직접 확인 필요</dropradar:announceDate>
+      <dropradar:announceDate>확인 필요</dropradar:announceDate>
       <dropradar:prizeName>상품권</dropradar:prizeName>
       <dropradar:searchTags>상품권, 신라免, 연말감사세일</dropradar:searchTags>
       <dropradar:robotsBlocked>true</dropradar:robotsBlocked>
       <dropradar:status>robots_blocked</dropradar:status>
       <dropradar:isEvent>true</dropradar:isEvent>
       <dropradar:eventSignals>entry_period, announce</dropradar:eventSignals>
+      <dropradar:unverified>false</dropradar:unverified>
+      <dropradar:unverifiedReasons />
       <dropradar:mergedGuids>google_news:358515468a06294c, google_news:47c297835cb59b48, google_news:4d3e23b109fde683, google_news:82fd5f4006c38ff9, google_news:cd111bf3800132ec</dropradar:mergedGuids>
     </item>
     <item>
@@ -116,6 +122,8 @@ https://www.job-post.co.kr/news/articleView.html</description>
       <dropradar:status>tracking</dropradar:status>
       <dropradar:isEvent />
       <dropradar:eventSignals />
+      <dropradar:unverified>false</dropradar:unverified>
+      <dropradar:unverifiedReasons />
       <dropradar:mergedGuids />
     </item>
     <item>
@@ -142,6 +150,8 @@ https://www.gosiweek.com/article/1065573930319281</description>
       <dropradar:status>tracking</dropradar:status>
       <dropradar:isEvent />
       <dropradar:eventSignals />
+      <dropradar:unverified>false</dropradar:unverified>
+      <dropradar:unverifiedReasons />
       <dropradar:mergedGuids />
     </item>
     <item>
@@ -169,6 +179,8 @@ https://www.ksw-news.com/news/articleView.html</description>
       <dropradar:status>tracking</dropradar:status>
       <dropradar:isEvent />
       <dropradar:eventSignals />
+      <dropradar:unverified>false</dropradar:unverified>
+      <dropradar:unverifiedReasons />
       <dropradar:mergedGuids />
     </item>
   </channel>

@@ -768,7 +768,7 @@ class RobotsTest(unittest.TestCase):
         self.assertIn("경품명: 추적중", crawler.item_description(tracking))
         blocked = dict(tracking, robots_blocked=True)
         self.assertEqual(crawler.item_status(blocked), "robots_blocked")
-        self.assertIn("경품명: 직접 확인 필요", crawler.item_description(blocked))
+        self.assertIn("경품명: 확인 필요", crawler.item_description(blocked))
         complete = make()
         self.assertEqual(crawler.item_status(complete), "complete")
         # RSS에 robotsBlocked/status가 실린다
@@ -782,7 +782,38 @@ class RobotsTest(unittest.TestCase):
         node = root.find("./channel/item")
         self.assertEqual(node.findtext("dropradar:robotsBlocked", namespaces=ns), "true")
         self.assertEqual(node.findtext("dropradar:status", namespaces=ns), "robots_blocked")
-        self.assertEqual(node.findtext("dropradar:prizeName", namespaces=ns), "직접 확인 필요")
+        self.assertEqual(node.findtext("dropradar:prizeName", namespaces=ns), "확인 필요")
+
+    def test_unverified_label_after_semantic_judgement(self):
+        # 레이블 확정: ! = 확인 필요(robots), ? = 미확인(근거 약함)
+        weak = make(title="경품 증정 행사 안내", guid="google_news:x",
+                    end=None, announce=None, source="구글 뉴스")
+        weak.update({"source_key": "google_news", "start_date": None,
+                     "prize": "", "prize_name": "", "is_event": True,
+                     "event_signals": ["entry_period"],
+                     "description": "경품 증정 행사를 연다고 밝혔다."})
+        self.assertTrue(crawler.is_unverified_item(weak))
+        self.assertEqual(crawler.item_status(weak), "unverified")
+        self.assertIn("상태: ? 미확인", crawler.item_description(weak))
+        # robots 차단이면 미확인보다 ! 확인 필요가 우선한다.
+        blocked = dict(weak, robots_blocked=True)
+        self.assertEqual(crawler.item_status(blocked), "robots_blocked")
+        self.assertFalse(crawler.is_unverified_item(blocked))
+        # 의미분석 전(is_event 없음)이면 미확인으로 보지 않는다.
+        self.assertFalse(crawler.is_unverified_item(dict(weak, is_event=None)))
+        # 응모 방법·기간·경품 근거가 충분하면 미확인이 아니다.
+        strong = dict(weak, end_date="2026-12-31", prize_name="치킨 쿠폰",
+                      description="홈페이지에서 응모하세요. 응모 기간은 12월 31일까지.")
+        self.assertFalse(crawler.is_unverified_item(strong))
+        # RSS에 unverified/status가 실린다.
+        data = crawler.build_rss(
+            [crawler.ensure_item_fields(weak)], "테스트",
+            "https://example.com/", "설명",
+            datetime(2026, 12, 18, 10, 0, tzinfo=crawler.KST))
+        node = ET.fromstring(data).find("./channel/item")
+        ns = {"dropradar": crawler.DROPRADAR_NS}
+        self.assertEqual(node.findtext("dropradar:status", namespaces=ns), "unverified")
+        self.assertEqual(node.findtext("dropradar:unverified", namespaces=ns), "true")
 
 
 class PrizeCategoryTest(unittest.TestCase):

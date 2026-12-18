@@ -39,7 +39,7 @@ KST = timezone(timedelta(hours=9))
 USER_AGENT = "DropRadar/1.0 (personal RSS aggregator; +https://github.com/devtoxa/drop_radar)"
 RETENTION_DAYS = 14
 EMPTY_DISPLAY = "추적중"  # 크롤링 가능하지만 아직 못 찾은 빈 값 표시 (? 표시)
-ROBOTS_DISPLAY = "직접 확인 필요"  # robots.txt로 막힌 항목의 빈 값 표시 (! 표시)
+ROBOTS_DISPLAY = "확인 필요"  # robots.txt로 막힌 항목의 빈 값 표시 (! 확인 필요)
 ROBOTS_UA = "DropRadar"
 # 의미분석 입력용으로 저장하는 수집 내용의 길이 제한.
 # 공개 저장소 docs/data.json에 들어가므로 description+content 합쳐서 짧게 둔다.
@@ -528,7 +528,7 @@ def has_prize_potential(title: str, description: str = "", prize: str = "") -> b
     return any(kw in text for kw in PRODUCT_CANDIDATE_KEYWORDS)
 
 
-PLACEHOLDER_PRIZE_NAMES = {"추적중", "직접 확인 필요", "미정"}
+PLACEHOLDER_PRIZE_NAMES = {"추적중", "직접 확인 필요", "확인 필요", "미정"}
 
 
 def actual_prize_name(item: dict) -> str:
@@ -715,6 +715,47 @@ def judge_is_event(item: dict, model_is_event=None,
     return len(signals) >= 2, signals
 
 
+def unverified_reasons(item: dict) -> list[str]:
+    """의미분석 후에도 근거가 약한 항목의 미확인 사유 목록.
+
+    실제 응모 이벤트로 판정(is_event=True)됐지만 응모 방법·기간·
+    경품 근거가 부족하거나 단순 기사 신호가 섞인 경우다. robots
+    차단(! 직접 확인 필요)과 추적중(?)과는 별개 상태로, 앱에서는
+    "? 미확인"으로 표시한다. 구조화된 이벤트 게시판(다나와 등)과
+    robots 차단 항목, 의미분석 전 항목은 미확인으로 보지 않는다.
+    """
+    if item.get("robots_blocked") or item.get("is_event") is not True:
+        return []
+    source_key = item.get("source_key") or str(item.get("guid", "")).split(":", 1)[0]
+    if source_key in STRUCTURED_EVENT_SOURCES:
+        return []
+    signals = set(entry_signals(item)) | set(item.get("event_signals") or [])
+    reasons = []
+    if article_only_signals(item):
+        reasons.append("article_only")
+    if "entry_method" not in signals:
+        reasons.append("no_entry_method")
+    if "entry_period" not in signals and not item.get("end_date"):
+        reasons.append("no_period")
+    if not has_actual_prize(item):
+        reasons.append("no_prize")
+    if not signals:
+        reasons.append("weak_signals")
+    # 단순 기사 신호가 있거나, 응모 방법이 없으면서 기간/경품까지
+    # 비어 있으면 미확인으로 본다. 근거가 충분하면 표시하지 않는다.
+    if "article_only" in reasons:
+        return reasons
+    if "no_entry_method" in reasons and (
+            "no_period" in reasons or "no_prize" in reasons
+            or "weak_signals" in reasons):
+        return reasons
+    return []
+
+
+def is_unverified_item(item: dict) -> bool:
+    return bool(unverified_reasons(item))
+
+
 def is_hidden_non_event_item(item: dict) -> bool:
     """실제 응모 이벤트가 아닌 항목은 피드/앱에서 숨긴다.
 
@@ -760,6 +801,8 @@ def new_item(source, source_name, source_id, title, url, start=None, end=None,
         "search_tags": [],  # 의미분석이 채우는 검색용 태그 (최대 8개)
         "is_event": None,  # 실제 응모 이벤트 판정 (의미분석 전에는 None)
         "event_signals": [],
+        "unverified": False,  # 의미분석 후 근거 약함 (? 미확인)
+        "unverified_reasons": [],
         "robots_blocked": False,
         "updated_at": None,
     }
@@ -1789,9 +1832,15 @@ def merge_archive_items(*item_lists: list[dict]) -> list[dict]:
 
 
 def item_status(item: dict) -> str:
-    """앱 표시용 상태: robots_blocked(!) / tracking(?) / complete."""
+    """앱 표시용 상태.
+
+    robots_blocked(! 확인 필요) > unverified(? 미확인) >
+    tracking(? 추적중) > complete 순으로 겹치지 않게 하나만 고른다.
+    """
     if item.get("robots_blocked"):
         return "robots_blocked"
+    if is_unverified_item(item):
+        return "unverified"
     if not (item.get("start_date") and item.get("end_date")
             and item.get("announce_date")
             and (item.get("prize_name") or item.get("prize"))):
@@ -1800,7 +1849,7 @@ def item_status(item: dict) -> str:
 
 
 def empty_display(item: dict) -> str:
-    """빈 날짜/상품명 표시 문구. robots 차단이면 직접 확인 필요, 아니면 추적중."""
+    """빈 날짜/상품명 표시 문구. robots 차단이면 확인 필요, 아니면 추적중."""
     return ROBOTS_DISPLAY if item.get("robots_blocked") else EMPTY_DISPLAY
 
 
@@ -1832,6 +1881,8 @@ def ensure_item_fields(item: dict) -> dict:
     if item.get("is_event") not in (True, False):
         item["is_event"] = None
     item["event_signals"] = [str(s) for s in item.get("event_signals") or []]
+    item["unverified_reasons"] = unverified_reasons(item)
+    item["unverified"] = bool(item["unverified_reasons"])
     item["status"] = item_status(item)
     item["updated_at"] = (item.get("updated_at") or item.get("last_seen")
                           or item.get("first_seen"))
@@ -1994,6 +2045,8 @@ def item_description(item: dict) -> str:
         f"경품명: {item.get('prize_name') or item.get('prize') or empty_display(item)}",
         f"출처: {item.get('source', '')}",
     ]
+    if is_unverified_item(item):
+        lines.append("상태: ? 미확인 (응모 방법·기간·경품 근거 부족)")
     if item.get("tags"):
         lines.append("태그: " + ", ".join(item["tags"]))
     if item.get("search_tags"):
@@ -2049,6 +2102,10 @@ def build_rss(items: list[dict], title: str, link: str, description: str, now: d
             "false" if item.get("is_event") is False else "")
         ET.SubElement(node, f"{{{DROPRADAR_NS}}}eventSignals").text = (
             ", ".join(item.get("event_signals") or []))
+        ET.SubElement(node, f"{{{DROPRADAR_NS}}}unverified").text = (
+            "true" if is_unverified_item(item) else "false")
+        ET.SubElement(node, f"{{{DROPRADAR_NS}}}unverifiedReasons").text = (
+            ", ".join(unverified_reasons(item)))
         # 병합으로 흡수된 guid 목록. 앱이 동일 이벤트 즐겨찾기를
         # 그룹으로 함께 적용할 수 있게 쉼표로 나눠 싣는다(자기 guid 제외).
         ET.SubElement(node, f"{{{DROPRADAR_NS}}}mergedGuids").text = ", ".join(

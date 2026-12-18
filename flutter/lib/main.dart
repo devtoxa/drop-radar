@@ -77,6 +77,7 @@ class PrizeEvent {
     this.searchTags = const [],
     this.robotsBlocked = false,
     this.status,
+    this.unverified = false,
     this.isEvent,
     this.mergedIds = const [],
   });
@@ -93,13 +94,21 @@ class PrizeEvent {
   final DateTime? pubDate;
   final String? description;
   final List<String> searchTags; // 사전 분석 태그 (없으면 빈 목록)
-  final bool robotsBlocked; // robots.txt로 수집이 막혀 직접 확인 필요
-  final String? status; // tracking(? 추적중)/robots_blocked(!)/complete
+  final bool robotsBlocked; // robots.txt로 수집이 막혀 확인 필요
+  // 레이블 확정: ! = 확인 필요, ? = 미확인
+  // tracking(? 추적중)/robots_blocked(! 확인 필요)/
+  // unverified(? 미확인)/complete
+  final String? status;
+  final bool unverified; // 의미분석 후에도 응모 근거가 약함 (? 미확인)
+  bool get isUnverified => unverified || status == 'unverified';
   bool get isTrackingOrBlocked =>
-      status == 'tracking' || status == 'robots_blocked' || robotsBlocked;
+      status == 'tracking' ||
+      status == 'robots_blocked' ||
+      robotsBlocked ||
+      isUnverified;
   String? get statusMarker => robotsBlocked || status == 'robots_blocked'
       ? '!'
-      : (status == 'tracking' ? '?' : null);
+      : (status == 'tracking' || isUnverified ? '?' : null);
 
   /// 알려진 날짜가 하나라도 있는지. 캘린더에는 날짜 있는 항목만 넣는다.
   bool get hasAnyDate =>
@@ -114,7 +123,7 @@ class PrizeEvent {
 
   bool get hasMissingDate => missingDateLabels.isNotEmpty;
 
-  /// 누락 날짜 구분 기호: robots 차단이면 !, 아니면 ?(추적중).
+  /// 누락 날짜 구분 기호: robots 차단이면 !(확인 필요), 아니면 ?(미확인/추적중).
   String get missingDateMarker =>
       robotsBlocked || status == 'robots_blocked' ? '!' : '?';
   final bool? isEvent; // 실제 응모 이벤트 판정 (null이면 판정 전)
@@ -130,6 +139,7 @@ class PrizeEvent {
         p.isNotEmpty &&
         p != '추적중' &&
         p != '직접 확인 필요' &&
+        p != '확인 필요' &&
         p != '미정';
   }
 
@@ -163,7 +173,7 @@ class PrizeEvent {
       link: row['link'] as String? ?? '',
       category: (cat is Map ? cat['name'] as String? : null) ?? '기타',
       eventName: row['event_name'] as String?,
-      prizeName: const {'추적중', '직접 확인 필요', '미정'}.contains(
+      prizeName: const {'추적중', '직접 확인 필요', '확인 필요', '미정'}.contains(
         row['prize_name'],
       )
           ? null
@@ -372,6 +382,7 @@ Future<List<PrizeEvent>> fetchEvents() async {
             textOf(item, 'robots_blocked') ??
             textOf(item, 'status'),
         'status': textOf(item, 'status'),
+        'unverified': textOf(item, 'unverified'),
       },
   ];
 
@@ -392,7 +403,7 @@ Future<List<PrizeEvent>> fetchEvents() async {
           // RSS의 '추적중'은 미확인 값이라 null로 두고, 표시는
           // 추적중(?)/robots 차단 시 직접 확인 필요(!)로 구분한다.
           eventName: j['eventName'] == '추적중' ? null : j['eventName'],
-          prizeName: const {'추적중', '직접 확인 필요', '미정'}.contains(
+          prizeName: const {'추적중', '직접 확인 필요', '확인 필요', '미정'}.contains(
             j['prizeName'],
           )
               ? null
@@ -404,6 +415,7 @@ Future<List<PrizeEvent>> fetchEvents() async {
           description: j['description'],
           robotsBlocked: _isRobotsBlocked(j['robotsBlocked']),
           status: j['status']?.trim().toLowerCase(),
+          unverified: j['unverified']?.trim().toLowerCase() == 'true',
           isEvent: switch (j['isEvent']?.trim().toLowerCase()) {
             'true' => true,
             'false' => false,
@@ -490,7 +502,7 @@ DateTime? _parseRfc822(String? s) {
 }
 
 String fmtDate(DateTime? d, {bool robotsBlocked = false}) => d == null
-    ? (robotsBlocked ? '직접 확인 필요' : '추적중')
+    ? (robotsBlocked ? '확인 필요' : '추적중')
     : '${d.year}.${d.month.toString().padLeft(2, '0')}.'
         '${d.day.toString().padLeft(2, '0')}';
 
@@ -557,7 +569,7 @@ bool isCompactWidth(BuildContext context) =>
 /// 모바일 기간 칸용 짧은 날짜: 올해면 MM.DD, 다른 해면 YY.MM.DD.
 /// 날짜 종류는 색 범례(■ 시작 ■ 마감 ■ 발표)로 구분한다.
 String fmtDateShort(DateTime? d, {bool robotsBlocked = false}) {
-  if (d == null) return robotsBlocked ? '직접 확인' : '추적중';
+  if (d == null) return robotsBlocked ? '확인 필요' : '추적중';
   final mm = d.month.toString().padLeft(2, '0');
   final dd = d.day.toString().padLeft(2, '0');
   return d.year == DateTime.now().year ? '$mm.$dd' : '${d.year % 100}.$mm.$dd';
@@ -660,8 +672,8 @@ class StatusLegend extends StatelessWidget {
       runSpacing: 4,
       crossAxisAlignment: WrapCrossAlignment.center,
       children: [
-        item('?', '추적중'),
-        item('!', '직접 확인 필요'),
+        item('?', '추적중·미확인'),
+        item('!', '확인 필요'),
       ],
     );
   }
@@ -692,7 +704,11 @@ class PeriodLines extends StatelessWidget {
       final missing = d == null;
       final missingColor = const Color(0xFFB26A00);
       final marker = event.missingDateMarker;
-      final missingText = marker == '!' ? '! 직접 확인' : '? 추적중';
+      final missingText = event.isUnverified
+          ? '? 미확인'
+          : marker == '!'
+              ? '! 확인 필요'
+              : '? 추적중';
       return Padding(
         padding: const EdgeInsets.symmetric(vertical: 1.5),
         child: Row(
@@ -749,8 +765,10 @@ class PeriodLines extends StatelessWidget {
 /// 경품명이 있으면 경품명, 없거나 미확인('추적중'/'직접 확인 필요')이면 이벤트명
 String prizeLabel(PrizeEvent e) {
   final label = e.hasActualPrize ? e.prizeName!.trim() : e.displayName;
-  // 추적중(?)/직접 확인 필요(!)는 목록·검색 결과에서도 상태가 보이게 한다.
-  final marker = e.hasActualPrize ? null : e.statusMarker;
+  // 추적중(?)/확인 필요(!)/미확인(?)은 목록·검색·캘린더에서도
+  // 상태가 보이게 한다. 미확인은 경품명이 있어도 ?를 붙인다.
+  final marker =
+      e.isUnverified ? '?' : (e.hasActualPrize ? null : e.statusMarker);
   return marker == null ? label : '$marker $label';
 }
 
@@ -1982,7 +2000,7 @@ List<String> searchSuggestions(
   void add(String? raw, double weight) {
     final label = raw?.trim() ?? '';
     if (label.isEmpty || label.length > 30) return;
-    if (label == '추적중' || label == '직접 확인 필요' || label == '미정') return;
+    if (label == '추적중' || label == '직접 확인 필요' || label == '확인 필요' || label == '미정') return;
     final key = _norm(label);
     if (key.isEmpty) return;
     final prev = pool[key];
@@ -2673,20 +2691,21 @@ class HelpPage extends StatelessWidget {
             '상단 탭에서 오늘/주간/월간/연간으로 나눠 볼 수 있습니다. 모든 보기는 잔디 형태로, 칸 색이 진할수록 그날 이벤트가 많습니다. 시작(초록)·마감(빨강)·발표(파랑) 세 종류로 나뉘며, 오늘 탭은 시작/마감/발표 내부 탭을 눌러 아래 목록을 종류별로 바꿔 보고 연간 탭은 연도를 골라 한 해를 세 표로 보여줍니다. 오늘 탭 목록 행을 누르면 모달 없이 이동 확인 후 이벤트 페이지로 이동하고, 주간/월간/연간 칸을 누르면 그날 이벤트 모달이 해당 종류 필터로 열립니다.',
             '날짜 칸 안에는 이벤트명 글자 없이 색 아이콘만 표시됩니다. 초록은 시작, 빨강은 마감, 파랑은 발표이고, 아이콘이 많으면 "+N건"으로 축약됩니다. 어떤 이벤트인지는 날짜를 눌러 모달에서 확인하세요.',
             '날짜를 누르면 그날의 이벤트가 표 형태 모달로 열립니다. 모달 위쪽 시작/마감/발표 칩을 눌러 종류별로 걸러 볼 수 있고 목록은 페이지당 8개로 나눠 보며, 오른쪽 위 X 버튼이나 바깥 영역을 눌러 닫을 수 있습니다.',
-            '캘린더에는 날짜가 있는 이벤트만 표시됩니다. 시작/마감/발표 중 일부 날짜만 확인된 이벤트는 있는 날짜 칸에 표시되고, 없는 날짜는 기간 표시와 모달 배지에서 ? 추적중 또는 ! 직접 확인으로 구분됩니다. 날짜가 하나도 없는 이벤트는 캘린더에 넣지 않습니다.',
+            '캘린더에는 날짜가 있는 이벤트만 표시됩니다. 시작/마감/발표 중 일부 날짜만 확인된 이벤트는 있는 날짜 칸에 표시되고, 없는 날짜는 기간 표시와 모달 배지에서 ? 미확인/추적중 또는 ! 확인 필요로 구분됩니다. 날짜가 하나도 없는 이벤트는 캘린더에 넣지 않습니다.',
             '로그인하면 나타나는 "즐겨찾기만" 토글을 켜면 즐겨찾기 이벤트만 칸과 목록에 표시됩니다.',
           ]),
           _section('레이더 사용법', Icons.radar, const [
-            '레이더는 화면 전체를 채우는 직사각형 패널로 표시됩니다. 점 하나가 이벤트 하나입니다. 날짜가 속한 링 구간이 가까울수록 날짜가 가깝고, 같은 구간 안에서는 점들이 구간 전체에 골고루 퍼져 표시됩니다. 왼쪽 위 범례(시작·마감·발표·? 추적중·! 직접 확인 필요·X 지난)를 눌러 토글 필터로 거를 수 있습니다.',
+            '레이더는 화면 전체를 채우는 직사각형 패널로 표시됩니다. 점 하나가 이벤트 하나입니다. 날짜가 속한 링 구간이 가까울수록 날짜가 가깝고, 같은 구간 안에서는 점들이 구간 전체에 골고루 퍼져 표시됩니다. 왼쪽 위 범례(시작·마감·발표·? 추적중·미확인·! 확인 필요·X 지난)를 눌러 토글 필터로 거를 수 있습니다.',
             '레이더 배경은 검은색이고, 점 색상은 상태 색상(시작 초록·마감 빨강·발표 파랑·지난 회색·?/! 노란색)을 따릅니다. 레이더에는 점만 표시됩니다. 상품명·이벤트명은 점을 눌렀을 때 모달에서 확인하세요.',
-            '레이더는 검은 배경에 녹색 스캔이 돕니다. 왼쪽 범례(시작/마감/발표/? 추적중/! 직접 확인 필요/X 지난)를 누르면 그 상태만 걸러 보고 다시 누르면 해제됩니다. 지난 이벤트는 회색 X로 표시됩니다. 왼쪽 위 아이콘에서는 카테고리·즐겨찾기·탐지 범위(7일/한달/전체)·확대를 바꿀 수 있습니다.',
+            '레이더는 검은 배경에 녹색 스캔이 돕니다. 왼쪽 범례(시작/마감/발표/? 추적중·미확인/! 확인 필요/X 지난)를 누르면 그 상태만 걸러 보고 다시 누르면 해제됩니다. 지난 이벤트는 회색 X로 표시됩니다. 왼쪽 위 아이콘에서는 카테고리·즐겨찾기·탐지 범위(7일/한달/전체)·확대를 바꿀 수 있습니다.',
             '핀치·마우스 휠로 확대/축소하고 드래그로 이동할 수 있습니다. 확대·이동 중에도 패널 배경색이 화면 전체를 채워 흰 여백이 드러나지 않습니다.',
             '점을 누르면 모달로 이벤트 상세가 열립니다. 오른쪽 위 X 버튼이나 바깥 영역을 눌러 닫을 수 있고, 모달에서 즐겨찾기와 이벤트 페이지 이동도 할 수 있습니다.',
           ]),
           _dateColorSection(),
-          _section('추적중(?)과 직접 확인 필요(!)', Icons.help_outline, const [
-            '실제 경품명이 확인된 이벤트와 함께, 추적중(?)/직접 확인 필요(!) 항목도 레이더 마커와 Search 검색 결과에 상태 표시로 함께 나옵니다. 상태 필터에서 ?를 고르면 추적중만, !를 고르면 직접 확인 필요만 바로 표시됩니다.',
-            '경품명은 확인됐지만 날짜를 robots.txt 제한으로 확인하지 못한 항목은 "직접 확인 필요"로 표시되며, 레이더에서는 ! 마커로 나옵니다. 링크를 눌러 직접 확인하세요.',
+          _section('미확인(?)과 확인 필요(!)', Icons.help_outline, const [
+            '실제 경품명이 확인된 이벤트와 함께, 추적중·미확인(?)/확인 필요(!) 항목도 레이더 마커와 Search 검색 결과에 상태 표시로 함께 나옵니다. 상태 필터에서 ?를 고르면 추적중·미확인만, !를 고르면 확인 필요만 바로 표시됩니다.',
+            '경품명은 확인됐지만 날짜를 robots.txt 제한으로 확인하지 못한 항목은 "! 확인 필요"로 표시되며, 레이더에서는 ! 마커로 나옵니다. 링크를 눌러 직접 확인하세요.',
+            '의미분석 후에도 응모 방법·기간·경품 근거가 부족한 항목은 "? 미확인"으로 표시됩니다. 실제 응모가 가능한지 링크에서 직접 확인하세요.',
             '의미분석이 주기적으로 원본을 읽어 빈 날짜·상품명을 채워 나갑니다.',
           ]),
           _section('즐겨찾기와 로그인', Icons.star, const [
@@ -5152,7 +5171,9 @@ class _CalendarViewState extends State<CalendarView> {
                                 expired
                                     ? expiredColor
                                     : const Color(0xFFB26A00),
-                                '${e.missingDateMarker} ${e.missingDateLabels.join('·')} 누락',
+                                e.isUnverified
+                                    ? '? 미확인 · ${e.missingDateLabels.join('·')} 누락'
+                                    : '${e.missingDateMarker} ${e.missingDateLabels.join('·')} 누락',
                               ),
                           ],
                         ),
@@ -5352,8 +5373,8 @@ enum _RadarRange {
 /// 버튼에는 ?와 !만 표시하고, 뜻은 화면 범례로 설명한다.
 enum _RadarStatus {
   all('전체', '전체'),
-  tracking('?', '? 추적중'),
-  robots('!', '! 직접 확인 필요');
+  tracking('?', '? 추적중·미확인'),
+  robots('!', '! 확인 필요');
 
   const _RadarStatus(this.label, this.description);
   final String label;
@@ -5399,7 +5420,11 @@ class _RadarMarker {
         _RadarKind.start => '시작일',
         _RadarKind.end => '마감일',
         _RadarKind.announce => '발표일',
-        null => event.robotsBlocked ? '직접 확인 필요' : '추적중',
+        null => event.isUnverified
+            ? '미확인'
+            : event.robotsBlocked
+                ? '확인 필요'
+                : '추적중',
       };
 
   /// 점이 찍히는 직사각형 영역 안에서의 위치.
@@ -5540,7 +5565,8 @@ List<_RadarMarker> buildRadarMarkers(
       // 둘 다 isTrackingOrBlocked라 상태 기호까지 비교해야 즉시 구분된다.
       final hasAnyEventDate =
           e.startDate != null || e.endDate != null || e.announceDate != null;
-      final matches = !hasAnyEventDate && e.statusMarker == statusFilter.label;
+      final matches = e.statusMarker == statusFilter.label &&
+          (!hasAnyEventDate || e.isUnverified);
       if (matches) {
         final (band, inner, outer, _) = _RadarRange.all.bandFor(null);
         candidates.add(
@@ -5556,6 +5582,23 @@ List<_RadarMarker> buildRadarMarkers(
           ),
         );
       }
+      continue;
+    }
+    if (e.isUnverified && !expired) {
+      // 미확인(?)은 날짜가 있어도 점 대신 ? 마커로 표시한다.
+      final (band, inner, outer, _) = range.bandFor(null);
+      candidates.add(
+        _RadarCandidate(
+          event: e,
+          kind: null,
+          daysLeft: null,
+          band: band,
+          inner: inner,
+          outer: outer,
+          dateUnit: hash01(e.id, 'tracking-radius'),
+          originalIndex: index,
+        ),
+      );
       continue;
     }
     if (bestDays == null) {
@@ -5902,9 +5945,11 @@ class _RadarViewState extends State<RadarView>
         final statusText = marker.expired
             ? '지난 이벤트 · X 회색 표시'
             : marker.isTracking
-                ? (e.robotsBlocked
-                    ? '직접 확인 필요 · robots.txt로 수집 제한'
-                    : '추적중 · 날짜 확인 중')
+                ? (e.isUnverified
+                    ? '? 미확인 · 응모 방법·기간·경품 근거 부족'
+                    : e.robotsBlocked
+                        ? '! 확인 필요 · robots.txt로 수집 제한'
+                        : '추적중 · 날짜 확인 중')
                 : '${marker.kindLabel} · '
                     '${marker.daysLeft == 0 ? '오늘' : 'D-${marker.daysLeft}'}';
         return Dialog(
@@ -6246,7 +6291,7 @@ class _RadarViewState extends State<RadarView>
                                         fontSize: 14,
                                         fontWeight: FontWeight.w900,
                                         color: statusColor)),
-                                label: '추적중',
+                                label: '추적중·미확인',
                                 selected:
                                     _statusFilter == _RadarStatus.tracking,
                                 color: statusColor,
@@ -6270,7 +6315,7 @@ class _RadarViewState extends State<RadarView>
                                         fontSize: 14,
                                         fontWeight: FontWeight.w900,
                                         color: statusColor)),
-                                label: '직접 확인 필요',
+                                label: '확인 필요',
                                 selected: _statusFilter == _RadarStatus.robots,
                                 color: statusColor,
                                 onTap: () => setState(() {
