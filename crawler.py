@@ -1864,6 +1864,11 @@ def build_rss(items: list[dict], title: str, link: str, description: str, now: d
             "false" if item.get("is_event") is False else "")
         ET.SubElement(node, f"{{{DROPRADAR_NS}}}eventSignals").text = (
             ", ".join(item.get("event_signals") or []))
+        # 병합으로 흡수된 guid 목록. 앱이 동일 이벤트 즐겨찾기를
+        # 그룹으로 함께 적용할 수 있게 쉼표로 나눠 싣는다(자기 guid 제외).
+        ET.SubElement(node, f"{{{DROPRADAR_NS}}}mergedGuids").text = ", ".join(
+            sorted({g for g in (item.get("merged_guids") or [])
+                    if g and g != item.get("guid")}))
     ET.indent(rss, space="  ")
     return ET.tostring(rss, encoding="utf-8", xml_declaration=True)
 

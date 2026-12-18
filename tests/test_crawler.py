@@ -245,6 +245,28 @@ class RssTest(unittest.TestCase):
         self.assertEqual(image.findtext("link"),
                          "https://devtoxa.github.io/drop_radar/")
 
+    def test_rss_merged_guids_element(self):
+        # 앱이 동일 이벤트 즐겨찾기를 그룹으로 적용할 수 있게
+        # 병합된 guid를 dropradar:mergedGuids에 쉼표로 나눠 싣는다.
+        item = make()
+        item["merged_guids"] = ["google_news:dup2", "google_news:dup1",
+                                "google_news:dup1", item["guid"]]
+        data = crawler.build_rss([item], "테스트", "https://example.com/", "설명",
+                                 datetime(2026, 12, 18, 10, 0, tzinfo=crawler.KST))
+        self.assertIn(b"dropradar:mergedGuids", data)
+        ns = {"dropradar": crawler.DROPRADAR_NS}
+        node = ET.fromstring(data).find("./channel/item")
+        self.assertEqual(
+            node.findtext("dropradar:mergedGuids", namespaces=ns),
+            "google_news:dup1, google_news:dup2")
+        # 병합 이력이 없어도 요소 자체는 빈 값으로 실린다.
+        data = crawler.build_rss([make()], "테스트", "https://example.com/", "설명",
+                                 datetime(2026, 12, 18, 10, 0, tzinfo=crawler.KST))
+        node = ET.fromstring(data).find("./channel/item")
+        element = node.find("dropradar:mergedGuids", namespaces=ns)
+        self.assertIsNotNone(element)
+        self.assertFalse(element.text)
+
 
 class DateExtractTest(unittest.TestCase):
     def test_korean_range_and_announce(self):

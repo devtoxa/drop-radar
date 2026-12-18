@@ -81,9 +81,11 @@ robots.txt로 크롤링이 막혀 날짜 확인이 필요한 항목은
 기계가 읽을 수 있도록 `dropradar:eventName`, `dropradar:startDate`,
 `dropradar:endDate`, `dropradar:announceDate`, `dropradar:prizeName`,
 `dropradar:searchTags`, `dropradar:robotsBlocked`,
-`dropradar:status`(`tracking`/`robots_blocked`/`complete`)
+`dropradar:status`(`tracking`/`robots_blocked`/`complete`),
+`dropradar:mergedGuids`(병합으로 흡수된 guid 목록, 쉼표 구분)
 네임스페이스 요소도 함께 들어갑니다. `data.json`에는 `event_name`,
-`start_date`, `end_date`, `announce_date`, `prize_name`, `search_tags` 필드가 있습니다.
+`start_date`, `end_date`, `announce_date`, `prize_name`, `search_tags`,
+`merged_guids` 필드가 있습니다.
 날짜와 경품명은 문맥 패턴으로만 추출하고 추정해서 만들지 않습니다.
 
 ## 누적 규칙
@@ -211,7 +213,7 @@ docs/                   GitHub Pages 배포물 (rss.xml, feeds/*.xml, data.json,
 .github/workflows/      update.yml(수집 3시간), enrich.yml(의미분석 6시간)
 ```
 
-테스트는 2026-12-18 기준 105개가 통과합니다
+테스트는 2026-12-18 기준 106개가 통과합니다
 (`python3 -m unittest discover -s tests`).
 
 ## 비용

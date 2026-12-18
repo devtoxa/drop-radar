@@ -5,7 +5,7 @@
     <link>https://devtoxa.github.io/drop_radar/feeds/etc.xml</link>
     <description>기타 경품 응모 이벤트</description>
     <language>ko-KR</language>
-    <lastBuildDate>Fri, 18 Dec 2026 16:20:28 +0900</lastBuildDate>
+    <lastBuildDate>Fri, 18 Dec 2026 16:34:52 +0900</lastBuildDate>
     <image>
       <url>https://devtoxa.github.io/drop_radar/icon.svg</url>
       <title>DropRadar</title>
@@ -39,6 +39,7 @@ https://news.google.com/rss/articles/CBMifkFVX3lxTE53SXk4NFk0d1F5UlNxS3VEVHQzWHd
       <dropradar:status>robots_blocked</dropradar:status>
       <dropradar:isEvent>true</dropradar:isEvent>
       <dropradar:eventSignals>entry_method</dropradar:eventSignals>
+      <dropradar:mergedGuids />
     </item>
     <item>
       <title>인천교통공사, G20 정상회의 인천 유치 퀴즈 이벤트···경품 제공</title>
@@ -66,6 +67,7 @@ https://news.google.com/rss/articles/CBMicEFVX3lxTFBXUEI5VDlabHpoUDJSSGZBdDVtUlR
       <dropradar:status>robots_blocked</dropradar:status>
       <dropradar:isEvent>true</dropradar:isEvent>
       <dropradar:eventSignals>entry_method</dropradar:eventSignals>
+      <dropradar:mergedGuids />
     </item>
     <item>
       <title>제주를 이해하고 AI 역량 키우고…무료 교육에 경품까지</title>
@@ -91,6 +93,7 @@ https://news.google.com/rss/articles/CBMibEFVX3lxTE5xLUN1Rmpwc2NUVmlzTFRtVWtBVHp
       <dropradar:status>tracking</dropradar:status>
       <dropradar:isEvent />
       <dropradar:eventSignals />
+      <dropradar:mergedGuids />
     </item>
     <item>
       <title>'듄: 파트 3' 개봉 1주 차 특전 공개... 극장별 특전·증정 일정은?</title>
@@ -116,6 +119,7 @@ https://news.google.com/rss/articles/CBMiakFVX3lxTE85ZUJtU285Q3UtbWM3d2c2c0RCQVJ
       <dropradar:status>tracking</dropradar:status>
       <dropradar:isEvent />
       <dropradar:eventSignals />
+      <dropradar:mergedGuids />
     </item>
   </channel>
 </rss>
