@@ -1,6 +1,6 @@
 {
-  "generated_at": "2026-12-18T16:07:37.131932+09:00",
-  "count": 83,
+  "generated_at": "2026-12-18T16:20:28.618424+09:00",
+  "count": 81,
   "items": [
     {
       "guid": "danawa:msi_261215",
@@ -74,28 +74,35 @@
       "prize_name": "",
       "category": "life-food",
       "tags": [],
-      "description": "영주시, 영주로서 16~20일 연말 쇼핑 이벤트…상품권 최대 2만 원 국제뉴스 … 영주로 상권서 연말 쇼핑하면 경품에 상품권까지 영주시민신문 … 영주시, 20일까지 원도심 소비촉진 행사…경품·상품권 혜택 제공 신아일보 … 영주시, 원도심서 5일간 쇼핑 행사…온누리상품권 환급·'꽝 없는' 경품까지 더팩트 … 영주시, 연말 영주로 상권서 쇼핑하면 경품과 상품권 증정 웹이코노미 … 영주시, 연말 영주로 상권에서 쇼핑하고 선물도 받자!:중수청일보 중수청일보",
+      "description": "영주시, 영주로서 16~20일 연말 쇼핑 이벤트…상품권 최대 2만 원 국제뉴스 … 영주로 상권서 연말 쇼핑하면 경품에 상품권까지 영주시민신문 … 영주시, 20일까지 원도심 소비촉진 행사…경품·상품권 혜택 제공 신아일보 … 영주시, 원도심서 5일간 쇼핑 행사…온누리상품권 환급·'꽝 없는' 경품까지 더팩트 … 영주시, 연말 영주로 상권서 쇼핑하면 경품과 상품권 증정 웹이코노미 … 영주시, 연말 영주로 상권에서 쇼핑하고 선물도 받자!:중수청일보 중수청일보 … 쇼핑하면 선물이 쏟아진다…영주 원도심 살리기 연말 이벤트 시작 http://ww",
       "content": "",
       "merged_guids": [
         "google_news:09dc2a56e519f7de",
         "google_news:1e939e9d3b6db3e2",
         "google_news:3219693272f6e190",
         "google_news:9c8c93eaca09bc21",
+        "google_news:a17e1fcbbfa3b98c",
         "google_news:dc78939888102112"
       ],
       "merged_titles": [
         "영주로 상권서 연말 쇼핑하면 경품에 상품권까지",
         "영주시, 20일까지 원도심 소비촉진 행사…경품·상품권 혜택 제공",
         "영주시, 연말 영주로 상권서 쇼핑하면 경품과 상품권 증정",
-        "영주시, 연말 영주로 상권에서 쇼핑하고 선물도 받자!:중수청일보"
+        "영주시, 연말 영주로 상권에서 쇼핑하고 선물도 받자!:중수청일보",
+        "쇼핑하면 선물이 쏟아진다…영주 원도심 살리기 연말 이벤트 시작"
       ],
       "updated_at": "2026-12-18",
       "first_seen": "2026-12-18",
       "last_seen": "2026-12-18",
-      "search_tags": [],
-      "robots_blocked": false,
-      "status": "tracking",
-      "is_event": null,
+      "search_tags": [
+        "쇼핑",
+        "영주",
+        "원도심",
+        "살리기"
+      ],
+      "robots_blocked": true,
+      "status": "robots_blocked",
+      "is_event": false,
       "event_signals": []
     },
     {
@@ -859,32 +866,38 @@
       "guid": "google_news:7b53ce13a546688d",
       "title": "신라면세점, 1월 10일까지 ‘신라는 세일’…고객 2026명에 경품 증정",
       "event_name": "신라면세점, 1월 10일까지 ‘신라는 세일’…고객 2026명에 경품 증정",
-      "url": "https://news.google.com/rss/articles/CBMiakFVX3lxTE1hLW9DVXEtM3NZOVRrblBTa2xFcThHb1UyQkRLdDlndGFVdzRfR0xNLURSdS1ELWlHZ3k1UFZiQVQ0MzQxRFo1bGxwLUROeHFoVEVheXdLTkhMeHRSOTBPbXhrZVdVU2hjWEE",
-      "source": "구글 뉴스(한국면세뉴스)",
+      "url": "https://news.google.com/rss/articles/CBMiZkFVX3lxTE1LZ0VadHVMM2FCTUJHUTNyaDNiQmRzOU9JdzJOMFJDdDFWb093SXJqZVV5b210c1VzNE1VOVFDUG5aT3Y5RWlTT245TFhPaGZNSV9rQm1zLUhISkZ4UU9vNS05VjVMZw",
+      "source": "구글 뉴스(싱글리스트)",
       "source_key": "google_news",
       "start_date": null,
       "end_date": "2027-01-10",
       "announce_date": null,
-      "prize": "",
-      "prize_name": "",
-      "category": "etc",
+      "prize": "상품권",
+      "prize_name": "상품권",
+      "category": "life-food",
       "tags": [],
-      "description": "신라면세점, 연말 고객 잡기 나서…2026명 경품 추첨∙우수 고객 시상 한국면세뉴스 … 신라면세점 내년 1월10일까지 연말 할인행사, 고객 2026명에 추첨해 경품 제공 비즈니스포스트 … 2026명에 경품 쏜다…신라면세점, 연말 감사 행사 인사이트코리아 … 신라면세점, 연말 고객 행사…2026명 경품 추첨·순금 증정 논객닷컴 … 신라면세점, 1월 10일까지 ‘신라는 세일’…고객 2026명에 경품 증정 와우투데이",
+      "description": "신라免, 연말 감사 세일 행사 진행…상품권 등 경품 2026개 싱글리스트 … 신라면세점, 연말 고객 잡기 나서…2026명 경품 추첨∙우수 고객 시상 한국면세뉴스 … 신라면세점 내년 1월10일까지 연말 할인행사, 고객 2026명에 추첨해 경품 제공 비즈니스포스트 … 2026명에 경품 쏜다…신라면세점, 연말 감사 행사 인사이트코리아 … 신라면세점, 연말 고객 행사…2026명 경품 추첨·순금 증정 논객닷컴 … 신라면세점, 1월 10일까지 ‘신라는 세일’…고객 2026명에 경품 증정 와우투데이",
       "content": "",
       "merged_guids": [
         "google_news:358515468a06294c",
         "google_news:47c297835cb59b48",
+        "google_news:4d3e23b109fde683",
         "google_news:82fd5f4006c38ff9",
         "google_news:cd111bf3800132ec"
       ],
       "merged_titles": [
         "2026명에 경품 쏜다…신라면세점, 연말 감사 행사",
-        "신라면세점, 연말 고객 행사…2026명 경품 추첨·순금 증정"
+        "신라면세점, 연말 고객 행사…2026명 경품 추첨·순금 증정",
+        "신라免, 연말 감사 세일 행사 진행…상품권 등 경품 2026개"
       ],
       "updated_at": "2026-12-18",
       "first_seen": "2026-12-18",
       "last_seen": "2026-12-18",
-      "search_tags": [],
+      "search_tags": [
+        "상품권",
+        "신라免",
+        "연말감사세일"
+      ],
       "robots_blocked": true,
       "status": "robots_blocked",
       "is_event": true,
@@ -893,9 +906,9 @@
         "announce"
       ],
       "link_checked_at": "2026-12-18",
-      "semantic_hash": "aab4dca6a000e0b3",
-      "search_tags_hash": "aab4dca6a000e0b3",
-      "event_judged_hash": "aab4dca6a000e0b3",
+      "semantic_hash": "b7d3e74c2a59a53a",
+      "search_tags_hash": "b7d3e74c2a59a53a",
+      "event_judged_hash": "b7d3e74c2a59a53a",
       "semantic_checked_at": "2026-12-18"
     },
     {
@@ -1093,43 +1106,6 @@
       "semantic_hash": "87df3d337fedc038",
       "search_tags_hash": "87df3d337fedc038",
       "event_judged_hash": "87df3d337fedc038",
-      "semantic_checked_at": "2026-12-18"
-    },
-    {
-      "guid": "google_news:a17e1fcbbfa3b98c",
-      "title": "쇼핑하면 선물이 쏟아진다…영주 원도심 살리기 연말 이벤트 시작",
-      "event_name": "쇼핑하면 선물이 쏟아진다…영주 원도심 살리기 연말 이벤트 시작",
-      "url": "https://news.google.com/rss/articles/CBMickFVX3lxTE15VFlUQWwteG9YZmJoNzlMcDcwUkNjWl9RYlBvWDdEc2xWd0ZKUnprSjVkWFhDcVN4emE0SXFlQTNoMEFCUTduNkFsblV3LTVlTkxRUkRHZnhkV09DWHdSbnViSzBRWWZPb0I1X1dnUkV1QQ",
-      "source": "구글 뉴스(http://www.reporternside.com/)",
-      "source_key": "google_news",
-      "start_date": null,
-      "end_date": null,
-      "announce_date": null,
-      "prize": "",
-      "prize_name": "",
-      "category": "etc",
-      "tags": [],
-      "description": "쇼핑하면 선물이 쏟아진다…영주 원도심 살리기 연말 이벤트 시작 http://www.reporternside.com/",
-      "content": "",
-      "merged_guids": [],
-      "merged_titles": [],
-      "updated_at": "2026-12-18",
-      "first_seen": "2026-12-18",
-      "last_seen": "2026-12-18",
-      "search_tags": [
-        "쇼핑",
-        "영주",
-        "원도심",
-        "살리기"
-      ],
-      "robots_blocked": true,
-      "status": "robots_blocked",
-      "is_event": false,
-      "event_signals": [],
-      "link_checked_at": "2026-12-18",
-      "semantic_hash": "46cd9fc8f4f82ddf",
-      "search_tags_hash": "46cd9fc8f4f82ddf",
-      "event_judged_hash": "46cd9fc8f4f82ddf",
       "semantic_checked_at": "2026-12-18"
     },
     {
@@ -2075,42 +2051,6 @@
       "semantic_hash": "442ddfd48dd230cb",
       "search_tags_hash": "442ddfd48dd230cb",
       "event_judged_hash": "442ddfd48dd230cb",
-      "semantic_checked_at": "2026-12-18"
-    },
-    {
-      "guid": "google_news:4d3e23b109fde683",
-      "title": "신라免, 연말 감사 세일 행사 진행…상품권 등 경품 2026개",
-      "event_name": "신라免, 연말 감사 세일 행사 진행…상품권 등 경품 2026개",
-      "url": "https://news.google.com/rss/articles/CBMiZkFVX3lxTE1LZ0VadHVMM2FCTUJHUTNyaDNiQmRzOU9JdzJOMFJDdDFWb093SXJqZVV5b210c1VzNE1VOVFDUG5aT3Y5RWlTT245TFhPaGZNSV9rQm1zLUhISkZ4UU9vNS05VjVMZw",
-      "source": "구글 뉴스(싱글리스트)",
-      "source_key": "google_news",
-      "start_date": null,
-      "end_date": null,
-      "announce_date": null,
-      "prize": "상품권",
-      "prize_name": "상품권",
-      "category": "life-food",
-      "tags": [],
-      "description": "신라免, 연말 감사 세일 행사 진행…상품권 등 경품 2026개 싱글리스트",
-      "content": "",
-      "merged_guids": [],
-      "merged_titles": [],
-      "updated_at": "2026-12-18",
-      "first_seen": "2026-12-18",
-      "last_seen": "2026-12-18",
-      "search_tags": [
-        "상품권",
-        "신라免",
-        "연말감사세일"
-      ],
-      "robots_blocked": true,
-      "status": "robots_blocked",
-      "is_event": false,
-      "event_signals": [],
-      "link_checked_at": "2026-12-18",
-      "semantic_hash": "b7d3e74c2a59a53a",
-      "search_tags_hash": "b7d3e74c2a59a53a",
-      "event_judged_hash": "b7d3e74c2a59a53a",
       "semantic_checked_at": "2026-12-18"
     },
     {

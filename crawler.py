@@ -1553,6 +1553,61 @@ def dedupe_items(items: list[dict]) -> tuple[list[dict], list[list[dict]]]:
     return deduped, dup_groups
 
 
+def merge_archive_items(*item_lists: list[dict]) -> list[dict]:
+    """여러 아카이브(data.json) 항목 목록을 하나로 합친다.
+
+    워크플로 rebase 충돌 때 데이터 파일을 한쪽으로 통째로 덮으면
+    다른 쪽에서 한 중복 병합·의미분석 결과가 사라지고, 흡수됐던
+    중복 항목이 되살아난다. 그래서 guid 합집합으로 합치되:
+    - 같은 guid는 필드 단위로 병합한다(빈 칸 채움, 태그·신호 합집합,
+      is_event는 한쪽이라도 True면 True, 둘 다 False면 False).
+    - 어느 항목의 merged_guids에 흡수된 guid는 대표 항목에 필드를
+      접어 넣고 제거해, 병합 전 중복이 되살아나지 않게 한다.
+    최종 중복 제거는 write_outputs의 dedupe_items가 한 번 더 한다.
+    """
+    def verdict_of(items: list[dict]):
+        # 판정 전(None) 사본이 이미 내려진 판정을 지우지 않게 한다.
+        verdicts = [i.get("is_event") for i in items
+                    if i.get("is_event") in (True, False)]
+        if not verdicts:
+            return None
+        return True if any(verdicts) else False
+
+    by_guid: dict[str, dict] = {}
+    for items in item_lists:
+        for raw in items:
+            item = ensure_item_fields(raw)
+            guid = item.get("guid")
+            if not guid:
+                continue
+            if guid in by_guid:
+                merged = merge_group([by_guid[guid], item])
+                merged["is_event"] = verdict_of([by_guid[guid], item])
+                merged["guid"] = guid
+                merged["merged_guids"] = sorted(
+                    set(merged.get("merged_guids", [])) - {guid})
+                by_guid[guid] = ensure_item_fields(merged)
+            else:
+                by_guid[guid] = item
+    # 흡수된 guid는 대표 항목에 접어 넣고 제거한다.
+    absorbed_into: dict[str, str] = {}
+    for guid, item in by_guid.items():
+        for absorbed in item.get("merged_guids", []):
+            if absorbed in by_guid and absorbed != guid:
+                absorbed_into.setdefault(absorbed, guid)
+    for absorbed, rep_guid in absorbed_into.items():
+        if absorbed not in by_guid or rep_guid not in by_guid:
+            continue
+        absorbed_item = by_guid.pop(absorbed)
+        merged = merge_group([by_guid[rep_guid], absorbed_item])
+        merged["is_event"] = verdict_of([by_guid[rep_guid], absorbed_item])
+        merged["guid"] = rep_guid
+        merged["merged_guids"] = sorted(
+            (set(merged.get("merged_guids", [])) | {absorbed}) - {rep_guid})
+        by_guid[rep_guid] = ensure_item_fields(merged)
+    return list(by_guid.values())
+
+
 def item_status(item: dict) -> str:
     """앱 표시용 상태: robots_blocked(!) / tracking(?) / complete."""
     if item.get("robots_blocked"):
@@ -1823,9 +1878,27 @@ def main(argv=None) -> int:
     parser = argparse.ArgumentParser(description="DropRadar 경품 이벤트 RSS 수집기")
     parser.add_argument("--config", default=str(ROOT / "config.json"))
     parser.add_argument("--today", default=None, help="기준 날짜 YYYY-MM-DD (테스트용)")
+    parser.add_argument("--merge-archives", nargs="+", default=None,
+                        metavar="DATA_JSON",
+                        help="여러 data.json을 병합해 docs/ 출력물을 재생성한다"
+                             " (워크플로 rebase 충돌 해결용)")
     args = parser.parse_args(argv)
 
     config = json.loads(Path(args.config).read_text(encoding="utf-8"))
+
+    if args.merge_archives:
+        item_lists = []
+        for path in args.merge_archives:
+            archive = json.loads(Path(path).read_text(encoding="utf-8"))
+            item_lists.append(archive.get("items", []))
+        merged = merge_archive_items(*item_lists)
+        feed_items = write_outputs(merged, config, datetime.now(KST),
+                                   ROOT / "docs")
+        final = json.loads((ROOT / "docs" / "data.json").read_text(
+            encoding="utf-8"))["count"]
+        log(f"[merge-archives] 입력 {[len(i) for i in item_lists]}건 → "
+            f"병합·중복제거 후 아카이브 {final}건, RSS 포함 {len(feed_items)}건")
+        return 0
     today = parse_date(args.today) if args.today else datetime.now(KST).date()
     now = datetime.now(KST)
     docs = ROOT / "docs"

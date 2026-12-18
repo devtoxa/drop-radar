@@ -22,11 +22,39 @@ fi
 
 git commit -m "$message"
 
+# 데이터 파일 충돌은 한쪽을 통째로 고르지 않는다. 원격과 이번 실행의
+# data.json을 guid 단위로 병합해 출력물을 재생성해야, 다른 쪽에서 한
+# 중복 병합·의미분석 결과가 사라지거나 흡수된 중복이 되살아나지 않는다.
+merge_data_conflicts() {
+  local ours theirs
+  ours="$(mktemp)" ; theirs="$(mktemp)"
+  # rebase 중 stage 2 = 원격(origin/main), stage 3 = 이번 실행 커밋.
+  # data.json 자체가 충돌이 아니면 각 커밋에서 직접 꺼낸다.
+  git show :2:docs/data.json > "$ours" 2>/dev/null \
+    || git show origin/main:docs/data.json > "$ours" 2>/dev/null \
+    || echo '{"items":[]}' > "$ours"
+  git show :3:docs/data.json > "$theirs" 2>/dev/null \
+    || git show REBASE_HEAD:docs/data.json > "$theirs" 2>/dev/null \
+    || echo '{"items":[]}' > "$theirs"
+  if python3 crawler.py --merge-archives "$ours" "$theirs"; then
+    git add docs/data.json docs/rss.xml docs/feeds
+    rm -f "$ours" "$theirs"
+    return 0
+  fi
+  echo "데이터 병합 재생성 실패. 이번 실행 결과를 우선합니다."
+  rm -f "$ours" "$theirs"
+  return 1
+}
+
 # rebase 충돌 해결. rebase 중에는 --ours 가 원격(origin/main),
 # --theirs 가 다시 적용 중인 이번 실행 커밋이다.
 resolve_conflicts() {
   local file side
   while [ -d .git/rebase-merge ] || [ -d .git/rebase-apply ]; do
+    if [ "$mode" = "data" ] && git diff --name-only --diff-filter=U \
+        | grep -Eq '^docs/(data\.json|rss\.xml|feeds/)'; then
+      merge_data_conflicts || true
+    fi
     for file in $(git diff --name-only --diff-filter=U); do
       case "$mode:$file" in
         data:docs/app/*) side=ours ;;    # 앱 배포 결과 유지

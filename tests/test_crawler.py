@@ -453,6 +453,47 @@ class DedupeTest(unittest.TestCase):
         self.assertEqual(len(feed), 1)
 
 
+class MergeArchivesTest(unittest.TestCase):
+    """rebase 충돌 시 아카이브 병합: 병합/분석 결과가 서로 사라지지 않는다."""
+
+    def test_absorbed_duplicate_does_not_resurrect(self):
+        # 한쪽(병합 완료): rep가 dup를 흡수. 다른 쪽(의미분석): dup가
+        # 아직 살아 있고 rep에 상품명·판정이 채워져 있다.
+        rep = make_google("영주시, 원도심서 쇼핑 행사…온누리상품권 환급 경품",
+                          "google_news:rep", end="2026-12-20")
+        rep["merged_guids"] = ["google_news:dup"]
+        dup = make_google("쇼핑하면 선물이 쏟아진다…영주 원도심 연말 이벤트",
+                          "google_news:dup", prize="온누리상품권")
+        enriched_rep = dict(rep, merged_guids=[], prize="온누리상품권",
+                            prize_name="온누리상품권", is_event=True,
+                            search_tags=["온누리상품권"])
+        merged = crawler.merge_archive_items([rep], [enriched_rep, dup])
+        self.assertEqual([i["guid"] for i in merged], ["google_news:rep"])
+        item = merged[0]
+        self.assertIn("google_news:dup", item["merged_guids"])
+        self.assertEqual(item["prize_name"], "온누리상품권")
+        self.assertIs(item["is_event"], True)
+        self.assertEqual(item["search_tags"], ["온누리상품권"])
+
+    def test_same_guid_verdict_and_fields_merge(self):
+        judged = make_google("경품 키워드만 있는 기사", "google_news:x",
+                             prize="상품권")
+        judged.update({"is_event": False, "search_tags": ["상품권"]})
+        plain = make_google("경품 키워드만 있는 기사", "google_news:x")
+        merged = crawler.merge_archive_items([plain], [judged])
+        self.assertEqual(len(merged), 1)
+        self.assertIs(merged[0]["is_event"], False)
+        # 비이벤트 판정은 피드에서 숨겨진다(앱도 isEvent=false를 숨긴다).
+        self.assertFalse(crawler.in_feed(merged[0], TODAY))
+
+    def test_union_keeps_items_from_both_sides(self):
+        a = make_google("이벤트 A 경품 응모", "google_news:a")
+        b = make_google("이벤트 B 경품 응모", "google_news:b")
+        merged = crawler.merge_archive_items([a], [b])
+        self.assertEqual({i["guid"] for i in merged},
+                         {"google_news:a", "google_news:b"})
+
+
 class InPlaceUpdateTest(unittest.TestCase):
     def test_duplicate_collection_updates_existing_in_place(self):
         existing = {"google_news:rep": make_google(
