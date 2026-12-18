@@ -637,6 +637,8 @@ ARTICLE_ONLY_PATTERNS = [
     r"특전\s*공개|증정\s*일정은",
     r"모인다|찾은\s*득템",
     r"기부(이벤트|제).{0,30}(답례품|상품권\s*추가)",
+    r"무성의\s*응답|골머리|비교해보니|\[현장\]|가보니|팝업\s*운영",
+    r"수상|강화|전략|일상|핫뉴스|벤처|브랜드력|경쟁력\s*강화",
 ]
 EVENT_SIGNAL_GROUPS = (
     ("entry_method", ENTRY_METHOD_PATTERNS),
@@ -695,6 +697,11 @@ def judge_is_event(item: dict, model_is_event=None,
         if signal in KNOWN_EVENT_SIGNALS and signal in signals:
             continue  # 원문 근거 없는 모델 신호는 채택하지 않는다
     article_only = article_only_signals(item)
+    # 제목 자체가 기사형(무성의 응답·비교해보니 등)이면 본문에 응모
+    # 단어가 섞여 있어도 단순 기사로 본다.
+    title = item.get("title", "")
+    if any(re.search(p, title) for p in ARTICLE_ONLY_PATTERNS):
+        return False, signals
     if "entry_method" in signals:
         return True, signals
     if article_only:
@@ -709,13 +716,21 @@ def judge_is_event(item: dict, model_is_event=None,
 
 
 def is_hidden_non_event_item(item: dict) -> bool:
-    """이벤트가 아니라고 판정된 항목은 피드/앱에서 숨긴다.
+    """실제 응모 이벤트가 아닌 항목은 피드/앱에서 숨긴다.
 
     아카이브에는 남겨 guid를 유지하고, 내용이 바뀌어 재판정되면
-    다시 나타날 수 있다. 아직 판정 전(is_event 없음)인 항목은
-    의미분석 기회를 주기 위해 숨기지 않는다.
+    다시 나타날 수 있다. 뉴스 소스는 의미분석 판정 전이라도 규칙
+    판정(judge_is_event)을 통과하지 못하면 숨긴다. 판정 전이라는
+    이유로 경품 키워드만 있는 단순 기사가 피드에 그대로 노출되는
+    것을 막기 위함이다. 구조화된 이벤트 게시판(다나와 등)은 인정한다.
     """
-    return item.get("is_event") is False
+    if item.get("is_event") is False:
+        return True
+    source_key = item.get("source_key") or str(item.get("guid", "")).split(":", 1)[0]
+    if source_key in STRUCTURED_EVENT_SOURCES:
+        return False
+    is_event, _ = judge_is_event(item, model_is_event=item.get("is_event"))
+    return not is_event
 
 
 def new_item(source, source_name, source_id, title, url, start=None, end=None,
@@ -1125,6 +1140,11 @@ def collect_news_rss(cfg: dict, existing: dict, today: date, source_key: str,
                             start, end, announce, prize=prize, default_category="etc",
                             description=description, content=content)
             item["robots_blocked"] = robots_blocked
+            # 신규 뉴스 항목은 규칙 판정을 통과한 실제 응모 이벤트만 받는다.
+            # 빙/구글 검색이 OR 조건을 무시하고 치킨·브랜드 기사 등을
+            # 섞어 줘도 경품 키워드만 있는 기사는 아카이브에 넣지 않는다.
+            if guid not in existing and not judge_is_event(item)[0]:
+                continue
             items.append(item)
             count += 1
         log(f"[{source_key}] '{query}': {count}건")

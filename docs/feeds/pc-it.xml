@@ -5,7 +5,7 @@
     <link>https://devtoxa.github.io/drop_radar/feeds/pc-it.xml</link>
     <description>PC/IT 경품 응모 이벤트</description>
     <language>ko-KR</language>
-    <lastBuildDate>Fri, 18 Dec 2026 19:05:31 +0900</lastBuildDate>
+    <lastBuildDate>Fri, 18 Dec 2026 21:41:16 +0900</lastBuildDate>
     <image>
       <url>https://devtoxa.github.io/drop_radar/icon.svg</url>
       <title>DropRadar</title>
@@ -765,32 +765,6 @@ https://news.google.com/rss/articles/CBMibEFVX3lxTFBlaVdjbVp5MEJBUmFNSXRfcXhmeHp
       <dropradar:status>robots_blocked</dropradar:status>
       <dropradar:isEvent>true</dropradar:isEvent>
       <dropradar:eventSignals>entry_method</dropradar:eventSignals>
-      <dropradar:mergedGuids />
-    </item>
-    <item>
-      <title>"메모리 가격 급등기 다나와 히트브랜드는"…삼성 SSD·씨게이트 HDD 수상</title>
-      <link>https://www.fnnews.com/news/202612171059043406</link>
-      <guid isPermaLink="false">bing_news:b510733035cba63d</guid>
-      <pubDate>Fri, 18 Dec 2026 09:00:00 +0900</pubDate>
-      <atom:updated>2026-12-18T09:00:00+09:00</atom:updated>
-      <description>이벤트명: "메모리 가격 급등기 다나와 히트브랜드는"…삼성 SSD·씨게이트 HDD 수상
-시작일: 추적중
-종료일: 추적중
-발표일: 추적중
-경품명: 추적중
-출처: 빙 뉴스(파이낸셜뉴스)
-https://www.fnnews.com/news/202612171059043406</description>
-      <category>PC/IT</category>
-      <dropradar:eventName>"메모리 가격 급등기 다나와 히트브랜드는"…삼성 SSD·씨게이트 HDD 수상</dropradar:eventName>
-      <dropradar:startDate>추적중</dropradar:startDate>
-      <dropradar:endDate>추적중</dropradar:endDate>
-      <dropradar:announceDate>추적중</dropradar:announceDate>
-      <dropradar:prizeName>추적중</dropradar:prizeName>
-      <dropradar:searchTags />
-      <dropradar:robotsBlocked>false</dropradar:robotsBlocked>
-      <dropradar:status>tracking</dropradar:status>
-      <dropradar:isEvent />
-      <dropradar:eventSignals />
       <dropradar:mergedGuids />
     </item>
   </channel>

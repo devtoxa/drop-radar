@@ -110,7 +110,7 @@ class FilterTest(unittest.TestCase):
         self.assertFalse(crawler.has_prize_potential("개점 19주년 기념 행사 개최"))
 
     def test_no_prize_hidden_after_analysis_only(self):
-        item = make(title="CGV, 창립 30주년 감사 이벤트")
+        item = make(title="CGV 댓글 남기면 경품 추첨 이벤트")
         item.update({"source_key": "google_news", "prize": "", "prize_name": "",
                      "description": ""})
         # 분석 전에는 피드에 남겨 의미분석 기회를 준다(앱에서는 숨긴다).
@@ -179,8 +179,13 @@ class FilterTest(unittest.TestCase):
                      "prize": "노트북", "is_event": False})
         self.assertTrue(crawler.is_hidden_non_event_item(item))
         self.assertFalse(crawler.in_feed(item, TODAY))
-        # 판정 전에는 숨기지 않는다
+        # 판정 전이라도 규칙 판정을 통과하지 못하면 숨긴다
         item["is_event"] = None
+        self.assertTrue(crawler.is_hidden_non_event_item(item))
+        self.assertFalse(crawler.in_feed(item, TODAY))
+        # 응모 방법이 있는 판정 전 항목은 보인다
+        item["title"] = "댓글 남기면 경품 추첨 이벤트"
+        item["event_name"] = item["title"]
         self.assertFalse(crawler.is_hidden_non_event_item(item))
         self.assertTrue(crawler.in_feed(item, TODAY))
 
@@ -465,6 +470,8 @@ class DedupeTest(unittest.TestCase):
                         "google_news:a", end="2026-12-20")
         b = make_google("쇼핑하면 선물이 쏟아진다…영주 원도심 연말 이벤트 시작",
                         "google_news:b")
+        a["is_event"] = b["is_event"] = True
+        a["description"] = b["description"] = "구매 고객 대상 경품 응모"
         with tempfile.TemporaryDirectory() as tmp:
             docs = Path(tmp)
             feed = crawler.write_outputs(

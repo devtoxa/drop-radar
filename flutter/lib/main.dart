@@ -1306,6 +1306,23 @@ class _HomePageState extends State<HomePage> {
                     fontSize: isCompactWidth(context) ? 17 : null,
                   ),
                 ),
+                const SizedBox(width: 6),
+                Container(
+                  padding:
+                      const EdgeInsets.symmetric(horizontal: 6, vertical: 2),
+                  decoration: BoxDecoration(
+                    color: const Color(0xFF03C75A),
+                    borderRadius: BorderRadius.circular(999),
+                  ),
+                  child: const Text(
+                    'BETA',
+                    style: TextStyle(
+                      color: Colors.white,
+                      fontSize: 10,
+                      fontWeight: FontWeight.bold,
+                    ),
+                  ),
+                ),
               ],
             ),
           ),
@@ -2647,10 +2664,10 @@ class HelpPage extends StatelessWidget {
             '로그인하면 나타나는 "즐겨찾기만" 토글을 켜면 즐겨찾기 이벤트만 칸과 목록에 표시됩니다.',
           ]),
           _section('레이더 사용법', Icons.radar, const [
-            '레이더는 화면 전체를 채우는 직사각형 패널로 표시됩니다. 점 하나가 이벤트 하나입니다. 날짜가 속한 링 구간이 가까울수록 날짜가 가깝고, 같은 구간 안에서는 점들이 구간 전체에 골고루 퍼져 표시됩니다. 필터는 왼쪽 위 아이콘 하나로 합쳐져 있어, 누르면 카테고리·즐겨찾기·상태·날짜 종류·탐지 범위·확대를 한 패널에서 바꿀 수 있고 평소에는 접혀 있어 점을 가리지 않습니다. 기본값과 다른 필터가 있으면 아이콘에 개수가 표시됩니다.',
+            '레이더는 화면 전체를 채우는 직사각형 패널로 표시됩니다. 점 하나가 이벤트 하나입니다. 날짜가 속한 링 구간이 가까울수록 날짜가 가깝고, 같은 구간 안에서는 점들이 구간 전체에 골고루 퍼져 표시됩니다. 왼쪽 위 범례(시작·마감·발표·? 추적중·! 직접 확인 필요·X 지난)를 눌러 토글 필터로 거를 수 있습니다.',
             '레이더 배경은 검은색이고, 점 색상은 상태 색상(시작 초록·마감 빨강·발표 파랑·지난 회색·?/! 노란색)을 따릅니다. 레이더에는 점만 표시됩니다. 상품명·이벤트명은 점을 눌렀을 때 모달에서 확인하세요.',
             '레이더는 검은 배경에 녹색 스캔이 돕니다. 왼쪽 범례(시작/마감/발표/? 추적중/! 직접 확인 필요/X 지난)를 누르면 그 상태만 걸러 보고 다시 누르면 해제됩니다. 지난 이벤트는 회색 X로 표시됩니다. 왼쪽 위 아이콘에서는 카테고리·즐겨찾기·탐지 범위(7일/한달/전체)·확대를 바꿀 수 있습니다.',
-            '핀치·마우스 휠로 확대/축소하고 드래그로 이동하며, 필터 토글 안의 +/-·초기화 버튼으로도 확대를 조절할 수 있습니다. 확대·이동 중에도 패널 배경색이 화면 전체를 채워 흰 여백이 드러나지 않습니다.',
+            '핀치·마우스 휠로 확대/축소하고 드래그로 이동할 수 있습니다. 확대·이동 중에도 패널 배경색이 화면 전체를 채워 흰 여백이 드러나지 않습니다.',
             '점을 누르면 모달로 이벤트 상세가 열립니다. 오른쪽 위 X 버튼이나 바깥 영역을 눌러 닫을 수 있고, 모달에서 즐겨찾기와 이벤트 페이지 이동도 할 수 있습니다.',
           ]),
           _dateColorSection(),
@@ -5747,7 +5764,6 @@ class _RadarViewState extends State<RadarView>
   _RadarRange _range = _RadarRange.week;
   _RadarKind? _kindFilter; // null = 전체 날짜 종류
   _RadarStatus _statusFilter = _RadarStatus.all;
-  bool _filtersOpen = false; // 왼쪽 위 아이콘 토글 (카테고리·범위·확대)
   bool _pastOnly = false; // 범례 X 지난 토글
 
   void _zoomBy(double factor, Size size) {
@@ -6132,48 +6148,6 @@ class _RadarViewState extends State<RadarView>
                 : '${_range.label} · ${_kindFilter?.label ?? '전체'} · '
                     '상태 ${_statusFilter.description} 기준 '
                     '이벤트 ${markers.length}개 탐지 중 · 점을 눌러 상세를 보세요.';
-        final rangeFilterBox = _radarFilterBox([
-          for (final r in _RadarRange.values)
-            _radarFilterItem(
-              label: r.label,
-              selected: _range == r,
-              selectedColor: const Color(0xFF03C75A),
-              onTap: () => setState(() {
-                _range = r;
-                _statusFilter = _RadarStatus.all;
-                _selected = null;
-              }),
-            ),
-        ]);
-        // 기본값과 다른 필터 수: 접힌 필터 아이콘 배지로 표시한다.
-        final activeFilterCount = (_category != null ? 1 : 0) +
-            (_favoritesOnly ? 1 : 0) +
-            (_kindFilter != null ? 1 : 0) +
-            (_statusFilter != _RadarStatus.all ? 1 : 0) +
-            (_pastOnly ? 1 : 0) +
-            (_range != _RadarRange.week ? 1 : 0);
-        Widget filterSection(String label, Widget child) {
-          return Padding(
-            padding: const EdgeInsets.only(top: 10),
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              mainAxisSize: MainAxisSize.min,
-              children: [
-                Text(
-                  label,
-                  style: const TextStyle(
-                    color: Color(0xFF7FE3A8),
-                    fontSize: 12,
-                    fontWeight: FontWeight.w700,
-                  ),
-                ),
-                const SizedBox(height: 6),
-                child,
-              ],
-            ),
-          );
-        }
-
         return Stack(
           children: [
             // 확대·이동 중에도 패널과 같은 배경색이 화면 전체를 채운다.
@@ -6223,7 +6197,7 @@ class _RadarViewState extends State<RadarView>
             // 범례 + 탐지 상태 (위쪽 오버레이, 왼쪽 필터 아이콘 자리 확보)
             if (showLegendRow)
               Positioned(
-                left: 68,
+                left: 12,
                 right: 12,
                 top: 8,
                 child: Row(
@@ -6341,170 +6315,6 @@ class _RadarViewState extends State<RadarView>
                       ),
                     ),
                   ],
-                ),
-              ),
-            // 통합 필터 아이콘: 왼쪽 위 아이콘 토글로만 켜고 끈다.
-            // 별도 필터 박스 없이 아이콘 아래로 필터 항목이 펼쳐진다.
-            Positioned(
-              left: 12,
-              top: 8,
-              child: Tooltip(
-                message: _filtersOpen ? '필터 닫기' : '필터',
-                child: InkWell(
-                  onTap: () => setState(() => _filtersOpen = !_filtersOpen),
-                  child: Container(
-                    width: 44,
-                    height: 44,
-                    decoration: BoxDecoration(
-                      color: _filtersOpen
-                          ? const Color(0xFF03C75A)
-                          : Colors.black.withValues(alpha: 0.55),
-                      border: Border.all(color: const Color(0xFF1E7A46)),
-                    ),
-                    child: Stack(
-                      alignment: Alignment.center,
-                      children: [
-                        Icon(
-                          _filtersOpen ? Icons.close : Icons.tune,
-                          size: 22,
-                          color: _filtersOpen
-                              ? Colors.white
-                              : const Color(0xFF7FE3A8),
-                        ),
-                        if (activeFilterCount > 0 && !_filtersOpen)
-                          Positioned(
-                            right: 4,
-                            top: 4,
-                            child: Container(
-                              width: 16,
-                              height: 16,
-                              alignment: Alignment.center,
-                              decoration: const BoxDecoration(
-                                color: statusColor,
-                                shape: BoxShape.circle,
-                              ),
-                              child: Text(
-                                '$activeFilterCount',
-                                style: const TextStyle(
-                                  color: Colors.black,
-                                  fontSize: 10,
-                                  fontWeight: FontWeight.w900,
-                                ),
-                              ),
-                            ),
-                          ),
-                      ],
-                    ),
-                  ),
-                ),
-              ),
-            ),
-            if (_filtersOpen)
-              Positioned(
-                left: 12,
-                top: 60,
-                child: GestureDetector(
-                  behavior: HitTestBehavior.opaque,
-                  onTap: () {},
-                  child: Container(
-                    width: math.min(380.0, size.width - 24),
-                    constraints: BoxConstraints(
-                      maxHeight: math.max(160.0, size.height - 76),
-                    ),
-                    // 박스 없이 투명하게: 항목 칩만 레이더 위에 떠서 보인다.
-                    child: SingleChildScrollView(
-                      padding: const EdgeInsets.fromLTRB(0, 2, 0, 12),
-                      child: Column(
-                        crossAxisAlignment: CrossAxisAlignment.start,
-                        mainAxisSize: MainAxisSize.min,
-                        children: [
-                          Row(
-                            children: [
-                              const Icon(
-                                Icons.tune,
-                                size: 18,
-                                color: Color(0xFF7FE3A8),
-                              ),
-                              const SizedBox(width: 6),
-                              const Text(
-                                '필터',
-                                style: TextStyle(
-                                  color: Color(0xFFD9F7E5),
-                                  fontSize: 15,
-                                  fontWeight: FontWeight.w800,
-                                ),
-                              ),
-                              const Spacer(),
-                              TextButton(
-                                onPressed: () => setState(() {
-                                  _category = null;
-                                  _favoritesOnly = false;
-                                  _kindFilter = null;
-                                  _statusFilter = _RadarStatus.all;
-                                  _pastOnly = false;
-                                  _range = _RadarRange.week;
-                                  _selected = null;
-                                  _resetZoom();
-                                }),
-                                child: const Text('초기화'),
-                              ),
-                            ],
-                          ),
-                          filterSection(
-                            '카테고리 · 즐겨찾기',
-                            EventFilterBar(
-                              dark: true,
-                              categories: categoriesOf(widget.events),
-                              category: _category,
-                              favoritesOnly: _favoritesOnly,
-                              showFavorites: widget.isLoggedIn,
-                              onCategory: (c) => setState(() {
-                                _category = c;
-                                _selected = null;
-                              }),
-                              onFavoritesOnly: (v) {
-                                if (v && !widget.isLoggedIn) {
-                                  widget.onLogin();
-                                  return;
-                                }
-                                setState(() {
-                                  _favoritesOnly = v;
-                                  _selected = null;
-                                });
-                              },
-                            ),
-                          ),
-                          // 상태·날짜 종류는 왼쪽 범례 토글로 거른다.
-                          filterSection('탐지 범위', rangeFilterBox),
-                          filterSection(
-                            '확대',
-                            Row(
-                              mainAxisSize: MainAxisSize.min,
-                              children: [
-                                _RadarOverlayButton(
-                                  icon: Icons.add,
-                                  tooltip: '확대',
-                                  onTap: () => _zoomBy(1.4, size),
-                                ),
-                                const SizedBox(width: 8),
-                                _RadarOverlayButton(
-                                  icon: Icons.remove,
-                                  tooltip: '축소',
-                                  onTap: () => _zoomBy(1 / 1.4, size),
-                                ),
-                                const SizedBox(width: 8),
-                                _RadarOverlayButton(
-                                  icon: Icons.center_focus_strong,
-                                  tooltip: '확대 초기화',
-                                  onTap: _resetZoom,
-                                ),
-                              ],
-                            ),
-                          ),
-                        ],
-                      ),
-                    ),
-                  ),
                 ),
               ),
           ],
