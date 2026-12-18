@@ -1925,9 +1925,9 @@ class HelpPage extends StatelessWidget {
           ]),
           _section('캘린더 사용법', Icons.calendar_month, const [
             '주간/월간으로 전환할 수 있습니다.',
-            '날짜 아래 사각형 점은 그날 시작·마감·발표되는 이벤트가 있다는 뜻입니다.',
+            '날짜 칸 안에 그날 이벤트가 색 사각형 아이콘+이벤트명 행으로 왼쪽 정렬돼 여러 줄 표시됩니다. 초록은 시작, 빨강은 마감, 파랑은 발표이고, 칸에 다 안 들어가면 "+N건"으로 축약됩니다.',
             '날짜를 누르면 그날의 이벤트가 표 형태 모달로 열립니다. 오른쪽 위 X 버튼이나 바깥 영역을 눌러 닫을 수 있습니다.',
-            '"즐겨찾기만" 토글을 켜면 즐겨찾기 이벤트의 날짜 점과 목록만 표시됩니다.',
+            '"즐겨찾기만" 토글을 켜면 즐겨찾기 이벤트만 칸과 목록에 표시됩니다.',
           ]),
           _section('레이더 사용법', Icons.radar, const [
             '점 하나가 이벤트 하나입니다. 날짜가 속한 링 구간이 가까울수록 날짜가 가깝고, 같은 구간 안에서는 점들이 구간 전체에 골고루 퍼져 표시됩니다.',
@@ -2880,7 +2880,7 @@ class FavoritesView extends StatelessWidget {
 }
 
 // ─────────────────────────────────────────────────────────────
-// 3) 캘린더 뷰: 주간/월간 토글, 시작/마감/발표 사각형 점 마커
+// 3) 캘린더 뷰: 주간/월간 토글, 셀 안에 아이콘+이벤트명 행 여러 줄 표시
 // ─────────────────────────────────────────────────────────────
 class CalendarView extends StatefulWidget {
   const CalendarView({
@@ -2961,18 +2961,20 @@ class _CalendarViewState extends State<CalendarView> {
               .where((e) => widget.favoriteIds.contains(e.id))
               .toList()
         : widget.events;
-    // 날짜별 시작/마감/발표 개수를 미리 세어 셀마다 전체를 다시 훑지 않는다.
-    final counts = <String, List<int>>{};
-    void bump(DateTime? d, int slot) {
+    // 날짜별 (이벤트, 날짜 종류 색) 목록을 미리 모아 셀마다 전체를 다시 훑지 않는다.
+    // 셀 안에는 이 목록을 아이콘+이벤트명 행으로 왼쪽 정렬해 여러 줄 보여준다.
+    final entriesByDay = <String, List<(PrizeEvent, Color)>>{};
+    void addEntry(DateTime? d, PrizeEvent e, Color c) {
       if (d == null) return;
       final key = '${d.year}-${d.month}-${d.day}';
-      (counts[key] ??= [0, 0, 0])[slot]++;
+      (entriesByDay[key] ??= []).add((e, c));
     }
 
     for (final e in visibleEvents) {
-      bump(e.startDate, 0);
-      bump(e.endDate, 1);
-      bump(e.announceDate, 2);
+      // 마감(빨강)을 먼저 보여줘 급한 날짜가 셀 위쪽에 오게 한다.
+      addEntry(e.endDate, e, endColor);
+      addEntry(e.startDate, e, startColor);
+      addEntry(e.announceDate, e, announceColor);
     }
     // 달력만 크게 보여주고, 날짜를 누르면 그날 이벤트를 표 모달로 띄운다.
     // (모바일/태블릿/PC 모두 목록이 화면 밖으로 밀려 안 보이는 문제 방지)
@@ -2984,7 +2986,7 @@ class _CalendarViewState extends State<CalendarView> {
           child: Column(
             mainAxisSize: MainAxisSize.min,
             children: [
-              _calendarPanel(context, days, counts, visibleEvents),
+              _calendarPanel(context, days, entriesByDay, visibleEvents),
               const SizedBox(height: 10),
               Text(
                 '날짜를 누르면 그날의 이벤트가 모달로 열립니다.',
@@ -3004,7 +3006,7 @@ class _CalendarViewState extends State<CalendarView> {
   Widget _calendarPanel(
     BuildContext context,
     List<DateTime?> days,
-    Map<String, List<int>> counts,
+    Map<String, List<(PrizeEvent, Color)>> entriesByDay,
     List<PrizeEvent> visibleEvents,
   ) {
     final theme = Theme.of(context);
@@ -3109,11 +3111,12 @@ class _CalendarViewState extends State<CalendarView> {
             const SizedBox(height: 6),
             LayoutBuilder(
               builder: (context, c) {
-                // 셀 높이를 너비에 맞춰 반응형으로: 모바일은 촘촘하게, 넓으면 여유 있게.
+                // 셀 안에 이벤트명 행이 여러 줄 들어가도록 셀을 세로로 길게 잡는다.
+                // 모바일에서도 글자가 10px 아래로 내려가지 않게 최소 높이를 보장한다.
                 final cellW = c.maxWidth / 7;
                 final cellH = _weekly
-                    ? (cellW * 1.05).clamp(64.0, 110.0)
-                    : (cellW * 0.85).clamp(52.0, 92.0);
+                    ? (cellW * 1.9).clamp(104.0, 172.0)
+                    : (cellW * 1.7).clamp(96.0, 138.0);
                 return GridView.builder(
                   shrinkWrap: true,
                   physics: const NeverScrollableScrollPhysics(),
@@ -3122,8 +3125,14 @@ class _CalendarViewState extends State<CalendarView> {
                     mainAxisExtent: cellH,
                   ),
                   itemCount: days.length,
-                  itemBuilder: (_, i) =>
-                      _dayCell(context, days[i], counts, visibleEvents),
+                  itemBuilder: (_, i) => _dayCell(
+                    context,
+                    days[i],
+                    entriesByDay,
+                    visibleEvents,
+                    cellW,
+                    cellH,
+                  ),
                 );
               },
             ),
@@ -3169,13 +3178,16 @@ class _CalendarViewState extends State<CalendarView> {
   Widget _dayCell(
     BuildContext context,
     DateTime? day,
-    Map<String, List<int>> counts,
+    Map<String, List<(PrizeEvent, Color)>> entriesByDay,
     List<PrizeEvent> visibleEvents,
+    double cellW,
+    double cellH,
   ) {
     if (day == null) return const SizedBox.shrink();
     final theme = Theme.of(context);
-    final c = counts['${day.year}-${day.month}-${day.day}'] ?? const [0, 0, 0];
-    final total = c[0] + c[1] + c[2];
+    final entries =
+        entriesByDay['${day.year}-${day.month}-${day.day}'] ??
+        const <(PrizeEvent, Color)>[];
     final isSelected = _sameDay(day, _selected);
     final isToday = _sameDay(day, DateTime.now());
     final dimmed = _weekly && day.month != _selected.month;
@@ -3184,6 +3196,22 @@ class _CalendarViewState extends State<CalendarView> {
         : day.weekday == DateTime.saturday
         ? announceColor
         : null;
+    // 반응형 글자 크기: 모바일 최소 10px, 넓은 화면은 12px까지.
+    final fontSize = cellW < 58
+        ? 10.0
+        : cellW < 92
+        ? 11.0
+        : 12.0;
+    final rowH = fontSize * 1.45;
+    // 날짜 숫자 줄(약 22px)을 빼고 셀 높이에 들어가는 행 수.
+    // 넘치면 마지막 줄을 "+N건" 축약으로 바꾼다.
+    final maxRows = ((cellH - 30) / rowH).floor().clamp(1, 7);
+    final overflow = entries.length > maxRows;
+    final shown = overflow ? maxRows - 1 : entries.length;
+    final hiddenCount = entries.length - shown;
+    final nameColor = dimmed
+        ? theme.colorScheme.onSurfaceVariant.withValues(alpha: 0.45)
+        : theme.colorScheme.onSurface;
     return Padding(
       padding: const EdgeInsets.all(2),
       child: InkWell(
@@ -3203,15 +3231,15 @@ class _CalendarViewState extends State<CalendarView> {
                 ? Border.all(color: theme.colorScheme.primary)
                 : null,
           ),
+          padding: const EdgeInsets.fromLTRB(5, 4, 4, 4),
           child: Column(
-            mainAxisAlignment: MainAxisAlignment.center,
-            mainAxisSize: MainAxisSize.min,
+            crossAxisAlignment: CrossAxisAlignment.start,
             children: [
               Text(
                 '${day.day}',
                 style: TextStyle(
-                  fontSize: 15,
-                  height: 1.1,
+                  fontSize: 14,
+                  height: 1.15,
                   color: dimmed
                       ? theme.colorScheme.onSurfaceVariant.withValues(
                           alpha: 0.45,
@@ -3222,25 +3250,45 @@ class _CalendarViewState extends State<CalendarView> {
                       : FontWeight.normal,
                 ),
               ),
-              const SizedBox(height: 4),
-              SizedBox(
-                height: 8,
-                child: Row(
-                  mainAxisAlignment: MainAxisAlignment.center,
-                  children: [
-                    if (c[0] > 0) _marker(startColor),
-                    if (c[1] > 0) _marker(endColor),
-                    if (c[2] > 0) _marker(announceColor),
-                  ],
+              const SizedBox(height: 3),
+              // 아이콘(색 사각형) + 이벤트명 행을 왼쪽 정렬로 여러 줄 표시.
+              // 시작 초록 / 마감 빨강 / 발표 파랑 규칙 유지.
+              for (final (event, color) in entries.take(shown))
+                SizedBox(
+                  height: rowH,
+                  child: Row(
+                    children: [
+                      SquareDot(
+                        color: dimmed ? color.withValues(alpha: 0.45) : color,
+                        size: fontSize - 3,
+                      ),
+                      const SizedBox(width: 4),
+                      Expanded(
+                        child: Text(
+                          event.displayName,
+                          maxLines: 1,
+                          overflow: TextOverflow.ellipsis,
+                          style: TextStyle(
+                            fontSize: fontSize,
+                            height: 1.2,
+                            color: nameColor,
+                          ),
+                        ),
+                      ),
+                    ],
+                  ),
                 ),
-              ),
-              if (_weekly && total > 0)
-                Text(
-                  '$total건',
-                  style: TextStyle(
-                    fontSize: 10,
-                    height: 1.2,
-                    color: theme.colorScheme.onSurfaceVariant,
+              if (overflow)
+                SizedBox(
+                  height: rowH,
+                  child: Text(
+                    '+$hiddenCount건',
+                    style: TextStyle(
+                      fontSize: fontSize,
+                      height: 1.2,
+                      fontWeight: FontWeight.w600,
+                      color: theme.colorScheme.onSurfaceVariant,
+                    ),
                   ),
                 ),
             ],
@@ -3544,13 +3592,6 @@ class _CalendarViewState extends State<CalendarView> {
       ),
     );
   }
-
-  Widget _marker(Color c) => Container(
-    width: 8,
-    height: 8,
-    margin: const EdgeInsets.symmetric(horizontal: 1.5),
-    color: c,
-  );
 
   Widget _typeChip(Color c, String label) {
     return Container(
