@@ -39,7 +39,7 @@ KST = timezone(timedelta(hours=9))
 USER_AGENT = "DropRadar/1.0 (personal RSS aggregator; +https://github.com/devtoxa/drop_radar)"
 RETENTION_DAYS = 14
 EMPTY_DISPLAY = "추적중"  # 크롤링 가능하지만 아직 못 찾은 빈 값 표시 (? 표시)
-ROBOTS_DISPLAY = "확인 필요"  # robots.txt로 막힌 항목의 빈 값 표시 (! 확인 필요)
+ROBOTS_DISPLAY = "직접 확인 필요"  # robots.txt로 막힌 항목의 빈 값 표시 (! 직접 확인 필요)
 ROBOTS_UA = "DropRadar"
 # 의미분석 입력용으로 저장하는 수집 내용의 길이 제한.
 # 공개 저장소 docs/data.json에 들어가므로 description+content 합쳐서 짧게 둔다.
@@ -1834,7 +1834,7 @@ def merge_archive_items(*item_lists: list[dict]) -> list[dict]:
 def item_status(item: dict) -> str:
     """앱 표시용 상태.
 
-    robots_blocked(! 확인 필요) > unverified(? 미확인) >
+    robots_blocked(! 직접 확인 필요) > unverified(? 미확인) >
     tracking(? 추적중) > complete 순으로 겹치지 않게 하나만 고른다.
     """
     if item.get("robots_blocked"):
@@ -1849,7 +1849,7 @@ def item_status(item: dict) -> str:
 
 
 def empty_display(item: dict) -> str:
-    """빈 날짜/상품명 표시 문구. robots 차단이면 확인 필요, 아니면 추적중."""
+    """빈 날짜/상품명 표시 문구. robots 차단이면 직접 확인 필요, 아니면 추적중."""
     return ROBOTS_DISPLAY if item.get("robots_blocked") else EMPTY_DISPLAY
 
 

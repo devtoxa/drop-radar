@@ -768,7 +768,7 @@ class RobotsTest(unittest.TestCase):
         self.assertIn("경품명: 추적중", crawler.item_description(tracking))
         blocked = dict(tracking, robots_blocked=True)
         self.assertEqual(crawler.item_status(blocked), "robots_blocked")
-        self.assertIn("경품명: 확인 필요", crawler.item_description(blocked))
+        self.assertIn("경품명: 직접 확인 필요", crawler.item_description(blocked))
         complete = make()
         self.assertEqual(crawler.item_status(complete), "complete")
         # RSS에 robotsBlocked/status가 실린다
@@ -782,10 +782,10 @@ class RobotsTest(unittest.TestCase):
         node = root.find("./channel/item")
         self.assertEqual(node.findtext("dropradar:robotsBlocked", namespaces=ns), "true")
         self.assertEqual(node.findtext("dropradar:status", namespaces=ns), "robots_blocked")
-        self.assertEqual(node.findtext("dropradar:prizeName", namespaces=ns), "확인 필요")
+        self.assertEqual(node.findtext("dropradar:prizeName", namespaces=ns), "직접 확인 필요")
 
     def test_unverified_label_after_semantic_judgement(self):
-        # 레이블 확정: ! = 확인 필요(robots), ? = 미확인(근거 약함)
+        # 레이블 확정: ! = 직접 확인 필요(robots), ? = 미확인(근거 약함)
         weak = make(title="경품 증정 행사 안내", guid="google_news:x",
                     end=None, announce=None, source="구글 뉴스")
         weak.update({"source_key": "google_news", "start_date": None,
@@ -795,7 +795,7 @@ class RobotsTest(unittest.TestCase):
         self.assertTrue(crawler.is_unverified_item(weak))
         self.assertEqual(crawler.item_status(weak), "unverified")
         self.assertIn("상태: ? 미확인", crawler.item_description(weak))
-        # robots 차단이면 미확인보다 ! 확인 필요가 우선한다.
+        # robots 차단이면 미확인보다 ! 직접 확인 필요가 우선한다.
         blocked = dict(weak, robots_blocked=True)
         self.assertEqual(crawler.item_status(blocked), "robots_blocked")
         self.assertFalse(crawler.is_unverified_item(blocked))
