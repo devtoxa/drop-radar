@@ -240,7 +240,7 @@ Future<List<PrizeEvent>> fetchEvents() async {
         ),
       )
       // 실제 경품이 확인된 이벤트만 앱에 표시한다. 상품명이 비어 있는
-      // 항목은 의미분석으로 채워진 뒤에야 Grid/캘린더/레이더/검색에 나온다.
+      // 항목은 의미분석으로 채워진 뒤에야 Search/캘린더/레이더에 나온다.
       // 실제 응모 이벤트가 아니라고 판정된(is_event=false) 항목도 숨긴다.
       // 판정 전(null) 항목은 상품명 기준만으로 표시한다.
       .where((e) => e.hasActualPrize && e.isEvent != false)
@@ -314,7 +314,7 @@ String fmtDate(DateTime? d, {bool robotsBlocked = false}) => d == null
 const startColor = Color(0xFF03C75A); // 시작일 초록
 const endColor = Color(0xFFE5484D); // 마감일 빨강
 const announceColor = Color(0xFF2F6FED); // 발표일 파랑
-const headerGreen = Color(0xFFDFF5E7); // Grid 헤더 연녹색
+const headerGreen = Color(0xFFDFF5E7); // Search 헤더 연녹색
 
 /// 사각형 점 마커 (범례·기간·캘린더·레이더 공용)
 class SquareDot extends StatelessWidget {
@@ -417,7 +417,7 @@ List<String> categoriesOf(List<PrizeEvent> events) {
   return [for (final e in events) if (seen.add(e.category)) e.category];
 }
 
-/// Grid/레이더 공용 필터: 카테고리 칩 + "즐겨찾기만" 토글
+/// Search/레이더 공용 필터: 카테고리 칩 + "즐겨찾기만" 토글
 class EventFilterBar extends StatelessWidget {
   const EventFilterBar({
     super.key,
@@ -483,7 +483,7 @@ class EventFilterBar extends StatelessWidget {
 }
 
 /// 원본 이벤트 페이지로 이동하기 전에 확인 모달을 띄운다.
-/// Grid 행·카드·캘린더 모달·레이더 상세·검색 결과가 모두 이 함수를 거친다.
+/// Search 행·카드·캘린더 모달·레이더 상세·검색 결과가 모두 이 함수를 거친다.
 Future<void> openEventLink(BuildContext context, PrizeEvent e) async {
   final uri = Uri.tryParse(e.link);
   if (uri == null || !uri.hasScheme) return;
@@ -570,7 +570,7 @@ class HomePage extends StatefulWidget {
 }
 
 class _HomePageState extends State<HomePage> {
-  int _tab = 0; // 0: 홈(검색+Grid 합본) 1: 캘린더 2: 레이더 3: 즐겨찾기
+  int _tab = 0; // 0: Search(검색+목록 합본) 1: 캘린더 2: 레이더 3: 즐겨찾기
   int _resetCounter = 0;
   bool _exited = false;
   late Future<List<PrizeEvent>> _eventsFuture;
@@ -992,9 +992,9 @@ class _HomePageState extends State<HomePage> {
           }
           final events = snap.data ?? [];
           final feedIds = events.map((e) => e.id).toSet();
-          // Grid 즐겨찾기 필터에서 만료된 즐겨찾기도 보이게 병합
+          // Search 즐겨찾기 필터에서 만료된 즐겨찾기도 보이게 병합
           // (피드에 있는 이벤트는 피드 쪽 정보를 우선)
-          final gridEvents = [
+          final searchEvents = [
             ...events,
             for (final e in _favoriteEvents)
               if (!feedIds.contains(e.id)) e,
@@ -1002,9 +1002,9 @@ class _HomePageState extends State<HomePage> {
           return IndexedStack(
             index: _tab,
             children: [
-              HomeGridView(
-                key: ValueKey('home-grid-$_resetCounter'),
-                events: gridEvents,
+              SearchView(
+                key: ValueKey('search-$_resetCounter'),
+                events: searchEvents,
                 feedIds: feedIds,
                 favoriteIds: _favoriteIds,
                 isLoggedIn: _user != null,
@@ -1031,7 +1031,7 @@ class _HomePageState extends State<HomePage> {
               ),
               FavoritesView(
                 key: ValueKey('fav-$_resetCounter'),
-                events: gridEvents,
+                events: searchEvents,
                 feedIds: allFeedIds,
                 favoriteIds: _favoriteIds,
                 isLoggedIn: _user != null,
@@ -1047,7 +1047,7 @@ class _HomePageState extends State<HomePage> {
         selectedIndex: _tab,
         onDestinationSelected: (i) => setState(() => _tab = i),
         destinations: const [
-          NavigationDestination(icon: Icon(Icons.home), label: '홈'),
+          NavigationDestination(icon: Icon(Icons.search), label: 'Search'),
           NavigationDestination(icon: Icon(Icons.calendar_month), label: '캘린더'),
           NavigationDestination(icon: Icon(Icons.radar), label: '레이더'),
           NavigationDestination(icon: Icon(Icons.star), label: '즐겨찾기'),
@@ -1357,7 +1357,7 @@ List<SearchResult> semanticSearch(List<PrizeEvent> events, String query) {
 // ─────────────────────────────────────────────────────────────
 // 검색 추천어 (구글처럼 입력 중 작은 박스로 자동완성)
 // 상품명·검색 태그·카테고리·인기 키워드에서 뽑고, 고르거나
-// 엔터를 눌러야 검색이 실행된다. 입력 중에는 결과/Grid를
+// 엔터를 눌러야 검색이 실행된다. 입력 중에는 결과 목록을
 // 전부 다시 보여주지 않는다.
 // ─────────────────────────────────────────────────────────────
 const popularSearchKeywords = [
@@ -1523,7 +1523,7 @@ class SearchAutocompleteField extends StatefulWidget {
   final ValueChanged<String> onSubmitted;
   final ValueChanged<String> onTextChanged;
   final List<String> extraSuggestions;
-  final bool pill; // 홈 상단의 큰 둥근 검색창 스타일
+  final bool pill; // Search 상단의 큰 둥근 검색창 스타일
 
   @override
   State<SearchAutocompleteField> createState() =>
@@ -1541,7 +1541,7 @@ class _SearchAutocompleteFieldState extends State<SearchAutocompleteField> {
     _focus.addListener(() {
       if (mounted) setState(() {});
     });
-    // 부모가 onTextChanged에서 setState하지 않는 화면(Grid)에서도
+    // 부모가 onTextChanged에서 setState하지 않는 화면(Search)에서도
     // 입력할 때마다 추천 박스가 다시 그려지게 컨트롤러를 직접 듣는다.
     widget.controller.addListener(_onControllerChanged);
   }
@@ -1916,17 +1916,17 @@ class HelpPage extends StatelessWidget {
           _section('DropRadar 소개', Icons.radar, const [
             '경품 응모 이벤트 소식을 모아 보여주는 앱입니다.',
             '이벤트 정보는 RSS 피드로 수집·갱신되며, 앱을 열 때마다 최신 피드를 가져와 표시합니다.',
-            '앱을 열면 홈 탭이 먼저 나옵니다. 홈은 상단 검색 영역 아래에 Grid 목록이 바로 이어지는 한 화면이고, 하단 탭은 홈·캘린더·레이더·즐겨찾기입니다. 상단 DropRadar 로고를 누르면 홈으로 돌아가 검색·필터가 초기화됩니다. 오른쪽 위 전원 버튼으로 종료할 수 있습니다.',
+            '앱을 열면 Search 탭이 먼저 나옵니다. Search는 상단 검색 영역 아래에 이벤트 목록이 바로 이어지는 한 화면이고, 하단 탭은 Search·캘린더·레이더·즐겨찾기입니다. 상단 DropRadar 로고를 누르면 Search로 돌아가 검색·필터가 초기화됩니다. 오른쪽 위 전원 버튼으로 종료할 수 있습니다.',
           ]),
-          _section('홈(Grid) 사용법', Icons.home, const [
-            '상단에서 검색하고, 바로 아래 Grid 표에서 경품명/이벤트명과 기간을 한눈에 봅니다. 검색 전에는 마감 임박 순 전체 목록, 검색하면 같은 화면에서 관련도 순 결과 Grid로 바뀝니다.',
+          _section('Search 사용법', Icons.search, const [
+            '상단에서 검색하고, 바로 아래 표에서 경품명/이벤트명과 기간을 한눈에 봅니다. 검색 전에는 마감 임박 순 전체 목록, 검색하면 같은 화면에서 관련도 순 결과로 바뀝니다.',
             '검색창에 입력하면 구글처럼 아래 작은 박스에 추천 검색어가 뜹니다. 추천을 누르거나 엔터를 눌러야 검색이 실행되고, 입력 중에는 결과가 전부 다시 나열되지 않습니다. 검색은 상품명·이벤트명·카테고리·설명을 의미분석해 관련도 순으로 보여줍니다. 추천 박스에는 비슷한 검색어와 실제 관련 이벤트가 함께 뜨고, 초성(ㅇㅇㅍㄷ)으로 입력해도 아이패드 같은 단어를 추천합니다. 예를 들어 "아이패드"를 입력하면 태블릿·에어팟이, "치킨"을 입력하면 음식·상품권이 추천되고, "폰"으로 검색하면 스마트폰 경품도, "상품권"으로 검색하면 쿠폰·기프트카드도 함께 나옵니다. 검색 태그가 없는 이벤트도 상품명·이벤트명·설명에서 뽑은 단어로 추천됩니다. 카테고리 칩과 "즐겨찾기만" 토글로 더 좁힐 수 있고, "검색 지우기"를 누르면 전체 목록으로 돌아갑니다.',
             '아래 페이지 번호로 넘기며 봅니다(페이지당 8개). 행을 누르면 이동 확인 후 원본 이벤트 페이지가 열립니다.',
           ]),
           _section('캘린더 사용법', Icons.calendar_month, const [
             '주간/월간으로 전환할 수 있습니다.',
             '날짜 아래 사각형 점은 그날 시작·마감·발표되는 이벤트가 있다는 뜻입니다.',
-            '날짜를 누르면 그날의 이벤트가 Grid 형태 모달로 열립니다. 오른쪽 위 X 버튼이나 바깥 영역을 눌러 닫을 수 있습니다.',
+            '날짜를 누르면 그날의 이벤트가 표 형태 모달로 열립니다. 오른쪽 위 X 버튼이나 바깥 영역을 눌러 닫을 수 있습니다.',
             '"즐겨찾기만" 토글을 켜면 즐겨찾기 이벤트의 날짜 점과 목록만 표시됩니다.',
           ]),
           _section('레이더 사용법', Icons.radar, const [
@@ -1947,7 +1947,7 @@ class HelpPage extends StatelessWidget {
             '로그인은 이메일/비밀번호 직접 입력 또는 Google 로그인을 쓸 수 있습니다.',
             '하단 즐겨찾기 탭이나 오른쪽 위 회원정보 메뉴의 "즐겨찾기 관리"에서 즐겨찾기 목록을 모아 보고 별을 눌러 해제할 수 있습니다.',
             '이미 지난 즐겨찾기는 목록 아래쪽에 취소선과 회색, "만료됨" 배지로 표시됩니다.',
-            'Grid·캘린더·레이더에서 "즐겨찾기만" 토글을 켜면 즐겨찾기한 이벤트만 보입니다.',
+            'Search·캘린더·레이더에서 "즐겨찾기만" 토글을 켜면 즐겨찾기한 이벤트만 보입니다.',
           ]),
           Card(
             child: Padding(
@@ -2019,12 +2019,12 @@ class HelpPage extends StatelessWidget {
 }
 
 // ─────────────────────────────────────────────────────────────
-// 1) 홈(Grid 합본) 뷰: 상단 검색 영역 아래에 Grid 목록이 바로 이어진다.
-//    검색하면 같은 화면에서 목록이 검색 결과 Grid로 바뀐다.
-//    Grid 컬럼: ★ | 경품명/이벤트명 | 기간(■ 시작/마감/발표 3줄), 페이지당 8개
+// 1) Search 뷰: 상단 검색 영역 아래에 이벤트 목록이 바로 이어진다.
+//    검색하면 같은 화면에서 목록이 검색 결과로 바뀐다.
+//    목록 컬럼: ★ | 경품명/이벤트명 | 기간(■ 시작/마감/발표 3줄), 페이지당 8개
 // ─────────────────────────────────────────────────────────────
-class HomeGridView extends StatefulWidget {
-  const HomeGridView({
+class SearchView extends StatefulWidget {
+  const SearchView({
     super.key,
     required this.events,
     required this.feedIds,
@@ -2044,13 +2044,13 @@ class HomeGridView extends StatefulWidget {
   final VoidCallback onLogin;
 
   @override
-  State<HomeGridView> createState() => _HomeGridViewState();
+  State<SearchView> createState() => _SearchViewState();
 }
 
-class _HomeGridViewState extends State<HomeGridView> {
+class _SearchViewState extends State<SearchView> {
   static const _pageSize = 8;
   final _searchCtrl = TextEditingController();
-  String _query = ''; // 확정된 검색어만 Grid에 반영 (입력 중엔 추천 박스만)
+  String _query = ''; // 확정된 검색어만 목록에 반영 (입력 중엔 추천 박스만)
   String _typed = ''; // 입력 중인 글자 (추천 박스용)
   String? _category;
   bool _favoritesOnly = false;
@@ -2122,7 +2122,7 @@ class _HomeGridViewState extends State<HomeGridView> {
   }
 
   /// 상단 검색 영역. 검색 전에는 로고+큰 검색창+칩(구글 느낌),
-  /// 검색 후에는 로고를 접고 검색창+결과 안내만 남겨 Grid를 넓게 본다.
+  /// 검색 후에는 로고를 접고 검색창+결과 안내만 남겨 목록을 넓게 본다.
   Widget _searchHeader(String q, int total) {
     final categories = categoriesOf(
         widget.events.where((e) => e.hasActualPrize).toList());
@@ -2245,9 +2245,9 @@ class _HomeGridViewState extends State<HomeGridView> {
         constraints: const BoxConstraints(maxWidth: 900),
         child: Column(
           children: [
-            // 검색 영역부터 Grid 행까지 한 스크롤로 이어진다.
+            // 검색 영역부터 목록 행까지 한 스크롤로 이어진다.
             // 추천 박스가 떠도 화면이 넘치지 않고, 아래로 내리면
-            // 검색 영역이 접히듯 지나가 Grid만 넓게 보인다.
+            // 검색 영역이 접히듯 지나가 목록만 넓게 보인다.
             Expanded(
               child: RefreshIndicator(
                 onRefresh: widget.onRefresh,
@@ -2289,7 +2289,7 @@ class _HomeGridViewState extends State<HomeGridView> {
                           Padding(
                             padding:
                                 const EdgeInsets.symmetric(horizontal: 16),
-                            child: _gridHeader(),
+                            child: _listHeader(),
                           ),
                         ],
                       ),
@@ -2313,7 +2313,7 @@ class _HomeGridViewState extends State<HomeGridView> {
                         padding: const EdgeInsets.symmetric(horizontal: 16),
                         sliver: SliverList(
                           delegate: SliverChildBuilderDelegate(
-                            (_, i) => _gridRow(pageItems[i]),
+                            (_, i) => _listRow(pageItems[i]),
                             childCount: pageItems.length,
                           ),
                         ),
@@ -2347,7 +2347,7 @@ class _HomeGridViewState extends State<HomeGridView> {
     );
   }
 
-  Widget _gridHeader() {
+  Widget _listHeader() {
     return Container(
       decoration: BoxDecoration(
         color: headerGreen,
@@ -2373,7 +2373,7 @@ class _HomeGridViewState extends State<HomeGridView> {
     );
   }
 
-  Widget _gridRow(PrizeEvent e) {
+  Widget _listRow(PrizeEvent e) {
     final isFav = widget.favoriteIds.contains(e.id);
     final name = prizeLabel(e);
     final sub = e.displayName != name ? e.displayName : e.category;
@@ -2572,7 +2572,7 @@ class _HomeGridViewState extends State<HomeGridView> {
 }
 
 // ─────────────────────────────────────────────────────────────
-// 즐겨찾기 관리 뷰: Grid 형태 목록, 지난 것은 취소선+회색+만료됨 배지
+// 즐겨찾기 관리 뷰: 표 형태 목록, 지난 것은 취소선+회색+만료됨 배지
 // ─────────────────────────────────────────────────────────────
 class FavoritesView extends StatelessWidget {
   const FavoritesView({
@@ -2974,7 +2974,7 @@ class _CalendarViewState extends State<CalendarView> {
       bump(e.endDate, 1);
       bump(e.announceDate, 2);
     }
-    // 달력만 크게 보여주고, 날짜를 누르면 그날 이벤트를 Grid 모달로 띄운다.
+    // 달력만 크게 보여주고, 날짜를 누르면 그날 이벤트를 표 모달로 띄운다.
     // (모바일/태블릿/PC 모두 목록이 화면 밖으로 밀려 안 보이는 문제 방지)
     return SingleChildScrollView(
       padding: const EdgeInsets.fromLTRB(12, 12, 12, 16),
@@ -3134,7 +3134,7 @@ class _CalendarViewState extends State<CalendarView> {
   }
 
   Widget _favoritesButton() {
-    // Grid/레이더와 같은 "즐겨찾기만" 토글
+    // Search/레이더와 같은 "즐겨찾기만" 토글
     if (_favoritesOnly) {
       return FilledButton.icon(
         onPressed: () => setState(() => _favoritesOnly = false),
@@ -3250,7 +3250,7 @@ class _CalendarViewState extends State<CalendarView> {
     );
   }
 
-  /// 날짜를 누르면 그날 이벤트를 Grid 형태 모달로 띄운다.
+  /// 날짜를 누르면 그날 이벤트를 표 형태 모달로 띄운다.
   /// 오른쪽 위 X 버튼과 바깥 영역 탭으로 닫을 수 있다.
   void _openDayModal(DateTime day, List<PrizeEvent> visibleEvents) {
     setState(() => _selected = day);
@@ -3377,12 +3377,12 @@ class _CalendarViewState extends State<CalendarView> {
               : Column(
                   mainAxisSize: MainAxisSize.min,
                   children: [
-                    _modalGridHeader(),
+                    _modalListHeader(),
                     Flexible(
                       child: ListView.builder(
                         shrinkWrap: true,
                         itemCount: dayEvents.length,
-                        itemBuilder: (_, i) => _modalGridRow(
+                        itemBuilder: (_, i) => _modalListRow(
                           day,
                           dayEvents[i],
                           setModalState,
@@ -3396,7 +3396,7 @@ class _CalendarViewState extends State<CalendarView> {
     );
   }
 
-  Widget _modalGridHeader() {
+  Widget _modalListHeader() {
     Widget cell(String label, int flex) => Expanded(
       flex: flex,
       child: Container(
@@ -3428,7 +3428,7 @@ class _CalendarViewState extends State<CalendarView> {
     );
   }
 
-  Widget _modalGridRow(
+  Widget _modalListRow(
     DateTime day,
     PrizeEvent e,
     StateSetter setModalState,
