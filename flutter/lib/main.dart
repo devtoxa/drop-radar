@@ -63,6 +63,7 @@ class PrizeEvent {
     this.announceDate,
     this.prizeName,
     this.pubDate,
+    this.description,
   });
 
   final String id; // RSS guid (고정 ID, 즐겨찾기 키)
@@ -75,6 +76,7 @@ class PrizeEvent {
   final DateTime? announceDate;
   final String? prizeName;
   final DateTime? pubDate;
+  final String? description;
 
   String get displayName =>
       (eventName != null && eventName!.isNotEmpty) ? eventName! : title;
@@ -151,6 +153,7 @@ Future<List<PrizeEvent>> fetchEvents() async {
         'announceDate': textOf(item, 'announceDate'),
         'prizeName': textOf(item, 'prizeName'),
         'pubDate': textOf(item, 'pubDate'),
+        'description': textOf(item, 'description'),
       },
   ];
 
@@ -169,6 +172,7 @@ Future<List<PrizeEvent>> fetchEvents() async {
           endDate: DateTime.tryParse(j['endDate'] ?? ''),
           announceDate: DateTime.tryParse(j['announceDate'] ?? ''),
           pubDate: _parseRfc822(j['pubDate']),
+          description: j['description'],
         ),
       )
       .toList();
@@ -456,6 +460,7 @@ class HomePage extends StatefulWidget {
 
 class _HomePageState extends State<HomePage> {
   int _tab = 0;
+  bool _showSearchHome = true; // 첫 진입은 구글 느낌 검색 홈
   int _resetCounter = 0;
   bool _exited = false;
   late Future<List<PrizeEvent>> _eventsFuture;
@@ -512,7 +517,7 @@ class _HomePageState extends State<HomePage> {
 
   void _goHome() {
     setState(() {
-      _tab = 0;
+      _showSearchHome = true;
       _resetCounter++; // 검색·필터·페이지 상태 초기화 (뷰 재생성)
     });
   }
@@ -858,6 +863,14 @@ class _HomePageState extends State<HomePage> {
             for (final e in _favoriteEvents)
               if (!feedIds.contains(e.id)) e,
           ];
+          if (_showSearchHome) {
+            return SearchHomeView(
+              key: ValueKey('search-home-$_resetCounter'),
+              events: events,
+              favoriteIds: _favoriteIds,
+              onToggleFavorite: _toggleFavorite,
+            );
+          }
           return IndexedStack(
             index: _tab,
             children: [
@@ -894,12 +907,313 @@ class _HomePageState extends State<HomePage> {
       ),
       bottomNavigationBar: NavigationBar(
         selectedIndex: _tab,
-        onDestinationSelected: (i) => setState(() => _tab = i),
+        onDestinationSelected: (i) => setState(() {
+          _tab = i;
+          _showSearchHome = false;
+        }),
         destinations: const [
           NavigationDestination(icon: Icon(Icons.table_chart), label: 'Grid'),
           NavigationDestination(icon: Icon(Icons.calendar_month), label: '캘린더'),
           NavigationDestination(icon: Icon(Icons.radar), label: '레이더'),
         ],
+      ),
+    );
+  }
+}
+
+
+
+// ─────────────────────────────────────────────────────────────
+// 의미분석 검색 (앱 안에서 동작, 외부 API 없음)
+// 동의어 확장 + 띄어쓰기 무시 + 토큰/부분일치/유사도 점수
+// ─────────────────────────────────────────────────────────────
+class SearchResult {
+  const SearchResult(this.event, this.score);
+  final PrizeEvent event;
+  final double score;
+}
+
+const _synonymGroups = <List<String>>[
+  ['폰', '스마트폰', '휴대폰', '핸드폰', '아이폰', '갤럭시', '모바일'],
+  ['상품권', '기프트카드', '쿠폰', '포인트', '페이', '네이버페이', '온누리'],
+  ['치킨', '음식', '식품', '먹거리', '배달', '피자', '햄버거'],
+  ['커피', '카페', '스타벅스', '아메리카노', '음료'],
+  ['노트북', '랩탑', '맥북', '컴퓨터', 'pc', '데스크탑'],
+  ['태블릿', '아이패드', '갤럭시탭', '패드'],
+  ['이어폰', '에어팟', '버즈', '헤드폰', '헤드셋', '오디오'],
+  ['시계', '워치', '스마트워치', '애플워치'],
+  ['tv', '티비', '텔레비전', '모니터', '디스플레이'],
+  ['숙박', '호텔', '리조트', '펜션', '여행', '항공', '비행기'],
+  ['화장품', '뷰티', '스킨케어', '메이크업', '향수'],
+  ['옷', '패션', '의류', '신발', '운동화', '가방'],
+  ['게임', '플스', '플레이스테이션', '닌텐도', '스위치', '콘솔'],
+  ['자동차', '차', '전기차', 'suv'],
+  ['냉장고', '세탁기', '에어컨', '청소기', '가전'],
+  ['영화', '티켓', '공연', '콘서트', '뮤지컬', '문화'],
+  ['돈', '현금', '상금', '지원금', '페이백', '캐시백', '환급'],
+];
+
+const _stopWords = {
+  '경품', '이벤트', '응모', '당첨', '추첨', '증정', '무료', '행사', '참여', '신청',
+  '있는', '하는', '에서', '으로', '주세요', '찾아', '보여', '알려',
+};
+
+String _norm(String s) =>
+    s.toLowerCase().replaceAll(RegExp(r'[^0-9a-z가-힣]'), '');
+
+List<String> _tokens(String s) => s
+    .toLowerCase()
+    .split(RegExp(r'[^0-9a-z가-힣]+'))
+    .where((t) => t.isNotEmpty)
+    .toList();
+
+Set<String> _expand(String token) {
+  final out = {token};
+  for (final group in _synonymGroups) {
+    if (group.any((w) => w == token || token.contains(w) || w.contains(token))) {
+      out.addAll(group);
+    }
+  }
+  return out;
+}
+
+/// 글자 2-gram 유사도 (띄어쓰기/오타에 강하게)
+double _similarity(String a, String b) {
+  if (a.isEmpty || b.isEmpty) return 0;
+  if (a == b) return 1;
+  Set<String> grams(String s) => {
+        for (var i = 0; i + 1 < s.length; i++) s.substring(i, i + 2),
+      };
+  final ga = grams(a), gb = grams(b);
+  if (ga.isEmpty || gb.isEmpty) return 0;
+  final inter = ga.intersection(gb).length;
+  return 2 * inter / (ga.length + gb.length);
+}
+
+double _fieldScore(String? field, Set<String> terms, double weight) {
+  if (field == null || field.isEmpty) return 0;
+  final normField = _norm(field);
+  final fieldTokens = _tokens(field).map(_norm).toSet();
+  var best = 0.0;
+  for (final term in terms) {
+    final t = _norm(term);
+    if (t.isEmpty) continue;
+    double s;
+    if (fieldTokens.contains(t)) {
+      s = 1.0;
+    } else if (normField.contains(t)) {
+      s = 0.8;
+    } else {
+      s = _similarity(t, normField) * 0.7;
+      for (final ft in fieldTokens) {
+        s = math.max(s, _similarity(t, ft) * 0.75);
+      }
+      if (s < 0.35) s = 0;
+    }
+    // 원래 검색어(첫 항목) 일치를 동의어 일치보다 높게
+    if (term != terms.first) s *= 0.65;
+    best = math.max(best, s);
+  }
+  return best * weight;
+}
+
+/// 의미분석 검색: 관련도 순 결과 (점수 0 제외)
+List<SearchResult> semanticSearch(List<PrizeEvent> events, String query) {
+  final rawTokens =
+      _tokens(query).where((t) => !_stopWords.contains(t)).toList();
+  final tokens = rawTokens.isEmpty ? _tokens(query) : rawTokens;
+  if (tokens.isEmpty) return const [];
+  final now = DateTime.now();
+  final today = DateTime(now.year, now.month, now.day);
+  final wantsSoon = query.contains('마감') || query.contains('임박') ||
+      query.contains('오늘') || query.contains('이번주') || query.contains('이번 주');
+
+  final results = <SearchResult>[];
+  for (final e in events) {
+    var score = 0.0;
+    var matchedTokens = 0;
+    for (final token in tokens) {
+      final terms = _expand(token);
+      final s = _fieldScore(e.prizeName, terms, 12) +
+          _fieldScore(e.displayName, terms, 8) +
+          _fieldScore(e.category, terms, 6) +
+          _fieldScore(e.description, terms, 3);
+      if (s > 0) matchedTokens++;
+      score += s;
+    }
+    if (score <= 0) continue;
+    // 여러 단어를 모두 포함하면 가산
+    if (tokens.length > 1 && matchedTokens == tokens.length) score *= 1.3;
+    // 마감 임박 의도면 가까운 마감 가산, 지난 마감 감산
+    if (e.endDate != null) {
+      final diff = e.endDate!.difference(today).inDays;
+      if (diff < 0) {
+        score *= 0.5;
+      } else if (wantsSoon && diff <= 7) {
+        score += 5;
+      } else if (diff <= 3) {
+        score += 1;
+      }
+    }
+    results.add(SearchResult(e, score));
+  }
+  results.sort((a, b) {
+    final c = b.score.compareTo(a.score);
+    return c != 0 ? c : compareByEnd(a.event, b.event);
+  });
+  return results;
+}
+
+// ─────────────────────────────────────────────────────────────
+// 검색 홈: 구글 느낌 (가운데 로고 + 큰 검색창)
+// ─────────────────────────────────────────────────────────────
+class SearchHomeView extends StatefulWidget {
+  const SearchHomeView({
+    super.key,
+    required this.events,
+    required this.favoriteIds,
+    required this.onToggleFavorite,
+  });
+
+  final List<PrizeEvent> events;
+  final Set<String> favoriteIds;
+  final void Function(PrizeEvent) onToggleFavorite;
+
+  @override
+  State<SearchHomeView> createState() => _SearchHomeViewState();
+}
+
+class _SearchHomeViewState extends State<SearchHomeView> {
+  final _ctrl = TextEditingController();
+  String _query = '';
+
+  static const _suggestions = [
+    '상품권', '치킨', '아이패드', '에어팟', '커피', '숙박', '스마트폰', '마감 임박',
+  ];
+
+  @override
+  void dispose() {
+    _ctrl.dispose();
+    super.dispose();
+  }
+
+  void _setQuery(String q) {
+    _ctrl.text = q;
+    _ctrl.selection = TextSelection.collapsed(offset: q.length);
+    setState(() => _query = q);
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final q = _query.trim();
+    final results = q.isEmpty ? const <SearchResult>[] : semanticSearch(widget.events, q);
+    final categories = categoriesOf(widget.events);
+
+    return Center(
+      child: ConstrainedBox(
+        constraints: const BoxConstraints(maxWidth: 760),
+        child: ListView(
+          padding: const EdgeInsets.fromLTRB(20, 24, 20, 24),
+          children: [
+            SizedBox(height: q.isEmpty ? 72 : 24),
+            Center(
+              child: ClipRRect(
+                borderRadius: BorderRadius.circular(20),
+                child: Image.asset('assets/icon.png',
+                    width: 88, height: 88, fit: BoxFit.cover),
+              ),
+            ),
+            const SizedBox(height: 16),
+            const Center(
+              child: Text('DropRadar',
+                  style: TextStyle(fontSize: 42, fontWeight: FontWeight.bold)),
+            ),
+            const SizedBox(height: 8),
+            Center(
+              child: Text('어떤 경품을 찾고 계세요?',
+                  style: TextStyle(fontSize: 15, color: Colors.grey.shade600)),
+            ),
+            const SizedBox(height: 28),
+            Container(
+              decoration: BoxDecoration(
+                color: Colors.white,
+                borderRadius: BorderRadius.circular(999),
+                boxShadow: [
+                  BoxShadow(
+                    color: Colors.black.withValues(alpha: 0.08),
+                    blurRadius: 18,
+                    offset: const Offset(0, 4),
+                  ),
+                ],
+              ),
+              child: TextField(
+                controller: _ctrl,
+                autofocus: false,
+                textInputAction: TextInputAction.search,
+                style: const TextStyle(fontSize: 17),
+                decoration: InputDecoration(
+                  hintText: '상품명·이벤트·카테고리 검색 (예: 폰, 상품권)',
+                  prefixIcon: const Icon(Icons.search, size: 24),
+                  suffixIcon: q.isEmpty
+                      ? null
+                      : IconButton(
+                          icon: const Icon(Icons.close),
+                          tooltip: '지우기',
+                          onPressed: () => _setQuery(''),
+                        ),
+                  border: InputBorder.none,
+                  contentPadding:
+                      const EdgeInsets.symmetric(horizontal: 8, vertical: 18),
+                ),
+                onChanged: (v) => setState(() => _query = v),
+              ),
+            ),
+            const SizedBox(height: 20),
+            if (q.isEmpty) ...[
+              Wrap(
+                alignment: WrapAlignment.center,
+                spacing: 8,
+                runSpacing: 8,
+                children: [
+                  for (final s in _suggestions)
+                    ActionChip(
+                      avatar: const Icon(Icons.trending_up, size: 16),
+                      label: Text(s),
+                      onPressed: () => _setQuery(s),
+                    ),
+                ],
+              ),
+              const SizedBox(height: 16),
+              Wrap(
+                alignment: WrapAlignment.center,
+                spacing: 8,
+                runSpacing: 8,
+                children: [
+                  for (final c in categories)
+                    ActionChip(
+                      avatar: Icon(categoryStyle(c).$1, size: 16),
+                      label: Text(c),
+                      onPressed: () => _setQuery(c),
+                    ),
+                ],
+              ),
+            ] else ...[
+              Text(
+                results.isEmpty
+                    ? '"$q" 관련 이벤트가 없습니다. 다른 단어로 검색해보세요.'
+                    : '"$q" 관련 ${results.length}건 · 관련도 순',
+                style: TextStyle(fontSize: 13.5, color: Colors.grey.shade600),
+              ),
+              const SizedBox(height: 12),
+              for (final r in results)
+                EventCard(
+                  event: r.event,
+                  isFavorite: widget.favoriteIds.contains(r.event.id),
+                  onToggleFavorite: () => widget.onToggleFavorite(r.event),
+                ),
+            ],
+          ],
+        ),
       ),
     );
   }
@@ -949,11 +1263,11 @@ class HelpPage extends StatelessWidget {
           _section('DropRadar 소개', Icons.radar, const [
             '경품 응모 이벤트 소식을 모아 보여주는 앱입니다.',
             '이벤트 정보는 RSS 피드로 수집·갱신되며, 앱을 열 때마다 최신 피드를 가져와 표시합니다.',
-            '상단 DropRadar 로고를 누르면 홈(Grid)으로 돌아가고 검색·필터가 초기화됩니다. 오른쪽 위 전원 버튼으로 종료할 수 있습니다.',
+            '앱을 열면 검색 홈이 먼저 나옵니다. 상단 DropRadar 로고를 누르면 검색 홈으로 돌아가고, 하단 탭으로 Grid·캘린더·레이더로 이동합니다. 오른쪽 위 전원 버튼으로 종료할 수 있습니다.',
           ]),
           _section('Grid 사용법', Icons.table_chart, const [
             '표 형태로 경품명/이벤트명과 기간을 한눈에 봅니다. 마감 임박 순으로 정렬됩니다.',
-            '검색창에서 이벤트명·경품명으로 찾을 수 있고, 카테고리 칩과 "즐겨찾기만" 토글로 좁힐 수 있습니다.',
+            '검색 홈에서는 상품명·이벤트명·카테고리·설명을 의미분석해 관련도 순으로 찾습니다. 예를 들어 "폰"으로 검색하면 스마트폰 경품도, "상품권"으로 검색하면 쿠폰·기프트카드도 함께 나옵니다. Grid 검색도 같은 방식이며, 카테고리 칩과 "즐겨찾기만" 토글로 좁힐 수 있습니다.',
             '아래 페이지 번호로 넘기며 봅니다(페이지당 10개). 행을 누르면 원본 이벤트 페이지가 열립니다.',
           ]),
           _section('캘린더 사용법', Icons.calendar_month, const [
@@ -1250,16 +1564,15 @@ class _PrizeGridViewState extends State<PrizeGridView> {
   @override
   Widget build(BuildContext context) {
     final q = _query.trim();
-    final filtered =
-        widget.events.where((e) {
-          if (_category != null && e.category != _category) return false;
-          if (_favoritesOnly && !widget.favoriteIds.contains(e.id)) {
-            return false;
-          }
-          return q.isEmpty ||
-              e.displayName.contains(q) ||
-              (e.prizeName?.contains(q) ?? false);
-        }).toList()..sort(compareByEnd); // 마감 임박순
+    final base = widget.events.where((e) {
+      if (_category != null && e.category != _category) return false;
+      if (_favoritesOnly && !widget.favoriteIds.contains(e.id)) return false;
+      return true;
+    }).toList();
+    // 검색어가 있으면 의미분석 관련도 순, 없으면 마감 임박순
+    final filtered = q.isEmpty
+        ? (base..sort(compareByEnd))
+        : semanticSearch(base, q).map((r) => r.event).toList();
 
     final total = filtered.length;
     final totalPages = total == 0 ? 1 : (total + _pageSize - 1) ~/ _pageSize;
