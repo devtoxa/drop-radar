@@ -1298,7 +1298,7 @@ def in_feed(item: dict, today: date) -> bool:
 
 def item_description(item: dict) -> str:
     lines = [
-        f"이벤트명: {item.get('event_name') or item.get('title') or '미정'}",
+        f"이벤트명: {item.get('event_name') or item.get('title') or '추적중'}",
         f"시작일: {item.get('start_date') or '추적중'}",
         f"종료일: {item.get('end_date') or '추적중'}",
         f"발표일: {item.get('announce_date') or '추적중'}",
@@ -1342,7 +1342,7 @@ def build_rss(items: list[dict], title: str, link: str, description: str, now: d
         ET.SubElement(node, "description").text = item_description(item)
         ET.SubElement(node, "category").text = CATEGORIES.get(item.get("category", "etc"), "기타")
         ET.SubElement(node, f"{{{DROPRADAR_NS}}}eventName").text = (
-            item.get("event_name") or item.get("title") or "미정")
+            item.get("event_name") or item.get("title") or "추적중")
         ET.SubElement(node, f"{{{DROPRADAR_NS}}}startDate").text = item.get("start_date") or "추적중"
         ET.SubElement(node, f"{{{DROPRADAR_NS}}}endDate").text = item.get("end_date") or "추적중"
         ET.SubElement(node, f"{{{DROPRADAR_NS}}}announceDate").text = item.get("announce_date") or "추적중"

@@ -227,5 +227,139 @@ class ContentInputTest(unittest.TestCase):
             {})
 
 
+class StalePlaceholderTest(unittest.TestCase):
+    def test_feed_with_mijeong_detected(self):
+        import tempfile
+        with tempfile.TemporaryDirectory() as d:
+            rss = Path(d) / "rss.xml"
+            rss.write_text("<item>경품명: 미정</item>", encoding="utf-8")
+            self.assertTrue(enrich.feed_has_stale_placeholder(rss))
+            rss.write_text("<item>경품명: 추적중</item>", encoding="utf-8")
+            self.assertFalse(enrich.feed_has_stale_placeholder(rss))
+            self.assertFalse(
+                enrich.feed_has_stale_placeholder(Path(d) / "없음.xml"))
+
+
+class LinkFetchTest(unittest.TestCase):
+    """원본 링크를 열어 본문으로 상품명을 채우는 흐름."""
+
+    BODY = ("연말 경품 이벤트 안내. 응모 기간은 12월 18일부터 12월 28일까지이며 "
+            "추첨을 통해 네이버페이 1만원권을 증정합니다. "
+            "당첨자 발표는 12월 30일입니다.")
+
+    def test_body_excerpt_reaches_model_and_prize_filled(self):
+        item = make("연말 경품 이벤트 진행")
+        # 제목만으로 이미 분석했지만 상품명이 빈 상태
+        item["semantic_hash"] = enrich.semantic_hash(item)
+        self.assertTrue(enrich.needs_enrichment(item, TODAY))
+        seen = {}
+
+        def fake_fetch(url):
+            seen["url"] = url
+            return self.BODY
+
+        def fake_infer(it, today):
+            seen["prompt"] = enrich.build_prompt(it, today)
+            return json.dumps({"start_date": None, "end_date": None,
+                               "announce_date": None,
+                               "prize_name": "네이버페이 1만원권"},
+                              ensure_ascii=False)
+
+        checked, filled = enrich.enrich_items(
+            [item], fake_infer, TODAY, fetch_link=fake_fetch)
+        self.assertEqual(seen["url"], "https://example.com/e")
+        self.assertIn("네이버페이 1만원권", seen["prompt"])  # 발췌가 입력에 포함
+        self.assertIn("네이버페이", item["content"])
+        self.assertEqual(item["prize_name"], "네이버페이 1만원권")
+        self.assertEqual(item["link_checked_at"], "2026-12-18")
+        self.assertGreaterEqual(filled, 1)
+        # 같은 날 다시 돌려도 링크를 다시 열지 않는다
+        checked2, _ = enrich.enrich_items(
+            [item], fake_infer, TODAY, fetch_link=fake_fetch)
+        self.assertEqual(checked2, 0)
+
+    def test_rule_extraction_fills_prize_without_model(self):
+        item = make("연말 경품 이벤트", start_date="2026-12-18",
+                    end_date="2026-12-28", announce_date="2026-12-30")
+        body = "경품: 스타벅스 아메리카노 기프티콘 응모 기간은 12월 28일까지"
+
+        def fail_infer(it, today):
+            raise AssertionError("규칙으로 다 채우면 모델을 돌리지 않는다")
+
+        checked, filled = enrich.enrich_items(
+            [item], fail_infer, TODAY, fetch_link=lambda url: body)
+        self.assertEqual(item["prize_name"], "스타벅스 아메리카노 기프티콘")
+        self.assertEqual(item["prize"], item["prize_name"])
+        self.assertEqual(filled, 1)
+
+    def test_google_news_redirect_original_url_extracted(self):
+        page = ('<html><head><link rel="canonical" '
+                'href="https://news.example.com/article/1"></head></html>')
+        self.assertEqual(
+            enrich.extract_original_url(
+                page, "https://news.google.com/rss/articles/ABC"),
+            "https://news.example.com/article/1")
+        og = '<meta property="og:url" content="https://a.example.com/x?y=1&amp;z=2">'
+        self.assertEqual(
+            enrich.extract_original_url(og, "https://news.google.com/rss/articles/ABC"),
+            "https://a.example.com/x?y=1&z=2")
+        refresh = '<meta http-equiv="refresh" content="0; url=https://b.example.com/e">'
+        self.assertEqual(
+            enrich.extract_original_url(refresh, "https://news.google.com/rss/articles/ABC"),
+            "https://b.example.com/e")
+        # fetch_link_content가 원본 주소로 한 번 더 따라간다
+        calls = []
+
+        def fake_fetch(url, delay=0, timeout=0):
+            calls.append(url)
+            if "news.google.com" in url:
+                return page
+            return "<html><body>경품은 네이버페이입니다</body></html>"
+
+        body = enrich.fetch_link_content(
+            "https://news.google.com/rss/articles/ABC", fetch_fn=fake_fetch)
+        self.assertEqual(calls, ["https://news.google.com/rss/articles/ABC",
+                                 "https://news.example.com/article/1"])
+        self.assertIn("네이버페이", body)
+
+    def test_fetch_failure_keeps_analysis_going(self):
+        items = [make("12월 28일까지 경품 행사"),
+                 make("12월 29일까지 경품 행사", guid="google_news:y")]
+
+        def blocked(url):
+            raise OSError("HTTP Error 403: Forbidden")
+
+        def fake_infer(it, today):
+            return json.dumps({"end_date": "2026-12-28"}, ensure_ascii=False)
+
+        checked, filled = enrich.enrich_items(
+            items, fake_infer, TODAY, fetch_link=blocked)
+        self.assertEqual(checked, 2)  # 실패해도 다음 항목 분석 계속
+        self.assertEqual(items[0]["end_date"], "2026-12-28")
+        self.assertEqual(items[0]["link_checked_at"], "2026-12-18")
+
+    def test_only_validated_prize_from_body_accepted(self):
+        item = make("연말 경품 이벤트")
+        item["semantic_hash"] = enrich.semantic_hash(item)
+
+        def fake_infer(it, today):
+            # 본문에 없는 상품명은 거부돼야 한다
+            return json.dumps({"prize_name": "아이폰 17 프로"},
+                              ensure_ascii=False)
+
+        enrich.enrich_items([item], fake_infer, TODAY,
+                            fetch_link=lambda url: self.BODY)
+        self.assertEqual(item["prize_name"], "")
+
+    def test_link_retry_interval(self):
+        item = make("연말 경품 이벤트", link_checked_at="2026-12-15")
+        self.assertFalse(enrich.needs_link_fetch(item, TODAY))
+        item["link_checked_at"] = "2026-12-01"
+        self.assertTrue(enrich.needs_link_fetch(item, TODAY))
+        # 내용이 충분하면 링크를 열지 않는다
+        item["content"] = "경품 안내 " * 100
+        self.assertFalse(enrich.needs_link_fetch(item, TODAY))
+
+
 if __name__ == "__main__":
     unittest.main()

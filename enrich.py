@@ -7,7 +7,11 @@ docs/data.json 아카이브에서 시작일/종료일/발표일/경품명이 비
 다운로드해 캐시에서 재사용하므로 비용이 들지 않는다.
 
 분석 입력은 제목만이 아니라 수집 때 저장한 RSS 설명(description)과
-원본 본문 발췌(content)까지 포함한다.
+원본 본문 발췌(content)까지 포함한다. 저장된 내용이 부족하고 빈 칸이
+남은 항목은 추론 전에 원본 링크를 직접 열어 본문 발췌를 병합한다.
+구글 뉴스 링크는 canonical/og:url/meta refresh가 가리키는 원본 주소로
+한 번 더 따라간다. 차단(403 등)은 우회하지 않고 실패로만 기록하며,
+link_checked_at으로 같은 링크를 매 실행마다 다시 열지 않는다.
 
 환각 방지:
 - 모델이 낸 날짜는 원문(제목과 내용)에 월/일 숫자나 상대 표현(연말/크리스마스/
@@ -26,12 +30,14 @@ from __future__ import annotations
 import argparse
 import calendar
 import hashlib
+import html as html_lib
 import json
 import os
 import re
 import sys
 from datetime import date, datetime, timedelta
 from pathlib import Path
+from urllib.parse import urljoin, urlsplit
 
 import crawler
 
@@ -46,6 +52,12 @@ GENERIC_PRIZES = {"경품", "선물", "이벤트", "상품", "혜택", "쿠폰",
 # 모델 컨텍스트(n_ctx=2048)를 넘지 않게 입력 길이를 제한한다.
 MAX_TITLES_CHARS = 600
 MAX_CONTENT_CHARS = 1500  # description+content 부분 상한
+# 원본 링크 직접 분석: 항목당 짧은 timeout, 실행당 fetch 상한, 재시도 간격.
+LINK_TIMEOUT = 12
+LINK_FETCH_LIMIT = 40
+LINK_RETRY_DAYS = 7
+MIN_CONTENT_CHARS = 250  # 이보다 짧으면 본문이 부족하다고 본다
+_PRIZE_SIGNAL_RE = re.compile(r"경품|증정|추첨|당첨|상품|쿠폰|기프티콘|상품권")
 
 
 def log(msg: str) -> None:
@@ -99,11 +111,114 @@ def missing_fields(item: dict) -> list[str]:
     return [f for f in FIELDS if not item.get(f)]
 
 
-def needs_enrichment(item: dict) -> bool:
-    """빈 칸이 있고, 제목/내용이 지난 분석 이후 바뀐(또는 처음인) 항목만."""
+def _content_insufficient(item: dict) -> bool:
+    """저장된 설명/본문만으로는 빈 칸을 채우기 부족한지."""
+    stored = f"{item.get('description') or ''} {item.get('content') or ''}".strip()
+    if len(stored) < MIN_CONTENT_CHARS:
+        return True
+    # 경품명이 비었는데 저장 내용에 경품 신호조차 없으면 원본을 열어 본다.
+    return not item.get("prize_name") and not _PRIZE_SIGNAL_RE.search(stored)
+
+
+def needs_link_fetch(item: dict, today: date) -> bool:
+    """원본 링크를 열어 본문을 보강할 차례인지 (재시도 간격 포함)."""
+    if not missing_fields(item) or not _content_insufficient(item):
+        return False
+    url = item.get("url") or ""
+    if not url.startswith(("http://", "https://")):
+        return False
+    checked = crawler.parse_date(item.get("link_checked_at") or "")
+    return checked is None or (today - checked).days >= LINK_RETRY_DAYS
+
+
+def needs_enrichment(item: dict, today: date | None = None) -> bool:
+    """빈 칸이 있고, 제목/내용이 바뀌었거나 원본 링크 확인 차례인 항목만."""
     if not missing_fields(item):
         return False
-    return item.get("semantic_hash") != semantic_hash(item)
+    if item.get("semantic_hash") != semantic_hash(item):
+        return True
+    return today is not None and needs_link_fetch(item, today)
+
+
+# ---------------------------------------------------------------- 원본 링크 분석
+
+def extract_original_url(page_html: str, base_url: str) -> str | None:
+    """리다이렉트 페이지 HTML에서 원본 기사 URL을 찾는다.
+
+    canonical, og:url, meta refresh 순으로 보고, 구글 뉴스 페이지면
+    외부로 나가는 첫 링크까지 본다. 못 찾으면 None.
+    """
+    text = page_html or ""
+    patterns = [
+        r'<link[^>]+rel=["\']canonical["\'][^>]+href=["\']([^"\']+)',
+        r'<link[^>]+href=["\']([^"\']+)["\'][^>]+rel=["\']canonical["\']',
+        r'<meta[^>]+property=["\']og:url["\'][^>]+content=["\']([^"\']+)',
+        r'<meta[^>]+content=["\']([^"\']+)["\'][^>]+property=["\']og:url["\']',
+        r'<meta[^>]+http-equiv=["\']refresh["\'][^>]+content=["\'][^"\']*?url=([^"\';]+)',
+    ]
+    for pattern in patterns:
+        m = re.search(pattern, text, re.I)
+        if m:
+            return urljoin(base_url, html_lib.unescape(m.group(1).strip()))
+    if urlsplit(base_url).netloc.endswith("news.google.com"):
+        for m in re.finditer(r'<a[^>]+href=["\'](https?://[^"\']+)', text, re.I):
+            candidate = html_lib.unescape(m.group(1))
+            host = urlsplit(candidate).netloc.lower()
+            if host and not host.endswith(("google.com", "gstatic.com",
+                                           "googleusercontent.com")):
+                return candidate
+    return None
+
+
+def fetch_link_content(url: str, fetch_fn=None) -> str:
+    """원본 링크를 열어 본문 텍스트를 반환한다. 실패하면 예외를 던진다."""
+    fetch_fn = fetch_fn or crawler.fetch
+    page = fetch_fn(url, delay=0.3, timeout=LINK_TIMEOUT)
+    original = extract_original_url(page, url)
+    if original and original != url and (
+            urlsplit(original).netloc != urlsplit(url).netloc
+            or urlsplit(url).netloc.endswith("news.google.com")):
+        try:
+            page = fetch_fn(original, delay=0.3, timeout=LINK_TIMEOUT)
+        except Exception as e:  # noqa: BLE001 - 원본 실패 시 첫 페이지라도 사용
+            log(f"[enrich] 원본 링크 추출 실패 {original[:80]}: {e}")
+    return crawler.clean_text(page)[:30000]
+
+
+def _prize_acceptable(prize: str, body: str) -> bool:
+    return (2 <= len(prize) <= 80 and prize not in GENERIC_PRIZES
+            and not re.fullmatch(r"(미정|추적중)(입니다|이에요|예요)?[.!]?", prize)
+            and not re.search(r"체험단|이벤트|행사|프로모션|캠페인", prize)
+            and _normalize(prize) in _normalize(body))
+
+
+def apply_rule_extraction(item: dict, body: str, today: date) -> int:
+    """본문에서 규칙으로 찾을 수 있는 빈 칸을 모델 없이 채운다."""
+    filled = 0
+    if not item.get("prize_name"):
+        prize = crawler.extract_prize_name(body).strip()
+        if prize and _prize_acceptable(prize, body):
+            item["prize_name"] = prize
+            item["prize"] = prize
+            filled += 1
+            log(f"[enrich] 본문 규칙 추출 경품명: {prize[:40]}")
+    start, end, announce = crawler.extract_event_dates(body, today)
+    for field, value in (("start_date", start), ("end_date", end),
+                         ("announce_date", announce)):
+        if value and not item.get(field):
+            item[field] = value.isoformat()
+            filled += 1
+    # 순서가 어긋난 날짜는 규칙 추출분만 되돌린다
+    s_date = crawler.parse_date(item.get("start_date") or "")
+    e_date = crawler.parse_date(item.get("end_date") or "")
+    if s_date and e_date and s_date > e_date:
+        for field, value in (("start_date", start), ("end_date", end)):
+            if value and item.get(field) == value.isoformat():
+                item[field] = None
+                filled -= 1
+    if filled:
+        item["updated_at"] = today.isoformat()
+    return filled
 
 
 # ---------------------------------------------------------------- 프롬프트
@@ -346,15 +461,50 @@ class LocalModel:
 # ---------------------------------------------------------------- 보강 실행
 
 def enrich_items(items: list[dict], infer, today: date,
-                 limit: int = 80) -> tuple[int, int]:
-    """빈 칸 있는 항목을 분석해 채운다. (분석 건수, 채워진 필드 수) 반환."""
-    checked = filled = 0
+                 limit: int = 80, fetch_link=None,
+                 link_limit: int = LINK_FETCH_LIMIT) -> tuple[int, int]:
+    """빈 칸 있는 항목을 분석해 채운다. (분석 건수, 채워진 필드 수) 반환.
+
+    fetch_link(url)->본문 텍스트가 주어지면, 내용이 부족한 항목은 추론 전에
+    원본 링크를 열어 경품/날짜 키워드 발췌를 content에 병합하고, 규칙으로
+    찾을 수 있는 값은 모델 없이 먼저 채운다. 링크 확인은 link_checked_at으로
+    기록해 LINK_RETRY_DAYS 안에는 같은 링크를 다시 열지 않는다.
+    """
+    checked = filled = link_fetches = 0
     for item in items:
         if checked >= limit:
             break
-        if not needs_enrichment(item):
+        hash_changed = item.get("semantic_hash") != semantic_hash(item)
+        link_due = bool(fetch_link) and needs_link_fetch(item, today)
+        if not missing_fields(item) or not (hash_changed or link_due):
             continue
         checked += 1
+        content_changed = False
+        if link_due and link_fetches < link_limit:
+            link_fetches += 1
+            item["link_checked_at"] = today.isoformat()
+            try:
+                body = fetch_link(item["url"])
+            except Exception as e:  # noqa: BLE001 - 차단 등은 우회 없이 기록만
+                log(f"[enrich] 링크 분석 실패 {item['url'][:80]}: {e}")
+                body = ""
+            if body:
+                excerpt = crawler.content_excerpt(body, crawler.CONTENT_MAX_CHARS)
+                merged = crawler.merge_content_text(
+                    item.get("content", ""), excerpt, crawler.CONTENT_MAX_CHARS)
+                description, content = crawler.trim_description_content(
+                    item.get("description", ""), merged)
+                if content != (item.get("content") or ""):
+                    content_changed = True
+                item["description"], item["content"] = description, content
+                filled += apply_rule_extraction(item, body, today)
+        if not missing_fields(item):
+            item["semantic_hash"] = semantic_hash(item)
+            item["semantic_checked_at"] = today.isoformat()
+            continue
+        if not hash_changed and not content_changed:
+            # 링크만 확인하러 온 항목인데 새 본문이 없으면 모델을 다시 돌리지 않는다.
+            continue
         try:
             raw = infer(item, today)
         except Exception as e:  # noqa: BLE001 - 한 항목 실패해도 계속
@@ -375,6 +525,14 @@ def enrich_items(items: list[dict], infer, today: date,
     return checked, filled
 
 
+def feed_has_stale_placeholder(rss_path: Path) -> bool:
+    """라이브 피드에 옛 빈 값 표시("미정")가 남아 있는지."""
+    try:
+        return "미정" in rss_path.read_text(encoding="utf-8")
+    except OSError:
+        return False
+
+
 def fill_stats(items: list[dict]) -> dict:
     return {f: sum(1 for i in items if i.get(f)) for f in FIELDS}
 
@@ -382,6 +540,8 @@ def fill_stats(items: list[dict]) -> dict:
 def main(argv=None) -> int:
     parser = argparse.ArgumentParser(description="DropRadar 의미분석 보강기")
     parser.add_argument("--limit", type=int, default=80)
+    parser.add_argument("--link-limit", type=int, default=LINK_FETCH_LIMIT,
+                        help="실행당 원본 링크 fetch 상한")
     parser.add_argument("--today", default=None, help="기준 날짜 YYYY-MM-DD")
     parser.add_argument("--model-path", default=None)
     parser.add_argument("--dry-run", action="store_true",
@@ -396,17 +556,28 @@ def main(argv=None) -> int:
     items = [crawler.ensure_item_fields(i) for i in archive.get("items", [])]
 
     before = fill_stats(items)
-    targets = [i for i in items if needs_enrichment(i)]
-    log(f"[enrich] 전체 {len(items)}건, 분석 대상 {len(targets)}건, 채움 {before}")
-    if args.dry_run or not targets:
+    targets = [i for i in items if needs_enrichment(i, today)]
+    link_targets = [i for i in items if needs_link_fetch(i, today)]
+    log(f"[enrich] 전체 {len(items)}건, 분석 대상 {len(targets)}건"
+        f"(링크 분석 대상 {len(link_targets)}건), 채움 {before}")
+    stale_feed = feed_has_stale_placeholder(ROOT / "docs" / "rss.xml")
+    if args.dry_run:
+        return 0
+    if not targets:
+        if stale_feed:
+            # 분석할 게 없어도 옛 "미정" 표시는 "추적중"으로 재생성한다.
+            log("[enrich] 피드에 미정 표시가 남아 있어 재생성")
+            crawler.write_outputs(items, config, now)
         return 0
 
     model = LocalModel(ensure_model(args.model_path))
-    checked, filled = enrich_items(items, model, today, limit=args.limit)
+    checked, filled = enrich_items(items, model, today, limit=args.limit,
+                                   fetch_link=fetch_link_content,
+                                   link_limit=args.link_limit)
     after = fill_stats(items)
     log(f"[enrich] 분석 {checked}건, 채워진 필드 {filled}개, 채움 {before} -> {after}")
 
-    if filled:
+    if filled or stale_feed:
         crawler.write_outputs(items, config, now)
     else:
         # semantic_hash만 갱신된 경우 피드는 건드리지 않고 아카이브만 저장
