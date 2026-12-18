@@ -4869,11 +4869,13 @@ class _CalendarViewState extends State<CalendarView> {
   ) {
     final isFav = widget.favoriteIds.contains(e.id);
     final expired = isExpiredEvent(e, widget.feedIds);
+    // 모달 날짜 자체가 지났으면 이벤트가 진행 중이어도 행을 회색으로 표시한다.
+    final pastDay = expired || _isPastDay(day);
     final name = prizeLabel(e);
     final sub = e.displayName != name ? e.displayName : e.category;
     return Container(
       decoration: BoxDecoration(
-        color: expired ? Colors.grey.shade100 : Colors.white,
+        color: pastDay ? Colors.grey.shade100 : Colors.white,
         border: const Border(
           bottom: BorderSide(color: Color(0xFFE3E3E6)),
         ),
@@ -4894,7 +4896,7 @@ class _CalendarViewState extends State<CalendarView> {
                   child: IconButton(
                     icon: Icon(
                       isFav ? Icons.star : Icons.star_border,
-                      color: expired
+                      color: pastDay
                           ? Colors.grey.shade400
                           : isFav
                           ? Colors.amber
@@ -4942,11 +4944,11 @@ class _CalendarViewState extends State<CalendarView> {
                                 ].where((v) => v).length >
                                 1) ...[
                               if (_sameDay(e.startDate, day))
-                                _typeChip(expired || _isPastDay(day) ? expiredColor : startColor, '시작'),
+                                _typeChip(pastDay ? expiredColor : startColor, '시작'),
                               if (_sameDay(e.endDate, day))
-                                _typeChip(expired || _isPastDay(day) ? expiredColor : endColor, '마감'),
+                                _typeChip(pastDay ? expiredColor : endColor, '마감'),
                               if (_sameDay(e.announceDate, day))
-                                _typeChip(expired || _isPastDay(day) ? expiredColor : announceColor, '발표'),
+                                _typeChip(pastDay ? expiredColor : announceColor, '발표'),
                             ],
                             // 일부 날짜만 있는 항목은 누락 종류를 ?/!로 구분한다.
                             if (e.hasMissingDate)
@@ -4971,8 +4973,8 @@ class _CalendarViewState extends State<CalendarView> {
                                 fontSize: isCompactWidth(context) ? 14 : 15,
                                 height: 1.3,
                                 fontWeight: FontWeight.w600,
-                                color: expired ? Colors.grey.shade500 : null,
-                                decoration: expired
+                                color: pastDay ? Colors.grey.shade500 : null,
+                                decoration: pastDay
                                     ? TextDecoration.lineThrough
                                     : null,
                               ),
@@ -4993,7 +4995,7 @@ class _CalendarViewState extends State<CalendarView> {
                           fontSize: 12.5,
                           height: 1.3,
                           color: Colors.grey.shade600,
-                          decoration: expired
+                          decoration: pastDay
                               ? TextDecoration.lineThrough
                               : null,
                         ),
