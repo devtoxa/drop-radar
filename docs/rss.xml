@@ -1,1257 +1,2265 @@
 <?xml version='1.0' encoding='utf-8'?>
-<rss version="2.0">
+<rss xmlns:dropradar="https://devtoxa.github.io/drop-radar/ns" version="2.0">
   <channel>
     <title>DropRadar</title>
     <link>https://devtoxa.github.io/drop-radar/</link>
-    <description>사람들이 좋아할 만한 경품 응모 이벤트 모음 (다나와·퀘이사존·컴퓨존·구글 뉴스)</description>
+    <description>사람들이 좋아할 만한 경품 응모 이벤트 모음 (구글 뉴스·다나와)</description>
     <language>ko-KR</language>
-    <lastBuildDate>Fri, 18 Dec 2026 10:42:39 +0900</lastBuildDate>
+    <lastBuildDate>Fri, 18 Dec 2026 11:01:28 +0900</lastBuildDate>
     <item>
       <title>MSI MPG VIXTA 300R PZ 화이트 케이스 체험단</title>
       <link>https://event.danawa.com/msi_261215</link>
       <guid isPermaLink="false">danawa:msi_261215</guid>
       <pubDate>Fri, 18 Dec 2026 09:00:00 +0900</pubDate>
-      <description>기간: 2026-12-15 ~ 2026-12-20
-당첨 발표일: 2026-12-21
+      <description>이벤트명: MSI MPG VIXTA 300R PZ 화이트 케이스 체험단
+시작일: 2026-12-15
+종료일: 2026-12-20
+발표일: 2026-12-21
+경품명: 미정
 출처: 다나와
 태그: 체험단
 https://event.danawa.com/msi_261215</description>
       <category>PC/IT</category>
+      <dropradar:eventName>MSI MPG VIXTA 300R PZ 화이트 케이스 체험단</dropradar:eventName>
+      <dropradar:startDate>2026-12-15</dropradar:startDate>
+      <dropradar:endDate>2026-12-20</dropradar:endDate>
+      <dropradar:announceDate>2026-12-21</dropradar:announceDate>
+      <dropradar:prizeName>미정</dropradar:prizeName>
     </item>
     <item>
       <title>다나와가 묻지도 따지지도 않고 드립니다. 다쇼페 페이백 다묻따!</title>
       <link>https://event.danawa.com/danawa2_261102</link>
       <guid isPermaLink="false">danawa:danawa2_261102</guid>
       <pubDate>Fri, 18 Dec 2026 09:00:00 +0900</pubDate>
-      <description>기간: 2026-11-02 ~ 2026-12-20
+      <description>이벤트명: 다나와가 묻지도 따지지도 않고 드립니다. 다쇼페 페이백 다묻따!
+시작일: 2026-11-02
+종료일: 2026-12-20
+발표일: 미정
+경품명: 미정
 출처: 다나와
 태그: 댓글
 https://event.danawa.com/danawa2_261102</description>
       <category>PC/IT</category>
-    </item>
-    <item>
-      <title>MSI MPG VIXTA 300R PZ 블랙 케이스 체험단</title>
-      <link>https://event.danawa.com/msi2_261215</link>
-      <guid isPermaLink="false">danawa:msi2_261215</guid>
-      <pubDate>Fri, 18 Dec 2026 09:00:00 +0900</pubDate>
-      <description>기간: 2026-12-15 ~ 2026-12-21
-당첨 발표일: 2026-12-22
-출처: 다나와
-태그: 체험단
-https://event.danawa.com/msi2_261215</description>
-      <category>PC/IT</category>
-    </item>
-    <item>
-      <title>ADATA DDR5-5600 CL46-45-45 파인인포 (16GB) 룰렛!</title>
-      <link>https://event.danawa.com/pineinfoa_261215</link>
-      <guid isPermaLink="false">danawa:pineinfoa_261215</guid>
-      <pubDate>Fri, 18 Dec 2026 09:00:00 +0900</pubDate>
-      <description>기간: 2026-12-15 ~ 2026-12-21
-당첨 발표일: 2026-12-22
-경품: 네이버페이 포인트 1만원권 10 명
-출처: 다나와
-태그: 룰렛
-https://event.danawa.com/pineinfoa_261215</description>
-      <category>PC/IT</category>
-    </item>
-    <item>
-      <title>GIGABYTE B850M AORUS ELITE WIFI6E ICE 제이씨현 제품찾기 이벤트!</title>
-      <link>https://event.danawa.com/jch1_261215</link>
-      <guid isPermaLink="false">danawa:jch1_261215</guid>
-      <pubDate>Fri, 18 Dec 2026 09:00:00 +0900</pubDate>
-      <description>기간: 2026-12-15 ~ 2026-12-21
-당첨 발표일: 2026-12-22
-경품: 네이버페이 포인트 1만원권 10 명
-출처: 다나와
-태그: 퀴즈
-https://event.danawa.com/jch1_261215</description>
-      <category>PC/IT</category>
-    </item>
-    <item>
-      <title>[현대일렉트릭] 11월 구매왕+특가 이벤트</title>
-      <link>https://www.compuzone.co.kr/event_zone/eventzone_view.htm?EventNo=64517</link>
-      <guid isPermaLink="false">compuzone:64517</guid>
-      <pubDate>Fri, 18 Dec 2026 09:00:00 +0900</pubDate>
-      <description>기간: 2026-11-22 ~ 2026-12-22
-출처: 컴퓨존
-태그: 구매필요
-https://www.compuzone.co.kr/event_zone/eventzone_view.htm?EventNo=64517</description>
-      <category>PC/IT</category>
-    </item>
-    <item>
-      <title>ASUS A32 PLUS 화이트 케이스 체험단</title>
-      <link>https://event.danawa.com/dwcts_261218</link>
-      <guid isPermaLink="false">danawa:dwcts_261218</guid>
-      <pubDate>Fri, 18 Dec 2026 09:00:00 +0900</pubDate>
-      <description>기간: 2026-12-18 ~ 2026-12-22
-당첨 발표일: 2026-12-23
-출처: 다나와
-태그: 체험단
-https://event.danawa.com/dwcts_261218</description>
-      <category>PC/IT</category>
-    </item>
-    <item>
-      <title>JONSBO TH-360 (화이트) 제품찾기 이벤트!</title>
-      <link>https://event.danawa.com/bravotec4_261216</link>
-      <guid isPermaLink="false">danawa:bravotec4_261216</guid>
-      <pubDate>Fri, 18 Dec 2026 09:00:00 +0900</pubDate>
-      <description>기간: 2026-12-16 ~ 2026-12-22
-당첨 발표일: 2026-12-23
-경품: 네이버페이 포인트 1만원권 11 명
-출처: 다나와
-태그: 퀴즈
-https://event.danawa.com/bravotec4_261216</description>
-      <category>PC/IT</category>
-    </item>
-    <item>
-      <title>DEEPCOOL AG620 G2 (블랙) 제품찾기 이벤트!</title>
-      <link>https://event.danawa.com/bravotec3_261216</link>
-      <guid isPermaLink="false">danawa:bravotec3_261216</guid>
-      <pubDate>Fri, 18 Dec 2026 09:00:00 +0900</pubDate>
-      <description>기간: 2026-12-16 ~ 2026-12-22
-당첨 발표일: 2026-12-23
-경품: 네이버페이 포인트 1만원권 11 명
-출처: 다나와
-태그: 퀴즈
-https://event.danawa.com/bravotec3_261216</description>
-      <category>PC/IT</category>
-    </item>
-    <item>
-      <title>DEEPCOOL AG400 G2 (블랙) 제품찾기 이벤트!</title>
-      <link>https://event.danawa.com/bravotec2_261216</link>
-      <guid isPermaLink="false">danawa:bravotec2_261216</guid>
-      <pubDate>Fri, 18 Dec 2026 09:00:00 +0900</pubDate>
-      <description>기간: 2026-12-16 ~ 2026-12-22
-당첨 발표일: 2026-12-23
-경품: 네이버페이 포인트 1만원권 11 명
-출처: 다나와
-태그: 퀴즈
-https://event.danawa.com/bravotec2_261216</description>
-      <category>PC/IT</category>
-    </item>
-    <item>
-      <title>ESSENCORE KLEVV DDR5-5600 CL46 파인인포 (16GB) 제품찾기 이벤트!</title>
-      <link>https://event.danawa.com/pineinfo1_261216</link>
-      <guid isPermaLink="false">danawa:pineinfo1_261216</guid>
-      <pubDate>Fri, 18 Dec 2026 09:00:00 +0900</pubDate>
-      <description>기간: 2026-12-16 ~ 2026-12-22
-당첨 발표일: 2026-12-23
-경품: 네이버페이 포인트 1만원권 10 명
-출처: 다나와
-태그: 퀴즈
-https://event.danawa.com/pineinfo1_261216</description>
-      <category>PC/IT</category>
-    </item>
-    <item>
-      <title>DEEPCOOL LT360 VISION ARGB (블랙) 제품찾기 이벤트!</title>
-      <link>https://event.danawa.com/bravotec1_261216</link>
-      <guid isPermaLink="false">danawa:bravotec1_261216</guid>
-      <pubDate>Fri, 18 Dec 2026 09:00:00 +0900</pubDate>
-      <description>기간: 2026-12-16 ~ 2026-12-22
-당첨 발표일: 2026-12-23
-경품: 네이버페이 포인트 1만원권 11 명
-출처: 다나와
-태그: 퀴즈
-https://event.danawa.com/bravotec1_261216</description>
-      <category>PC/IT</category>
-    </item>
-    <item>
-      <title>ASUS TUF Gaming B850M-PLUS WIFI7 STCOM 룰렛!</title>
-      <link>https://event.danawa.com/stcomb_261216</link>
-      <guid isPermaLink="false">danawa:stcomb_261216</guid>
-      <pubDate>Fri, 18 Dec 2026 09:00:00 +0900</pubDate>
-      <description>기간: 2026-12-16 ~ 2026-12-22
-당첨 발표일: 2026-12-23
-경품: 맘스터치 상품권 2만원권 5 명
-출처: 다나와
-태그: 룰렛
-https://event.danawa.com/stcomb_261216</description>
-      <category>생활·식품</category>
-    </item>
-    <item>
-      <title>STCOM 데스크프로 PC A96N56Ti 9600X 5060 Ti (16GB, M.2 512GB) 룰렛!</title>
-      <link>https://event.danawa.com/stcoma_261216</link>
-      <guid isPermaLink="false">danawa:stcoma_261216</guid>
-      <pubDate>Fri, 18 Dec 2026 09:00:00 +0900</pubDate>
-      <description>기간: 2026-12-16 ~ 2026-12-22
-당첨 발표일: 2026-12-23
-경품: 맘스터치 상품권 2만원권 5 명
-출처: 다나와
-태그: 룰렛
-https://event.danawa.com/stcoma_261216</description>
-      <category>생활·식품</category>
-    </item>
-    <item>
-      <title>GIGABYTE 라데온 RX 9070 GRE Gaming OC D6 12GB 제이씨현 룰렛!</title>
-      <link>https://event.danawa.com/jcha_261216</link>
-      <guid isPermaLink="false">danawa:jcha_261216</guid>
-      <pubDate>Fri, 18 Dec 2026 09:00:00 +0900</pubDate>
-      <description>기간: 2026-12-16 ~ 2026-12-22
-당첨 발표일: 2026-12-24
-경품: 네이버페이 포인트 1만원권 10 명
-출처: 다나와
-태그: 룰렛
-https://event.danawa.com/jcha_261216</description>
-      <category>PC/IT</category>
-    </item>
-    <item>
-      <title>Seagate FireCuda Forge 댓글 이벤트!</title>
-      <link>https://event.danawa.com/seagate1_261217</link>
-      <guid isPermaLink="false">danawa:seagate1_261217</guid>
-      <pubDate>Fri, 18 Dec 2026 09:00:00 +0900</pubDate>
-      <description>기간: 2026-12-17 ~ 2026-12-23
-당첨 발표일: 2026-12-24
-경품: 네이버페이 포인트 1만원권 10 명
-출처: 다나와
-태그: 댓글
-https://event.danawa.com/seagate1_261217</description>
-      <category>PC/IT</category>
-    </item>
-    <item>
-      <title>Sandisk Optimus 5100 M.2 NVMe ox퀴즈 이벤트!</title>
-      <link>https://event.danawa.com/sandisk1_261217</link>
-      <guid isPermaLink="false">danawa:sandisk1_261217</guid>
-      <pubDate>Fri, 18 Dec 2026 09:00:00 +0900</pubDate>
-      <description>기간: 2026-12-17 ~ 2026-12-23
-당첨 발표일: 2026-12-24
-경품: 한국문화진흥 통합 모바일상품권 1만원권 10 명
-출처: 다나와
-태그: 퀴즈
-https://event.danawa.com/sandisk1_261217</description>
-      <category>생활·식품</category>
-    </item>
-    <item>
-      <title>ASRock A620AM-P 디앤디컴 룰렛!</title>
-      <link>https://event.danawa.com/dndcoma_261217</link>
-      <guid isPermaLink="false">danawa:dndcoma_261217</guid>
-      <pubDate>Fri, 18 Dec 2026 09:00:00 +0900</pubDate>
-      <description>기간: 2026-12-17 ~ 2026-12-23
-당첨 발표일: 2026-12-24
-경품: 네이버페이 포인트 2만원권 5 명
-출처: 다나와
-태그: 룰렛
-https://event.danawa.com/dndcoma_261217</description>
-      <category>PC/IT</category>
-    </item>
-    <item>
-      <title>PALIT 지포스 RTX 5070 INFINITY 3 D7 12GB 이엠텍 룰렛!</title>
-      <link>https://event.danawa.com/emteka_261218</link>
-      <guid isPermaLink="false">danawa:emteka_261218</guid>
-      <pubDate>Fri, 18 Dec 2026 09:00:00 +0900</pubDate>
-      <description>기간: 2026-12-18 ~ 2026-12-24
-당첨 발표일: 2026-12-28
-경품: 네이버페이 포인트 2만원권 5 명
-출처: 다나와
-태그: 룰렛
-https://event.danawa.com/emteka_261218</description>
-      <category>PC/IT</category>
-    </item>
-    <item>
-      <title>잘만 MegaMax II 700W 80PLUS브론즈 ATX3.1 룰렛!</title>
-      <link>https://event.danawa.com/zalmanc_261218</link>
-      <guid isPermaLink="false">danawa:zalmanc_261218</guid>
-      <pubDate>Fri, 18 Dec 2026 09:00:00 +0900</pubDate>
-      <description>기간: 2026-12-18 ~ 2026-12-24
-당첨 발표일: 2026-12-28
-경품: CU 모바일 상품권 1만원권 10 명
-출처: 다나와
-태그: 룰렛
-https://event.danawa.com/zalmanc_261218</description>
-      <category>생활·식품</category>
-    </item>
-    <item>
-      <title>잘만 ALPHA3 LX A36 (블랙) 룰렛!</title>
-      <link>https://event.danawa.com/zalmanb_261218</link>
-      <guid isPermaLink="false">danawa:zalmanb_261218</guid>
-      <pubDate>Fri, 18 Dec 2026 09:00:00 +0900</pubDate>
-      <description>기간: 2026-12-18 ~ 2026-12-24
-당첨 발표일: 2026-12-28
-경품: CU모바일상품권 1만원권 10 명
-출처: 다나와
-태그: 룰렛
-https://event.danawa.com/zalmanb_261218</description>
-      <category>생활·식품</category>
-    </item>
-    <item>
-      <title>잘만 N30 백사십 (블랙) 룰렛!</title>
-      <link>https://event.danawa.com/zalmana_261218</link>
-      <guid isPermaLink="false">danawa:zalmana_261218</guid>
-      <pubDate>Fri, 18 Dec 2026 09:00:00 +0900</pubDate>
-      <description>기간: 2026-12-18 ~ 2026-12-24
-당첨 발표일: 2026-12-28
-경품: CU 모바일 상품권 1만원권 10 명
-출처: 다나와
-태그: 룰렛
-https://event.danawa.com/zalmana_261218</description>
-      <category>생활·식품</category>
-    </item>
-    <item>
-      <title>Thermalright Assassin X 120 R Digital ARGB 서린 (화이트) 룰렛!</title>
-      <link>https://event.danawa.com/seolina_261218</link>
-      <guid isPermaLink="false">danawa:seolina_261218</guid>
-      <pubDate>Fri, 18 Dec 2026 09:00:00 +0900</pubDate>
-      <description>기간: 2026-12-18 ~ 2026-12-24
-당첨 발표일: 2026-12-28
-경품: 네이버페이 포인트 1만원권 10 명
-출처: 다나와
-태그: 룰렛
-https://event.danawa.com/seolina_261218</description>
-      <category>PC/IT</category>
-    </item>
-    <item>
-      <title>919회차 다나와 로또 이벤트는 MSI와 함께합니다!</title>
-      <link>https://event.danawa.com/msi_lotto_261218</link>
-      <guid isPermaLink="false">danawa:msi_lotto_261218</guid>
-      <pubDate>Fri, 18 Dec 2026 09:00:00 +0900</pubDate>
-      <description>기간: 2026-12-18 ~ 2026-12-24
-당첨 발표일: 2026-12-24
-경품: 네이버페이 포인트 5만원권 1 명 네이버페이 포인트 3만원권 1 명 네이버페이 포인트 2만원권 1 명
-출처: 다나와
-https://event.danawa.com/msi_lotto_261218</description>
-      <category>PC/IT</category>
-    </item>
-    <item>
-      <title>[노스바유] 11월 구매왕+후기 이벤트</title>
-      <link>https://www.compuzone.co.kr/event_zone/eventzone_view.htm?EventNo=64523</link>
-      <guid isPermaLink="false">compuzone:64523</guid>
-      <pubDate>Fri, 18 Dec 2026 09:00:00 +0900</pubDate>
-      <description>기간: 2026-11-16 ~ 2026-12-27
-출처: 컴퓨존
-태그: 구매필요
-https://www.compuzone.co.kr/event_zone/eventzone_view.htm?EventNo=64523</description>
-      <category>PC/IT</category>
-    </item>
-    <item>
-      <title>[아이정] 연말 한정 고용량 멀티탭 특가</title>
-      <link>https://www.compuzone.co.kr/event_zone/eventzone_view.htm?EventNo=64590</link>
-      <guid isPermaLink="false">compuzone:64590</guid>
-      <pubDate>Fri, 18 Dec 2026 09:00:00 +0900</pubDate>
-      <description>기간: 2026-11-20 ~ 2026-12-31
-출처: 컴퓨존
-태그: 구매필요
-https://www.compuzone.co.kr/event_zone/eventzone_view.htm?EventNo=64590</description>
-      <category>PC/IT</category>
-    </item>
-    <item>
-      <title>레노버 Yoga x RTX Spark 사은품 이벤트</title>
-      <link>https://www.compuzone.co.kr/event_zone/eventzone_view.htm?EventNo=64829</link>
-      <guid isPermaLink="false">compuzone:64829</guid>
-      <pubDate>Fri, 18 Dec 2026 09:00:00 +0900</pubDate>
-      <description>기간: 2026-11-26 ~ 2026-12-31
-출처: 컴퓨존
-https://www.compuzone.co.kr/event_zone/eventzone_view.htm?EventNo=64829</description>
-      <category>PC/IT</category>
-    </item>
-    <item>
-      <title>[필립스] 프리젠터 10% 할인 쿠폰 증정 이벤트</title>
-      <link>https://www.compuzone.co.kr/event_zone/eventzone_view.htm?EventNo=61832</link>
-      <guid isPermaLink="false">compuzone:61832</guid>
-      <pubDate>Fri, 18 Dec 2026 09:00:00 +0900</pubDate>
-      <description>기간: 2026-06-16 ~ 2026-12-31
-출처: 컴퓨존
-https://www.compuzone.co.kr/event_zone/eventzone_view.htm?EventNo=61832</description>
-      <category>PC/IT</category>
-    </item>
-    <item>
-      <title>레노버 AI 노트북 사은품 이벤트</title>
-      <link>https://www.compuzone.co.kr/event_zone/eventzone_view.htm?EventNo=64027</link>
-      <guid isPermaLink="false">compuzone:64027</guid>
-      <pubDate>Fri, 18 Dec 2026 09:00:00 +0900</pubDate>
-      <description>기간: 2026-10-20 ~ 2026-12-31
-출처: 컴퓨존
-https://www.compuzone.co.kr/event_zone/eventzone_view.htm?EventNo=64027</description>
-      <category>가전·디지털</category>
-    </item>
-    <item>
-      <title>PNY, HP 메모리카드&amp;USB 페이백 이벤트</title>
-      <link>https://www.compuzone.co.kr/event_zone/eventzone_view.htm?EventNo=64758</link>
-      <guid isPermaLink="false">compuzone:64758</guid>
-      <pubDate>Fri, 18 Dec 2026 09:00:00 +0900</pubDate>
-      <description>기간: 2026-12-01 ~ 2026-12-31
-출처: 컴퓨존
-https://www.compuzone.co.kr/event_zone/eventzone_view.htm?EventNo=64758</description>
-      <category>PC/IT</category>
-    </item>
-    <item>
-      <title>보쉬 30pcs 수공구 증정 이벤트</title>
-      <link>https://www.compuzone.co.kr/event_zone/eventzone_view.htm?EventNo=63907</link>
-      <guid isPermaLink="false">compuzone:63907</guid>
-      <pubDate>Fri, 18 Dec 2026 09:00:00 +0900</pubDate>
-      <description>기간: 2026-10-12 ~ 2026-12-31
-출처: 컴퓨존
-https://www.compuzone.co.kr/event_zone/eventzone_view.htm?EventNo=63907</description>
-      <category>PC/IT</category>
-    </item>
-    <item>
-      <title>[신성전기산업] 멀티탭 12월 구매왕 이벤트</title>
-      <link>https://www.compuzone.co.kr/event_zone/eventzone_view.htm?EventNo=64694</link>
-      <guid isPermaLink="false">compuzone:64694</guid>
-      <pubDate>Fri, 18 Dec 2026 09:00:00 +0900</pubDate>
-      <description>기간: 2026-12-01 ~ 2026-12-31
-출처: 컴퓨존
-태그: 구매필요
-https://www.compuzone.co.kr/event_zone/eventzone_view.htm?EventNo=64694</description>
-      <category>PC/IT</category>
-    </item>
-    <item>
-      <title>[이지마운트] 구매후기 이벤트</title>
-      <link>https://www.compuzone.co.kr/event_zone/eventzone_view.htm?EventNo=60654</link>
-      <guid isPermaLink="false">compuzone:60654</guid>
-      <pubDate>Fri, 18 Dec 2026 09:00:00 +0900</pubDate>
-      <description>기간: 2026-02-02 ~ 2026-12-31
-출처: 컴퓨존
-태그: 구매필요
-https://www.compuzone.co.kr/event_zone/eventzone_view.htm?EventNo=60654</description>
-      <category>PC/IT</category>
-    </item>
-    <item>
-      <title>ACER AI 워크스테이션 런칭 기념 이벤트</title>
-      <link>https://www.compuzone.co.kr/event_zone/eventzone_view.htm?EventNo=62815</link>
-      <guid isPermaLink="false">compuzone:62815</guid>
-      <pubDate>Fri, 18 Dec 2026 09:00:00 +0900</pubDate>
-      <description>기간: 2026-08-05 ~ 2026-12-31
-출처: 컴퓨존
-태그: 후기, 구매필요
-https://www.compuzone.co.kr/event_zone/eventzone_view.htm?EventNo=62815</description>
-      <category>PC/IT</category>
-    </item>
-    <item>
-      <title>[LANStar] 작업템 PICK - 4분기 기획전</title>
-      <link>https://www.compuzone.co.kr/event_zone/eventzone_view.htm?EventNo=63484</link>
-      <guid isPermaLink="false">compuzone:63484</guid>
-      <pubDate>Fri, 18 Dec 2026 09:00:00 +0900</pubDate>
-      <description>기간: 2026-10-01 ~ 2026-12-31
-출처: 컴퓨존
-태그: 구매필요
-https://www.compuzone.co.kr/event_zone/eventzone_view.htm?EventNo=63484</description>
-      <category>PC/IT</category>
-    </item>
-    <item>
-      <title>[오디오시너지] 특가&amp;구매왕 이벤트</title>
-      <link>https://www.compuzone.co.kr/event_zone/eventzone_view.htm?EventNo=64356</link>
-      <guid isPermaLink="false">compuzone:64356</guid>
-      <pubDate>Fri, 18 Dec 2026 09:00:00 +0900</pubDate>
-      <description>기간: 2026-11-01 ~ 2026-12-31
-출처: 컴퓨존
-태그: 구매필요
-https://www.compuzone.co.kr/event_zone/eventzone_view.htm?EventNo=64356</description>
-      <category>PC/IT</category>
-    </item>
-    <item>
-      <title>[서울전기] 12월 이용후기 이벤트</title>
-      <link>https://www.compuzone.co.kr/event_zone/eventzone_view.htm?EventNo=64644</link>
-      <guid isPermaLink="false">compuzone:64644</guid>
-      <pubDate>Fri, 18 Dec 2026 09:00:00 +0900</pubDate>
-      <description>기간: 2026-12-01 ~ 2026-12-31
-출처: 컴퓨존
-태그: 후기, 구매필요
-https://www.compuzone.co.kr/event_zone/eventzone_view.htm?EventNo=64644</description>
-      <category>PC/IT</category>
-    </item>
-    <item>
-      <title>HP 워크스테이션 사은품 이벤트</title>
-      <link>https://www.compuzone.co.kr/event_zone/eventzone_view.htm?EventNo=64744</link>
-      <guid isPermaLink="false">compuzone:64744</guid>
-      <pubDate>Fri, 18 Dec 2026 09:00:00 +0900</pubDate>
-      <description>기간: 2026-11-30 ~ 2026-12-31
-출처: 컴퓨존
-https://www.compuzone.co.kr/event_zone/eventzone_view.htm?EventNo=64744</description>
-      <category>PC/IT</category>
-    </item>
-    <item>
-      <title>[Sandisk] 샌디스크 통합 이벤트</title>
-      <link>https://www.compuzone.co.kr/event_zone/eventzone_view.htm?EventNo=64373</link>
-      <guid isPermaLink="false">compuzone:64373</guid>
-      <pubDate>Fri, 18 Dec 2026 09:00:00 +0900</pubDate>
-      <description>기간: 2026-11-23 ~ 2026-12-31
-출처: 컴퓨존
-태그: 구매필요
-https://www.compuzone.co.kr/event_zone/eventzone_view.htm?EventNo=64373</description>
-      <category>PC/IT</category>
-    </item>
-    <item>
-      <title>[SKIL] 스킬 4V 전동드라이버 리뷰 이벤트</title>
-      <link>https://www.compuzone.co.kr/event_zone/eventzone_view.htm?EventNo=64819</link>
-      <guid isPermaLink="false">compuzone:64819</guid>
-      <pubDate>Fri, 18 Dec 2026 09:00:00 +0900</pubDate>
-      <description>기간: 2026-12-07 ~ 2026-12-31
-출처: 컴퓨존
-태그: 후기, 구매필요
-https://www.compuzone.co.kr/event_zone/eventzone_view.htm?EventNo=64819</description>
-      <category>PC/IT</category>
-    </item>
-    <item>
-      <title>[MSI] 마에스트로 500 구매후기 이벤트</title>
-      <link>https://www.compuzone.co.kr/event_zone/eventzone_view.htm?EventNo=64976</link>
-      <guid isPermaLink="false">compuzone:64976</guid>
-      <pubDate>Fri, 18 Dec 2026 09:00:00 +0900</pubDate>
-      <description>기간: 2026-12-08 ~ 2026-12-31
-출처: 컴퓨존
-태그: 구매필요
-https://www.compuzone.co.kr/event_zone/eventzone_view.htm?EventNo=64976</description>
-      <category>PC/IT</category>
-    </item>
-    <item>
-      <title>[애니존] 쿠폰&amp;구매왕 이벤트</title>
-      <link>https://www.compuzone.co.kr/event_zone/eventzone_view.htm?EventNo=64868</link>
-      <guid isPermaLink="false">compuzone:64868</guid>
-      <pubDate>Fri, 18 Dec 2026 09:00:00 +0900</pubDate>
-      <description>기간: 2026-12-02 ~ 2026-12-31
-출처: 컴퓨존
-태그: 구매필요
-https://www.compuzone.co.kr/event_zone/eventzone_view.htm?EventNo=64868</description>
-      <category>PC/IT</category>
-    </item>
-    <item>
-      <title>[DJI] HOLIDAY FESTA</title>
-      <link>https://www.compuzone.co.kr/event_zone/eventzone_view.htm?EventNo=64786</link>
-      <guid isPermaLink="false">compuzone:64786</guid>
-      <pubDate>Fri, 18 Dec 2026 09:00:00 +0900</pubDate>
-      <description>기간: 2026-11-30 ~ 2026-12-31
-출처: 컴퓨존
-https://www.compuzone.co.kr/event_zone/eventzone_view.htm?EventNo=64786</description>
-      <category>PC/IT</category>
-    </item>
-    <item>
-      <title>MSI EdgeXpert 런칭 이벤트</title>
-      <link>https://www.compuzone.co.kr/event_zone/eventzone_view.htm?EventNo=64605</link>
-      <guid isPermaLink="false">compuzone:64605</guid>
-      <pubDate>Fri, 18 Dec 2026 09:00:00 +0900</pubDate>
-      <description>기간: 2026-11-20 ~ 2026-12-31
-출처: 컴퓨존
-https://www.compuzone.co.kr/event_zone/eventzone_view.htm?EventNo=64605</description>
-      <category>PC/IT</category>
-    </item>
-    <item>
-      <title>Anyzone 케이블/젠더 8월 이용후기&amp;특가 이벤트</title>
-      <link>https://www.compuzone.co.kr/event_zone/eventzone_view.htm?EventNo=62825</link>
-      <guid isPermaLink="false">compuzone:62825</guid>
-      <pubDate>Fri, 18 Dec 2026 09:00:00 +0900</pubDate>
-      <description>기간: 2026-11-01 ~ 2026-12-31
-출처: 컴퓨존
-태그: 후기
-https://www.compuzone.co.kr/event_zone/eventzone_view.htm?EventNo=62825</description>
-      <category>PC/IT</category>
-    </item>
-    <item>
-      <title>HP ZBook X G2i 사은품 이벤트</title>
-      <link>https://www.compuzone.co.kr/event_zone/eventzone_view.htm?EventNo=64754</link>
-      <guid isPermaLink="false">compuzone:64754</guid>
-      <pubDate>Fri, 18 Dec 2026 09:00:00 +0900</pubDate>
-      <description>기간: 2026-11-30 ~ 2026-12-31
-출처: 컴퓨존
-https://www.compuzone.co.kr/event_zone/eventzone_view.htm?EventNo=64754</description>
-      <category>PC/IT</category>
-    </item>
-    <item>
-      <title>[HP] 워크스테이션 : 쿠폰 증정 및 적립금 이벤트</title>
-      <link>https://www.compuzone.co.kr/event_zone/eventzone_view.htm?EventNo=64801</link>
-      <guid isPermaLink="false">compuzone:64801</guid>
-      <pubDate>Fri, 18 Dec 2026 09:00:00 +0900</pubDate>
-      <description>기간: 2026-12-01 ~ 2026-12-31
-출처: 컴퓨존
-https://www.compuzone.co.kr/event_zone/eventzone_view.htm?EventNo=64801</description>
-      <category>PC/IT</category>
-    </item>
-    <item>
-      <title>MBF&amp;디옵텍 구매왕 포토후기 이벤트</title>
-      <link>https://www.compuzone.co.kr/event_zone/eventzone_view.htm?EventNo=63874</link>
-      <guid isPermaLink="false">compuzone:63874</guid>
-      <pubDate>Fri, 18 Dec 2026 09:00:00 +0900</pubDate>
-      <description>기간: 2026-10-01 ~ 2026-12-31
-출처: 컴퓨존
-태그: 구매필요
-https://www.compuzone.co.kr/event_zone/eventzone_view.htm?EventNo=63874</description>
-      <category>PC/IT</category>
-    </item>
-    <item>
-      <title>한컴 × HUNTER 한컴 COEM 2024 백팩 증정 이벤트</title>
-      <link>https://www.compuzone.co.kr/event_zone/eventzone_view.htm?EventNo=64802</link>
-      <guid isPermaLink="false">compuzone:64802</guid>
-      <pubDate>Fri, 18 Dec 2026 09:00:00 +0900</pubDate>
-      <description>기간: 2026-12-01 ~ 2026-12-31
-출처: 컴퓨존
-https://www.compuzone.co.kr/event_zone/eventzone_view.htm?EventNo=64802</description>
-      <category>PC/IT</category>
-    </item>
-    <item>
-      <title>마이크로닉스 ICEROCK SL-360 폴드 IPS LCD 쿨러 체험단</title>
-      <link>https://event.danawa.com/micronics_261217</link>
-      <guid isPermaLink="false">danawa:micronics_261217</guid>
-      <pubDate>Fri, 18 Dec 2026 09:00:00 +0900</pubDate>
-      <description>기간: 2026-12-17 ~ 2026-12-31
-당첨 발표일: 2027-01-04
-출처: 다나와
-태그: 체험단
-https://event.danawa.com/micronics_261217</description>
-      <category>PC/IT</category>
-    </item>
-    <item>
-      <title>다나와에서 인터넷 가입 상담만 받아도 네이버페이 5천원+최대 52만원</title>
-      <link>https://event.danawa.com/danawa1_261201</link>
-      <guid isPermaLink="false">danawa:danawa1_261201</guid>
-      <pubDate>Fri, 18 Dec 2026 09:00:00 +0900</pubDate>
-      <description>기간: 2026-12-01 ~ 2026-12-31
-당첨 발표일: 2027-01-05
-출처: 다나와
-https://event.danawa.com/danawa1_261201</description>
-      <category>PC/IT</category>
-    </item>
-    <item>
-      <title>[GIGABYTE] AI TOP ATOM 리뷰 이벤트</title>
-      <link>https://www.compuzone.co.kr/event_zone/eventzone_view.htm?EventNo=64953</link>
-      <guid isPermaLink="false">compuzone:64953</guid>
-      <pubDate>Fri, 18 Dec 2026 09:00:00 +0900</pubDate>
-      <description>기간: 2026-12-03 ~ 2027-01-08
-출처: 컴퓨존
-태그: 후기, 구매필요
-https://www.compuzone.co.kr/event_zone/eventzone_view.htm?EventNo=64953</description>
-      <category>PC/IT</category>
-    </item>
-    <item>
-      <title>ASUS 서버 사은품 이벤트</title>
-      <link>https://www.compuzone.co.kr/event_zone/eventzone_view.htm?EventNo=64948</link>
-      <guid isPermaLink="false">compuzone:64948</guid>
-      <pubDate>Fri, 18 Dec 2026 09:00:00 +0900</pubDate>
-      <description>기간: 2026-12-07 ~ 2027-01-08
-출처: 컴퓨존
-https://www.compuzone.co.kr/event_zone/eventzone_view.htm?EventNo=64948</description>
-      <category>PC/IT</category>
-    </item>
-    <item>
-      <title>KTNF 사은품 이벤트</title>
-      <link>https://www.compuzone.co.kr/event_zone/eventzone_view.htm?EventNo=64960</link>
-      <guid isPermaLink="false">compuzone:64960</guid>
-      <pubDate>Fri, 18 Dec 2026 09:00:00 +0900</pubDate>
-      <description>기간: 2026-12-03 ~ 2027-01-08
-출처: 컴퓨존
-https://www.compuzone.co.kr/event_zone/eventzone_view.htm?EventNo=64960</description>
-      <category>PC/IT</category>
-    </item>
-    <item>
-      <title>2026 하반기 다나와 히트브랜드 세번째 이벤트 상품의견 이벤트!</title>
-      <link>https://event.danawa.com/2026hit3_261209</link>
-      <guid isPermaLink="false">danawa:2026hit3_261209</guid>
-      <pubDate>Fri, 18 Dec 2026 09:00:00 +0900</pubDate>
-      <description>기간: 2026-12-17 ~ 2027-01-16
-당첨 발표일: 2027-01-28
-경품: Creative XF1(정품) 1 명 Seagate One Touch Portable USB-C(2TB) 1 명 크로스오버 133OLED FHD USB-C 멀티터치 휴대용 포터블 무결점 1 명 잘만 Alpha28(화이트) 1 명 darkFlash DFS99 유무선 기계식(MISTY FOREST) 1 명 알파스캔 AOC AM400 로즈 쿼츠 싱글 모니터암 2
-출처: 다나와
-태그: 댓글
-https://event.danawa.com/2026hit3_261209</description>
-      <category>PC/IT</category>
-    </item>
-    <item>
-      <title>2026 하반기 다나와 히트브랜드 두번째 이벤트 행운의 즉석복권!</title>
-      <link>https://event.danawa.com/2026hit2_261209</link>
-      <guid isPermaLink="false">danawa:2026hit2_261209</guid>
-      <pubDate>Fri, 18 Dec 2026 09:00:00 +0900</pubDate>
-      <description>기간: 2026-12-17 ~ 2027-01-16
-당첨 발표일: 2027-01-28
-경품: TerraMaster D5 Hybrid(하드미포함) 1 명 Creative XF1(정품) 1 명 Seagate One Touch Portable USB-C(2TB) 1 명 MONTECH HS02 PRO BTF(블랙) 1 명 잘만 Alpha28(화이트) 1 명 AULA F108 유무선 기계식 스카이 블랙 한글(저소음 바다축) 1 명 darkFlash DFS9
-출처: 다나와
-https://event.danawa.com/2026hit2_261209</description>
-      <category>PC/IT</category>
-    </item>
-    <item>
-      <title>[HP파트너 디씨씨앤피] HP프린터 연말연시 적립금 혜택</title>
-      <link>https://www.compuzone.co.kr/event_zone/eventzone_view.htm?EventNo=64584</link>
-      <guid isPermaLink="false">compuzone:64584</guid>
-      <pubDate>Fri, 18 Dec 2026 09:00:00 +0900</pubDate>
-      <description>기간: 2026-11-23 ~ 2027-01-23
-출처: 컴퓨존
-태그: 후기, 구매필요
-https://www.compuzone.co.kr/event_zone/eventzone_view.htm?EventNo=64584</description>
-      <category>PC/IT</category>
-    </item>
-    <item>
-      <title>Dell x AMD 서버 사은품 이벤트</title>
-      <link>https://www.compuzone.co.kr/event_zone/eventzone_view.htm?EventNo=64926</link>
-      <guid isPermaLink="false">compuzone:64926</guid>
-      <pubDate>Fri, 18 Dec 2026 09:00:00 +0900</pubDate>
-      <description>기간: 2026-12-02 ~ 2027-01-31
-출처: 컴퓨존
-https://www.compuzone.co.kr/event_zone/eventzone_view.htm?EventNo=64926</description>
-      <category>PC/IT</category>
-    </item>
-    <item>
-      <title>HP ZBook 8 G2a 이벤트</title>
-      <link>https://www.compuzone.co.kr/event_zone/eventzone_view.htm?EventNo=65101</link>
-      <guid isPermaLink="false">compuzone:65101</guid>
-      <pubDate>Fri, 18 Dec 2026 09:00:00 +0900</pubDate>
-      <description>기간: 2026-12-11 ~ 2027-01-31
-출처: 컴퓨존
-태그: 후기, 구매필요
-https://www.compuzone.co.kr/event_zone/eventzone_view.htm?EventNo=65101</description>
-      <category>PC/IT</category>
-    </item>
-    <item>
-      <title>[레노버] 씽크스테이션 P5 구매시 25만원 할인쿠폰 증정 이벤</title>
-      <link>https://www.compuzone.co.kr/event_zone/eventzone_view.htm?EventNo=64940</link>
-      <guid isPermaLink="false">compuzone:64940</guid>
-      <pubDate>Fri, 18 Dec 2026 09:00:00 +0900</pubDate>
-      <description>기간: 2026-12-02 ~ 2027-01-31
-출처: 컴퓨존
-https://www.compuzone.co.kr/event_zone/eventzone_view.htm?EventNo=64940</description>
-      <category>PC/IT</category>
-    </item>
-    <item>
-      <title>[HP] 비지니스 백팩+무소음 마우스 증정 이벤트</title>
-      <link>https://www.compuzone.co.kr/event_zone/eventzone_view.htm?EventNo=64932</link>
-      <guid isPermaLink="false">compuzone:64932</guid>
-      <pubDate>Fri, 18 Dec 2026 09:00:00 +0900</pubDate>
-      <description>기간: 2026-12-02 ~ 2027-01-31
-출처: 컴퓨존
-https://www.compuzone.co.kr/event_zone/eventzone_view.htm?EventNo=64932</description>
-      <category>PC/IT</category>
-    </item>
-    <item>
-      <title>[베이어다이나믹] 이어폰 증정 이벤트</title>
-      <link>https://www.compuzone.co.kr/event_zone/eventzone_view.htm?EventNo=64959</link>
-      <guid isPermaLink="false">compuzone:64959</guid>
-      <pubDate>Fri, 18 Dec 2026 09:00:00 +0900</pubDate>
-      <description>기간: 2026-12-07 ~ 2027-01-31
-출처: 컴퓨존
-https://www.compuzone.co.kr/event_zone/eventzone_view.htm?EventNo=64959</description>
-      <category>가전·디지털</category>
-    </item>
-    <item>
-      <title>[HPE] 서버 구매 시 사은품 증정 이벤트</title>
-      <link>https://www.compuzone.co.kr/event_zone/eventzone_view.htm?EventNo=65012</link>
-      <guid isPermaLink="false">compuzone:65012</guid>
-      <pubDate>Fri, 18 Dec 2026 09:00:00 +0900</pubDate>
-      <description>기간: 2026-12-08 ~ 2027-01-31
-출처: 컴퓨존
-https://www.compuzone.co.kr/event_zone/eventzone_view.htm?EventNo=65012</description>
-      <category>PC/IT</category>
-    </item>
-    <item>
-      <title>Dell 워크스테이션 사은품 이벤트</title>
-      <link>https://www.compuzone.co.kr/event_zone/eventzone_view.htm?EventNo=65016</link>
-      <guid isPermaLink="false">compuzone:65016</guid>
-      <pubDate>Fri, 18 Dec 2026 09:00:00 +0900</pubDate>
-      <description>기간: 2026-12-08 ~ 2027-01-31
-출처: 컴퓨존
-https://www.compuzone.co.kr/event_zone/eventzone_view.htm?EventNo=65016</description>
-      <category>PC/IT</category>
-    </item>
-    <item>
-      <title>[와룡물산] 폴딩 카트 대량 구매 사은품 이벤트</title>
-      <link>https://www.compuzone.co.kr/event_zone/eventzone_view.htm?EventNo=62807</link>
-      <guid isPermaLink="false">compuzone:62807</guid>
-      <pubDate>Fri, 18 Dec 2026 09:00:00 +0900</pubDate>
-      <description>기간: 2026-08-01 ~ 2027-08-01
-출처: 컴퓨존
-https://www.compuzone.co.kr/event_zone/eventzone_view.htm?EventNo=62807</description>
-      <category>PC/IT</category>
-    </item>
-    <item>
-      <title>[Navee] 프리젠터 구매 사은품 이벤트</title>
-      <link>https://www.compuzone.co.kr/event_zone/eventzone_view.htm?EventNo=63213</link>
-      <guid isPermaLink="false">compuzone:63213</guid>
-      <pubDate>Fri, 18 Dec 2026 09:00:00 +0900</pubDate>
-      <description>기간: 2026-09-01 ~ 2027-09-01
-출처: 컴퓨존
-https://www.compuzone.co.kr/event_zone/eventzone_view.htm?EventNo=63213</description>
-      <category>PC/IT</category>
-    </item>
-    <item>
-      <title>[12월 2번째 주] 공공기관 경품 이벤트</title>
-      <link>https://news.google.com/rss/articles/CBMibkFVX3lxTE5tRUM3OUd1M3pKc0p2MXhDRFdqdTZ5b2hmbXhXLTFRRDJfVmxUdGxWaWFRYzVGOFlJSlYzTUhTSzZYdDBMSklpM1FIN1VHOXpPSXN3YXhoVnRCWFlIYnRVT0ZmUUU5bUdlQzdsNVdR</link>
-      <guid isPermaLink="false">google_news:6ef6b1dabcab9cfd</guid>
-      <pubDate>Fri, 18 Dec 2026 09:00:00 +0900</pubDate>
-      <description>출처: 구글 뉴스(캐어유 뉴스)
-https://news.google.com/rss/articles/CBMibkFVX3lxTE5tRUM3OUd1M3pKc0p2MXhDRFdqdTZ5b2hmbXhXLTFRRDJfVmxUdGxWaWFRYzVGOFlJSlYzTUhTSzZYdDBMSklpM1FIN1VHOXpPSXN3YXhoVnRCWFlIYnRVT0ZmUUU5bUdlQzdsNVdR</description>
-      <category>기타</category>
-    </item>
-    <item>
-      <title>롯데칠성음료, 칠성몰서 28일까지 크리스마스 경품 행사</title>
-      <link>https://news.google.com/rss/articles/CBMibEFVX3lxTE80TXc3cE5GaWYzOHNyNzNZdTNOTlctTllRTVUyOTRfc3JBd1RZN014YXY2WkllQjd2Wm1BaU5DTFR5Q0NIU0ExT19TNFdpYTNRcVhKM3ZvWWJ3MlotTXotUFozdmVfWDNGXzBRdg</link>
-      <guid isPermaLink="false">google_news:018806ff362e1b2c</guid>
-      <pubDate>Fri, 18 Dec 2026 09:00:00 +0900</pubDate>
-      <description>출처: 구글 뉴스(중앙뉴스)
-https://news.google.com/rss/articles/CBMibEFVX3lxTE80TXc3cE5GaWYzOHNyNzNZdTNOTlctTllRTVUyOTRfc3JBd1RZN014YXY2WkllQjd2Wm1BaU5DTFR5Q0NIU0ExT19TNFdpYTNRcVhKM3ZvWWJ3MlotTXotUFozdmVfWDNGXzBRdg</description>
-      <category>생활·식품</category>
-    </item>
-    <item>
-      <title>카카오페이손보 가입자 증가, ‘내 건강 카드 공유하기’ 이벤트</title>
-      <link>https://news.google.com/rss/articles/CBMibEFVX3lxTE9uU2VuN1FIUUxSNDhVc1daVTk2b1ZRUGdpQnd6aFhBWmhvWHp0NjJ0bDVKRk41b3o3UVJ3REh5ODJGb1F4Q05wT0hEVThRMFR3WTdNU2JBNFVrVmkwMkdSQ3cxTUZ3WlNLUWNGbw</link>
-      <guid isPermaLink="false">google_news:344bf5743f664b87</guid>
-      <pubDate>Fri, 18 Dec 2026 09:00:00 +0900</pubDate>
-      <description>출처: 구글 뉴스(뉴스웰)
-https://news.google.com/rss/articles/CBMibEFVX3lxTE9uU2VuN1FIUUxSNDhVc1daVTk2b1ZRUGdpQnd6aFhBWmhvWHp0NjJ0bDVKRk41b3o3UVJ3REh5ODJGb1F4Q05wT0hEVThRMFR3WTdNU2JBNFVrVmkwMkdSQ3cxTUZ3WlNLUWNGbw</description>
-      <category>기타</category>
-    </item>
-    <item>
-      <title>축제 플랫폼 '왔쑈', 전국 겨울축제 10곳 선정…5주간 경품 추첨 이벤트</title>
-      <link>https://news.google.com/rss/articles/CBMiYEFVX3lxTE1xQnlxaUxSeVNqWTBQSkIxYmUtZ095V09tMV9VU1R6NGtwSDg0cGEzbk1TdllOQXVDYUttVEZTNnRLTlRRalRLTWZGcUl5cEVObnlsRXljOHRlNHVUUDNHYtIBeEFVX3lxTE5kRW5PVVNHbXU4el9IMW8zMnVLeGRZYVJRN2lTLVFBTWptRW05d0Y5eUNZMDNMV3M1RVdBMUt3WGNXb0w5bnAzT01EV2M2bURRcGZJa042ZHB6TWJJek5tRGdVMDI5cmtVS184Q21hQVk4Y0Y1QW9jTw</link>
-      <guid isPermaLink="false">google_news:d9258faa4da7aea9</guid>
-      <pubDate>Fri, 18 Dec 2026 09:00:00 +0900</pubDate>
-      <description>출처: 구글 뉴스(뉴시스)
-https://news.google.com/rss/articles/CBMiYEFVX3lxTE1xQnlxaUxSeVNqWTBQSkIxYmUtZ095V09tMV9VU1R6NGtwSDg0cGEzbk1TdllOQXVDYUttVEZTNnRLTlRRalRLTWZGcUl5cEVObnlsRXljOHRlNHVUUDNHYtIBeEFVX3lxTE5kRW5PVVNHbXU4el9IMW8zMnVLeGRZYVJRN2lTLVFBTWptRW05d0Y5eUNZMDNMV3M1RVdBMUt3WGNXb0w5bnAzT01EV2M2bURRcGZJa042ZHB6TWJJek5tRGdVMDI5cmtVS184Q21hQVk4Y0Y1QW9jTw</description>
-      <category>기타</category>
-    </item>
-    <item>
-      <title>롯데칠성음료, 칠성몰서 ‘산타의 선물’ 경품 이벤트 제공</title>
-      <link>https://news.google.com/rss/articles/CBMiakFVX3lxTE0zY3R5ZXJBbVYzRVlnYkk2QXZYUHBIRHNHQm5sY04yNDlLb1g5cmpVcG9QZUxNaFpJSjAyaDAyNlpCT2phT2EtODlMNWtYTkstcGVqSUVJQjhmWDFBck5sSXdfQ05XWWZxSnc</link>
-      <guid isPermaLink="false">google_news:d4f846b8479c2a77</guid>
-      <pubDate>Fri, 18 Dec 2026 09:00:00 +0900</pubDate>
-      <description>출처: 구글 뉴스(Daily NTN)
-https://news.google.com/rss/articles/CBMiakFVX3lxTE0zY3R5ZXJBbVYzRVlnYkk2QXZYUHBIRHNHQm5sY04yNDlLb1g5cmpVcG9QZUxNaFpJSjAyaDAyNlpCT2phT2EtODlMNWtYTkstcGVqSUVJQjhmWDFBck5sSXdfQ05XWWZxSnc</description>
-      <category>생활·식품</category>
-    </item>
-    <item>
-      <title>롯데칠성음료, 칠성몰서 크리스마스 경품 행사…참여 고객 전원 증정</title>
-      <link>https://news.google.com/rss/articles/CBMiTkFVX3lxTE01UmNwXzdiVVQ4YXpjZFdIVlVOVEU3eGt2LVpRU2JwY0gzTnBrM1o5NkFXVUlYSzdaT19QVEhFdzY3djNTbGJpVFBWRDdVQQ</link>
-      <guid isPermaLink="false">google_news:e87dda31224666ac</guid>
-      <pubDate>Fri, 18 Dec 2026 09:00:00 +0900</pubDate>
-      <description>출처: 구글 뉴스(전자신문)
-https://news.google.com/rss/articles/CBMiTkFVX3lxTE01UmNwXzdiVVQ4YXpjZFdIVlVOVEU3eGt2LVpRU2JwY0gzTnBrM1o5NkFXVUlYSzdaT19QVEhFdzY3djNTbGJpVFBWRDdVQQ</description>
-      <category>생활·식품</category>
-    </item>
-    <item>
-      <title>[뉴스워커_롯데칠성음료] 1만5000원 이상 구매하면 경품 100% 당첨…칠성몰 크리스마스 이벤트</title>
-      <link>https://news.google.com/rss/articles/CBMicEFVX3lxTE43SVVjaVlyWTBIV29MdzlRWEdIa2VpaG1aR2xCeXhLdy1nNTBJcXN6SnhPLXZwd1F4U25NcVE2YmpFajZUY28wVThWdnloVWYta3RyRUFSaGJ6TTY0Y0tQSnhENHBVcjVQaE8zSkVPck_SAXRBVV95cUxNSG5jVmlCTlJVekYtMlY0NHhMMm1lTE9IMnBZMlRKS0lyTzZUbnMzbzhMYkxmQWkxUHJtb1N2OXZrWkpjeEpLY0ZtTDZxUC1NR1kwWVNNN3VrbkdtVnBJMlN2VVhCQWFjZ3ZWclVKbmNud2swQw</link>
-      <guid isPermaLink="false">google_news:f0d167669661c721</guid>
-      <pubDate>Fri, 18 Dec 2026 09:00:00 +0900</pubDate>
-      <description>출처: 구글 뉴스(뉴스워커)
-https://news.google.com/rss/articles/CBMicEFVX3lxTE43SVVjaVlyWTBIV29MdzlRWEdIa2VpaG1aR2xCeXhLdy1nNTBJcXN6SnhPLXZwd1F4U25NcVE2YmpFajZUY28wVThWdnloVWYta3RyRUFSaGJ6TTY0Y0tQSnhENHBVcjVQaE8zSkVPck_SAXRBVV95cUxNSG5jVmlCTlJVekYtMlY0NHhMMm1lTE9IMnBZMlRKS0lyTzZUbnMzbzhMYkxmQWkxUHJtb1N2OXZrWkpjeEpLY0ZtTDZxUC1NR1kwWVNNN3VrbkdtVnBJMlN2VVhCQWFjZ3ZWclVKbmNud2swQw</description>
-      <category>생활·식품</category>
-    </item>
-    <item>
-      <title>쇼핑하면 선물이 쏟아진다…영주 원도심 살리기 연말 이벤트 시작</title>
-      <link>https://news.google.com/rss/articles/CBMickFVX3lxTE15VFlUQWwteG9YZmJoNzlMcDcwUkNjWl9RYlBvWDdEc2xWd0ZKUnprSjVkWFhDcVN4emE0SXFlQTNoMEFCUTduNkFsblV3LTVlTkxRUkRHZnhkV09DWHdSbnViSzBRWWZPb0I1X1dnUkV1QQ</link>
-      <guid isPermaLink="false">google_news:a17e1fcbbfa3b98c</guid>
-      <pubDate>Fri, 18 Dec 2026 09:00:00 +0900</pubDate>
-      <description>출처: 구글 뉴스(http://www.reporternside.com/)
-https://news.google.com/rss/articles/CBMickFVX3lxTE15VFlUQWwteG9YZmJoNzlMcDcwUkNjWl9RYlBvWDdEc2xWd0ZKUnprSjVkWFhDcVN4emE0SXFlQTNoMEFCUTduNkFsblV3LTVlTkxRUkRHZnhkV09DWHdSbnViSzBRWWZPb0I1X1dnUkV1QQ</description>
-      <category>기타</category>
-    </item>
-    <item>
-      <title>로로산타가 전하는 연말 선물...에어로웨이, 새해 응원 댓글 이벤트 진행</title>
-      <link>https://news.google.com/rss/articles/CBMifkFVX3lxTE53SXk4NFk0d1F5UlNxS3VEVHQzWHdhODlWekFzYmNNb0UyNjJwQ0NwN3dCdENYZndkVWt6UDF3R3kxNHJqa3c4Z0dtTkhwajFYVEp5RkNXZE4yaC16NF9HR0hoXzBRMWF6ajBBQnF6V0VpSVA4NDRzQ3NZUEJMZw</link>
-      <guid isPermaLink="false">google_news:a9cb9750c730e89e</guid>
-      <pubDate>Fri, 18 Dec 2026 09:00:00 +0900</pubDate>
-      <description>출처: 구글 뉴스(m.thepowernews.co.kr)
-태그: 댓글
-https://news.google.com/rss/articles/CBMifkFVX3lxTE53SXk4NFk0d1F5UlNxS3VEVHQzWHdhODlWekFzYmNNb0UyNjJwQ0NwN3dCdENYZndkVWt6UDF3R3kxNHJqa3c4Z0dtTkhwajFYVEp5RkNXZE4yaC16NF9HR0hoXzBRMWF6ajBBQnF6V0VpSVA4NDRzQ3NZUEJMZw</description>
-      <category>기타</category>
-    </item>
-    <item>
-      <title>﻿롯데칠성음료, 칠성몰서 크리스마스 맞이 ‘산타의 선물’ 이벤트 진행</title>
-      <link>https://news.google.com/rss/articles/CBMib0FVX3lxTE44UTRpTnI3b1hVU3p0RGtKYVgyT21IQ3pzOVExLXp1Vng1UWxWdFFUcE9yakJJSmloQWJVbFlTaEtTSmFLSTU2U2l4NUswWVkzcTBaV0FnVndIcHJreEV1LTBIdFl2RFh2ZjdiTWVTTQ</link>
-      <guid isPermaLink="false">google_news:a0122d7fdf9ff249</guid>
-      <pubDate>Fri, 18 Dec 2026 09:00:00 +0900</pubDate>
-      <description>출처: 구글 뉴스(비즈니스리포트)
-https://news.google.com/rss/articles/CBMib0FVX3lxTE44UTRpTnI3b1hVU3p0RGtKYVgyT21IQ3pzOVExLXp1Vng1UWxWdFFUcE9yakJJSmloQWJVbFlTaEtTSmFLSTU2U2l4NUswWVkzcTBaV0FnVndIcHJreEV1LTBIdFl2RFh2ZjdiTWVTTQ</description>
-      <category>생활·식품</category>
-    </item>
-    <item>
-      <title>롯데칠성음료, '수고했어 2026 산타의 선물' 경품 행사</title>
-      <link>https://news.google.com/rss/articles/CBMic0FVX3lxTFBvcmlaVlhlZEt1UGZJREV3ZmdTN3hrTndWc1dwemRoRGZzeENUbG4zMThlSjJUTGZmT3E4UjhRZ3E2Q3FoSXc0Vy1xZmloLTB6Q3UteDZZQVpGZFc2ejg5cGVQeFVrVHkzWWJEQzk5MlU3VW_SAXdBVV95cUxPRk9aUEF3YVpNS2lxTXV0QzcxbU9VS3lGZWNQdm00bmc3MXg3X0pzcVRUQXY4czdzcW00dnZreG96Vlk3YVFoX3U4c0dQbzlCNzlnNUFkRDE0TG5CUk9MNFZ3SEtLSXFEM0lwU3pRVmNkc3JsTl9FMA</link>
-      <guid isPermaLink="false">google_news:0386d49aff38e490</guid>
-      <pubDate>Fri, 18 Dec 2026 09:00:00 +0900</pubDate>
-      <description>출처: 구글 뉴스(스트레이트뉴스)
-https://news.google.com/rss/articles/CBMic0FVX3lxTFBvcmlaVlhlZEt1UGZJREV3ZmdTN3hrTndWc1dwemRoRGZzeENUbG4zMThlSjJUTGZmT3E4UjhRZ3E2Q3FoSXc0Vy1xZmloLTB6Q3UteDZZQVpGZFc2ejg5cGVQeFVrVHkzWWJEQzk5MlU3VW_SAXdBVV95cUxPRk9aUEF3YVpNS2lxTXV0QzcxbU9VS3lGZWNQdm00bmc3MXg3X0pzcVRUQXY4czdzcW00dnZreG96Vlk3YVFoX3U4c0dQbzlCNzlnNUFkRDE0TG5CUk9MNFZ3SEtLSXFEM0lwU3pRVmNkc3JsTl9FMA</description>
-      <category>생활·식품</category>
-    </item>
-    <item>
-      <title>영주시, 연말 영주로 상권 소비 촉진 이벤트 개최</title>
-      <link>https://news.google.com/rss/articles/CBMiZ0FVX3lxTE1yS0sxTDV3aE5PaDMydVczZnoxcnd2Rk5wSHZOLURrUnoxOEE5NkVVODg1N2VkcnI4dG9tZnNucVJiNWp5QkZHZk5kQTJTX0JSN3NnUlR4T3lZLXR2TE5DTFJ2dDFBMEU</link>
-      <guid isPermaLink="false">google_news:6cc28a17511309c0</guid>
-      <pubDate>Fri, 18 Dec 2026 09:00:00 +0900</pubDate>
-      <description>출처: 구글 뉴스(국제i저널)
-https://news.google.com/rss/articles/CBMiZ0FVX3lxTE1yS0sxTDV3aE5PaDMydVczZnoxcnd2Rk5wSHZOLURrUnoxOEE5NkVVODg1N2VkcnI4dG9tZnNucVJiNWp5QkZHZk5kQTJTX0JSN3NnUlR4T3lZLXR2TE5DTFJ2dDFBMEU</description>
-      <category>기타</category>
-    </item>
-    <item>
-      <title>롯데칠성음료, 직영몰서 ′산타의 선물′ 경품 행사</title>
-      <link>https://news.google.com/rss/articles/CBMiV0FVX3lxTE5zZ3pCb3ZWZkZQb1E1eHYySkFId2xBWDNLS2NOOFJwUkJVV2R0cVBuZW9Rekx6bGd5aGVEenFvX2IzMENRZm1yNDhwOEc1aHlRNzRtREQwTdIBU0FVX3lxTE5zT0haX254cWlHNElWWk96T0ZNVzBENG9NUzh4Z3Y5STJBUTlZa1FMOWNGbW5sd25OaEtqYmpaekJYVmJtSUdjLWljUGhlSzg0cmRn</link>
-      <guid isPermaLink="false">google_news:a56a0b6b66e801c8</guid>
-      <pubDate>Fri, 18 Dec 2026 09:00:00 +0900</pubDate>
-      <description>출처: 구글 뉴스(KPI뉴스)
-https://news.google.com/rss/articles/CBMiV0FVX3lxTE5zZ3pCb3ZWZkZQb1E1eHYySkFId2xBWDNLS2NOOFJwUkJVV2R0cVBuZW9Rekx6bGd5aGVEenFvX2IzMENRZm1yNDhwOEc1aHlRNzRtREQwTdIBU0FVX3lxTE5zT0haX254cWlHNElWWk96T0ZNVzBENG9NUzh4Z3Y5STJBUTlZa1FMOWNGbW5sd25OaEtqYmpaekJYVmJtSUdjLWljUGhlSzg0cmRn</description>
-      <category>생활·식품</category>
-    </item>
-    <item>
-      <title>롯데칠성음료, 칠성몰서 크리스마스 경품 행사</title>
-      <link>https://news.google.com/rss/articles/CBMiZ0FVX3lxTE9IeUNibjJzY0g3M25YZU1lVG9nVHRUSjlrdWIzX1VsR2tGaURJalJMcUgxZHNNWDU5bG45WE9NYXhMTC0tS1NHVGtUcmEwZEhMUGFZZ0lMOUNsdWZObnNIUGlCa1hmVUk</link>
-      <guid isPermaLink="false">google_news:2d21ab34cb6a4fb4</guid>
-      <pubDate>Fri, 18 Dec 2026 09:00:00 +0900</pubDate>
-      <description>출처: 구글 뉴스(한국식품의약신문)
-https://news.google.com/rss/articles/CBMiZ0FVX3lxTE9IeUNibjJzY0g3M25YZU1lVG9nVHRUSjlrdWIzX1VsR2tGaURJalJMcUgxZHNNWDU5bG45WE9NYXhMTC0tS1NHVGtUcmEwZEhMUGFZZ0lMOUNsdWZObnNIUGlCa1hmVUk</description>
-      <category>생활·식품</category>
-    </item>
-    <item>
-      <title>"산타의 편지 열고 선물 받자" 롯데칠성, 칠성몰서 연말 이벤트</title>
-      <link>https://news.google.com/rss/articles/CBMieEFVX3lxTE53UW5YcGJTV0ZOZThsOEFaeHJTSEE1Y1Npd1FicXoxeTJOS1Nzc0pjY283MHZydmx0TWg3cThlbnZMVlBjNEk0UU5ZcmRfamRaLVhCYXpLbkpXT1c2bWVaazJ4MEd0SzhvQk1ERlNVZG9uaDAtSXZrVdIBeEFVX3lxTE53UW5YcGJTV0ZOZThsOEFaeHJTSEE1Y1Npd1FicXoxeTJOS1Nzc0pjY283MHZydmx0TWg3cThlbnZMVlBjNEk0UU5ZcmRfamRaLVhCYXpLbkpXT1c2bWVaazJ4MEd0SzhvQk1ERlNVZG9uaDAtSXZrVQ</link>
-      <guid isPermaLink="false">google_news:c3f020cc9d37369a</guid>
-      <pubDate>Fri, 18 Dec 2026 09:00:00 +0900</pubDate>
-      <description>출처: 구글 뉴스(뉴시스)
-https://news.google.com/rss/articles/CBMieEFVX3lxTE53UW5YcGJTV0ZOZThsOEFaeHJTSEE1Y1Npd1FicXoxeTJOS1Nzc0pjY283MHZydmx0TWg3cThlbnZMVlBjNEk0UU5ZcmRfamRaLVhCYXpLbkpXT1c2bWVaazJ4MEd0SzhvQk1ERlNVZG9uaDAtSXZrVdIBeEFVX3lxTE53UW5YcGJTV0ZOZThsOEFaeHJTSEE1Y1Npd1FicXoxeTJOS1Nzc0pjY283MHZydmx0TWg3cThlbnZMVlBjNEk0UU5ZcmRfamRaLVhCYXpLbkpXT1c2bWVaazJ4MEd0SzhvQk1ERlNVZG9uaDAtSXZrVQ</description>
-      <category>기타</category>
-    </item>
-    <item>
-      <title>롯데칠성음료, 칠성몰서 크리스마스 이벤트…연말 선물 수요 공략</title>
-      <link>https://news.google.com/rss/articles/CBMiZEFVX3lxTE81RXViNW1TLVIzbWZ4UUZqZWdyUE02VjRQRFlRVGhKQ2NxS29SUHlWOEVhWmFpRjVLczlZT1k5a1dQbmNNcE1Vcm5xeHE1aVZGd28tblVzT09maUR0UjJOaFRhS1g</link>
-      <guid isPermaLink="false">google_news:0323fa44f94f010f</guid>
-      <pubDate>Fri, 18 Dec 2026 09:00:00 +0900</pubDate>
-      <description>출처: 구글 뉴스(매일일보)
-https://news.google.com/rss/articles/CBMiZEFVX3lxTE81RXViNW1TLVIzbWZ4UUZqZWdyUE02VjRQRFlRVGhKQ2NxS29SUHlWOEVhWmFpRjVLczlZT1k5a1dQbmNNcE1Vcm5xeHE1aVZGd28tblVzT09maUR0UjJOaFRhS1g</description>
-      <category>생활·식품</category>
-    </item>
-    <item>
-      <title>신라면세점, 연말 고객 잡기 나서…2026명 경품 추첨∙우수 고객 시상</title>
-      <link>https://news.google.com/rss/articles/CBMiakFVX3lxTE1hLW9DVXEtM3NZOVRrblBTa2xFcThHb1UyQkRLdDlndGFVdzRfR0xNLURSdS1ELWlHZ3k1UFZiQVQ0MzQxRFo1bGxwLUROeHFoVEVheXdLTkhMeHRSOTBPbXhrZVdVU2hjWEE</link>
-      <guid isPermaLink="false">google_news:7b53ce13a546688d</guid>
-      <pubDate>Fri, 18 Dec 2026 09:00:00 +0900</pubDate>
-      <description>출처: 구글 뉴스(한국면세뉴스)
-https://news.google.com/rss/articles/CBMiakFVX3lxTE1hLW9DVXEtM3NZOVRrblBTa2xFcThHb1UyQkRLdDlndGFVdzRfR0xNLURSdS1ELWlHZ3k1UFZiQVQ0MzQxRFo1bGxwLUROeHFoVEVheXdLTkhMeHRSOTBPbXhrZVdVU2hjWEE</description>
-      <category>기타</category>
-    </item>
-    <item>
-      <title>이터널 리턴 팬들 인천에 모인다, 게이밍 PC 예약부터 경품 추첨까지</title>
-      <link>https://news.google.com/rss/articles/CBMiVEFVX3lxTE1tT0RPWDd1ZmgtZ3FCdTd6QkYtMnl1U1ZuX0JtNktIMkVyOWo1cEljZG51UHRZTlVvY3JYX08zT2psSklqVW5RU0V2U04tWmtwS3Jxbg</link>
-      <guid isPermaLink="false">google_news:b3d15463b010358b</guid>
-      <pubDate>Fri, 18 Dec 2026 09:00:00 +0900</pubDate>
-      <description>출처: 구글 뉴스(디스이즈게임)
-https://news.google.com/rss/articles/CBMiVEFVX3lxTE1tT0RPWDd1ZmgtZ3FCdTd6QkYtMnl1U1ZuX0JtNktIMkVyOWo1cEljZG51UHRZTlVvY3JYX08zT2psSklqVW5RU0V2U04tWmtwS3Jxbg</description>
-      <category>PC/IT</category>
-    </item>
-    <item>
-      <title>롯데칠성음료, 칠성몰 크리스마스 맞이 '산타의 선물' 행사 실시</title>
-      <link>https://news.google.com/rss/articles/CBMibkFVX3lxTE5mMnlTZlFGMUR0eGRkUU5PZGdwSE1rVF9QQ0JGcTg2RjBtSkYtVjFpczNRa3VMWnprdDhIRGlqV2lsZmFiaERPR3EyWjFob2x6Tm90ekJKQUs4SUZnNU9ud3NVMFJZTzZNbE5lMW9n</link>
-      <guid isPermaLink="false">google_news:b96ce97b19a8458b</guid>
-      <pubDate>Fri, 18 Dec 2026 09:00:00 +0900</pubDate>
-      <description>출처: 구글 뉴스(뉴스후플러스)
-https://news.google.com/rss/articles/CBMibkFVX3lxTE5mMnlTZlFGMUR0eGRkUU5PZGdwSE1rVF9QQ0JGcTg2RjBtSkYtVjFpczNRa3VMWnprdDhIRGlqV2lsZmFiaERPR3EyWjFob2x6Tm90ekJKQUs4SUZnNU9ud3NVMFJZTzZNbE5lMW9n</description>
-      <category>생활·식품</category>
-    </item>
-    <item>
-      <title>롯데칠성음료 칠성몰에서 크리스마스 행사, 응모 고객 모두에게 경품 증정</title>
-      <link>https://news.google.com/rss/articles/CBMic0FVX3lxTFBDQ0FOc1hkZkpyRGlfZ1Y2T1QzZGVOdUFKNXM0dktLbFU1OTI1ZHFLMlRXTTFkNThOb2V5V2Z3YXlROFRaSlZTVzQwLXZ4QzdtTzlxLXlGZmNHc1U4aWNDYldKMl9fYldmeWVvNFMyS2JCaTQ</link>
-      <guid isPermaLink="false">google_news:0aa26b03ee6fe501</guid>
-      <pubDate>Fri, 18 Dec 2026 09:00:00 +0900</pubDate>
-      <description>출처: 구글 뉴스(비즈니스포스트)
-https://news.google.com/rss/articles/CBMic0FVX3lxTFBDQ0FOc1hkZkpyRGlfZ1Y2T1QzZGVOdUFKNXM0dktLbFU1OTI1ZHFLMlRXTTFkNThOb2V5V2Z3YXlROFRaSlZTVzQwLXZ4QzdtTzlxLXlGZmNHc1U4aWNDYldKMl9fYldmeWVvNFMyS2JCaTQ</description>
-      <category>생활·식품</category>
-    </item>
-    <item>
-      <title>롯데칠성음료, 칠성몰서 ‘산타의 선물’ 행사…참여 고객 전원 경품 제공</title>
-      <link>https://news.google.com/rss/articles/CBMib0FVX3lxTE1zNUJCNnl3SWY4eUY0d2F1SEI0NFplcldOZ3d4eEJkYUttNGhOZWZBVDRIckt3N2NiUndzWXdwV3FfcnVCXzlocmNTZ1NjT0FUVjJGQkJpRGk4Z2pQZ2JiWFlGR3dWc1VLVy1nX0FTZw</link>
-      <guid isPermaLink="false">google_news:2cc969da9b48f0e5</guid>
-      <pubDate>Fri, 18 Dec 2026 09:00:00 +0900</pubDate>
-      <description>출처: 구글 뉴스(스마트경제)
-https://news.google.com/rss/articles/CBMib0FVX3lxTE1zNUJCNnl3SWY4eUY0d2F1SEI0NFplcldOZ3d4eEJkYUttNGhOZWZBVDRIckt3N2NiUndzWXdwV3FfcnVCXzlocmNTZ1NjT0FUVjJGQkJpRGk4Z2pQZ2JiWFlGR3dWc1VLVy1nX0FTZw</description>
-      <category>생활·식품</category>
-    </item>
-    <item>
-      <title>편지 고르면 경품…롯데칠성, 칠성몰 크리스마스 행사</title>
-      <link>https://news.google.com/rss/articles/CBMib0FVX3lxTE1rclplYk8tMkhIemxaZ3c0Y1BZTndwb0k3MW1tcVhxOHFLQ3N0cEE0Yk5hbWNLZHRLTi1LcXl4VThDOXdkVHBSWUtSaTVUUmJNR2VjRHRjWkJuZW9qUWdxTi16VS1YcmlUeEVXMF83SdIBc0FVX3lxTE5aSFhQUE83UGtoMXBkUGNlWUMtM3p3YkRDb0U5SFU5eEo3UWFxUjUtTFZJeWVpdXp4LVR0Z2ZER001QVlqWW94OGt2VEpOSjVfZmx3ektZbnE1ZVBtWTQxVzN1czM0akc0alJWMm9YXzdxT0U</link>
-      <guid isPermaLink="false">google_news:b24bfb7733ed1322</guid>
-      <pubDate>Fri, 18 Dec 2026 09:00:00 +0900</pubDate>
-      <description>출처: 구글 뉴스(데일리포스트)
-https://news.google.com/rss/articles/CBMib0FVX3lxTE1rclplYk8tMkhIemxaZ3c0Y1BZTndwb0k3MW1tcVhxOHFLQ3N0cEE0Yk5hbWNLZHRLTi1LcXl4VThDOXdkVHBSWUtSaTVUUmJNR2VjRHRjWkJuZW9qUWdxTi16VS1YcmlUeEVXMF83SdIBc0FVX3lxTE5aSFhQUE83UGtoMXBkUGNlWUMtM3p3YkRDb0U5SFU5eEo3UWFxUjUtTFZJeWVpdXp4LVR0Z2ZER001QVlqWW94OGt2VEpOSjVfZmx3ektZbnE1ZVBtWTQxVzN1czM0akc0alJWMm9YXzdxT0U</description>
-      <category>기타</category>
+      <dropradar:eventName>다나와가 묻지도 따지지도 않고 드립니다. 다쇼페 페이백 다묻따!</dropradar:eventName>
+      <dropradar:startDate>2026-11-02</dropradar:startDate>
+      <dropradar:endDate>2026-12-20</dropradar:endDate>
+      <dropradar:announceDate>미정</dropradar:announceDate>
+      <dropradar:prizeName>미정</dropradar:prizeName>
     </item>
     <item>
       <title>영주시, 영주로서 16~20일 연말 쇼핑 이벤트…상품권 최대 2만 원</title>
       <link>https://news.google.com/rss/articles/CBMibkFVX3lxTFBZcV8ta3NMcXNhVU01cEJaci1nMmZzaG9HMk5XanBQRmpfNXY3NlBIaHdCYlh2eTQ1MzVTM25uWngwYUwtdVJLcmlBNUxNc25VcktPWFBsRGsySUxxaHZpUUJ3TzYxQnNNMlg1RjR3</link>
       <guid isPermaLink="false">google_news:2cf8e2bd5e9dede1</guid>
       <pubDate>Fri, 18 Dec 2026 09:00:00 +0900</pubDate>
-      <description>출처: 구글 뉴스(국제뉴스)
+      <description>이벤트명: 영주시, 영주로서 16~20일 연말 쇼핑 이벤트…상품권 최대 2만 원
+시작일: 2026-12-16
+종료일: 2026-12-20
+발표일: 미정
+경품명: 미정
+출처: 구글 뉴스(국제뉴스)
 https://news.google.com/rss/articles/CBMibkFVX3lxTFBZcV8ta3NMcXNhVU01cEJaci1nMmZzaG9HMk5XanBQRmpfNXY3NlBIaHdCYlh2eTQ1MzVTM25uWngwYUwtdVJLcmlBNUxNc25VcktPWFBsRGsySUxxaHZpUUJ3TzYxQnNNMlg1RjR3</description>
       <category>생활·식품</category>
-    </item>
-    <item>
-      <title>냉동식품 10만 VND 이상 구매 시 냉장고 또는 식기세척기 경품 추첨에 참여하는 방법.</title>
-      <link>https://news.google.com/rss/articles/CBMitAFBVV95cUxOQ3dLNEloLTlpN1lSUUxPY0hqdEc4VWpZUHpJN1pEMl81NVNTcVQ0akNxX3BFYVFyUzVyUXBnWlZIVDFJVlNBNkRiMWZiSktraFhWUF9rSC1nWWkxZUNhenA3S2pQclBVWEp1dm9mV0tYV205VTI2czY4Qy1SWEg3MEZNWWFRQ1Z1ZV9YUlVoR3I2N1FYaU9uN1FxNUFkeWd3bW03cTdVNDdhcW5rNjZ6TVEzbjg</link>
-      <guid isPermaLink="false">google_news:8312507ae863d1ac</guid>
-      <pubDate>Fri, 18 Dec 2026 09:00:00 +0900</pubDate>
-      <description>출처: 구글 뉴스(Vietnam.vn)
-https://news.google.com/rss/articles/CBMitAFBVV95cUxOQ3dLNEloLTlpN1lSUUxPY0hqdEc4VWpZUHpJN1pEMl81NVNTcVQ0akNxX3BFYVFyUzVyUXBnWlZIVDFJVlNBNkRiMWZiSktraFhWUF9rSC1nWWkxZUNhenA3S2pQclBVWEp1dm9mV0tYV205VTI2czY4Qy1SWEg3MEZNWWFRQ1Z1ZV9YUlVoR3I2N1FYaU9uN1FxNUFkeWd3bW03cTdVNDdhcW5rNjZ6TVEzbjg</description>
-      <category>생활·식품</category>
-    </item>
-    <item>
-      <title>왔쑈, 전국 겨울축제 10곳 선정…방문 인증 이벤트 진행</title>
-      <link>https://news.google.com/rss/articles/CBMidEFVX3lxTE9mUFpOODdQVWhYdmpMc1NmOGZXTlcwa01INnhFOXFrejcxWjhCQUFxc3R2U1JvZFlJUHUzUE5MRHJRSW9YX0dWWWlvRkgxemY4SEhFWVY1azBTSWpEZUt0N2JOeHRuN1RFMGQzdUZWQ01kUzRi</link>
-      <guid isPermaLink="false">google_news:0604ed02c02d0efc</guid>
-      <pubDate>Fri, 18 Dec 2026 09:00:00 +0900</pubDate>
-      <description>출처: 구글 뉴스(스타데일리뉴스)
-https://news.google.com/rss/articles/CBMidEFVX3lxTE9mUFpOODdQVWhYdmpMc1NmOGZXTlcwa01INnhFOXFrejcxWjhCQUFxc3R2U1JvZFlJUHUzUE5MRHJRSW9YX0dWWWlvRkgxemY4SEhFWVY1azBTSWpEZUt0N2JOeHRuN1RFMGQzdUZWQ01kUzRi</description>
-      <category>기타</category>
-    </item>
-    <item>
-      <title>파인인포, 웹게임 ‘파니의 크리스마스 데이터 구조대’ 경품 이벤트 진행</title>
-      <link>https://news.google.com/rss/articles/CBMia0FVX3lxTE1WQ2E0a2IzVFhUSVdwckNabHFlT3FLMkpLd0J1Y1otbmxXMEdKMU5XbHQyZXdLUGxaNl9nOFhfNnVEcl9SbDJWYl9WYTZOOWYyN1RXRjhLZ0trZDVmckxrTTU0aWc2QUhtcnY0</link>
-      <guid isPermaLink="false">google_news:66e6064fbb609eff</guid>
-      <pubDate>Fri, 18 Dec 2026 09:00:00 +0900</pubDate>
-      <description>출처: 구글 뉴스(미디어픽)
-https://news.google.com/rss/articles/CBMia0FVX3lxTE1WQ2E0a2IzVFhUSVdwckNabHFlT3FLMkpLd0J1Y1otbmxXMEdKMU5XbHQyZXdLUGxaNl9nOFhfNnVEcl9SbDJWYl9WYTZOOWYyN1RXRjhLZ0trZDVmckxrTTU0aWc2QUhtcnY0</description>
-      <category>기타</category>
-    </item>
-    <item>
-      <title>조텍 RTX 50 그래픽카드 구매 후기 남기면 메신저백 선착순 증정</title>
-      <link>https://news.google.com/rss/articles/CBMibEFVX3lxTFBlaVdjbVp5MEJBUmFNSXRfcXhmeHpaQVg0aGF3M2w5XzlhWWt3VFNxX3BHanAtMTJ0YXRWdTV0TmZYeWlzSGg4a2JMV01XTzRMWnZjYVBqMG9zMk10ellnN0tZRG9aM2M3NHpYZQ</link>
-      <guid isPermaLink="false">google_news:579994443309bf73</guid>
-      <pubDate>Fri, 18 Dec 2026 09:00:00 +0900</pubDate>
-      <description>출처: 구글 뉴스(뉴스탭)
-태그: 구매필요
-https://news.google.com/rss/articles/CBMibEFVX3lxTFBlaVdjbVp5MEJBUmFNSXRfcXhmeHpaQVg0aGF3M2w5XzlhWWt3VFNxX3BHanAtMTJ0YXRWdTV0TmZYeWlzSGg4a2JMV01XTzRMWnZjYVBqMG9zMk10ellnN0tZRG9aM2M3NHpYZQ</description>
-      <category>PC/IT</category>
-    </item>
-    <item>
-      <title>이엠텍, 크리스마스 기념 Merry Emtek-mas 진행! 스팀월렛부터 주차별 특별 경품 증정</title>
-      <link>https://news.google.com/rss/articles/CBMiSEFVX3lxTE1USVJ1YmhtZnFkTFdfSnhrRGtLc2x2alo2cThLVEhNUTRWbkdIR2NyZFIybk5fVkRSQ3RNcWl5QU5EYVpRUDFJcw</link>
-      <guid isPermaLink="false">google_news:b0f388b25a24679a</guid>
-      <pubDate>Fri, 18 Dec 2026 09:00:00 +0900</pubDate>
-      <description>출처: 구글 뉴스(케이벤치)
-https://news.google.com/rss/articles/CBMiSEFVX3lxTE1USVJ1YmhtZnFkTFdfSnhrRGtLc2x2alo2cThLVEhNUTRWbkdIR2NyZFIybk5fVkRSQ3RNcWl5QU5EYVpRUDFJcw</description>
-      <category>기타</category>
-    </item>
-    <item>
-      <title>조텍, RTX 50 구매 후기 이벤트 12월 진행</title>
-      <link>https://news.google.com/rss/articles/CBMiXkFVX3lxTE81SGdRbGJVRnByUDMzZTFTSmFYMXdKUUpmQUdEUnpCYnBVMUlrMUt4OFFqUF9USHVtQ2JIX0tJRmg1cEN0ZWpaelhIcm93bDlZVlM5dG9SM1VkeGtIV3c</link>
-      <guid isPermaLink="false">google_news:94d3cef13623f70a</guid>
-      <pubDate>Fri, 18 Dec 2026 09:00:00 +0900</pubDate>
-      <description>출처: 구글 뉴스(인벤)
-태그: 구매필요
-https://news.google.com/rss/articles/CBMiXkFVX3lxTE81SGdRbGJVRnByUDMzZTFTSmFYMXdKUUpmQUdEUnpCYnBVMUlrMUt4OFFqUF9USHVtQ2JIX0tJRmg1cEN0ZWpaelhIcm93bDlZVlM5dG9SM1VkeGtIV3c</description>
-      <category>기타</category>
-    </item>
-    <item>
-      <title>터치소울, 서울드래곤시티 연말 행사 협업 브랜드로 참여</title>
-      <link>https://news.google.com/rss/articles/CBMiWkFVX3lxTE9TMkdKWlhqRUVIZG5MeG4xdnd4R0tLbV9JMUhlMzZoVWNqU3hjOHhJVFpGR205YjZ3dTJHREpiX01kVHVkV3VId3J0SkQ4VGtxR0xiZ0ZhVDc4dw</link>
-      <guid isPermaLink="false">google_news:6480650afdbe3448</guid>
-      <pubDate>Fri, 18 Dec 2026 09:00:00 +0900</pubDate>
-      <description>출처: 구글 뉴스(한국경제)
-https://news.google.com/rss/articles/CBMiWkFVX3lxTE9TMkdKWlhqRUVIZG5MeG4xdnd4R0tLbV9JMUhlMzZoVWNqU3hjOHhJVFpGR205YjZ3dTJHREpiX01kVHVkV3VId3J0SkQ4VGtxR0xiZ0ZhVDc4dw</description>
-      <category>기타</category>
-    </item>
-    <item>
-      <title>롯데호텔 제주 크리스마스·연말연시 특별 이벤트</title>
-      <link>https://news.google.com/rss/articles/CBMiZ0FVX3lxTE56a0hILXFtaEQtM0NMTWZvdk9vd2ZlMXlKTFVEdFlaa2ROWXIwTVQwQWVVLVJITmhvbXN4U28zbDRQWlVqeVJLaVJaMm5YUVpHYlVfZG14MS1nZE9VdjlDdTdCMnduckk</link>
-      <guid isPermaLink="false">google_news:273645ab3de68ab4</guid>
-      <pubDate>Fri, 18 Dec 2026 09:00:00 +0900</pubDate>
-      <description>출처: 구글 뉴스(제민일보)
-https://news.google.com/rss/articles/CBMiZ0FVX3lxTE56a0hILXFtaEQtM0NMTWZvdk9vd2ZlMXlKTFVEdFlaa2ROWXIwTVQwQWVVLVJITmhvbXN4U28zbDRQWlVqeVJLaVJaMm5YUVpHYlVfZG14MS1nZE9VdjlDdTdCMnduckk</description>
-      <category>여행·숙박</category>
-    </item>
-    <item>
-      <title>‘성균인 친구 찾기’ 이벤트 개최… SKKU-LINE으로 동문 네트워크 활성화</title>
-      <link>https://news.google.com/rss/articles/CBMibkFVX3lxTFBWNHk3WW9pRlEwTW5fUEQ4b2tILXhvano5dWpZdXQ5WFp3Nl95Uk9NTlIyMEZkQWdHdjNteG4wMVIySTM1YzFMWnI0dHoxM0p0RHF2LUV4OV9IZ2N1b2U5dmlyaElXOWl2TV93MG1R</link>
-      <guid isPermaLink="false">google_news:cb908b047ad56748</guid>
-      <pubDate>Fri, 18 Dec 2026 09:00:00 +0900</pubDate>
-      <description>출처: 구글 뉴스(www.spressnews.com)
-https://news.google.com/rss/articles/CBMibkFVX3lxTFBWNHk3WW9pRlEwTW5fUEQ4b2tILXhvano5dWpZdXQ5WFp3Nl95Uk9NTlIyMEZkQWdHdjNteG4wMVIySTM1YzFMWnI0dHoxM0p0RHF2LUV4OV9IZ2N1b2U5dmlyaElXOWl2TV93MG1R</description>
-      <category>기타</category>
-    </item>
-    <item>
-      <title>"호텔·셰프 요리부터 인기 간편식까지"…신세계라이브쇼핑, 연말 '미식' 행사</title>
-      <link>https://news.google.com/rss/articles/CBMicEFVX3lxTE9XSmZLbElZSHRHZUNqSlcyS3Bid0FKNk5LVHNCblhzUnVFMkhNZHlmOFEyb3kxUzVqQTVFVXg0S2xyejlJb0lBWEZjVXV4R0x1aU9GUnNraUtHSHRwNVRZVHcyR3l2dzN1dnIzem5neGU</link>
-      <guid isPermaLink="false">google_news:61164106d12919b8</guid>
-      <pubDate>Fri, 18 Dec 2026 09:00:00 +0900</pubDate>
-      <description>출처: 구글 뉴스(신아일보)
-https://news.google.com/rss/articles/CBMicEFVX3lxTE9XSmZLbElZSHRHZUNqSlcyS3Bid0FKNk5LVHNCblhzUnVFMkhNZHlmOFEyb3kxUzVqQTVFVXg0S2xyejlJb0lBWEZjVXV4R0x1aU9GUnNraUtHSHRwNVRZVHcyR3l2dzN1dnIzem5neGU</description>
-      <category>여행·숙박</category>
-    </item>
-    <item>
-      <title>신라면세점 내년 1월10일까지 연말 할인행사, 고객 2026명에 추첨해 경품 제공</title>
-      <link>https://news.google.com/rss/articles/CBMic0FVX3lxTE1NTkpLRTFQSDdpdUF1bFh1RDFFNTNoTDExZF92VV9JV3lUUGFhZUl4UjRZZzl6R3VWVUUzMlVJTDRyWlBBVzhxZlUzQXdqbXJkYWY2NlZzdTFmZ2QwLUVZa0VuV0FrMUNQTXh2YmlFTTdSR3M</link>
-      <guid isPermaLink="false">google_news:82fd5f4006c38ff9</guid>
-      <pubDate>Fri, 18 Dec 2026 09:00:00 +0900</pubDate>
-      <description>출처: 구글 뉴스(비즈니스포스트)
-https://news.google.com/rss/articles/CBMic0FVX3lxTE1NTkpLRTFQSDdpdUF1bFh1RDFFNTNoTDExZF92VV9JV3lUUGFhZUl4UjRZZzl6R3VWVUUzMlVJTDRyWlBBVzhxZlUzQXdqbXJkYWY2NlZzdTFmZ2QwLUVZa0VuV0FrMUNQTXh2YmlFTTdSR3M</description>
-      <category>기타</category>
-    </item>
-    <item>
-      <title>2026명에 경품 쏜다…신라면세점, 연말 감사 행사</title>
-      <link>https://news.google.com/rss/articles/CBMic0FVX3lxTE9lU2U5Vko3c2g4TnpIYTVRT21rYjFVeEgtSnZsU0pqeHRNeHc5Q1VZUW40bEZqZHRtbHdFZkttVTYwVnJIMGpnMTdOanRzYXhseE9NekYyRHYtSGJqY3J5dC1Rc21wQ002bE9JQlh2UjhMWlHSAXdBVV95cUxOZGdleVdETVpHMDNVU1JFZDZ0bTRpWjdPb210blRiTDJQdjlrZ3pyWm9Rc0RacEtqeV9MR1g0S0pPX2NfcXZDX2VWTm9LNm1WUkpuOWVCOWxkRVpkeU8wUE04Mk5SSERmVmJVb1RLa3RrVkJfaUs5Yw</link>
-      <guid isPermaLink="false">google_news:47c297835cb59b48</guid>
-      <pubDate>Fri, 18 Dec 2026 09:00:00 +0900</pubDate>
-      <description>출처: 구글 뉴스(인사이트코리아)
-https://news.google.com/rss/articles/CBMic0FVX3lxTE9lU2U5Vko3c2g4TnpIYTVRT21rYjFVeEgtSnZsU0pqeHRNeHc5Q1VZUW40bEZqZHRtbHdFZkttVTYwVnJIMGpnMTdOanRzYXhseE9NekYyRHYtSGJqY3J5dC1Rc21wQ002bE9JQlh2UjhMWlHSAXdBVV95cUxOZGdleVdETVpHMDNVU1JFZDZ0bTRpWjdPb210blRiTDJQdjlrZ3pyWm9Rc0RacEtqeV9MR1g0S0pPX2NfcXZDX2VWTm9LNm1WUkpuOWVCOWxkRVpkeU8wUE04Mk5SSERmVmJVb1RLa3RrVkJfaUs5Yw</description>
-      <category>기타</category>
-    </item>
-    <item>
-      <title>신라면세점, 연말 고객 행사…2026명 경품 추첨·순금 증정</title>
-      <link>https://news.google.com/rss/articles/CBMiZ0FVX3lxTE94bzE5YndXeWd3cndUZk85NmhVNnBXM3N0YXRaTUI2VHdJaVlGTkZwSEt0aS1xQUJOQk9Qd0pGVHNlV3J0RVRvQXVTcGNaQUxLVGJqRVRta2ljTlM0Wk5SUkdIOHI2SFnSAWtBVV95cUxQUTNMUkxJY2ZRN3FRZEtsNkIycEhsYkstU0NCakZ6WjN5OUprazJNSG1XSlIwemh4bXpLZXRnb1JuSEVuaXpmWi1JUS11bTA2TGgycmUxdmZyb01vYlc5VU95Sk9VZFFhazNZbw</link>
-      <guid isPermaLink="false">google_news:358515468a06294c</guid>
-      <pubDate>Fri, 18 Dec 2026 09:00:00 +0900</pubDate>
-      <description>출처: 구글 뉴스(논객닷컴)
-https://news.google.com/rss/articles/CBMiZ0FVX3lxTE94bzE5YndXeWd3cndUZk85NmhVNnBXM3N0YXRaTUI2VHdJaVlGTkZwSEt0aS1xQUJOQk9Qd0pGVHNlV3J0RVRvQXVTcGNaQUxLVGJqRVRta2ljTlM0Wk5SUkdIOHI2SFnSAWtBVV95cUxQUTNMUkxJY2ZRN3FRZEtsNkIycEhsYkstU0NCakZ6WjN5OUprazJNSG1XSlIwemh4bXpLZXRnb1JuSEVuaXpmWi1JUS11bTA2TGgycmUxdmZyb01vYlc5VU95Sk9VZFFhazNZbw</description>
-      <category>기타</category>
-    </item>
-    <item>
-      <title>생활맥주, 편의점 캔맥주 구매 고객 대상 감자튀김 쿠폰 증정 이벤트 진행 [ 신아일보 강동완 기자 ]</title>
-      <link>https://news.google.com/rss/articles/CBMi-AFBVV95cUxNRG5FQUJPejJyYkZoSDFUcVpCbXQ1eG00Q2lvTTA5Umh3YU04Y2J3cTNkaG9rTFhmeEtjbGRBbFo3enJMeGNSbXo5VzYweVFpYWlzVUgyYl9GYmY4Ry1aU2lmS0EyTlExWWVxN3dqdkk4aHhvQ3diRHpiaHk2SFNnb0pHN2phS0J0QzNlZ0hfdHpHTGJiX2ltMnpZSkVHUzY4SkxDWEI2enhYR0ZWMXJvbks5QVhGRlV3Nm1YUUZjYUIxcWJyYmlqUTdVN2c3aXhNMUNjOE5JSXpLeWJJSUt5bW95UlZnRFFUNlRYUlBNUWVraTlYczdPUQ</link>
-      <guid isPermaLink="false">google_news:429a3310d15336df</guid>
-      <pubDate>Fri, 18 Dec 2026 09:00:00 +0900</pubDate>
-      <description>출처: 구글 뉴스(Naver Blog)
-https://news.google.com/rss/articles/CBMi-AFBVV95cUxNRG5FQUJPejJyYkZoSDFUcVpCbXQ1eG00Q2lvTTA5Umh3YU04Y2J3cTNkaG9rTFhmeEtjbGRBbFo3enJMeGNSbXo5VzYweVFpYWlzVUgyYl9GYmY4Ry1aU2lmS0EyTlExWWVxN3dqdkk4aHhvQ3diRHpiaHk2SFNnb0pHN2phS0J0QzNlZ0hfdHpHTGJiX2ltMnpZSkVHUzY4SkxDWEI2enhYR0ZWMXJvbks5QVhGRlV3Nm1YUUZjYUIxcWJyYmlqUTdVN2c3aXhNMUNjOE5JSXpLeWJJSUt5bW95UlZnRFFUNlRYUlBNUWVraTlYczdPUQ</description>
-      <category>생활·식품</category>
-    </item>
-    <item>
-      <title>신라免, 연말 감사 세일 행사 진행…상품권 등 경품 2026개</title>
-      <link>https://news.google.com/rss/articles/CBMiZkFVX3lxTE1LZ0VadHVMM2FCTUJHUTNyaDNiQmRzOU9JdzJOMFJDdDFWb093SXJqZVV5b210c1VzNE1VOVFDUG5aT3Y5RWlTT245TFhPaGZNSV9rQm1zLUhISkZ4UU9vNS05VjVMZw</link>
-      <guid isPermaLink="false">google_news:4d3e23b109fde683</guid>
-      <pubDate>Fri, 18 Dec 2026 09:00:00 +0900</pubDate>
-      <description>출처: 구글 뉴스(싱글리스트)
-https://news.google.com/rss/articles/CBMiZkFVX3lxTE1LZ0VadHVMM2FCTUJHUTNyaDNiQmRzOU9JdzJOMFJDdDFWb093SXJqZVV5b210c1VzNE1VOVFDUG5aT3Y5RWlTT245TFhPaGZNSV9rQm1zLUhISkZ4UU9vNS05VjVMZw</description>
-      <category>생활·식품</category>
-    </item>
-    <item>
-      <title>진안군, 602명에게 혜택 팡팡! 고향사랑기부제 대규모 연말 이벤트</title>
-      <link>https://news.google.com/rss/articles/CBMiX0FVX3lxTFBON0J6bjJ1blFPZVQ4bE1Cb3YxSE1FdEVQUlRhQ3dQMXdTcW5NckRDVk9VUlV6ZjZDSjZTQ1JwNDJuZ25BY3FYeHpNelp4MmtnbUNEMGJ5TDlERFpBbzVz</link>
-      <guid isPermaLink="false">google_news:dbdf9721d955cc8d</guid>
-      <pubDate>Fri, 18 Dec 2026 09:00:00 +0900</pubDate>
-      <description>출처: 구글 뉴스(무진장뉴스i)
-https://news.google.com/rss/articles/CBMiX0FVX3lxTFBON0J6bjJ1blFPZVQ4bE1Cb3YxSE1FdEVQUlRhQ3dQMXdTcW5NckRDVk9VUlV6ZjZDSjZTQ1JwNDJuZ25BY3FYeHpNelp4MmtnbUNEMGJ5TDlERFpBbzVz</description>
-      <category>기타</category>
-    </item>
-    <item>
-      <title>[12월 3번째 주] 공공기관 경품 이벤트</title>
-      <link>https://news.google.com/rss/articles/CBMibkFVX3lxTE5PMl8zNU11LWl0cXR1R2N0NWJycHNjZG94SGJITXJOTy14OFc0NEszM3JYNjZnUUpobXVMbWRJWE8wS3hFc2NNSkd0VFd0MUNMN1VQVE8wTzMzR2JGYmlPUmZCZ3BnT29pT3pjc3FR</link>
-      <guid isPermaLink="false">google_news:73c67b20bebad592</guid>
-      <pubDate>Fri, 18 Dec 2026 09:00:00 +0900</pubDate>
-      <description>출처: 구글 뉴스(캐어유 뉴스)
-https://news.google.com/rss/articles/CBMibkFVX3lxTE5PMl8zNU11LWl0cXR1R2N0NWJycHNjZG94SGJITXJOTy14OFc0NEszM3JYNjZnUUpobXVMbWRJWE8wS3hFc2NNSkd0VFd0MUNMN1VQVE8wTzMzR2JGYmlPUmZCZ3BnT29pT3pjc3FR</description>
-      <category>기타</category>
+      <dropradar:eventName>영주시, 영주로서 16~20일 연말 쇼핑 이벤트…상품권 최대 2만 원</dropradar:eventName>
+      <dropradar:startDate>2026-12-16</dropradar:startDate>
+      <dropradar:endDate>2026-12-20</dropradar:endDate>
+      <dropradar:announceDate>미정</dropradar:announceDate>
+      <dropradar:prizeName>미정</dropradar:prizeName>
     </item>
     <item>
       <title>영주시, 20일까지 원도심 소비촉진 행사…경품·상품권 혜택 제공</title>
       <link>https://news.google.com/rss/articles/CBMicEFVX3lxTE11Q3V1a05XMU01NHRzWHZBeGtSY3hLYmRLUHI3YWFoMlR5NjBTOEFxM0l4VElpQ3dMdVVKd3E2TTlUVHdYV0tZMUg3Y2kwUkNrOTNjdFdJVURpU0lLZjlCbl9DSnNteFFDRTV0OE1jaXI</link>
       <guid isPermaLink="false">google_news:09dc2a56e519f7de</guid>
       <pubDate>Fri, 18 Dec 2026 09:00:00 +0900</pubDate>
-      <description>출처: 구글 뉴스(신아일보)
+      <description>이벤트명: 영주시, 20일까지 원도심 소비촉진 행사…경품·상품권 혜택 제공
+시작일: 미정
+종료일: 2026-12-20
+발표일: 미정
+경품명: 미정
+출처: 구글 뉴스(신아일보)
 https://news.google.com/rss/articles/CBMicEFVX3lxTE11Q3V1a05XMU01NHRzWHZBeGtSY3hLYmRLUHI3YWFoMlR5NjBTOEFxM0l4VElpQ3dMdVVKd3E2TTlUVHdYV0tZMUg3Y2kwUkNrOTNjdFdJVURpU0lLZjlCbl9DSnNteFFDRTV0OE1jaXI</description>
       <category>생활·식품</category>
+      <dropradar:eventName>영주시, 20일까지 원도심 소비촉진 행사…경품·상품권 혜택 제공</dropradar:eventName>
+      <dropradar:startDate>미정</dropradar:startDate>
+      <dropradar:endDate>2026-12-20</dropradar:endDate>
+      <dropradar:announceDate>미정</dropradar:announceDate>
+      <dropradar:prizeName>미정</dropradar:prizeName>
     </item>
     <item>
-      <title>횡성군, ‘2026 횡성시장 연말축제’… 구매 고객에 온누리상품권·경품 증정</title>
-      <link>https://news.google.com/rss/articles/CBMiSkFVX3lxTFBCeHotQ0tIQUZlRXlpYWJsSVByb3VNU254T1E5dTJUZHFKZEFiLTBpcGVhcU0tUFYyOXpYcE5YZnU3Z1hySktaMFNR</link>
-      <guid isPermaLink="false">google_news:f98038c272d19280</guid>
+      <title>경기도, 온라인 여론조사 신규 패널 모집 이벤트 20일까지 접수</title>
+      <link>https://news.google.com/rss/articles/CBMibkFVX3lxTFBvV09obm9mZGU1QTV1V1p2anEybk4xRmg1WmdBdnFBNGdDUHFTVkY3RWNEb213T1NUMWdoN1VaV3dJdFVsUllISkVlX0ZUdFg5TTY5dGJJYWFIVVdUMU1FY29jdnlMQ2hTVTZHTVhR0gFwQVVfeXFMTTZDR1NKLUg5ZjYzQ2F1dV9OR3hndmJobHRNdkVTS0dnZUhQa05VOHluajZzR1RWVi1QcUVCZTNpQmhtd0YwR0tfS1NXWWdMeEkzaWtOeE1kOVVQYkF0akJsSmV1Z1VOdXhEQjUwXzZ5OA</link>
+      <guid isPermaLink="false">google_news:eddbb2865b0b70a6</guid>
       <pubDate>Fri, 18 Dec 2026 09:00:00 +0900</pubDate>
-      <description>출처: 구글 뉴스(미디어투데이)
-https://news.google.com/rss/articles/CBMiSkFVX3lxTFBCeHotQ0tIQUZlRXlpYWJsSVByb3VNU254T1E5dTJUZHFKZEFiLTBpcGVhcU0tUFYyOXpYcE5YZnU3Z1hySktaMFNR</description>
-      <category>생활·식품</category>
-    </item>
-    <item>
-      <title>횡성군, 시장 연말축제 개최…5만원 사면 1만원 상품권 증정</title>
-      <link>https://news.google.com/rss/articles/CBMiWkFVX3lxTE02UXp2bEI0OE5kRDZEMEpFVHIyT0otVGhMcHBqS1RDYUxFWjAtV3BEU2tUTFphNTB5S3pFVlhrRmlIa183UWlEUlFtdVNzdjBmaXhyY1hSYW1jZw</link>
-      <guid isPermaLink="false">google_news:42889ecd8d2b193c</guid>
-      <pubDate>Fri, 18 Dec 2026 09:00:00 +0900</pubDate>
-      <description>출처: 구글 뉴스(파이낸셜뉴스)
-https://news.google.com/rss/articles/CBMiWkFVX3lxTE02UXp2bEI0OE5kRDZEMEpFVHIyT0otVGhMcHBqS1RDYUxFWjAtV3BEU2tUTFphNTB5S3pFVlhrRmlIa183UWlEUlFtdVNzdjBmaXhyY1hSYW1jZw</description>
-      <category>생활·식품</category>
-    </item>
-    <item>
-      <title>영주시, 원도심서 5일간 쇼핑 행사…온누리상품권 환급·'꽝 없는' 경품까지</title>
-      <link>https://news.google.com/rss/articles/CBMiW0FVX3lxTE1kOVBvdHpQeVQwRUh3WnhhMnBIMHJ0RllYbzRRTGFQR2ZWSTlmRHBDMHVRMVlmZ3oxc2UxUk1PVU1kWW56alZ5MG9SRjJuR3ZwTUYtYkFVTWY0NDjSAVZBVV95cUxNZVczMnVZd2djdzZRVTltTlE5cjA2aEsydEppSkFtcUpfcEJsQTdiQzBaN1N4RWZBQi1rLVVHZEl4enlDMms3U3pCSTlSaTV1aEtDRC1vUQ</link>
-      <guid isPermaLink="false">google_news:1e939e9d3b6db3e2</guid>
-      <pubDate>Fri, 18 Dec 2026 09:00:00 +0900</pubDate>
-      <description>출처: 구글 뉴스(더팩트)
-https://news.google.com/rss/articles/CBMiW0FVX3lxTE1kOVBvdHpQeVQwRUh3WnhhMnBIMHJ0RllYbzRRTGFQR2ZWSTlmRHBDMHVRMVlmZ3oxc2UxUk1PVU1kWW56alZ5MG9SRjJuR3ZwTUYtYkFVTWY0NDjSAVZBVV95cUxNZVczMnVZd2djdzZRVTltTlE5cjA2aEsydEppSkFtcUpfcEJsQTdiQzBaN1N4RWZBQi1rLVVHZEl4enlDMms3U3pCSTlSaTV1aEtDRC1vUQ</description>
-      <category>생활·식품</category>
-    </item>
-    <item>
-      <title>영주시, 연말 영주로 상권서 쇼핑하면 경품과 상품권 증정</title>
-      <link>https://news.google.com/rss/articles/CBMickFVX3lxTE1neHFqTzl3MWtkdkE4U0dnX0J3SGptSDNjRGxtMEYwYlhKX3FMTF9hZGlKTWF0aHZZdUFPVjRSTlA1Z3lKODBKMnVTZndfWmhjbHdjNmgxVHNoRHVmRnVPamJqVW43OUV5akR5SWlvVWlEZw</link>
-      <guid isPermaLink="false">google_news:3219693272f6e190</guid>
-      <pubDate>Fri, 18 Dec 2026 09:00:00 +0900</pubDate>
-      <description>출처: 구글 뉴스(웹이코노미)
-https://news.google.com/rss/articles/CBMickFVX3lxTE1neHFqTzl3MWtkdkE4U0dnX0J3SGptSDNjRGxtMEYwYlhKX3FMTF9hZGlKTWF0aHZZdUFPVjRSTlA1Z3lKODBKMnVTZndfWmhjbHdjNmgxVHNoRHVmRnVPamJqVW43OUV5akR5SWlvVWlEZw</description>
-      <category>생활·식품</category>
-    </item>
-    <item>
-      <title>횡성군, 2026 횡성시장 '연말축제'…구매액별 상품권·경품 증정</title>
-      <link>https://news.google.com/rss/articles/CBMibkFVX3lxTE11Y19vckUzM0pnaUtpVWJwVUZmdVNlUFZnLUJWMWg0VGdKY3cyRHpuTTRSQXhDSnNQc18zR0Y1NWllT25tN0xidlJWOGFCdUdCQzBvejJLMGgtdnpqbHJrQWhqeEcwQzZwejNlQ2t3</link>
-      <guid isPermaLink="false">google_news:99c58aa3d8656fbd</guid>
-      <pubDate>Fri, 18 Dec 2026 09:00:00 +0900</pubDate>
-      <description>출처: 구글 뉴스(국제뉴스)
-https://news.google.com/rss/articles/CBMibkFVX3lxTE11Y19vckUzM0pnaUtpVWJwVUZmdVNlUFZnLUJWMWg0VGdKY3cyRHpuTTRSQXhDSnNQc18zR0Y1NWllT25tN0xidlJWOGFCdUdCQzBvejJLMGgtdnpqbHJrQWhqeEcwQzZwejNlQ2t3</description>
-      <category>생활·식품</category>
-    </item>
-    <item>
-      <title>횡성군, 2026 횡성시장 연말축제 개최…구매 고객 대상 상품권·경품 증정</title>
-      <link>https://news.google.com/rss/articles/CBMickFVX3lxTE1JaThMX2JQRl93aXpxR05SYWZtVE80cTRScDVOVy1OaEhHYk9wNnZldlJtYVpCUGs4QVVGaGZiNjlIaVVyeFNCekhDOHZKelVXQVk2NWhpT2JHYjhKX05BVnk2WlFob09XSmJHaVdReDBXQQ</link>
-      <guid isPermaLink="false">google_news:93147b9a6971cb53</guid>
-      <pubDate>Fri, 18 Dec 2026 09:00:00 +0900</pubDate>
-      <description>출처: 구글 뉴스(웹이코노미)
-https://news.google.com/rss/articles/CBMickFVX3lxTE1JaThMX2JQRl93aXpxR05SYWZtVE80cTRScDVOVy1OaEhHYk9wNnZldlJtYVpCUGs4QVVGaGZiNjlIaVVyeFNCekhDOHZKelVXQVk2NWhpT2JHYjhKX05BVnk2WlFob09XSmJHaVdReDBXQQ</description>
-      <category>생활·식품</category>
-    </item>
-    <item>
-      <title>무신사 뷰티, 연말 결산 행사…올리브영 겨냥 '환승' 혜택도</title>
-      <link>https://news.google.com/rss/articles/CBMiYEFVX3lxTE1CSWZBQUdsYTQ5STFOYVBxOFJCbkxUaFpwMl96RnVLZWozTmhneThBYVZZeEZ2T3pjS0k5U2ZzaEZObmxSRjJCelhjS3FaSzVZSlIwVVVGcnJMMWF4LXZsNdIBYEFVX3lxTE1CSWZBQUdsYTQ5STFOYVBxOFJCbkxUaFpwMl96RnVLZWozTmhneThBYVZZeEZ2T3pjS0k5U2ZzaEZObmxSRjJCelhjS3FaSzVZSlIwVVVGcnJMMWF4LXZsNQ</link>
-      <guid isPermaLink="false">google_news:49ec40af840cfb75</guid>
-      <pubDate>Fri, 18 Dec 2026 09:00:00 +0900</pubDate>
-      <description>출처: 구글 뉴스(연합뉴스)
-https://news.google.com/rss/articles/CBMiYEFVX3lxTE1CSWZBQUdsYTQ5STFOYVBxOFJCbkxUaFpwMl96RnVLZWozTmhneThBYVZZeEZ2T3pjS0k5U2ZzaEZObmxSRjJCelhjS3FaSzVZSlIwVVVGcnJMMWF4LXZsNdIBYEFVX3lxTE1CSWZBQUdsYTQ5STFOYVBxOFJCbkxUaFpwMl96RnVLZWozTmhneThBYVZZeEZ2T3pjS0k5U2ZzaEZObmxSRjJCelhjS3FaSzVZSlIwVVVGcnJMMWF4LXZsNQ</description>
-      <category>뷰티·패션</category>
-    </item>
-    <item>
-      <title>롯데칠성음료, '산타의 선물' 경품 행사</title>
-      <link>https://news.google.com/rss/articles/CBMiZEFVX3lxTE9sRE5iOGJWblpnTGZBVFJnRVpPbnpyaWZfZDM1c1Nzb0hyZXhmNDZFSjFReG5NckxJNFg1LVQ0UEhlbC1Xem9qc3NJUXFIbVVSS3JhekxWaWs4MUtmVWJfbl9PeHg</link>
-      <guid isPermaLink="false">google_news:c1851e882da1e85f</guid>
-      <pubDate>Fri, 18 Dec 2026 09:00:00 +0900</pubDate>
-      <description>출처: 구글 뉴스(보건신문)
-https://news.google.com/rss/articles/CBMiZEFVX3lxTE9sRE5iOGJWblpnTGZBVFJnRVpPbnpyaWZfZDM1c1Nzb0hyZXhmNDZFSjFReG5NckxJNFg1LVQ0UEhlbC1Xem9qc3NJUXFIbVVSS3JhekxWaWs4MUtmVWJfbl9PeHg</description>
-      <category>생활·식품</category>
-    </item>
-    <item>
-      <title>아에르웍스, 연말 이벤트 ‘산타페스타’...경품 7종 선물</title>
-      <link>https://news.google.com/rss/articles/CBMiZkFVX3lxTE02VnhDWlZTdmpEUXFrUmpWNVlrd1E5cE9VbFZxQ3lvcV9SVGdfTWk4T0FPU21mSDNnUENHMmpIQVNPa0h6aEJlNU01S3JKRUZrY19NcDUtc0s2dmxDS2N5WFd4aUFNZw</link>
-      <guid isPermaLink="false">google_news:de5bd53ad6a059e7</guid>
-      <pubDate>Fri, 18 Dec 2026 09:00:00 +0900</pubDate>
-      <description>출처: 구글 뉴스(싱글리스트)
-https://news.google.com/rss/articles/CBMiZkFVX3lxTE02VnhDWlZTdmpEUXFrUmpWNVlrd1E5cE9VbFZxQ3lvcV9SVGdfTWk4T0FPU21mSDNnUENHMmpIQVNPa0h6aEJlNU01S3JKRUZrY19NcDUtc0s2dmxDS2N5WFd4aUFNZw</description>
+      <description>이벤트명: 경기도, 온라인 여론조사 신규 패널 모집 이벤트 20일까지 접수
+시작일: 미정
+종료일: 2026-12-20
+발표일: 미정
+경품명: 미정
+출처: 구글 뉴스(내외뉴스통신)
+https://news.google.com/rss/articles/CBMibkFVX3lxTFBvV09obm9mZGU1QTV1V1p2anEybk4xRmg1WmdBdnFBNGdDUHFTVkY3RWNEb213T1NUMWdoN1VaV3dJdFVsUllISkVlX0ZUdFg5TTY5dGJJYWFIVVdUMU1FY29jdnlMQ2hTVTZHTVhR0gFwQVVfeXFMTTZDR1NKLUg5ZjYzQ2F1dV9OR3hndmJobHRNdkVTS0dnZUhQa05VOHluajZzR1RWVi1QcUVCZTNpQmhtd0YwR0tfS1NXWWdMeEkzaWtOeE1kOVVQYkF0akJsSmV1Z1VOdXhEQjUwXzZ5OA</description>
       <category>기타</category>
+      <dropradar:eventName>경기도, 온라인 여론조사 신규 패널 모집 이벤트 20일까지 접수</dropradar:eventName>
+      <dropradar:startDate>미정</dropradar:startDate>
+      <dropradar:endDate>2026-12-20</dropradar:endDate>
+      <dropradar:announceDate>미정</dropradar:announceDate>
+      <dropradar:prizeName>미정</dropradar:prizeName>
     </item>
     <item>
-      <title>[식품·외식] 동원F&amp;B·풀무원다논, 건강관리 제품군 강화…하이트진로, 일본 기린 라거 맥주 국내 출시 / 동서식품, 양의 해 맞이 한정판 오레오 출시…교촌에프앤비, 연말 할인·경품 행사 / 대상그룹, 베트남 청소년 장학금 지원…롯데웰푸드·배스킨라빈스, 소아암 환아·장</title>
-      <link>https://news.google.com/rss/articles/CBMickFVX3lxTFBidmtJRzZMakVySEx6NHpJMGFwcFBzLUcxVVc2MGlNYkdvVEpNTm9pYTFDNE4xQnhqNVFBbEZCY2toRG8wdU5Qaml0MzZtbERCNWZoMVU4VzhPZVpSdHptV1BJcU0xTFo0U0NXUEZkWVFaUQ</link>
-      <guid isPermaLink="false">google_news:fcacc3c9492be4fd</guid>
+      <title>MSI MPG VIXTA 300R PZ 블랙 케이스 체험단</title>
+      <link>https://event.danawa.com/msi2_261215</link>
+      <guid isPermaLink="false">danawa:msi2_261215</guid>
       <pubDate>Fri, 18 Dec 2026 09:00:00 +0900</pubDate>
-      <description>출처: 구글 뉴스(웹이코노미)
-https://news.google.com/rss/articles/CBMickFVX3lxTFBidmtJRzZMakVySEx6NHpJMGFwcFBzLUcxVVc2MGlNYkdvVEpNTm9pYTFDNE4xQnhqNVFBbEZCY2toRG8wdU5Qaml0MzZtbERCNWZoMVU4VzhPZVpSdHptV1BJcU0xTFo0U0NXUEZkWVFaUQ</description>
+      <description>이벤트명: MSI MPG VIXTA 300R PZ 블랙 케이스 체험단
+시작일: 2026-12-15
+종료일: 2026-12-21
+발표일: 2026-12-22
+경품명: 미정
+출처: 다나와
+태그: 체험단
+https://event.danawa.com/msi2_261215</description>
+      <category>PC/IT</category>
+      <dropradar:eventName>MSI MPG VIXTA 300R PZ 블랙 케이스 체험단</dropradar:eventName>
+      <dropradar:startDate>2026-12-15</dropradar:startDate>
+      <dropradar:endDate>2026-12-21</dropradar:endDate>
+      <dropradar:announceDate>2026-12-22</dropradar:announceDate>
+      <dropradar:prizeName>미정</dropradar:prizeName>
+    </item>
+    <item>
+      <title>ADATA DDR5-5600 CL46-45-45 파인인포 (16GB) 룰렛!</title>
+      <link>https://event.danawa.com/pineinfoa_261215</link>
+      <guid isPermaLink="false">danawa:pineinfoa_261215</guid>
+      <pubDate>Fri, 18 Dec 2026 09:00:00 +0900</pubDate>
+      <description>이벤트명: ADATA DDR5-5600 CL46-45-45 파인인포 (16GB) 룰렛!
+시작일: 2026-12-15
+종료일: 2026-12-21
+발표일: 2026-12-22
+경품명: 네이버페이 포인트 1만원권 10 명
+출처: 다나와
+태그: 룰렛
+https://event.danawa.com/pineinfoa_261215</description>
+      <category>PC/IT</category>
+      <dropradar:eventName>ADATA DDR5-5600 CL46-45-45 파인인포 (16GB) 룰렛!</dropradar:eventName>
+      <dropradar:startDate>2026-12-15</dropradar:startDate>
+      <dropradar:endDate>2026-12-21</dropradar:endDate>
+      <dropradar:announceDate>2026-12-22</dropradar:announceDate>
+      <dropradar:prizeName>네이버페이 포인트 1만원권 10 명</dropradar:prizeName>
+    </item>
+    <item>
+      <title>GIGABYTE B850M AORUS ELITE WIFI6E ICE 제이씨현 제품찾기 이벤트!</title>
+      <link>https://event.danawa.com/jch1_261215</link>
+      <guid isPermaLink="false">danawa:jch1_261215</guid>
+      <pubDate>Fri, 18 Dec 2026 09:00:00 +0900</pubDate>
+      <description>이벤트명: GIGABYTE B850M AORUS ELITE WIFI6E ICE 제이씨현 제품찾기 이벤트!
+시작일: 2026-12-15
+종료일: 2026-12-21
+발표일: 2026-12-22
+경품명: 네이버페이 포인트 1만원권 10 명
+출처: 다나와
+태그: 퀴즈
+https://event.danawa.com/jch1_261215</description>
+      <category>PC/IT</category>
+      <dropradar:eventName>GIGABYTE B850M AORUS ELITE WIFI6E ICE 제이씨현 제품찾기 이벤트!</dropradar:eventName>
+      <dropradar:startDate>2026-12-15</dropradar:startDate>
+      <dropradar:endDate>2026-12-21</dropradar:endDate>
+      <dropradar:announceDate>2026-12-22</dropradar:announceDate>
+      <dropradar:prizeName>네이버페이 포인트 1만원권 10 명</dropradar:prizeName>
+    </item>
+    <item>
+      <title>ASUS A32 PLUS 화이트 케이스 체험단</title>
+      <link>https://event.danawa.com/dwcts_261218</link>
+      <guid isPermaLink="false">danawa:dwcts_261218</guid>
+      <pubDate>Fri, 18 Dec 2026 09:00:00 +0900</pubDate>
+      <description>이벤트명: ASUS A32 PLUS 화이트 케이스 체험단
+시작일: 2026-12-18
+종료일: 2026-12-22
+발표일: 2026-12-23
+경품명: 미정
+출처: 다나와
+태그: 체험단
+https://event.danawa.com/dwcts_261218</description>
+      <category>PC/IT</category>
+      <dropradar:eventName>ASUS A32 PLUS 화이트 케이스 체험단</dropradar:eventName>
+      <dropradar:startDate>2026-12-18</dropradar:startDate>
+      <dropradar:endDate>2026-12-22</dropradar:endDate>
+      <dropradar:announceDate>2026-12-23</dropradar:announceDate>
+      <dropradar:prizeName>미정</dropradar:prizeName>
+    </item>
+    <item>
+      <title>JONSBO TH-360 (화이트) 제품찾기 이벤트!</title>
+      <link>https://event.danawa.com/bravotec4_261216</link>
+      <guid isPermaLink="false">danawa:bravotec4_261216</guid>
+      <pubDate>Fri, 18 Dec 2026 09:00:00 +0900</pubDate>
+      <description>이벤트명: JONSBO TH-360 (화이트) 제품찾기 이벤트!
+시작일: 2026-12-16
+종료일: 2026-12-22
+발표일: 2026-12-23
+경품명: 네이버페이 포인트 1만원권 11 명
+출처: 다나와
+태그: 퀴즈
+https://event.danawa.com/bravotec4_261216</description>
+      <category>PC/IT</category>
+      <dropradar:eventName>JONSBO TH-360 (화이트) 제품찾기 이벤트!</dropradar:eventName>
+      <dropradar:startDate>2026-12-16</dropradar:startDate>
+      <dropradar:endDate>2026-12-22</dropradar:endDate>
+      <dropradar:announceDate>2026-12-23</dropradar:announceDate>
+      <dropradar:prizeName>네이버페이 포인트 1만원권 11 명</dropradar:prizeName>
+    </item>
+    <item>
+      <title>DEEPCOOL AG620 G2 (블랙) 제품찾기 이벤트!</title>
+      <link>https://event.danawa.com/bravotec3_261216</link>
+      <guid isPermaLink="false">danawa:bravotec3_261216</guid>
+      <pubDate>Fri, 18 Dec 2026 09:00:00 +0900</pubDate>
+      <description>이벤트명: DEEPCOOL AG620 G2 (블랙) 제품찾기 이벤트!
+시작일: 2026-12-16
+종료일: 2026-12-22
+발표일: 2026-12-23
+경품명: 네이버페이 포인트 1만원권 11 명
+출처: 다나와
+태그: 퀴즈
+https://event.danawa.com/bravotec3_261216</description>
+      <category>PC/IT</category>
+      <dropradar:eventName>DEEPCOOL AG620 G2 (블랙) 제품찾기 이벤트!</dropradar:eventName>
+      <dropradar:startDate>2026-12-16</dropradar:startDate>
+      <dropradar:endDate>2026-12-22</dropradar:endDate>
+      <dropradar:announceDate>2026-12-23</dropradar:announceDate>
+      <dropradar:prizeName>네이버페이 포인트 1만원권 11 명</dropradar:prizeName>
+    </item>
+    <item>
+      <title>DEEPCOOL AG400 G2 (블랙) 제품찾기 이벤트!</title>
+      <link>https://event.danawa.com/bravotec2_261216</link>
+      <guid isPermaLink="false">danawa:bravotec2_261216</guid>
+      <pubDate>Fri, 18 Dec 2026 09:00:00 +0900</pubDate>
+      <description>이벤트명: DEEPCOOL AG400 G2 (블랙) 제품찾기 이벤트!
+시작일: 2026-12-16
+종료일: 2026-12-22
+발표일: 2026-12-23
+경품명: 네이버페이 포인트 1만원권 11 명
+출처: 다나와
+태그: 퀴즈
+https://event.danawa.com/bravotec2_261216</description>
+      <category>PC/IT</category>
+      <dropradar:eventName>DEEPCOOL AG400 G2 (블랙) 제품찾기 이벤트!</dropradar:eventName>
+      <dropradar:startDate>2026-12-16</dropradar:startDate>
+      <dropradar:endDate>2026-12-22</dropradar:endDate>
+      <dropradar:announceDate>2026-12-23</dropradar:announceDate>
+      <dropradar:prizeName>네이버페이 포인트 1만원권 11 명</dropradar:prizeName>
+    </item>
+    <item>
+      <title>ESSENCORE KLEVV DDR5-5600 CL46 파인인포 (16GB) 제품찾기 이벤트!</title>
+      <link>https://event.danawa.com/pineinfo1_261216</link>
+      <guid isPermaLink="false">danawa:pineinfo1_261216</guid>
+      <pubDate>Fri, 18 Dec 2026 09:00:00 +0900</pubDate>
+      <description>이벤트명: ESSENCORE KLEVV DDR5-5600 CL46 파인인포 (16GB) 제품찾기 이벤트!
+시작일: 2026-12-16
+종료일: 2026-12-22
+발표일: 2026-12-23
+경품명: 네이버페이 포인트 1만원권 10 명
+출처: 다나와
+태그: 퀴즈
+https://event.danawa.com/pineinfo1_261216</description>
+      <category>PC/IT</category>
+      <dropradar:eventName>ESSENCORE KLEVV DDR5-5600 CL46 파인인포 (16GB) 제품찾기 이벤트!</dropradar:eventName>
+      <dropradar:startDate>2026-12-16</dropradar:startDate>
+      <dropradar:endDate>2026-12-22</dropradar:endDate>
+      <dropradar:announceDate>2026-12-23</dropradar:announceDate>
+      <dropradar:prizeName>네이버페이 포인트 1만원권 10 명</dropradar:prizeName>
+    </item>
+    <item>
+      <title>DEEPCOOL LT360 VISION ARGB (블랙) 제품찾기 이벤트!</title>
+      <link>https://event.danawa.com/bravotec1_261216</link>
+      <guid isPermaLink="false">danawa:bravotec1_261216</guid>
+      <pubDate>Fri, 18 Dec 2026 09:00:00 +0900</pubDate>
+      <description>이벤트명: DEEPCOOL LT360 VISION ARGB (블랙) 제품찾기 이벤트!
+시작일: 2026-12-16
+종료일: 2026-12-22
+발표일: 2026-12-23
+경품명: 네이버페이 포인트 1만원권 11 명
+출처: 다나와
+태그: 퀴즈
+https://event.danawa.com/bravotec1_261216</description>
+      <category>PC/IT</category>
+      <dropradar:eventName>DEEPCOOL LT360 VISION ARGB (블랙) 제품찾기 이벤트!</dropradar:eventName>
+      <dropradar:startDate>2026-12-16</dropradar:startDate>
+      <dropradar:endDate>2026-12-22</dropradar:endDate>
+      <dropradar:announceDate>2026-12-23</dropradar:announceDate>
+      <dropradar:prizeName>네이버페이 포인트 1만원권 11 명</dropradar:prizeName>
+    </item>
+    <item>
+      <title>ASUS TUF Gaming B850M-PLUS WIFI7 STCOM 룰렛!</title>
+      <link>https://event.danawa.com/stcomb_261216</link>
+      <guid isPermaLink="false">danawa:stcomb_261216</guid>
+      <pubDate>Fri, 18 Dec 2026 09:00:00 +0900</pubDate>
+      <description>이벤트명: ASUS TUF Gaming B850M-PLUS WIFI7 STCOM 룰렛!
+시작일: 2026-12-16
+종료일: 2026-12-22
+발표일: 2026-12-23
+경품명: 맘스터치 상품권 2만원권 5 명
+출처: 다나와
+태그: 룰렛
+https://event.danawa.com/stcomb_261216</description>
       <category>생활·식품</category>
+      <dropradar:eventName>ASUS TUF Gaming B850M-PLUS WIFI7 STCOM 룰렛!</dropradar:eventName>
+      <dropradar:startDate>2026-12-16</dropradar:startDate>
+      <dropradar:endDate>2026-12-22</dropradar:endDate>
+      <dropradar:announceDate>2026-12-23</dropradar:announceDate>
+      <dropradar:prizeName>맘스터치 상품권 2만원권 5 명</dropradar:prizeName>
     </item>
     <item>
-      <title>[영화로운 30년]CGV 창립 30주년, 영화 추억 되살릴 특별 이벤트 쏟아진다</title>
-      <link>https://news.google.com/rss/articles/CBMicEFVX3lxTE15b0E4NDBtX183N05RT01nRjd5djFTUkFEc0g3dUoyMDBHTkhPT2R1dV9iTG9LWE1BcUkwOHZqNE9EUDVoVVpYQWRoRS1PLVh5a2MtdUlkYWVRTGV1OVBVQy1YbUpuWmpENnZyYVFwRzc</link>
-      <guid isPermaLink="false">google_news:7ac938ebdde11d46</guid>
+      <title>STCOM 데스크프로 PC A96N56Ti 9600X 5060 Ti (16GB, M.2 512GB) 룰렛!</title>
+      <link>https://event.danawa.com/stcoma_261216</link>
+      <guid isPermaLink="false">danawa:stcoma_261216</guid>
       <pubDate>Fri, 18 Dec 2026 09:00:00 +0900</pubDate>
-      <description>출처: 구글 뉴스(전국뉴스)
-https://news.google.com/rss/articles/CBMicEFVX3lxTE15b0E4NDBtX183N05RT01nRjd5djFTUkFEc0g3dUoyMDBHTkhPT2R1dV9iTG9LWE1BcUkwOHZqNE9EUDVoVVpYQWRoRS1PLVh5a2MtdUlkYWVRTGV1OVBVQy1YbUpuWmpENnZyYVFwRzc</description>
-      <category>문화·티켓</category>
+      <description>이벤트명: STCOM 데스크프로 PC A96N56Ti 9600X 5060 Ti (16GB, M.2 512GB) 룰렛!
+시작일: 2026-12-16
+종료일: 2026-12-22
+발표일: 2026-12-23
+경품명: 맘스터치 상품권 2만원권 5 명
+출처: 다나와
+태그: 룰렛
+https://event.danawa.com/stcoma_261216</description>
+      <category>생활·식품</category>
+      <dropradar:eventName>STCOM 데스크프로 PC A96N56Ti 9600X 5060 Ti (16GB, M.2 512GB) 룰렛!</dropradar:eventName>
+      <dropradar:startDate>2026-12-16</dropradar:startDate>
+      <dropradar:endDate>2026-12-22</dropradar:endDate>
+      <dropradar:announceDate>2026-12-23</dropradar:announceDate>
+      <dropradar:prizeName>맘스터치 상품권 2만원권 5 명</dropradar:prizeName>
     </item>
     <item>
-      <title>CGV, ‘창립 30주년 기념’ 고객 감사 이벤트 진행</title>
-      <link>https://news.google.com/rss/articles/CBMia0FVX3lxTE9oU01KTDZyTjVsU0U2VV9hSmRsNFBaM2tHbFRUM0pTdmNuTENxSnc2bkItZHpSWGxYcHNBY1pZSVpDNTNpMEdTbjhkTWN5VVYzSThGVU1xaDZOSFQ5QkhDSjV4UFZEdmE3Q3JN</link>
-      <guid isPermaLink="false">google_news:9678ee24cab507f9</guid>
+      <title>GIGABYTE 라데온 RX 9070 GRE Gaming OC D6 12GB 제이씨현 룰렛!</title>
+      <link>https://event.danawa.com/jcha_261216</link>
+      <guid isPermaLink="false">danawa:jcha_261216</guid>
       <pubDate>Fri, 18 Dec 2026 09:00:00 +0900</pubDate>
-      <description>출처: 구글 뉴스(한국증권신문)
-https://news.google.com/rss/articles/CBMia0FVX3lxTE9oU01KTDZyTjVsU0U2VV9hSmRsNFBaM2tHbFRUM0pTdmNuTENxSnc2bkItZHpSWGxYcHNBY1pZSVpDNTNpMEdTbjhkTWN5VVYzSThGVU1xaDZOSFQ5QkhDSjV4UFZEdmE3Q3JN</description>
+      <description>이벤트명: GIGABYTE 라데온 RX 9070 GRE Gaming OC D6 12GB 제이씨현 룰렛!
+시작일: 2026-12-16
+종료일: 2026-12-22
+발표일: 2026-12-24
+경품명: 네이버페이 포인트 1만원권 10 명
+출처: 다나와
+태그: 룰렛
+https://event.danawa.com/jcha_261216</description>
+      <category>PC/IT</category>
+      <dropradar:eventName>GIGABYTE 라데온 RX 9070 GRE Gaming OC D6 12GB 제이씨현 룰렛!</dropradar:eventName>
+      <dropradar:startDate>2026-12-16</dropradar:startDate>
+      <dropradar:endDate>2026-12-22</dropradar:endDate>
+      <dropradar:announceDate>2026-12-24</dropradar:announceDate>
+      <dropradar:prizeName>네이버페이 포인트 1만원권 10 명</dropradar:prizeName>
+    </item>
+    <item>
+      <title>Seagate FireCuda Forge 댓글 이벤트!</title>
+      <link>https://event.danawa.com/seagate1_261217</link>
+      <guid isPermaLink="false">danawa:seagate1_261217</guid>
+      <pubDate>Fri, 18 Dec 2026 09:00:00 +0900</pubDate>
+      <description>이벤트명: Seagate FireCuda Forge 댓글 이벤트!
+시작일: 2026-12-17
+종료일: 2026-12-23
+발표일: 2026-12-24
+경품명: 네이버페이 포인트 1만원권 10 명
+출처: 다나와
+태그: 댓글
+https://event.danawa.com/seagate1_261217</description>
+      <category>PC/IT</category>
+      <dropradar:eventName>Seagate FireCuda Forge 댓글 이벤트!</dropradar:eventName>
+      <dropradar:startDate>2026-12-17</dropradar:startDate>
+      <dropradar:endDate>2026-12-23</dropradar:endDate>
+      <dropradar:announceDate>2026-12-24</dropradar:announceDate>
+      <dropradar:prizeName>네이버페이 포인트 1만원권 10 명</dropradar:prizeName>
+    </item>
+    <item>
+      <title>Sandisk Optimus 5100 M.2 NVMe ox퀴즈 이벤트!</title>
+      <link>https://event.danawa.com/sandisk1_261217</link>
+      <guid isPermaLink="false">danawa:sandisk1_261217</guid>
+      <pubDate>Fri, 18 Dec 2026 09:00:00 +0900</pubDate>
+      <description>이벤트명: Sandisk Optimus 5100 M.2 NVMe ox퀴즈 이벤트!
+시작일: 2026-12-17
+종료일: 2026-12-23
+발표일: 2026-12-24
+경품명: 한국문화진흥 통합 모바일상품권 1만원권 10 명
+출처: 다나와
+태그: 퀴즈
+https://event.danawa.com/sandisk1_261217</description>
+      <category>생활·식품</category>
+      <dropradar:eventName>Sandisk Optimus 5100 M.2 NVMe ox퀴즈 이벤트!</dropradar:eventName>
+      <dropradar:startDate>2026-12-17</dropradar:startDate>
+      <dropradar:endDate>2026-12-23</dropradar:endDate>
+      <dropradar:announceDate>2026-12-24</dropradar:announceDate>
+      <dropradar:prizeName>한국문화진흥 통합 모바일상품권 1만원권 10 명</dropradar:prizeName>
+    </item>
+    <item>
+      <title>ASRock A620AM-P 디앤디컴 룰렛!</title>
+      <link>https://event.danawa.com/dndcoma_261217</link>
+      <guid isPermaLink="false">danawa:dndcoma_261217</guid>
+      <pubDate>Fri, 18 Dec 2026 09:00:00 +0900</pubDate>
+      <description>이벤트명: ASRock A620AM-P 디앤디컴 룰렛!
+시작일: 2026-12-17
+종료일: 2026-12-23
+발표일: 2026-12-24
+경품명: 네이버페이 포인트 2만원권 5 명
+출처: 다나와
+태그: 룰렛
+https://event.danawa.com/dndcoma_261217</description>
+      <category>PC/IT</category>
+      <dropradar:eventName>ASRock A620AM-P 디앤디컴 룰렛!</dropradar:eventName>
+      <dropradar:startDate>2026-12-17</dropradar:startDate>
+      <dropradar:endDate>2026-12-23</dropradar:endDate>
+      <dropradar:announceDate>2026-12-24</dropradar:announceDate>
+      <dropradar:prizeName>네이버페이 포인트 2만원권 5 명</dropradar:prizeName>
+    </item>
+    <item>
+      <title>PALIT 지포스 RTX 5070 INFINITY 3 D7 12GB 이엠텍 룰렛!</title>
+      <link>https://event.danawa.com/emteka_261218</link>
+      <guid isPermaLink="false">danawa:emteka_261218</guid>
+      <pubDate>Fri, 18 Dec 2026 09:00:00 +0900</pubDate>
+      <description>이벤트명: PALIT 지포스 RTX 5070 INFINITY 3 D7 12GB 이엠텍 룰렛!
+시작일: 2026-12-18
+종료일: 2026-12-24
+발표일: 2026-12-28
+경품명: 네이버페이 포인트 2만원권 5 명
+출처: 다나와
+태그: 룰렛
+https://event.danawa.com/emteka_261218</description>
+      <category>PC/IT</category>
+      <dropradar:eventName>PALIT 지포스 RTX 5070 INFINITY 3 D7 12GB 이엠텍 룰렛!</dropradar:eventName>
+      <dropradar:startDate>2026-12-18</dropradar:startDate>
+      <dropradar:endDate>2026-12-24</dropradar:endDate>
+      <dropradar:announceDate>2026-12-28</dropradar:announceDate>
+      <dropradar:prizeName>네이버페이 포인트 2만원권 5 명</dropradar:prizeName>
+    </item>
+    <item>
+      <title>잘만 MegaMax II 700W 80PLUS브론즈 ATX3.1 룰렛!</title>
+      <link>https://event.danawa.com/zalmanc_261218</link>
+      <guid isPermaLink="false">danawa:zalmanc_261218</guid>
+      <pubDate>Fri, 18 Dec 2026 09:00:00 +0900</pubDate>
+      <description>이벤트명: 잘만 MegaMax II 700W 80PLUS브론즈 ATX3.1 룰렛!
+시작일: 2026-12-18
+종료일: 2026-12-24
+발표일: 2026-12-28
+경품명: CU 모바일 상품권 1만원권 10 명
+출처: 다나와
+태그: 룰렛
+https://event.danawa.com/zalmanc_261218</description>
+      <category>생활·식품</category>
+      <dropradar:eventName>잘만 MegaMax II 700W 80PLUS브론즈 ATX3.1 룰렛!</dropradar:eventName>
+      <dropradar:startDate>2026-12-18</dropradar:startDate>
+      <dropradar:endDate>2026-12-24</dropradar:endDate>
+      <dropradar:announceDate>2026-12-28</dropradar:announceDate>
+      <dropradar:prizeName>CU 모바일 상품권 1만원권 10 명</dropradar:prizeName>
+    </item>
+    <item>
+      <title>잘만 ALPHA3 LX A36 (블랙) 룰렛!</title>
+      <link>https://event.danawa.com/zalmanb_261218</link>
+      <guid isPermaLink="false">danawa:zalmanb_261218</guid>
+      <pubDate>Fri, 18 Dec 2026 09:00:00 +0900</pubDate>
+      <description>이벤트명: 잘만 ALPHA3 LX A36 (블랙) 룰렛!
+시작일: 2026-12-18
+종료일: 2026-12-24
+발표일: 2026-12-28
+경품명: CU모바일상품권 1만원권 10 명
+출처: 다나와
+태그: 룰렛
+https://event.danawa.com/zalmanb_261218</description>
+      <category>생활·식품</category>
+      <dropradar:eventName>잘만 ALPHA3 LX A36 (블랙) 룰렛!</dropradar:eventName>
+      <dropradar:startDate>2026-12-18</dropradar:startDate>
+      <dropradar:endDate>2026-12-24</dropradar:endDate>
+      <dropradar:announceDate>2026-12-28</dropradar:announceDate>
+      <dropradar:prizeName>CU모바일상품권 1만원권 10 명</dropradar:prizeName>
+    </item>
+    <item>
+      <title>잘만 N30 백사십 (블랙) 룰렛!</title>
+      <link>https://event.danawa.com/zalmana_261218</link>
+      <guid isPermaLink="false">danawa:zalmana_261218</guid>
+      <pubDate>Fri, 18 Dec 2026 09:00:00 +0900</pubDate>
+      <description>이벤트명: 잘만 N30 백사십 (블랙) 룰렛!
+시작일: 2026-12-18
+종료일: 2026-12-24
+발표일: 2026-12-28
+경품명: CU 모바일 상품권 1만원권 10 명
+출처: 다나와
+태그: 룰렛
+https://event.danawa.com/zalmana_261218</description>
+      <category>생활·식품</category>
+      <dropradar:eventName>잘만 N30 백사십 (블랙) 룰렛!</dropradar:eventName>
+      <dropradar:startDate>2026-12-18</dropradar:startDate>
+      <dropradar:endDate>2026-12-24</dropradar:endDate>
+      <dropradar:announceDate>2026-12-28</dropradar:announceDate>
+      <dropradar:prizeName>CU 모바일 상품권 1만원권 10 명</dropradar:prizeName>
+    </item>
+    <item>
+      <title>Thermalright Assassin X 120 R Digital ARGB 서린 (화이트) 룰렛!</title>
+      <link>https://event.danawa.com/seolina_261218</link>
+      <guid isPermaLink="false">danawa:seolina_261218</guid>
+      <pubDate>Fri, 18 Dec 2026 09:00:00 +0900</pubDate>
+      <description>이벤트명: Thermalright Assassin X 120 R Digital ARGB 서린 (화이트) 룰렛!
+시작일: 2026-12-18
+종료일: 2026-12-24
+발표일: 2026-12-28
+경품명: 네이버페이 포인트 1만원권 10 명
+출처: 다나와
+태그: 룰렛
+https://event.danawa.com/seolina_261218</description>
+      <category>PC/IT</category>
+      <dropradar:eventName>Thermalright Assassin X 120 R Digital ARGB 서린 (화이트) 룰렛!</dropradar:eventName>
+      <dropradar:startDate>2026-12-18</dropradar:startDate>
+      <dropradar:endDate>2026-12-24</dropradar:endDate>
+      <dropradar:announceDate>2026-12-28</dropradar:announceDate>
+      <dropradar:prizeName>네이버페이 포인트 1만원권 10 명</dropradar:prizeName>
+    </item>
+    <item>
+      <title>919회차 다나와 로또 이벤트는 MSI와 함께합니다!</title>
+      <link>https://event.danawa.com/msi_lotto_261218</link>
+      <guid isPermaLink="false">danawa:msi_lotto_261218</guid>
+      <pubDate>Fri, 18 Dec 2026 09:00:00 +0900</pubDate>
+      <description>이벤트명: 919회차 다나와 로또 이벤트는 MSI와 함께합니다!
+시작일: 2026-12-18
+종료일: 2026-12-24
+발표일: 2026-12-24
+경품명: 네이버페이 포인트 5만원권 1 명 네이버페이 포인트 3만원권 1 명 네이버페이 포인트 2만원권 1 명
+출처: 다나와
+https://event.danawa.com/msi_lotto_261218</description>
+      <category>PC/IT</category>
+      <dropradar:eventName>919회차 다나와 로또 이벤트는 MSI와 함께합니다!</dropradar:eventName>
+      <dropradar:startDate>2026-12-18</dropradar:startDate>
+      <dropradar:endDate>2026-12-24</dropradar:endDate>
+      <dropradar:announceDate>2026-12-24</dropradar:announceDate>
+      <dropradar:prizeName>네이버페이 포인트 5만원권 1 명 네이버페이 포인트 3만원권 1 명 네이버페이 포인트 2만원권 1 명</dropradar:prizeName>
+    </item>
+    <item>
+      <title>진안군, 고향사랑기부제...지금 참여하세요 연말 이벤트 24일까지 계속</title>
+      <link>https://news.google.com/rss/articles/CBMiakFVX3lxTE90OTNVSXFWRkc1Zm1jcHNyMUVQdW5CS28yTXBPYzRkazdrNXNtLXg3MlZrb3RUUFdERWM2QXNmaFRPV2ExVkhJMEZ0SUQwMTV2anVoZld1TVdTOHNMeTAydVJubWtzeC0zM1E</link>
+      <guid isPermaLink="false">google_news:22a61d09c4f412cf</guid>
+      <pubDate>Fri, 18 Dec 2026 09:00:00 +0900</pubDate>
+      <description>이벤트명: 진안군, 고향사랑기부제...지금 참여하세요 연말 이벤트 24일까지 계속
+시작일: 미정
+종료일: 2026-12-24
+발표일: 미정
+경품명: 미정
+출처: 구글 뉴스(전북제일신문)
+https://news.google.com/rss/articles/CBMiakFVX3lxTE90OTNVSXFWRkc1Zm1jcHNyMUVQdW5CS28yTXBPYzRkazdrNXNtLXg3MlZrb3RUUFdERWM2QXNmaFRPV2ExVkhJMEZ0SUQwMTV2anVoZld1TVdTOHNMeTAydVJubWtzeC0zM1E</description>
       <category>기타</category>
+      <dropradar:eventName>진안군, 고향사랑기부제...지금 참여하세요 연말 이벤트 24일까지 계속</dropradar:eventName>
+      <dropradar:startDate>미정</dropradar:startDate>
+      <dropradar:endDate>2026-12-24</dropradar:endDate>
+      <dropradar:announceDate>미정</dropradar:announceDate>
+      <dropradar:prizeName>미정</dropradar:prizeName>
+    </item>
+    <item>
+      <title>롯데칠성음료, 칠성몰서 28일까지 크리스마스 경품 행사</title>
+      <link>https://news.google.com/rss/articles/CBMibEFVX3lxTE80TXc3cE5GaWYzOHNyNzNZdTNOTlctTllRTVUyOTRfc3JBd1RZN014YXY2WkllQjd2Wm1BaU5DTFR5Q0NIU0ExT19TNFdpYTNRcVhKM3ZvWWJ3MlotTXotUFozdmVfWDNGXzBRdg</link>
+      <guid isPermaLink="false">google_news:018806ff362e1b2c</guid>
+      <pubDate>Fri, 18 Dec 2026 09:00:00 +0900</pubDate>
+      <description>이벤트명: 롯데칠성음료, 칠성몰서 28일까지 크리스마스 경품 행사
+시작일: 미정
+종료일: 2026-12-28
+발표일: 미정
+경품명: 미정
+출처: 구글 뉴스(중앙뉴스)
+https://news.google.com/rss/articles/CBMibEFVX3lxTE80TXc3cE5GaWYzOHNyNzNZdTNOTlctTllRTVUyOTRfc3JBd1RZN014YXY2WkllQjd2Wm1BaU5DTFR5Q0NIU0ExT19TNFdpYTNRcVhKM3ZvWWJ3MlotTXotUFozdmVfWDNGXzBRdg</description>
+      <category>생활·식품</category>
+      <dropradar:eventName>롯데칠성음료, 칠성몰서 28일까지 크리스마스 경품 행사</dropradar:eventName>
+      <dropradar:startDate>미정</dropradar:startDate>
+      <dropradar:endDate>2026-12-28</dropradar:endDate>
+      <dropradar:announceDate>미정</dropradar:announceDate>
+      <dropradar:prizeName>미정</dropradar:prizeName>
+    </item>
+    <item>
+      <title>롯데칠성, 직영몰서 '산타의 선물' 경품 행사…이달 28일까지</title>
+      <link>https://news.google.com/rss/articles/CBMiX0FVX3lxTE5YZmFUa2ZRc3R1Y3NQX0wtMzFmRjRvb09iQ3RhVk1mdTdfbEJaX1dwaTNVNll3c00zRDlwWWx2X0lxZmw4dEJHQXpsRjFsZUZFZFN1Z2FjaXg0WjRZMkRn</link>
+      <guid isPermaLink="false">google_news:70481e6f461cf24f</guid>
+      <pubDate>Fri, 18 Dec 2026 09:00:00 +0900</pubDate>
+      <description>이벤트명: 롯데칠성, 직영몰서 '산타의 선물' 경품 행사…이달 28일까지
+시작일: 미정
+종료일: 2026-12-28
+발표일: 미정
+경품명: 미정
+출처: 구글 뉴스(뉴스1)
+https://news.google.com/rss/articles/CBMiX0FVX3lxTE5YZmFUa2ZRc3R1Y3NQX0wtMzFmRjRvb09iQ3RhVk1mdTdfbEJaX1dwaTNVNll3c00zRDlwWWx2X0lxZmw4dEJHQXpsRjFsZUZFZFN1Z2FjaXg0WjRZMkRn</description>
+      <category>기타</category>
+      <dropradar:eventName>롯데칠성, 직영몰서 '산타의 선물' 경품 행사…이달 28일까지</dropradar:eventName>
+      <dropradar:startDate>미정</dropradar:startDate>
+      <dropradar:endDate>2026-12-28</dropradar:endDate>
+      <dropradar:announceDate>미정</dropradar:announceDate>
+      <dropradar:prizeName>미정</dropradar:prizeName>
+    </item>
+    <item>
+      <title>마이크로닉스 ICEROCK SL-360 폴드 IPS LCD 쿨러 체험단</title>
+      <link>https://event.danawa.com/micronics_261217</link>
+      <guid isPermaLink="false">danawa:micronics_261217</guid>
+      <pubDate>Fri, 18 Dec 2026 09:00:00 +0900</pubDate>
+      <description>이벤트명: 마이크로닉스 ICEROCK SL-360 폴드 IPS LCD 쿨러 체험단
+시작일: 2026-12-17
+종료일: 2026-12-31
+발표일: 2027-01-04
+경품명: 미정
+출처: 다나와
+태그: 체험단
+https://event.danawa.com/micronics_261217</description>
+      <category>PC/IT</category>
+      <dropradar:eventName>마이크로닉스 ICEROCK SL-360 폴드 IPS LCD 쿨러 체험단</dropradar:eventName>
+      <dropradar:startDate>2026-12-17</dropradar:startDate>
+      <dropradar:endDate>2026-12-31</dropradar:endDate>
+      <dropradar:announceDate>2027-01-04</dropradar:announceDate>
+      <dropradar:prizeName>미정</dropradar:prizeName>
+    </item>
+    <item>
+      <title>다나와에서 인터넷 가입 상담만 받아도 네이버페이 5천원+최대 52만원</title>
+      <link>https://event.danawa.com/danawa1_261201</link>
+      <guid isPermaLink="false">danawa:danawa1_261201</guid>
+      <pubDate>Fri, 18 Dec 2026 09:00:00 +0900</pubDate>
+      <description>이벤트명: 다나와에서 인터넷 가입 상담만 받아도 네이버페이 5천원+최대 52만원
+시작일: 2026-12-01
+종료일: 2026-12-31
+발표일: 2027-01-05
+경품명: 미정
+출처: 다나와
+https://event.danawa.com/danawa1_261201</description>
+      <category>PC/IT</category>
+      <dropradar:eventName>다나와에서 인터넷 가입 상담만 받아도 네이버페이 5천원+최대 52만원</dropradar:eventName>
+      <dropradar:startDate>2026-12-01</dropradar:startDate>
+      <dropradar:endDate>2026-12-31</dropradar:endDate>
+      <dropradar:announceDate>2027-01-05</dropradar:announceDate>
+      <dropradar:prizeName>미정</dropradar:prizeName>
     </item>
     <item>
       <title>CGV, 창립 30주년 감사 이벤트…31일까지 혜택 풍성</title>
       <link>https://news.google.com/rss/articles/CBMiYkFVX3lxTE1iTThzN3FobjhFamV2OTNCVnZsaTcxRF9Hb242anlWeFFLVTBsZFRmODdQQnRTampBUnJXczJjUVBla0VuU2NibDdCdERyY081cFplVmdVUlN5YV9WMExhUHJB</link>
       <guid isPermaLink="false">google_news:028e6edf4dfbd67b</guid>
       <pubDate>Fri, 18 Dec 2026 09:00:00 +0900</pubDate>
-      <description>출처: 구글 뉴스(경인미래신문)
+      <description>이벤트명: CGV, 창립 30주년 감사 이벤트…31일까지 혜택 풍성
+시작일: 미정
+종료일: 2026-12-31
+발표일: 미정
+경품명: 미정
+출처: 구글 뉴스(경인미래신문)
 https://news.google.com/rss/articles/CBMiYkFVX3lxTE1iTThzN3FobjhFamV2OTNCVnZsaTcxRF9Hb242anlWeFFLVTBsZFRmODdQQnRTampBUnJXczJjUVBla0VuU2NibDdCdERyY081cFplVmdVUlN5YV9WMExhUHJB</description>
       <category>기타</category>
+      <dropradar:eventName>CGV, 창립 30주년 감사 이벤트…31일까지 혜택 풍성</dropradar:eventName>
+      <dropradar:startDate>미정</dropradar:startDate>
+      <dropradar:endDate>2026-12-31</dropradar:endDate>
+      <dropradar:announceDate>미정</dropradar:announceDate>
+      <dropradar:prizeName>미정</dropradar:prizeName>
+    </item>
+    <item>
+      <title>하나은행, 2027년 양띠 신생아 전용 적금 출시…내년 1월 5일까지 사전 알림 이벤트</title>
+      <link>https://news.google.com/rss/articles/CBMibEFVX3lxTFBWcnFHWWRmUHpCRF9kQ1lCUHB6UDhOMFZqQlJpNEV6SndHTEJjSHp1b3RDa3VlaXlfRjdHOGhjZ09WeXhuNUpSb0lzb3p3U081R19kWlpCQU14Tjd0Vm8yUGZvbl9hOEtJalBhRA</link>
+      <guid isPermaLink="false">google_news:f2b995d9e234d569</guid>
+      <pubDate>Fri, 18 Dec 2026 09:00:00 +0900</pubDate>
+      <description>이벤트명: 하나은행, 2027년 양띠 신생아 전용 적금 출시…내년 1월 5일까지 사전 알림 이벤트
+시작일: 미정
+종료일: 2027-01-05
+발표일: 미정
+경품명: 미정
+출처: 구글 뉴스(나눔경제뉴스)
+https://news.google.com/rss/articles/CBMibEFVX3lxTFBWcnFHWWRmUHpCRF9kQ1lCUHB6UDhOMFZqQlJpNEV6SndHTEJjSHp1b3RDa3VlaXlfRjdHOGhjZ09WeXhuNUpSb0lzb3p3U081R19kWlpCQU14Tjd0Vm8yUGZvbl9hOEtJalBhRA</description>
+      <category>기타</category>
+      <dropradar:eventName>하나은행, 2027년 양띠 신생아 전용 적금 출시…내년 1월 5일까지 사전 알림 이벤트</dropradar:eventName>
+      <dropradar:startDate>미정</dropradar:startDate>
+      <dropradar:endDate>2027-01-05</dropradar:endDate>
+      <dropradar:announceDate>미정</dropradar:announceDate>
+      <dropradar:prizeName>미정</dropradar:prizeName>
+    </item>
+    <item>
+      <title>신라면세점 내년 1월10일까지 연말 할인행사, 고객 2026명에 추첨해 경품 제공</title>
+      <link>https://news.google.com/rss/articles/CBMic0FVX3lxTE1NTkpLRTFQSDdpdUF1bFh1RDFFNTNoTDExZF92VV9JV3lUUGFhZUl4UjRZZzl6R3VWVUUzMlVJTDRyWlBBVzhxZlUzQXdqbXJkYWY2NlZzdTFmZ2QwLUVZa0VuV0FrMUNQTXh2YmlFTTdSR3M</link>
+      <guid isPermaLink="false">google_news:82fd5f4006c38ff9</guid>
+      <pubDate>Fri, 18 Dec 2026 09:00:00 +0900</pubDate>
+      <description>이벤트명: 신라면세점 내년 1월10일까지 연말 할인행사, 고객 2026명에 추첨해 경품 제공
+시작일: 미정
+종료일: 2027-01-10
+발표일: 미정
+경품명: 미정
+출처: 구글 뉴스(비즈니스포스트)
+https://news.google.com/rss/articles/CBMic0FVX3lxTE1NTkpLRTFQSDdpdUF1bFh1RDFFNTNoTDExZF92VV9JV3lUUGFhZUl4UjRZZzl6R3VWVUUzMlVJTDRyWlBBVzhxZlUzQXdqbXJkYWY2NlZzdTFmZ2QwLUVZa0VuV0FrMUNQTXh2YmlFTTdSR3M</description>
+      <category>기타</category>
+      <dropradar:eventName>신라면세점 내년 1월10일까지 연말 할인행사, 고객 2026명에 추첨해 경품 제공</dropradar:eventName>
+      <dropradar:startDate>미정</dropradar:startDate>
+      <dropradar:endDate>2027-01-10</dropradar:endDate>
+      <dropradar:announceDate>미정</dropradar:announceDate>
+      <dropradar:prizeName>미정</dropradar:prizeName>
+    </item>
+    <item>
+      <title>신라면세점, 1월 10일까지 ‘신라는 세일’…고객 2026명에 경품 증정</title>
+      <link>https://news.google.com/rss/articles/CBMiVkFVX3lxTE9qV01SeERJOFlEcE1sUVYwZHdULXEwT1hROEtKX1MwanJfaDY5YXZVdWFhTE9zeHZETmNfTzJPUTVwSnJqa0VEOVZmWEdGa1RQRFJObUV3</link>
+      <guid isPermaLink="false">google_news:cd111bf3800132ec</guid>
+      <pubDate>Fri, 18 Dec 2026 09:00:00 +0900</pubDate>
+      <description>이벤트명: 신라면세점, 1월 10일까지 ‘신라는 세일’…고객 2026명에 경품 증정
+시작일: 미정
+종료일: 2027-01-10
+발표일: 미정
+경품명: 미정
+출처: 구글 뉴스(와우투데이)
+https://news.google.com/rss/articles/CBMiVkFVX3lxTE9qV01SeERJOFlEcE1sUVYwZHdULXEwT1hROEtKX1MwanJfaDY5YXZVdWFhTE9zeHZETmNfTzJPUTVwSnJqa0VEOVZmWEdGa1RQRFJObUV3</description>
+      <category>기타</category>
+      <dropradar:eventName>신라면세점, 1월 10일까지 ‘신라는 세일’…고객 2026명에 경품 증정</dropradar:eventName>
+      <dropradar:startDate>미정</dropradar:startDate>
+      <dropradar:endDate>2027-01-10</dropradar:endDate>
+      <dropradar:announceDate>미정</dropradar:announceDate>
+      <dropradar:prizeName>미정</dropradar:prizeName>
+    </item>
+    <item>
+      <title>2026 하반기 다나와 히트브랜드 세번째 이벤트 상품의견 이벤트!</title>
+      <link>https://event.danawa.com/2026hit3_261209</link>
+      <guid isPermaLink="false">danawa:2026hit3_261209</guid>
+      <pubDate>Fri, 18 Dec 2026 09:00:00 +0900</pubDate>
+      <description>이벤트명: 2026 하반기 다나와 히트브랜드 세번째 이벤트 상품의견 이벤트!
+시작일: 2026-12-17
+종료일: 2027-01-16
+발표일: 2027-01-28
+경품명: Creative XF1(정품) 1 명 Seagate One Touch Portable USB-C(2TB) 1 명 크로스오버 133OLED FHD USB-C 멀티터치 휴대용 포터블 무결점 1 명 잘만 Alpha28(화이트) 1 명 darkFlash DFS99 유무선 기계식(MISTY FOREST) 1 명 알파스캔 AOC AM400 로즈 쿼츠 싱글 모니터암 2
+출처: 다나와
+태그: 댓글
+https://event.danawa.com/2026hit3_261209</description>
+      <category>PC/IT</category>
+      <dropradar:eventName>2026 하반기 다나와 히트브랜드 세번째 이벤트 상품의견 이벤트!</dropradar:eventName>
+      <dropradar:startDate>2026-12-17</dropradar:startDate>
+      <dropradar:endDate>2027-01-16</dropradar:endDate>
+      <dropradar:announceDate>2027-01-28</dropradar:announceDate>
+      <dropradar:prizeName>Creative XF1(정품) 1 명 Seagate One Touch Portable USB-C(2TB) 1 명 크로스오버 133OLED FHD USB-C 멀티터치 휴대용 포터블 무결점 1 명 잘만 Alpha28(화이트) 1 명 darkFlash DFS99 유무선 기계식(MISTY FOREST) 1 명 알파스캔 AOC AM400 로즈 쿼츠 싱글 모니터암 2</dropradar:prizeName>
+    </item>
+    <item>
+      <title>2026 하반기 다나와 히트브랜드 두번째 이벤트 행운의 즉석복권!</title>
+      <link>https://event.danawa.com/2026hit2_261209</link>
+      <guid isPermaLink="false">danawa:2026hit2_261209</guid>
+      <pubDate>Fri, 18 Dec 2026 09:00:00 +0900</pubDate>
+      <description>이벤트명: 2026 하반기 다나와 히트브랜드 두번째 이벤트 행운의 즉석복권!
+시작일: 2026-12-17
+종료일: 2027-01-16
+발표일: 2027-01-28
+경품명: TerraMaster D5 Hybrid(하드미포함) 1 명 Creative XF1(정품) 1 명 Seagate One Touch Portable USB-C(2TB) 1 명 MONTECH HS02 PRO BTF(블랙) 1 명 잘만 Alpha28(화이트) 1 명 AULA F108 유무선 기계식 스카이 블랙 한글(저소음 바다축) 1 명 darkFlash DFS9
+출처: 다나와
+https://event.danawa.com/2026hit2_261209</description>
+      <category>PC/IT</category>
+      <dropradar:eventName>2026 하반기 다나와 히트브랜드 두번째 이벤트 행운의 즉석복권!</dropradar:eventName>
+      <dropradar:startDate>2026-12-17</dropradar:startDate>
+      <dropradar:endDate>2027-01-16</dropradar:endDate>
+      <dropradar:announceDate>2027-01-28</dropradar:announceDate>
+      <dropradar:prizeName>TerraMaster D5 Hybrid(하드미포함) 1 명 Creative XF1(정품) 1 명 Seagate One Touch Portable USB-C(2TB) 1 명 MONTECH HS02 PRO BTF(블랙) 1 명 잘만 Alpha28(화이트) 1 명 AULA F108 유무선 기계식 스카이 블랙 한글(저소음 바다축) 1 명 darkFlash DFS9</dropradar:prizeName>
+    </item>
+    <item>
+      <title>[12월 2번째 주] 공공기관 경품 이벤트</title>
+      <link>https://news.google.com/rss/articles/CBMibkFVX3lxTE5tRUM3OUd1M3pKc0p2MXhDRFdqdTZ5b2hmbXhXLTFRRDJfVmxUdGxWaWFRYzVGOFlJSlYzTUhTSzZYdDBMSklpM1FIN1VHOXpPSXN3YXhoVnRCWFlIYnRVT0ZmUUU5bUdlQzdsNVdR</link>
+      <guid isPermaLink="false">google_news:6ef6b1dabcab9cfd</guid>
+      <pubDate>Fri, 18 Dec 2026 09:00:00 +0900</pubDate>
+      <description>이벤트명: [12월 2번째 주] 공공기관 경품 이벤트
+시작일: 미정
+종료일: 미정
+발표일: 미정
+경품명: 미정
+출처: 구글 뉴스(캐어유 뉴스)
+https://news.google.com/rss/articles/CBMibkFVX3lxTE5tRUM3OUd1M3pKc0p2MXhDRFdqdTZ5b2hmbXhXLTFRRDJfVmxUdGxWaWFRYzVGOFlJSlYzTUhTSzZYdDBMSklpM1FIN1VHOXpPSXN3YXhoVnRCWFlIYnRVT0ZmUUU5bUdlQzdsNVdR</description>
+      <category>기타</category>
+      <dropradar:eventName>[12월 2번째 주] 공공기관 경품 이벤트</dropradar:eventName>
+      <dropradar:startDate>미정</dropradar:startDate>
+      <dropradar:endDate>미정</dropradar:endDate>
+      <dropradar:announceDate>미정</dropradar:announceDate>
+      <dropradar:prizeName>미정</dropradar:prizeName>
+    </item>
+    <item>
+      <title>카카오페이손보 가입자 증가, ‘내 건강 카드 공유하기’ 이벤트</title>
+      <link>https://news.google.com/rss/articles/CBMibEFVX3lxTE9uU2VuN1FIUUxSNDhVc1daVTk2b1ZRUGdpQnd6aFhBWmhvWHp0NjJ0bDVKRk41b3o3UVJ3REh5ODJGb1F4Q05wT0hEVThRMFR3WTdNU2JBNFVrVmkwMkdSQ3cxTUZ3WlNLUWNGbw</link>
+      <guid isPermaLink="false">google_news:344bf5743f664b87</guid>
+      <pubDate>Fri, 18 Dec 2026 09:00:00 +0900</pubDate>
+      <description>이벤트명: 카카오페이손보 가입자 증가, ‘내 건강 카드 공유하기’ 이벤트
+시작일: 미정
+종료일: 미정
+발표일: 미정
+경품명: 미정
+출처: 구글 뉴스(뉴스웰)
+https://news.google.com/rss/articles/CBMibEFVX3lxTE9uU2VuN1FIUUxSNDhVc1daVTk2b1ZRUGdpQnd6aFhBWmhvWHp0NjJ0bDVKRk41b3o3UVJ3REh5ODJGb1F4Q05wT0hEVThRMFR3WTdNU2JBNFVrVmkwMkdSQ3cxTUZ3WlNLUWNGbw</description>
+      <category>기타</category>
+      <dropradar:eventName>카카오페이손보 가입자 증가, ‘내 건강 카드 공유하기’ 이벤트</dropradar:eventName>
+      <dropradar:startDate>미정</dropradar:startDate>
+      <dropradar:endDate>미정</dropradar:endDate>
+      <dropradar:announceDate>미정</dropradar:announceDate>
+      <dropradar:prizeName>미정</dropradar:prizeName>
+    </item>
+    <item>
+      <title>축제 플랫폼 '왔쑈', 전국 겨울축제 10곳 선정…5주간 경품 추첨 이벤트</title>
+      <link>https://news.google.com/rss/articles/CBMiYEFVX3lxTE1xQnlxaUxSeVNqWTBQSkIxYmUtZ095V09tMV9VU1R6NGtwSDg0cGEzbk1TdllOQXVDYUttVEZTNnRLTlRRalRLTWZGcUl5cEVObnlsRXljOHRlNHVUUDNHYtIBeEFVX3lxTE5kRW5PVVNHbXU4el9IMW8zMnVLeGRZYVJRN2lTLVFBTWptRW05d0Y5eUNZMDNMV3M1RVdBMUt3WGNXb0w5bnAzT01EV2M2bURRcGZJa042ZHB6TWJJek5tRGdVMDI5cmtVS184Q21hQVk4Y0Y1QW9jTw</link>
+      <guid isPermaLink="false">google_news:d9258faa4da7aea9</guid>
+      <pubDate>Fri, 18 Dec 2026 09:00:00 +0900</pubDate>
+      <description>이벤트명: 축제 플랫폼 '왔쑈', 전국 겨울축제 10곳 선정…5주간 경품 추첨 이벤트
+시작일: 미정
+종료일: 미정
+발표일: 미정
+경품명: 미정
+출처: 구글 뉴스(뉴시스)
+https://news.google.com/rss/articles/CBMiYEFVX3lxTE1xQnlxaUxSeVNqWTBQSkIxYmUtZ095V09tMV9VU1R6NGtwSDg0cGEzbk1TdllOQXVDYUttVEZTNnRLTlRRalRLTWZGcUl5cEVObnlsRXljOHRlNHVUUDNHYtIBeEFVX3lxTE5kRW5PVVNHbXU4el9IMW8zMnVLeGRZYVJRN2lTLVFBTWptRW05d0Y5eUNZMDNMV3M1RVdBMUt3WGNXb0w5bnAzT01EV2M2bURRcGZJa042ZHB6TWJJek5tRGdVMDI5cmtVS184Q21hQVk4Y0Y1QW9jTw</description>
+      <category>기타</category>
+      <dropradar:eventName>축제 플랫폼 '왔쑈', 전국 겨울축제 10곳 선정…5주간 경품 추첨 이벤트</dropradar:eventName>
+      <dropradar:startDate>미정</dropradar:startDate>
+      <dropradar:endDate>미정</dropradar:endDate>
+      <dropradar:announceDate>미정</dropradar:announceDate>
+      <dropradar:prizeName>미정</dropradar:prizeName>
+    </item>
+    <item>
+      <title>롯데칠성음료, 칠성몰서 ‘산타의 선물’ 경품 이벤트 제공</title>
+      <link>https://news.google.com/rss/articles/CBMiakFVX3lxTE0zY3R5ZXJBbVYzRVlnYkk2QXZYUHBIRHNHQm5sY04yNDlLb1g5cmpVcG9QZUxNaFpJSjAyaDAyNlpCT2phT2EtODlMNWtYTkstcGVqSUVJQjhmWDFBck5sSXdfQ05XWWZxSnc</link>
+      <guid isPermaLink="false">google_news:d4f846b8479c2a77</guid>
+      <pubDate>Fri, 18 Dec 2026 09:00:00 +0900</pubDate>
+      <description>이벤트명: 롯데칠성음료, 칠성몰서 ‘산타의 선물’ 경품 이벤트 제공
+시작일: 미정
+종료일: 미정
+발표일: 미정
+경품명: 미정
+출처: 구글 뉴스(Daily NTN)
+https://news.google.com/rss/articles/CBMiakFVX3lxTE0zY3R5ZXJBbVYzRVlnYkk2QXZYUHBIRHNHQm5sY04yNDlLb1g5cmpVcG9QZUxNaFpJSjAyaDAyNlpCT2phT2EtODlMNWtYTkstcGVqSUVJQjhmWDFBck5sSXdfQ05XWWZxSnc</description>
+      <category>생활·식품</category>
+      <dropradar:eventName>롯데칠성음료, 칠성몰서 ‘산타의 선물’ 경품 이벤트 제공</dropradar:eventName>
+      <dropradar:startDate>미정</dropradar:startDate>
+      <dropradar:endDate>미정</dropradar:endDate>
+      <dropradar:announceDate>미정</dropradar:announceDate>
+      <dropradar:prizeName>미정</dropradar:prizeName>
+    </item>
+    <item>
+      <title>롯데칠성음료, 칠성몰서 크리스마스 경품 행사…참여 고객 전원 증정</title>
+      <link>https://news.google.com/rss/articles/CBMiTkFVX3lxTE01UmNwXzdiVVQ4YXpjZFdIVlVOVEU3eGt2LVpRU2JwY0gzTnBrM1o5NkFXVUlYSzdaT19QVEhFdzY3djNTbGJpVFBWRDdVQQ</link>
+      <guid isPermaLink="false">google_news:e87dda31224666ac</guid>
+      <pubDate>Fri, 18 Dec 2026 09:00:00 +0900</pubDate>
+      <description>이벤트명: 롯데칠성음료, 칠성몰서 크리스마스 경품 행사…참여 고객 전원 증정
+시작일: 미정
+종료일: 미정
+발표일: 미정
+경품명: 미정
+출처: 구글 뉴스(전자신문)
+https://news.google.com/rss/articles/CBMiTkFVX3lxTE01UmNwXzdiVVQ4YXpjZFdIVlVOVEU3eGt2LVpRU2JwY0gzTnBrM1o5NkFXVUlYSzdaT19QVEhFdzY3djNTbGJpVFBWRDdVQQ</description>
+      <category>생활·식품</category>
+      <dropradar:eventName>롯데칠성음료, 칠성몰서 크리스마스 경품 행사…참여 고객 전원 증정</dropradar:eventName>
+      <dropradar:startDate>미정</dropradar:startDate>
+      <dropradar:endDate>미정</dropradar:endDate>
+      <dropradar:announceDate>미정</dropradar:announceDate>
+      <dropradar:prizeName>미정</dropradar:prizeName>
+    </item>
+    <item>
+      <title>[뉴스워커_롯데칠성음료] 1만5000원 이상 구매하면 경품 100% 당첨…칠성몰 크리스마스 이벤트</title>
+      <link>https://news.google.com/rss/articles/CBMicEFVX3lxTE43SVVjaVlyWTBIV29MdzlRWEdIa2VpaG1aR2xCeXhLdy1nNTBJcXN6SnhPLXZwd1F4U25NcVE2YmpFajZUY28wVThWdnloVWYta3RyRUFSaGJ6TTY0Y0tQSnhENHBVcjVQaE8zSkVPck_SAXRBVV95cUxNSG5jVmlCTlJVekYtMlY0NHhMMm1lTE9IMnBZMlRKS0lyTzZUbnMzbzhMYkxmQWkxUHJtb1N2OXZrWkpjeEpLY0ZtTDZxUC1NR1kwWVNNN3VrbkdtVnBJMlN2VVhCQWFjZ3ZWclVKbmNud2swQw</link>
+      <guid isPermaLink="false">google_news:f0d167669661c721</guid>
+      <pubDate>Fri, 18 Dec 2026 09:00:00 +0900</pubDate>
+      <description>이벤트명: [뉴스워커_롯데칠성음료] 1만5000원 이상 구매하면 경품 100% 당첨…칠성몰 크리스마스 이벤트
+시작일: 미정
+종료일: 미정
+발표일: 미정
+경품명: 미정
+출처: 구글 뉴스(뉴스워커)
+https://news.google.com/rss/articles/CBMicEFVX3lxTE43SVVjaVlyWTBIV29MdzlRWEdIa2VpaG1aR2xCeXhLdy1nNTBJcXN6SnhPLXZwd1F4U25NcVE2YmpFajZUY28wVThWdnloVWYta3RyRUFSaGJ6TTY0Y0tQSnhENHBVcjVQaE8zSkVPck_SAXRBVV95cUxNSG5jVmlCTlJVekYtMlY0NHhMMm1lTE9IMnBZMlRKS0lyTzZUbnMzbzhMYkxmQWkxUHJtb1N2OXZrWkpjeEpLY0ZtTDZxUC1NR1kwWVNNN3VrbkdtVnBJMlN2VVhCQWFjZ3ZWclVKbmNud2swQw</description>
+      <category>생활·식품</category>
+      <dropradar:eventName>[뉴스워커_롯데칠성음료] 1만5000원 이상 구매하면 경품 100% 당첨…칠성몰 크리스마스 이벤트</dropradar:eventName>
+      <dropradar:startDate>미정</dropradar:startDate>
+      <dropradar:endDate>미정</dropradar:endDate>
+      <dropradar:announceDate>미정</dropradar:announceDate>
+      <dropradar:prizeName>미정</dropradar:prizeName>
+    </item>
+    <item>
+      <title>쇼핑하면 선물이 쏟아진다…영주 원도심 살리기 연말 이벤트 시작</title>
+      <link>https://news.google.com/rss/articles/CBMickFVX3lxTE15VFlUQWwteG9YZmJoNzlMcDcwUkNjWl9RYlBvWDdEc2xWd0ZKUnprSjVkWFhDcVN4emE0SXFlQTNoMEFCUTduNkFsblV3LTVlTkxRUkRHZnhkV09DWHdSbnViSzBRWWZPb0I1X1dnUkV1QQ</link>
+      <guid isPermaLink="false">google_news:a17e1fcbbfa3b98c</guid>
+      <pubDate>Fri, 18 Dec 2026 09:00:00 +0900</pubDate>
+      <description>이벤트명: 쇼핑하면 선물이 쏟아진다…영주 원도심 살리기 연말 이벤트 시작
+시작일: 미정
+종료일: 미정
+발표일: 미정
+경품명: 미정
+출처: 구글 뉴스(http://www.reporternside.com/)
+https://news.google.com/rss/articles/CBMickFVX3lxTE15VFlUQWwteG9YZmJoNzlMcDcwUkNjWl9RYlBvWDdEc2xWd0ZKUnprSjVkWFhDcVN4emE0SXFlQTNoMEFCUTduNkFsblV3LTVlTkxRUkRHZnhkV09DWHdSbnViSzBRWWZPb0I1X1dnUkV1QQ</description>
+      <category>기타</category>
+      <dropradar:eventName>쇼핑하면 선물이 쏟아진다…영주 원도심 살리기 연말 이벤트 시작</dropradar:eventName>
+      <dropradar:startDate>미정</dropradar:startDate>
+      <dropradar:endDate>미정</dropradar:endDate>
+      <dropradar:announceDate>미정</dropradar:announceDate>
+      <dropradar:prizeName>미정</dropradar:prizeName>
+    </item>
+    <item>
+      <title>로로산타가 전하는 연말 선물...에어로웨이, 새해 응원 댓글 이벤트 진행</title>
+      <link>https://news.google.com/rss/articles/CBMifkFVX3lxTE53SXk4NFk0d1F5UlNxS3VEVHQzWHdhODlWekFzYmNNb0UyNjJwQ0NwN3dCdENYZndkVWt6UDF3R3kxNHJqa3c4Z0dtTkhwajFYVEp5RkNXZE4yaC16NF9HR0hoXzBRMWF6ajBBQnF6V0VpSVA4NDRzQ3NZUEJMZw</link>
+      <guid isPermaLink="false">google_news:a9cb9750c730e89e</guid>
+      <pubDate>Fri, 18 Dec 2026 09:00:00 +0900</pubDate>
+      <description>이벤트명: 로로산타가 전하는 연말 선물...에어로웨이, 새해 응원 댓글 이벤트 진행
+시작일: 미정
+종료일: 미정
+발표일: 미정
+경품명: 미정
+출처: 구글 뉴스(m.thepowernews.co.kr)
+태그: 댓글
+https://news.google.com/rss/articles/CBMifkFVX3lxTE53SXk4NFk0d1F5UlNxS3VEVHQzWHdhODlWekFzYmNNb0UyNjJwQ0NwN3dCdENYZndkVWt6UDF3R3kxNHJqa3c4Z0dtTkhwajFYVEp5RkNXZE4yaC16NF9HR0hoXzBRMWF6ajBBQnF6V0VpSVA4NDRzQ3NZUEJMZw</description>
+      <category>기타</category>
+      <dropradar:eventName>로로산타가 전하는 연말 선물...에어로웨이, 새해 응원 댓글 이벤트 진행</dropradar:eventName>
+      <dropradar:startDate>미정</dropradar:startDate>
+      <dropradar:endDate>미정</dropradar:endDate>
+      <dropradar:announceDate>미정</dropradar:announceDate>
+      <dropradar:prizeName>미정</dropradar:prizeName>
+    </item>
+    <item>
+      <title>﻿롯데칠성음료, 칠성몰서 크리스마스 맞이 ‘산타의 선물’ 이벤트 진행</title>
+      <link>https://news.google.com/rss/articles/CBMib0FVX3lxTE44UTRpTnI3b1hVU3p0RGtKYVgyT21IQ3pzOVExLXp1Vng1UWxWdFFUcE9yakJJSmloQWJVbFlTaEtTSmFLSTU2U2l4NUswWVkzcTBaV0FnVndIcHJreEV1LTBIdFl2RFh2ZjdiTWVTTQ</link>
+      <guid isPermaLink="false">google_news:a0122d7fdf9ff249</guid>
+      <pubDate>Fri, 18 Dec 2026 09:00:00 +0900</pubDate>
+      <description>이벤트명: ﻿롯데칠성음료, 칠성몰서 크리스마스 맞이 ‘산타의 선물’ 이벤트 진행
+시작일: 미정
+종료일: 미정
+발표일: 미정
+경품명: 미정
+출처: 구글 뉴스(비즈니스리포트)
+https://news.google.com/rss/articles/CBMib0FVX3lxTE44UTRpTnI3b1hVU3p0RGtKYVgyT21IQ3pzOVExLXp1Vng1UWxWdFFUcE9yakJJSmloQWJVbFlTaEtTSmFLSTU2U2l4NUswWVkzcTBaV0FnVndIcHJreEV1LTBIdFl2RFh2ZjdiTWVTTQ</description>
+      <category>생활·식품</category>
+      <dropradar:eventName>﻿롯데칠성음료, 칠성몰서 크리스마스 맞이 ‘산타의 선물’ 이벤트 진행</dropradar:eventName>
+      <dropradar:startDate>미정</dropradar:startDate>
+      <dropradar:endDate>미정</dropradar:endDate>
+      <dropradar:announceDate>미정</dropradar:announceDate>
+      <dropradar:prizeName>미정</dropradar:prizeName>
+    </item>
+    <item>
+      <title>롯데칠성음료, '수고했어 2026 산타의 선물' 경품 행사</title>
+      <link>https://news.google.com/rss/articles/CBMic0FVX3lxTFBvcmlaVlhlZEt1UGZJREV3ZmdTN3hrTndWc1dwemRoRGZzeENUbG4zMThlSjJUTGZmT3E4UjhRZ3E2Q3FoSXc0Vy1xZmloLTB6Q3UteDZZQVpGZFc2ejg5cGVQeFVrVHkzWWJEQzk5MlU3VW_SAXdBVV95cUxPRk9aUEF3YVpNS2lxTXV0QzcxbU9VS3lGZWNQdm00bmc3MXg3X0pzcVRUQXY4czdzcW00dnZreG96Vlk3YVFoX3U4c0dQbzlCNzlnNUFkRDE0TG5CUk9MNFZ3SEtLSXFEM0lwU3pRVmNkc3JsTl9FMA</link>
+      <guid isPermaLink="false">google_news:0386d49aff38e490</guid>
+      <pubDate>Fri, 18 Dec 2026 09:00:00 +0900</pubDate>
+      <description>이벤트명: 롯데칠성음료, '수고했어 2026 산타의 선물' 경품 행사
+시작일: 미정
+종료일: 미정
+발표일: 미정
+경품명: 미정
+출처: 구글 뉴스(스트레이트뉴스)
+https://news.google.com/rss/articles/CBMic0FVX3lxTFBvcmlaVlhlZEt1UGZJREV3ZmdTN3hrTndWc1dwemRoRGZzeENUbG4zMThlSjJUTGZmT3E4UjhRZ3E2Q3FoSXc0Vy1xZmloLTB6Q3UteDZZQVpGZFc2ejg5cGVQeFVrVHkzWWJEQzk5MlU3VW_SAXdBVV95cUxPRk9aUEF3YVpNS2lxTXV0QzcxbU9VS3lGZWNQdm00bmc3MXg3X0pzcVRUQXY4czdzcW00dnZreG96Vlk3YVFoX3U4c0dQbzlCNzlnNUFkRDE0TG5CUk9MNFZ3SEtLSXFEM0lwU3pRVmNkc3JsTl9FMA</description>
+      <category>생활·식품</category>
+      <dropradar:eventName>롯데칠성음료, '수고했어 2026 산타의 선물' 경품 행사</dropradar:eventName>
+      <dropradar:startDate>미정</dropradar:startDate>
+      <dropradar:endDate>미정</dropradar:endDate>
+      <dropradar:announceDate>미정</dropradar:announceDate>
+      <dropradar:prizeName>미정</dropradar:prizeName>
+    </item>
+    <item>
+      <title>영주시, 연말 영주로 상권 소비 촉진 이벤트 개최</title>
+      <link>https://news.google.com/rss/articles/CBMiZ0FVX3lxTE1yS0sxTDV3aE5PaDMydVczZnoxcnd2Rk5wSHZOLURrUnoxOEE5NkVVODg1N2VkcnI4dG9tZnNucVJiNWp5QkZHZk5kQTJTX0JSN3NnUlR4T3lZLXR2TE5DTFJ2dDFBMEU</link>
+      <guid isPermaLink="false">google_news:6cc28a17511309c0</guid>
+      <pubDate>Fri, 18 Dec 2026 09:00:00 +0900</pubDate>
+      <description>이벤트명: 영주시, 연말 영주로 상권 소비 촉진 이벤트 개최
+시작일: 미정
+종료일: 미정
+발표일: 미정
+경품명: 미정
+출처: 구글 뉴스(국제i저널)
+https://news.google.com/rss/articles/CBMiZ0FVX3lxTE1yS0sxTDV3aE5PaDMydVczZnoxcnd2Rk5wSHZOLURrUnoxOEE5NkVVODg1N2VkcnI4dG9tZnNucVJiNWp5QkZHZk5kQTJTX0JSN3NnUlR4T3lZLXR2TE5DTFJ2dDFBMEU</description>
+      <category>기타</category>
+      <dropradar:eventName>영주시, 연말 영주로 상권 소비 촉진 이벤트 개최</dropradar:eventName>
+      <dropradar:startDate>미정</dropradar:startDate>
+      <dropradar:endDate>미정</dropradar:endDate>
+      <dropradar:announceDate>미정</dropradar:announceDate>
+      <dropradar:prizeName>미정</dropradar:prizeName>
+    </item>
+    <item>
+      <title>롯데칠성음료, 직영몰서 ′산타의 선물′ 경품 행사</title>
+      <link>https://news.google.com/rss/articles/CBMiV0FVX3lxTE5zZ3pCb3ZWZkZQb1E1eHYySkFId2xBWDNLS2NOOFJwUkJVV2R0cVBuZW9Rekx6bGd5aGVEenFvX2IzMENRZm1yNDhwOEc1aHlRNzRtREQwTdIBU0FVX3lxTE5zT0haX254cWlHNElWWk96T0ZNVzBENG9NUzh4Z3Y5STJBUTlZa1FMOWNGbW5sd25OaEtqYmpaekJYVmJtSUdjLWljUGhlSzg0cmRn</link>
+      <guid isPermaLink="false">google_news:a56a0b6b66e801c8</guid>
+      <pubDate>Fri, 18 Dec 2026 09:00:00 +0900</pubDate>
+      <description>이벤트명: 롯데칠성음료, 직영몰서 ′산타의 선물′ 경품 행사
+시작일: 미정
+종료일: 미정
+발표일: 미정
+경품명: 미정
+출처: 구글 뉴스(KPI뉴스)
+https://news.google.com/rss/articles/CBMiV0FVX3lxTE5zZ3pCb3ZWZkZQb1E1eHYySkFId2xBWDNLS2NOOFJwUkJVV2R0cVBuZW9Rekx6bGd5aGVEenFvX2IzMENRZm1yNDhwOEc1aHlRNzRtREQwTdIBU0FVX3lxTE5zT0haX254cWlHNElWWk96T0ZNVzBENG9NUzh4Z3Y5STJBUTlZa1FMOWNGbW5sd25OaEtqYmpaekJYVmJtSUdjLWljUGhlSzg0cmRn</description>
+      <category>생활·식품</category>
+      <dropradar:eventName>롯데칠성음료, 직영몰서 ′산타의 선물′ 경품 행사</dropradar:eventName>
+      <dropradar:startDate>미정</dropradar:startDate>
+      <dropradar:endDate>미정</dropradar:endDate>
+      <dropradar:announceDate>미정</dropradar:announceDate>
+      <dropradar:prizeName>미정</dropradar:prizeName>
+    </item>
+    <item>
+      <title>롯데칠성음료, 칠성몰서 크리스마스 경품 행사</title>
+      <link>https://news.google.com/rss/articles/CBMidEFVX3lxTFBvQmt2V2FKbkFLd0JEUmZNblV2SEJaLVZNNVBmLU1Ka29kNEM1dE80NVBlX1JfcnpXSWhCMVJaLUNSdmNQUklDc1ZoSU9GdE9sbzJ6ZE1ZY3J6SnJwY3hBVmx4dDh2blYweDhMNHc4MkFzV1Fu</link>
+      <guid isPermaLink="false">google_news:2d21ab34cb6a4fb4</guid>
+      <pubDate>Fri, 18 Dec 2026 09:00:00 +0900</pubDate>
+      <description>이벤트명: 롯데칠성음료, 칠성몰서 크리스마스 경품 행사
+시작일: 미정
+종료일: 미정
+발표일: 미정
+경품명: 미정
+출처: 구글 뉴스(파이낸셜포스트)
+https://news.google.com/rss/articles/CBMidEFVX3lxTFBvQmt2V2FKbkFLd0JEUmZNblV2SEJaLVZNNVBmLU1Ka29kNEM1dE80NVBlX1JfcnpXSWhCMVJaLUNSdmNQUklDc1ZoSU9GdE9sbzJ6ZE1ZY3J6SnJwY3hBVmx4dDh2blYweDhMNHc4MkFzV1Fu</description>
+      <category>생활·식품</category>
+      <dropradar:eventName>롯데칠성음료, 칠성몰서 크리스마스 경품 행사</dropradar:eventName>
+      <dropradar:startDate>미정</dropradar:startDate>
+      <dropradar:endDate>미정</dropradar:endDate>
+      <dropradar:announceDate>미정</dropradar:announceDate>
+      <dropradar:prizeName>미정</dropradar:prizeName>
+    </item>
+    <item>
+      <title>"산타의 편지 열고 선물 받자" 롯데칠성, 칠성몰서 연말 이벤트</title>
+      <link>https://news.google.com/rss/articles/CBMieEFVX3lxTE53UW5YcGJTV0ZOZThsOEFaeHJTSEE1Y1Npd1FicXoxeTJOS1Nzc0pjY283MHZydmx0TWg3cThlbnZMVlBjNEk0UU5ZcmRfamRaLVhCYXpLbkpXT1c2bWVaazJ4MEd0SzhvQk1ERlNVZG9uaDAtSXZrVdIBeEFVX3lxTE53UW5YcGJTV0ZOZThsOEFaeHJTSEE1Y1Npd1FicXoxeTJOS1Nzc0pjY283MHZydmx0TWg3cThlbnZMVlBjNEk0UU5ZcmRfamRaLVhCYXpLbkpXT1c2bWVaazJ4MEd0SzhvQk1ERlNVZG9uaDAtSXZrVQ</link>
+      <guid isPermaLink="false">google_news:c3f020cc9d37369a</guid>
+      <pubDate>Fri, 18 Dec 2026 09:00:00 +0900</pubDate>
+      <description>이벤트명: "산타의 편지 열고 선물 받자" 롯데칠성, 칠성몰서 연말 이벤트
+시작일: 미정
+종료일: 미정
+발표일: 미정
+경품명: 미정
+출처: 구글 뉴스(뉴시스)
+https://news.google.com/rss/articles/CBMieEFVX3lxTE53UW5YcGJTV0ZOZThsOEFaeHJTSEE1Y1Npd1FicXoxeTJOS1Nzc0pjY283MHZydmx0TWg3cThlbnZMVlBjNEk0UU5ZcmRfamRaLVhCYXpLbkpXT1c2bWVaazJ4MEd0SzhvQk1ERlNVZG9uaDAtSXZrVdIBeEFVX3lxTE53UW5YcGJTV0ZOZThsOEFaeHJTSEE1Y1Npd1FicXoxeTJOS1Nzc0pjY283MHZydmx0TWg3cThlbnZMVlBjNEk0UU5ZcmRfamRaLVhCYXpLbkpXT1c2bWVaazJ4MEd0SzhvQk1ERlNVZG9uaDAtSXZrVQ</description>
+      <category>기타</category>
+      <dropradar:eventName>"산타의 편지 열고 선물 받자" 롯데칠성, 칠성몰서 연말 이벤트</dropradar:eventName>
+      <dropradar:startDate>미정</dropradar:startDate>
+      <dropradar:endDate>미정</dropradar:endDate>
+      <dropradar:announceDate>미정</dropradar:announceDate>
+      <dropradar:prizeName>미정</dropradar:prizeName>
+    </item>
+    <item>
+      <title>롯데칠성음료, 칠성몰서 크리스마스 이벤트…연말 선물 수요 공략</title>
+      <link>https://news.google.com/rss/articles/CBMiZEFVX3lxTE81RXViNW1TLVIzbWZ4UUZqZWdyUE02VjRQRFlRVGhKQ2NxS29SUHlWOEVhWmFpRjVLczlZT1k5a1dQbmNNcE1Vcm5xeHE1aVZGd28tblVzT09maUR0UjJOaFRhS1g</link>
+      <guid isPermaLink="false">google_news:0323fa44f94f010f</guid>
+      <pubDate>Fri, 18 Dec 2026 09:00:00 +0900</pubDate>
+      <description>이벤트명: 롯데칠성음료, 칠성몰서 크리스마스 이벤트…연말 선물 수요 공략
+시작일: 미정
+종료일: 미정
+발표일: 미정
+경품명: 미정
+출처: 구글 뉴스(매일일보)
+https://news.google.com/rss/articles/CBMiZEFVX3lxTE81RXViNW1TLVIzbWZ4UUZqZWdyUE02VjRQRFlRVGhKQ2NxS29SUHlWOEVhWmFpRjVLczlZT1k5a1dQbmNNcE1Vcm5xeHE1aVZGd28tblVzT09maUR0UjJOaFRhS1g</description>
+      <category>생활·식품</category>
+      <dropradar:eventName>롯데칠성음료, 칠성몰서 크리스마스 이벤트…연말 선물 수요 공략</dropradar:eventName>
+      <dropradar:startDate>미정</dropradar:startDate>
+      <dropradar:endDate>미정</dropradar:endDate>
+      <dropradar:announceDate>미정</dropradar:announceDate>
+      <dropradar:prizeName>미정</dropradar:prizeName>
+    </item>
+    <item>
+      <title>신라면세점, 연말 고객 잡기 나서…2026명 경품 추첨∙우수 고객 시상</title>
+      <link>https://news.google.com/rss/articles/CBMiakFVX3lxTE1hLW9DVXEtM3NZOVRrblBTa2xFcThHb1UyQkRLdDlndGFVdzRfR0xNLURSdS1ELWlHZ3k1UFZiQVQ0MzQxRFo1bGxwLUROeHFoVEVheXdLTkhMeHRSOTBPbXhrZVdVU2hjWEE</link>
+      <guid isPermaLink="false">google_news:7b53ce13a546688d</guid>
+      <pubDate>Fri, 18 Dec 2026 09:00:00 +0900</pubDate>
+      <description>이벤트명: 신라면세점, 연말 고객 잡기 나서…2026명 경품 추첨∙우수 고객 시상
+시작일: 미정
+종료일: 미정
+발표일: 미정
+경품명: 미정
+출처: 구글 뉴스(한국면세뉴스)
+https://news.google.com/rss/articles/CBMiakFVX3lxTE1hLW9DVXEtM3NZOVRrblBTa2xFcThHb1UyQkRLdDlndGFVdzRfR0xNLURSdS1ELWlHZ3k1UFZiQVQ0MzQxRFo1bGxwLUROeHFoVEVheXdLTkhMeHRSOTBPbXhrZVdVU2hjWEE</description>
+      <category>기타</category>
+      <dropradar:eventName>신라면세점, 연말 고객 잡기 나서…2026명 경품 추첨∙우수 고객 시상</dropradar:eventName>
+      <dropradar:startDate>미정</dropradar:startDate>
+      <dropradar:endDate>미정</dropradar:endDate>
+      <dropradar:announceDate>미정</dropradar:announceDate>
+      <dropradar:prizeName>미정</dropradar:prizeName>
+    </item>
+    <item>
+      <title>이터널 리턴 팬들 인천에 모인다, 게이밍 PC 예약부터 경품 추첨까지</title>
+      <link>https://news.google.com/rss/articles/CBMiVEFVX3lxTE1tT0RPWDd1ZmgtZ3FCdTd6QkYtMnl1U1ZuX0JtNktIMkVyOWo1cEljZG51UHRZTlVvY3JYX08zT2psSklqVW5RU0V2U04tWmtwS3Jxbg</link>
+      <guid isPermaLink="false">google_news:b3d15463b010358b</guid>
+      <pubDate>Fri, 18 Dec 2026 09:00:00 +0900</pubDate>
+      <description>이벤트명: 이터널 리턴 팬들 인천에 모인다, 게이밍 PC 예약부터 경품 추첨까지
+시작일: 미정
+종료일: 미정
+발표일: 미정
+경품명: 미정
+출처: 구글 뉴스(디스이즈게임)
+https://news.google.com/rss/articles/CBMiVEFVX3lxTE1tT0RPWDd1ZmgtZ3FCdTd6QkYtMnl1U1ZuX0JtNktIMkVyOWo1cEljZG51UHRZTlVvY3JYX08zT2psSklqVW5RU0V2U04tWmtwS3Jxbg</description>
+      <category>PC/IT</category>
+      <dropradar:eventName>이터널 리턴 팬들 인천에 모인다, 게이밍 PC 예약부터 경품 추첨까지</dropradar:eventName>
+      <dropradar:startDate>미정</dropradar:startDate>
+      <dropradar:endDate>미정</dropradar:endDate>
+      <dropradar:announceDate>미정</dropradar:announceDate>
+      <dropradar:prizeName>미정</dropradar:prizeName>
+    </item>
+    <item>
+      <title>롯데칠성음료, 칠성몰 크리스마스 맞이 '산타의 선물' 행사 실시</title>
+      <link>https://news.google.com/rss/articles/CBMibkFVX3lxTE5mMnlTZlFGMUR0eGRkUU5PZGdwSE1rVF9QQ0JGcTg2RjBtSkYtVjFpczNRa3VMWnprdDhIRGlqV2lsZmFiaERPR3EyWjFob2x6Tm90ekJKQUs4SUZnNU9ud3NVMFJZTzZNbE5lMW9n</link>
+      <guid isPermaLink="false">google_news:b96ce97b19a8458b</guid>
+      <pubDate>Fri, 18 Dec 2026 09:00:00 +0900</pubDate>
+      <description>이벤트명: 롯데칠성음료, 칠성몰 크리스마스 맞이 '산타의 선물' 행사 실시
+시작일: 미정
+종료일: 미정
+발표일: 미정
+경품명: 미정
+출처: 구글 뉴스(뉴스후플러스)
+https://news.google.com/rss/articles/CBMibkFVX3lxTE5mMnlTZlFGMUR0eGRkUU5PZGdwSE1rVF9QQ0JGcTg2RjBtSkYtVjFpczNRa3VMWnprdDhIRGlqV2lsZmFiaERPR3EyWjFob2x6Tm90ekJKQUs4SUZnNU9ud3NVMFJZTzZNbE5lMW9n</description>
+      <category>생활·식품</category>
+      <dropradar:eventName>롯데칠성음료, 칠성몰 크리스마스 맞이 '산타의 선물' 행사 실시</dropradar:eventName>
+      <dropradar:startDate>미정</dropradar:startDate>
+      <dropradar:endDate>미정</dropradar:endDate>
+      <dropradar:announceDate>미정</dropradar:announceDate>
+      <dropradar:prizeName>미정</dropradar:prizeName>
+    </item>
+    <item>
+      <title>롯데칠성음료 칠성몰에서 크리스마스 행사, 응모 고객 모두에게 경품 증정</title>
+      <link>https://news.google.com/rss/articles/CBMic0FVX3lxTFBDQ0FOc1hkZkpyRGlfZ1Y2T1QzZGVOdUFKNXM0dktLbFU1OTI1ZHFLMlRXTTFkNThOb2V5V2Z3YXlROFRaSlZTVzQwLXZ4QzdtTzlxLXlGZmNHc1U4aWNDYldKMl9fYldmeWVvNFMyS2JCaTQ</link>
+      <guid isPermaLink="false">google_news:0aa26b03ee6fe501</guid>
+      <pubDate>Fri, 18 Dec 2026 09:00:00 +0900</pubDate>
+      <description>이벤트명: 롯데칠성음료 칠성몰에서 크리스마스 행사, 응모 고객 모두에게 경품 증정
+시작일: 미정
+종료일: 미정
+발표일: 미정
+경품명: 미정
+출처: 구글 뉴스(비즈니스포스트)
+https://news.google.com/rss/articles/CBMic0FVX3lxTFBDQ0FOc1hkZkpyRGlfZ1Y2T1QzZGVOdUFKNXM0dktLbFU1OTI1ZHFLMlRXTTFkNThOb2V5V2Z3YXlROFRaSlZTVzQwLXZ4QzdtTzlxLXlGZmNHc1U4aWNDYldKMl9fYldmeWVvNFMyS2JCaTQ</description>
+      <category>생활·식품</category>
+      <dropradar:eventName>롯데칠성음료 칠성몰에서 크리스마스 행사, 응모 고객 모두에게 경품 증정</dropradar:eventName>
+      <dropradar:startDate>미정</dropradar:startDate>
+      <dropradar:endDate>미정</dropradar:endDate>
+      <dropradar:announceDate>미정</dropradar:announceDate>
+      <dropradar:prizeName>미정</dropradar:prizeName>
+    </item>
+    <item>
+      <title>롯데칠성음료, 칠성몰서 ‘산타의 선물’ 행사…참여 고객 전원 경품 제공</title>
+      <link>https://news.google.com/rss/articles/CBMib0FVX3lxTE1zNUJCNnl3SWY4eUY0d2F1SEI0NFplcldOZ3d4eEJkYUttNGhOZWZBVDRIckt3N2NiUndzWXdwV3FfcnVCXzlocmNTZ1NjT0FUVjJGQkJpRGk4Z2pQZ2JiWFlGR3dWc1VLVy1nX0FTZw</link>
+      <guid isPermaLink="false">google_news:2cc969da9b48f0e5</guid>
+      <pubDate>Fri, 18 Dec 2026 09:00:00 +0900</pubDate>
+      <description>이벤트명: 롯데칠성음료, 칠성몰서 ‘산타의 선물’ 행사…참여 고객 전원 경품 제공
+시작일: 미정
+종료일: 미정
+발표일: 미정
+경품명: 미정
+출처: 구글 뉴스(스마트경제)
+https://news.google.com/rss/articles/CBMib0FVX3lxTE1zNUJCNnl3SWY4eUY0d2F1SEI0NFplcldOZ3d4eEJkYUttNGhOZWZBVDRIckt3N2NiUndzWXdwV3FfcnVCXzlocmNTZ1NjT0FUVjJGQkJpRGk4Z2pQZ2JiWFlGR3dWc1VLVy1nX0FTZw</description>
+      <category>생활·식품</category>
+      <dropradar:eventName>롯데칠성음료, 칠성몰서 ‘산타의 선물’ 행사…참여 고객 전원 경품 제공</dropradar:eventName>
+      <dropradar:startDate>미정</dropradar:startDate>
+      <dropradar:endDate>미정</dropradar:endDate>
+      <dropradar:announceDate>미정</dropradar:announceDate>
+      <dropradar:prizeName>미정</dropradar:prizeName>
+    </item>
+    <item>
+      <title>편지 고르면 경품…롯데칠성, 칠성몰 크리스마스 행사</title>
+      <link>https://news.google.com/rss/articles/CBMib0FVX3lxTE1rclplYk8tMkhIemxaZ3c0Y1BZTndwb0k3MW1tcVhxOHFLQ3N0cEE0Yk5hbWNLZHRLTi1LcXl4VThDOXdkVHBSWUtSaTVUUmJNR2VjRHRjWkJuZW9qUWdxTi16VS1YcmlUeEVXMF83SdIBc0FVX3lxTE5aSFhQUE83UGtoMXBkUGNlWUMtM3p3YkRDb0U5SFU5eEo3UWFxUjUtTFZJeWVpdXp4LVR0Z2ZER001QVlqWW94OGt2VEpOSjVfZmx3ektZbnE1ZVBtWTQxVzN1czM0akc0alJWMm9YXzdxT0U</link>
+      <guid isPermaLink="false">google_news:b24bfb7733ed1322</guid>
+      <pubDate>Fri, 18 Dec 2026 09:00:00 +0900</pubDate>
+      <description>이벤트명: 편지 고르면 경품…롯데칠성, 칠성몰 크리스마스 행사
+시작일: 미정
+종료일: 미정
+발표일: 미정
+경품명: 미정
+출처: 구글 뉴스(데일리포스트)
+https://news.google.com/rss/articles/CBMib0FVX3lxTE1rclplYk8tMkhIemxaZ3c0Y1BZTndwb0k3MW1tcVhxOHFLQ3N0cEE0Yk5hbWNLZHRLTi1LcXl4VThDOXdkVHBSWUtSaTVUUmJNR2VjRHRjWkJuZW9qUWdxTi16VS1YcmlUeEVXMF83SdIBc0FVX3lxTE5aSFhQUE83UGtoMXBkUGNlWUMtM3p3YkRDb0U5SFU5eEo3UWFxUjUtTFZJeWVpdXp4LVR0Z2ZER001QVlqWW94OGt2VEpOSjVfZmx3ektZbnE1ZVBtWTQxVzN1czM0akc0alJWMm9YXzdxT0U</description>
+      <category>기타</category>
+      <dropradar:eventName>편지 고르면 경품…롯데칠성, 칠성몰 크리스마스 행사</dropradar:eventName>
+      <dropradar:startDate>미정</dropradar:startDate>
+      <dropradar:endDate>미정</dropradar:endDate>
+      <dropradar:announceDate>미정</dropradar:announceDate>
+      <dropradar:prizeName>미정</dropradar:prizeName>
+    </item>
+    <item>
+      <title>냉동식품 10만 VND 이상 구매 시 냉장고 또는 식기세척기 경품 추첨에 참여하는 방법.</title>
+      <link>https://news.google.com/rss/articles/CBMitAFBVV95cUxOQ3dLNEloLTlpN1lSUUxPY0hqdEc4VWpZUHpJN1pEMl81NVNTcVQ0akNxX3BFYVFyUzVyUXBnWlZIVDFJVlNBNkRiMWZiSktraFhWUF9rSC1nWWkxZUNhenA3S2pQclBVWEp1dm9mV0tYV205VTI2czY4Qy1SWEg3MEZNWWFRQ1Z1ZV9YUlVoR3I2N1FYaU9uN1FxNUFkeWd3bW03cTdVNDdhcW5rNjZ6TVEzbjg</link>
+      <guid isPermaLink="false">google_news:8312507ae863d1ac</guid>
+      <pubDate>Fri, 18 Dec 2026 09:00:00 +0900</pubDate>
+      <description>이벤트명: 냉동식품 10만 VND 이상 구매 시 냉장고 또는 식기세척기 경품 추첨에 참여하는 방법.
+시작일: 미정
+종료일: 미정
+발표일: 미정
+경품명: 미정
+출처: 구글 뉴스(Vietnam.vn)
+https://news.google.com/rss/articles/CBMitAFBVV95cUxOQ3dLNEloLTlpN1lSUUxPY0hqdEc4VWpZUHpJN1pEMl81NVNTcVQ0akNxX3BFYVFyUzVyUXBnWlZIVDFJVlNBNkRiMWZiSktraFhWUF9rSC1nWWkxZUNhenA3S2pQclBVWEp1dm9mV0tYV205VTI2czY4Qy1SWEg3MEZNWWFRQ1Z1ZV9YUlVoR3I2N1FYaU9uN1FxNUFkeWd3bW03cTdVNDdhcW5rNjZ6TVEzbjg</description>
+      <category>생활·식품</category>
+      <dropradar:eventName>냉동식품 10만 VND 이상 구매 시 냉장고 또는 식기세척기 경품 추첨에 참여하는 방법.</dropradar:eventName>
+      <dropradar:startDate>미정</dropradar:startDate>
+      <dropradar:endDate>미정</dropradar:endDate>
+      <dropradar:announceDate>미정</dropradar:announceDate>
+      <dropradar:prizeName>미정</dropradar:prizeName>
+    </item>
+    <item>
+      <title>왔쑈, 전국 겨울축제 10곳 선정…방문 인증 이벤트 진행</title>
+      <link>https://news.google.com/rss/articles/CBMidEFVX3lxTE9mUFpOODdQVWhYdmpMc1NmOGZXTlcwa01INnhFOXFrejcxWjhCQUFxc3R2U1JvZFlJUHUzUE5MRHJRSW9YX0dWWWlvRkgxemY4SEhFWVY1azBTSWpEZUt0N2JOeHRuN1RFMGQzdUZWQ01kUzRi</link>
+      <guid isPermaLink="false">google_news:0604ed02c02d0efc</guid>
+      <pubDate>Fri, 18 Dec 2026 09:00:00 +0900</pubDate>
+      <description>이벤트명: 왔쑈, 전국 겨울축제 10곳 선정…방문 인증 이벤트 진행
+시작일: 미정
+종료일: 미정
+발표일: 미정
+경품명: 미정
+출처: 구글 뉴스(스타데일리뉴스)
+https://news.google.com/rss/articles/CBMidEFVX3lxTE9mUFpOODdQVWhYdmpMc1NmOGZXTlcwa01INnhFOXFrejcxWjhCQUFxc3R2U1JvZFlJUHUzUE5MRHJRSW9YX0dWWWlvRkgxemY4SEhFWVY1azBTSWpEZUt0N2JOeHRuN1RFMGQzdUZWQ01kUzRi</description>
+      <category>기타</category>
+      <dropradar:eventName>왔쑈, 전국 겨울축제 10곳 선정…방문 인증 이벤트 진행</dropradar:eventName>
+      <dropradar:startDate>미정</dropradar:startDate>
+      <dropradar:endDate>미정</dropradar:endDate>
+      <dropradar:announceDate>미정</dropradar:announceDate>
+      <dropradar:prizeName>미정</dropradar:prizeName>
+    </item>
+    <item>
+      <title>파인인포, 웹게임 ‘파니의 크리스마스 데이터 구조대’ 경품 이벤트 진행</title>
+      <link>https://news.google.com/rss/articles/CBMia0FVX3lxTE1WQ2E0a2IzVFhUSVdwckNabHFlT3FLMkpLd0J1Y1otbmxXMEdKMU5XbHQyZXdLUGxaNl9nOFhfNnVEcl9SbDJWYl9WYTZOOWYyN1RXRjhLZ0trZDVmckxrTTU0aWc2QUhtcnY0</link>
+      <guid isPermaLink="false">google_news:66e6064fbb609eff</guid>
+      <pubDate>Fri, 18 Dec 2026 09:00:00 +0900</pubDate>
+      <description>이벤트명: 파인인포, 웹게임 ‘파니의 크리스마스 데이터 구조대’ 경품 이벤트 진행
+시작일: 미정
+종료일: 미정
+발표일: 미정
+경품명: 미정
+출처: 구글 뉴스(미디어픽)
+https://news.google.com/rss/articles/CBMia0FVX3lxTE1WQ2E0a2IzVFhUSVdwckNabHFlT3FLMkpLd0J1Y1otbmxXMEdKMU5XbHQyZXdLUGxaNl9nOFhfNnVEcl9SbDJWYl9WYTZOOWYyN1RXRjhLZ0trZDVmckxrTTU0aWc2QUhtcnY0</description>
+      <category>기타</category>
+      <dropradar:eventName>파인인포, 웹게임 ‘파니의 크리스마스 데이터 구조대’ 경품 이벤트 진행</dropradar:eventName>
+      <dropradar:startDate>미정</dropradar:startDate>
+      <dropradar:endDate>미정</dropradar:endDate>
+      <dropradar:announceDate>미정</dropradar:announceDate>
+      <dropradar:prizeName>미정</dropradar:prizeName>
+    </item>
+    <item>
+      <title>조텍 RTX 50 그래픽카드 구매 후기 남기면 메신저백 선착순 증정</title>
+      <link>https://news.google.com/rss/articles/CBMibEFVX3lxTFBlaVdjbVp5MEJBUmFNSXRfcXhmeHpaQVg0aGF3M2w5XzlhWWt3VFNxX3BHanAtMTJ0YXRWdTV0TmZYeWlzSGg4a2JMV01XTzRMWnZjYVBqMG9zMk10ellnN0tZRG9aM2M3NHpYZQ</link>
+      <guid isPermaLink="false">google_news:579994443309bf73</guid>
+      <pubDate>Fri, 18 Dec 2026 09:00:00 +0900</pubDate>
+      <description>이벤트명: 조텍 RTX 50 그래픽카드 구매 후기 남기면 메신저백 선착순 증정
+시작일: 미정
+종료일: 미정
+발표일: 미정
+경품명: 미정
+출처: 구글 뉴스(뉴스탭)
+태그: 구매필요
+https://news.google.com/rss/articles/CBMibEFVX3lxTFBlaVdjbVp5MEJBUmFNSXRfcXhmeHpaQVg0aGF3M2w5XzlhWWt3VFNxX3BHanAtMTJ0YXRWdTV0TmZYeWlzSGg4a2JMV01XTzRMWnZjYVBqMG9zMk10ellnN0tZRG9aM2M3NHpYZQ</description>
+      <category>PC/IT</category>
+      <dropradar:eventName>조텍 RTX 50 그래픽카드 구매 후기 남기면 메신저백 선착순 증정</dropradar:eventName>
+      <dropradar:startDate>미정</dropradar:startDate>
+      <dropradar:endDate>미정</dropradar:endDate>
+      <dropradar:announceDate>미정</dropradar:announceDate>
+      <dropradar:prizeName>미정</dropradar:prizeName>
+    </item>
+    <item>
+      <title>이엠텍, 크리스마스 기념 Merry Emtek-mas 진행! 스팀월렛부터 주차별 특별 경품 증정</title>
+      <link>https://news.google.com/rss/articles/CBMiSEFVX3lxTE1USVJ1YmhtZnFkTFdfSnhrRGtLc2x2alo2cThLVEhNUTRWbkdIR2NyZFIybk5fVkRSQ3RNcWl5QU5EYVpRUDFJcw</link>
+      <guid isPermaLink="false">google_news:b0f388b25a24679a</guid>
+      <pubDate>Fri, 18 Dec 2026 09:00:00 +0900</pubDate>
+      <description>이벤트명: 이엠텍, 크리스마스 기념 Merry Emtek-mas 진행! 스팀월렛부터 주차별 특별 경품 증정
+시작일: 미정
+종료일: 미정
+발표일: 미정
+경품명: 미정
+출처: 구글 뉴스(케이벤치)
+https://news.google.com/rss/articles/CBMiSEFVX3lxTE1USVJ1YmhtZnFkTFdfSnhrRGtLc2x2alo2cThLVEhNUTRWbkdIR2NyZFIybk5fVkRSQ3RNcWl5QU5EYVpRUDFJcw</description>
+      <category>기타</category>
+      <dropradar:eventName>이엠텍, 크리스마스 기념 Merry Emtek-mas 진행! 스팀월렛부터 주차별 특별 경품 증정</dropradar:eventName>
+      <dropradar:startDate>미정</dropradar:startDate>
+      <dropradar:endDate>미정</dropradar:endDate>
+      <dropradar:announceDate>미정</dropradar:announceDate>
+      <dropradar:prizeName>미정</dropradar:prizeName>
+    </item>
+    <item>
+      <title>조텍, RTX 50 구매 후기 이벤트 12월 진행</title>
+      <link>https://news.google.com/rss/articles/CBMiXkFVX3lxTE81SGdRbGJVRnByUDMzZTFTSmFYMXdKUUpmQUdEUnpCYnBVMUlrMUt4OFFqUF9USHVtQ2JIX0tJRmg1cEN0ZWpaelhIcm93bDlZVlM5dG9SM1VkeGtIV3c</link>
+      <guid isPermaLink="false">google_news:94d3cef13623f70a</guid>
+      <pubDate>Fri, 18 Dec 2026 09:00:00 +0900</pubDate>
+      <description>이벤트명: 조텍, RTX 50 구매 후기 이벤트 12월 진행
+시작일: 미정
+종료일: 미정
+발표일: 미정
+경품명: 미정
+출처: 구글 뉴스(인벤)
+태그: 구매필요
+https://news.google.com/rss/articles/CBMiXkFVX3lxTE81SGdRbGJVRnByUDMzZTFTSmFYMXdKUUpmQUdEUnpCYnBVMUlrMUt4OFFqUF9USHVtQ2JIX0tJRmg1cEN0ZWpaelhIcm93bDlZVlM5dG9SM1VkeGtIV3c</description>
+      <category>기타</category>
+      <dropradar:eventName>조텍, RTX 50 구매 후기 이벤트 12월 진행</dropradar:eventName>
+      <dropradar:startDate>미정</dropradar:startDate>
+      <dropradar:endDate>미정</dropradar:endDate>
+      <dropradar:announceDate>미정</dropradar:announceDate>
+      <dropradar:prizeName>미정</dropradar:prizeName>
+    </item>
+    <item>
+      <title>터치소울, 서울드래곤시티 연말 행사 협업 브랜드로 참여</title>
+      <link>https://news.google.com/rss/articles/CBMiWkFVX3lxTE9TMkdKWlhqRUVIZG5MeG4xdnd4R0tLbV9JMUhlMzZoVWNqU3hjOHhJVFpGR205YjZ3dTJHREpiX01kVHVkV3VId3J0SkQ4VGtxR0xiZ0ZhVDc4dw</link>
+      <guid isPermaLink="false">google_news:6480650afdbe3448</guid>
+      <pubDate>Fri, 18 Dec 2026 09:00:00 +0900</pubDate>
+      <description>이벤트명: 터치소울, 서울드래곤시티 연말 행사 협업 브랜드로 참여
+시작일: 미정
+종료일: 미정
+발표일: 미정
+경품명: 미정
+출처: 구글 뉴스(한국경제)
+https://news.google.com/rss/articles/CBMiWkFVX3lxTE9TMkdKWlhqRUVIZG5MeG4xdnd4R0tLbV9JMUhlMzZoVWNqU3hjOHhJVFpGR205YjZ3dTJHREpiX01kVHVkV3VId3J0SkQ4VGtxR0xiZ0ZhVDc4dw</description>
+      <category>기타</category>
+      <dropradar:eventName>터치소울, 서울드래곤시티 연말 행사 협업 브랜드로 참여</dropradar:eventName>
+      <dropradar:startDate>미정</dropradar:startDate>
+      <dropradar:endDate>미정</dropradar:endDate>
+      <dropradar:announceDate>미정</dropradar:announceDate>
+      <dropradar:prizeName>미정</dropradar:prizeName>
+    </item>
+    <item>
+      <title>롯데호텔 제주 크리스마스·연말연시 특별 이벤트</title>
+      <link>https://news.google.com/rss/articles/CBMiZ0FVX3lxTE56a0hILXFtaEQtM0NMTWZvdk9vd2ZlMXlKTFVEdFlaa2ROWXIwTVQwQWVVLVJITmhvbXN4U28zbDRQWlVqeVJLaVJaMm5YUVpHYlVfZG14MS1nZE9VdjlDdTdCMnduckk</link>
+      <guid isPermaLink="false">google_news:273645ab3de68ab4</guid>
+      <pubDate>Fri, 18 Dec 2026 09:00:00 +0900</pubDate>
+      <description>이벤트명: 롯데호텔 제주 크리스마스·연말연시 특별 이벤트
+시작일: 미정
+종료일: 미정
+발표일: 미정
+경품명: 미정
+출처: 구글 뉴스(제민일보)
+https://news.google.com/rss/articles/CBMiZ0FVX3lxTE56a0hILXFtaEQtM0NMTWZvdk9vd2ZlMXlKTFVEdFlaa2ROWXIwTVQwQWVVLVJITmhvbXN4U28zbDRQWlVqeVJLaVJaMm5YUVpHYlVfZG14MS1nZE9VdjlDdTdCMnduckk</description>
+      <category>여행·숙박</category>
+      <dropradar:eventName>롯데호텔 제주 크리스마스·연말연시 특별 이벤트</dropradar:eventName>
+      <dropradar:startDate>미정</dropradar:startDate>
+      <dropradar:endDate>미정</dropradar:endDate>
+      <dropradar:announceDate>미정</dropradar:announceDate>
+      <dropradar:prizeName>미정</dropradar:prizeName>
+    </item>
+    <item>
+      <title>‘성균인 친구 찾기’ 이벤트 개최… SKKU-LINE으로 동문 네트워크 활성화</title>
+      <link>https://news.google.com/rss/articles/CBMibkFVX3lxTFBWNHk3WW9pRlEwTW5fUEQ4b2tILXhvano5dWpZdXQ5WFp3Nl95Uk9NTlIyMEZkQWdHdjNteG4wMVIySTM1YzFMWnI0dHoxM0p0RHF2LUV4OV9IZ2N1b2U5dmlyaElXOWl2TV93MG1R</link>
+      <guid isPermaLink="false">google_news:cb908b047ad56748</guid>
+      <pubDate>Fri, 18 Dec 2026 09:00:00 +0900</pubDate>
+      <description>이벤트명: ‘성균인 친구 찾기’ 이벤트 개최… SKKU-LINE으로 동문 네트워크 활성화
+시작일: 미정
+종료일: 미정
+발표일: 미정
+경품명: 미정
+출처: 구글 뉴스(www.spressnews.com)
+https://news.google.com/rss/articles/CBMibkFVX3lxTFBWNHk3WW9pRlEwTW5fUEQ4b2tILXhvano5dWpZdXQ5WFp3Nl95Uk9NTlIyMEZkQWdHdjNteG4wMVIySTM1YzFMWnI0dHoxM0p0RHF2LUV4OV9IZ2N1b2U5dmlyaElXOWl2TV93MG1R</description>
+      <category>기타</category>
+      <dropradar:eventName>‘성균인 친구 찾기’ 이벤트 개최… SKKU-LINE으로 동문 네트워크 활성화</dropradar:eventName>
+      <dropradar:startDate>미정</dropradar:startDate>
+      <dropradar:endDate>미정</dropradar:endDate>
+      <dropradar:announceDate>미정</dropradar:announceDate>
+      <dropradar:prizeName>미정</dropradar:prizeName>
+    </item>
+    <item>
+      <title>"호텔·셰프 요리부터 인기 간편식까지"…신세계라이브쇼핑, 연말 '미식' 행사</title>
+      <link>https://news.google.com/rss/articles/CBMicEFVX3lxTE9XSmZLbElZSHRHZUNqSlcyS3Bid0FKNk5LVHNCblhzUnVFMkhNZHlmOFEyb3kxUzVqQTVFVXg0S2xyejlJb0lBWEZjVXV4R0x1aU9GUnNraUtHSHRwNVRZVHcyR3l2dzN1dnIzem5neGU</link>
+      <guid isPermaLink="false">google_news:61164106d12919b8</guid>
+      <pubDate>Fri, 18 Dec 2026 09:00:00 +0900</pubDate>
+      <description>이벤트명: "호텔·셰프 요리부터 인기 간편식까지"…신세계라이브쇼핑, 연말 '미식' 행사
+시작일: 미정
+종료일: 미정
+발표일: 미정
+경품명: 미정
+출처: 구글 뉴스(신아일보)
+https://news.google.com/rss/articles/CBMicEFVX3lxTE9XSmZLbElZSHRHZUNqSlcyS3Bid0FKNk5LVHNCblhzUnVFMkhNZHlmOFEyb3kxUzVqQTVFVXg0S2xyejlJb0lBWEZjVXV4R0x1aU9GUnNraUtHSHRwNVRZVHcyR3l2dzN1dnIzem5neGU</description>
+      <category>여행·숙박</category>
+      <dropradar:eventName>"호텔·셰프 요리부터 인기 간편식까지"…신세계라이브쇼핑, 연말 '미식' 행사</dropradar:eventName>
+      <dropradar:startDate>미정</dropradar:startDate>
+      <dropradar:endDate>미정</dropradar:endDate>
+      <dropradar:announceDate>미정</dropradar:announceDate>
+      <dropradar:prizeName>미정</dropradar:prizeName>
+    </item>
+    <item>
+      <title>2026명에 경품 쏜다…신라면세점, 연말 감사 행사</title>
+      <link>https://news.google.com/rss/articles/CBMic0FVX3lxTE9lU2U5Vko3c2g4TnpIYTVRT21rYjFVeEgtSnZsU0pqeHRNeHc5Q1VZUW40bEZqZHRtbHdFZkttVTYwVnJIMGpnMTdOanRzYXhseE9NekYyRHYtSGJqY3J5dC1Rc21wQ002bE9JQlh2UjhMWlHSAXdBVV95cUxOZGdleVdETVpHMDNVU1JFZDZ0bTRpWjdPb210blRiTDJQdjlrZ3pyWm9Rc0RacEtqeV9MR1g0S0pPX2NfcXZDX2VWTm9LNm1WUkpuOWVCOWxkRVpkeU8wUE04Mk5SSERmVmJVb1RLa3RrVkJfaUs5Yw</link>
+      <guid isPermaLink="false">google_news:47c297835cb59b48</guid>
+      <pubDate>Fri, 18 Dec 2026 09:00:00 +0900</pubDate>
+      <description>이벤트명: 2026명에 경품 쏜다…신라면세점, 연말 감사 행사
+시작일: 미정
+종료일: 미정
+발표일: 미정
+경품명: 미정
+출처: 구글 뉴스(인사이트코리아)
+https://news.google.com/rss/articles/CBMic0FVX3lxTE9lU2U5Vko3c2g4TnpIYTVRT21rYjFVeEgtSnZsU0pqeHRNeHc5Q1VZUW40bEZqZHRtbHdFZkttVTYwVnJIMGpnMTdOanRzYXhseE9NekYyRHYtSGJqY3J5dC1Rc21wQ002bE9JQlh2UjhMWlHSAXdBVV95cUxOZGdleVdETVpHMDNVU1JFZDZ0bTRpWjdPb210blRiTDJQdjlrZ3pyWm9Rc0RacEtqeV9MR1g0S0pPX2NfcXZDX2VWTm9LNm1WUkpuOWVCOWxkRVpkeU8wUE04Mk5SSERmVmJVb1RLa3RrVkJfaUs5Yw</description>
+      <category>기타</category>
+      <dropradar:eventName>2026명에 경품 쏜다…신라면세점, 연말 감사 행사</dropradar:eventName>
+      <dropradar:startDate>미정</dropradar:startDate>
+      <dropradar:endDate>미정</dropradar:endDate>
+      <dropradar:announceDate>미정</dropradar:announceDate>
+      <dropradar:prizeName>미정</dropradar:prizeName>
+    </item>
+    <item>
+      <title>신라면세점, 연말 고객 행사…2026명 경품 추첨·순금 증정</title>
+      <link>https://news.google.com/rss/articles/CBMiZ0FVX3lxTE94bzE5YndXeWd3cndUZk85NmhVNnBXM3N0YXRaTUI2VHdJaVlGTkZwSEt0aS1xQUJOQk9Qd0pGVHNlV3J0RVRvQXVTcGNaQUxLVGJqRVRta2ljTlM0Wk5SUkdIOHI2SFnSAWtBVV95cUxQUTNMUkxJY2ZRN3FRZEtsNkIycEhsYkstU0NCakZ6WjN5OUprazJNSG1XSlIwemh4bXpLZXRnb1JuSEVuaXpmWi1JUS11bTA2TGgycmUxdmZyb01vYlc5VU95Sk9VZFFhazNZbw</link>
+      <guid isPermaLink="false">google_news:358515468a06294c</guid>
+      <pubDate>Fri, 18 Dec 2026 09:00:00 +0900</pubDate>
+      <description>이벤트명: 신라면세점, 연말 고객 행사…2026명 경품 추첨·순금 증정
+시작일: 미정
+종료일: 미정
+발표일: 미정
+경품명: 미정
+출처: 구글 뉴스(논객닷컴)
+https://news.google.com/rss/articles/CBMiZ0FVX3lxTE94bzE5YndXeWd3cndUZk85NmhVNnBXM3N0YXRaTUI2VHdJaVlGTkZwSEt0aS1xQUJOQk9Qd0pGVHNlV3J0RVRvQXVTcGNaQUxLVGJqRVRta2ljTlM0Wk5SUkdIOHI2SFnSAWtBVV95cUxQUTNMUkxJY2ZRN3FRZEtsNkIycEhsYkstU0NCakZ6WjN5OUprazJNSG1XSlIwemh4bXpLZXRnb1JuSEVuaXpmWi1JUS11bTA2TGgycmUxdmZyb01vYlc5VU95Sk9VZFFhazNZbw</description>
+      <category>기타</category>
+      <dropradar:eventName>신라면세점, 연말 고객 행사…2026명 경품 추첨·순금 증정</dropradar:eventName>
+      <dropradar:startDate>미정</dropradar:startDate>
+      <dropradar:endDate>미정</dropradar:endDate>
+      <dropradar:announceDate>미정</dropradar:announceDate>
+      <dropradar:prizeName>미정</dropradar:prizeName>
+    </item>
+    <item>
+      <title>생활맥주, 편의점 캔맥주 구매 고객 대상 감자튀김 쿠폰 증정 이벤트 진행 [ 신아일보 강동완 기자 ]</title>
+      <link>https://news.google.com/rss/articles/CBMi-AFBVV95cUxNRG5FQUJPejJyYkZoSDFUcVpCbXQ1eG00Q2lvTTA5Umh3YU04Y2J3cTNkaG9rTFhmeEtjbGRBbFo3enJMeGNSbXo5VzYweVFpYWlzVUgyYl9GYmY4Ry1aU2lmS0EyTlExWWVxN3dqdkk4aHhvQ3diRHpiaHk2SFNnb0pHN2phS0J0QzNlZ0hfdHpHTGJiX2ltMnpZSkVHUzY4SkxDWEI2enhYR0ZWMXJvbks5QVhGRlV3Nm1YUUZjYUIxcWJyYmlqUTdVN2c3aXhNMUNjOE5JSXpLeWJJSUt5bW95UlZnRFFUNlRYUlBNUWVraTlYczdPUQ</link>
+      <guid isPermaLink="false">google_news:429a3310d15336df</guid>
+      <pubDate>Fri, 18 Dec 2026 09:00:00 +0900</pubDate>
+      <description>이벤트명: 생활맥주, 편의점 캔맥주 구매 고객 대상 감자튀김 쿠폰 증정 이벤트 진행 [ 신아일보 강동완 기자 ]
+시작일: 미정
+종료일: 미정
+발표일: 미정
+경품명: 미정
+출처: 구글 뉴스(Naver Blog)
+https://news.google.com/rss/articles/CBMi-AFBVV95cUxNRG5FQUJPejJyYkZoSDFUcVpCbXQ1eG00Q2lvTTA5Umh3YU04Y2J3cTNkaG9rTFhmeEtjbGRBbFo3enJMeGNSbXo5VzYweVFpYWlzVUgyYl9GYmY4Ry1aU2lmS0EyTlExWWVxN3dqdkk4aHhvQ3diRHpiaHk2SFNnb0pHN2phS0J0QzNlZ0hfdHpHTGJiX2ltMnpZSkVHUzY4SkxDWEI2enhYR0ZWMXJvbks5QVhGRlV3Nm1YUUZjYUIxcWJyYmlqUTdVN2c3aXhNMUNjOE5JSXpLeWJJSUt5bW95UlZnRFFUNlRYUlBNUWVraTlYczdPUQ</description>
+      <category>생활·식품</category>
+      <dropradar:eventName>생활맥주, 편의점 캔맥주 구매 고객 대상 감자튀김 쿠폰 증정 이벤트 진행 [ 신아일보 강동완 기자 ]</dropradar:eventName>
+      <dropradar:startDate>미정</dropradar:startDate>
+      <dropradar:endDate>미정</dropradar:endDate>
+      <dropradar:announceDate>미정</dropradar:announceDate>
+      <dropradar:prizeName>미정</dropradar:prizeName>
+    </item>
+    <item>
+      <title>신라免, 연말 감사 세일 행사 진행…상품권 등 경품 2026개</title>
+      <link>https://news.google.com/rss/articles/CBMiZkFVX3lxTE1LZ0VadHVMM2FCTUJHUTNyaDNiQmRzOU9JdzJOMFJDdDFWb093SXJqZVV5b210c1VzNE1VOVFDUG5aT3Y5RWlTT245TFhPaGZNSV9rQm1zLUhISkZ4UU9vNS05VjVMZw</link>
+      <guid isPermaLink="false">google_news:4d3e23b109fde683</guid>
+      <pubDate>Fri, 18 Dec 2026 09:00:00 +0900</pubDate>
+      <description>이벤트명: 신라免, 연말 감사 세일 행사 진행…상품권 등 경품 2026개
+시작일: 미정
+종료일: 미정
+발표일: 미정
+경품명: 미정
+출처: 구글 뉴스(싱글리스트)
+https://news.google.com/rss/articles/CBMiZkFVX3lxTE1LZ0VadHVMM2FCTUJHUTNyaDNiQmRzOU9JdzJOMFJDdDFWb093SXJqZVV5b210c1VzNE1VOVFDUG5aT3Y5RWlTT245TFhPaGZNSV9rQm1zLUhISkZ4UU9vNS05VjVMZw</description>
+      <category>생활·식품</category>
+      <dropradar:eventName>신라免, 연말 감사 세일 행사 진행…상품권 등 경품 2026개</dropradar:eventName>
+      <dropradar:startDate>미정</dropradar:startDate>
+      <dropradar:endDate>미정</dropradar:endDate>
+      <dropradar:announceDate>미정</dropradar:announceDate>
+      <dropradar:prizeName>미정</dropradar:prizeName>
+    </item>
+    <item>
+      <title>진안군, 602명에게 혜택 팡팡! 고향사랑기부제 대규모 연말 이벤트</title>
+      <link>https://news.google.com/rss/articles/CBMiX0FVX3lxTFBON0J6bjJ1blFPZVQ4bE1Cb3YxSE1FdEVQUlRhQ3dQMXdTcW5NckRDVk9VUlV6ZjZDSjZTQ1JwNDJuZ25BY3FYeHpNelp4MmtnbUNEMGJ5TDlERFpBbzVz</link>
+      <guid isPermaLink="false">google_news:dbdf9721d955cc8d</guid>
+      <pubDate>Fri, 18 Dec 2026 09:00:00 +0900</pubDate>
+      <description>이벤트명: 진안군, 602명에게 혜택 팡팡! 고향사랑기부제 대규모 연말 이벤트
+시작일: 미정
+종료일: 미정
+발표일: 미정
+경품명: 미정
+출처: 구글 뉴스(무진장뉴스i)
+https://news.google.com/rss/articles/CBMiX0FVX3lxTFBON0J6bjJ1blFPZVQ4bE1Cb3YxSE1FdEVQUlRhQ3dQMXdTcW5NckRDVk9VUlV6ZjZDSjZTQ1JwNDJuZ25BY3FYeHpNelp4MmtnbUNEMGJ5TDlERFpBbzVz</description>
+      <category>기타</category>
+      <dropradar:eventName>진안군, 602명에게 혜택 팡팡! 고향사랑기부제 대규모 연말 이벤트</dropradar:eventName>
+      <dropradar:startDate>미정</dropradar:startDate>
+      <dropradar:endDate>미정</dropradar:endDate>
+      <dropradar:announceDate>미정</dropradar:announceDate>
+      <dropradar:prizeName>미정</dropradar:prizeName>
+    </item>
+    <item>
+      <title>[12월 3번째 주] 공공기관 경품 이벤트</title>
+      <link>https://news.google.com/rss/articles/CBMibkFVX3lxTE5PMl8zNU11LWl0cXR1R2N0NWJycHNjZG94SGJITXJOTy14OFc0NEszM3JYNjZnUUpobXVMbWRJWE8wS3hFc2NNSkd0VFd0MUNMN1VQVE8wTzMzR2JGYmlPUmZCZ3BnT29pT3pjc3FR</link>
+      <guid isPermaLink="false">google_news:73c67b20bebad592</guid>
+      <pubDate>Fri, 18 Dec 2026 09:00:00 +0900</pubDate>
+      <description>이벤트명: [12월 3번째 주] 공공기관 경품 이벤트
+시작일: 미정
+종료일: 미정
+발표일: 미정
+경품명: 미정
+출처: 구글 뉴스(캐어유 뉴스)
+https://news.google.com/rss/articles/CBMibkFVX3lxTE5PMl8zNU11LWl0cXR1R2N0NWJycHNjZG94SGJITXJOTy14OFc0NEszM3JYNjZnUUpobXVMbWRJWE8wS3hFc2NNSkd0VFd0MUNMN1VQVE8wTzMzR2JGYmlPUmZCZ3BnT29pT3pjc3FR</description>
+      <category>기타</category>
+      <dropradar:eventName>[12월 3번째 주] 공공기관 경품 이벤트</dropradar:eventName>
+      <dropradar:startDate>미정</dropradar:startDate>
+      <dropradar:endDate>미정</dropradar:endDate>
+      <dropradar:announceDate>미정</dropradar:announceDate>
+      <dropradar:prizeName>미정</dropradar:prizeName>
+    </item>
+    <item>
+      <title>횡성군, ‘2026 횡성시장 연말축제’… 구매 고객에 온누리상품권·경품 증정</title>
+      <link>https://news.google.com/rss/articles/CBMiSkFVX3lxTFBCeHotQ0tIQUZlRXlpYWJsSVByb3VNU254T1E5dTJUZHFKZEFiLTBpcGVhcU0tUFYyOXpYcE5YZnU3Z1hySktaMFNR</link>
+      <guid isPermaLink="false">google_news:f98038c272d19280</guid>
+      <pubDate>Fri, 18 Dec 2026 09:00:00 +0900</pubDate>
+      <description>이벤트명: 횡성군, ‘2026 횡성시장 연말축제’… 구매 고객에 온누리상품권·경품 증정
+시작일: 미정
+종료일: 미정
+발표일: 미정
+경품명: 미정
+출처: 구글 뉴스(미디어투데이)
+https://news.google.com/rss/articles/CBMiSkFVX3lxTFBCeHotQ0tIQUZlRXlpYWJsSVByb3VNU254T1E5dTJUZHFKZEFiLTBpcGVhcU0tUFYyOXpYcE5YZnU3Z1hySktaMFNR</description>
+      <category>생활·식품</category>
+      <dropradar:eventName>횡성군, ‘2026 횡성시장 연말축제’… 구매 고객에 온누리상품권·경품 증정</dropradar:eventName>
+      <dropradar:startDate>미정</dropradar:startDate>
+      <dropradar:endDate>미정</dropradar:endDate>
+      <dropradar:announceDate>미정</dropradar:announceDate>
+      <dropradar:prizeName>미정</dropradar:prizeName>
+    </item>
+    <item>
+      <title>횡성군, 시장 연말축제 개최…5만원 사면 1만원 상품권 증정</title>
+      <link>https://news.google.com/rss/articles/CBMiWkFVX3lxTE02UXp2bEI0OE5kRDZEMEpFVHIyT0otVGhMcHBqS1RDYUxFWjAtV3BEU2tUTFphNTB5S3pFVlhrRmlIa183UWlEUlFtdVNzdjBmaXhyY1hSYW1jZw</link>
+      <guid isPermaLink="false">google_news:42889ecd8d2b193c</guid>
+      <pubDate>Fri, 18 Dec 2026 09:00:00 +0900</pubDate>
+      <description>이벤트명: 횡성군, 시장 연말축제 개최…5만원 사면 1만원 상품권 증정
+시작일: 미정
+종료일: 미정
+발표일: 미정
+경품명: 미정
+출처: 구글 뉴스(파이낸셜뉴스)
+https://news.google.com/rss/articles/CBMiWkFVX3lxTE02UXp2bEI0OE5kRDZEMEpFVHIyT0otVGhMcHBqS1RDYUxFWjAtV3BEU2tUTFphNTB5S3pFVlhrRmlIa183UWlEUlFtdVNzdjBmaXhyY1hSYW1jZw</description>
+      <category>생활·식품</category>
+      <dropradar:eventName>횡성군, 시장 연말축제 개최…5만원 사면 1만원 상품권 증정</dropradar:eventName>
+      <dropradar:startDate>미정</dropradar:startDate>
+      <dropradar:endDate>미정</dropradar:endDate>
+      <dropradar:announceDate>미정</dropradar:announceDate>
+      <dropradar:prizeName>미정</dropradar:prizeName>
+    </item>
+    <item>
+      <title>영주시, 원도심서 5일간 쇼핑 행사…온누리상품권 환급·'꽝 없는' 경품까지</title>
+      <link>https://news.google.com/rss/articles/CBMiW0FVX3lxTE1kOVBvdHpQeVQwRUh3WnhhMnBIMHJ0RllYbzRRTGFQR2ZWSTlmRHBDMHVRMVlmZ3oxc2UxUk1PVU1kWW56alZ5MG9SRjJuR3ZwTUYtYkFVTWY0NDjSAVZBVV95cUxNZVczMnVZd2djdzZRVTltTlE5cjA2aEsydEppSkFtcUpfcEJsQTdiQzBaN1N4RWZBQi1rLVVHZEl4enlDMms3U3pCSTlSaTV1aEtDRC1vUQ</link>
+      <guid isPermaLink="false">google_news:1e939e9d3b6db3e2</guid>
+      <pubDate>Fri, 18 Dec 2026 09:00:00 +0900</pubDate>
+      <description>이벤트명: 영주시, 원도심서 5일간 쇼핑 행사…온누리상품권 환급·'꽝 없는' 경품까지
+시작일: 미정
+종료일: 미정
+발표일: 미정
+경품명: 미정
+출처: 구글 뉴스(더팩트)
+https://news.google.com/rss/articles/CBMiW0FVX3lxTE1kOVBvdHpQeVQwRUh3WnhhMnBIMHJ0RllYbzRRTGFQR2ZWSTlmRHBDMHVRMVlmZ3oxc2UxUk1PVU1kWW56alZ5MG9SRjJuR3ZwTUYtYkFVTWY0NDjSAVZBVV95cUxNZVczMnVZd2djdzZRVTltTlE5cjA2aEsydEppSkFtcUpfcEJsQTdiQzBaN1N4RWZBQi1rLVVHZEl4enlDMms3U3pCSTlSaTV1aEtDRC1vUQ</description>
+      <category>생활·식품</category>
+      <dropradar:eventName>영주시, 원도심서 5일간 쇼핑 행사…온누리상품권 환급·'꽝 없는' 경품까지</dropradar:eventName>
+      <dropradar:startDate>미정</dropradar:startDate>
+      <dropradar:endDate>미정</dropradar:endDate>
+      <dropradar:announceDate>미정</dropradar:announceDate>
+      <dropradar:prizeName>미정</dropradar:prizeName>
+    </item>
+    <item>
+      <title>영주시, 연말 영주로 상권서 쇼핑하면 경품과 상품권 증정</title>
+      <link>https://news.google.com/rss/articles/CBMickFVX3lxTE1neHFqTzl3MWtkdkE4U0dnX0J3SGptSDNjRGxtMEYwYlhKX3FMTF9hZGlKTWF0aHZZdUFPVjRSTlA1Z3lKODBKMnVTZndfWmhjbHdjNmgxVHNoRHVmRnVPamJqVW43OUV5akR5SWlvVWlEZw</link>
+      <guid isPermaLink="false">google_news:3219693272f6e190</guid>
+      <pubDate>Fri, 18 Dec 2026 09:00:00 +0900</pubDate>
+      <description>이벤트명: 영주시, 연말 영주로 상권서 쇼핑하면 경품과 상품권 증정
+시작일: 미정
+종료일: 미정
+발표일: 미정
+경품명: 미정
+출처: 구글 뉴스(웹이코노미)
+https://news.google.com/rss/articles/CBMickFVX3lxTE1neHFqTzl3MWtkdkE4U0dnX0J3SGptSDNjRGxtMEYwYlhKX3FMTF9hZGlKTWF0aHZZdUFPVjRSTlA1Z3lKODBKMnVTZndfWmhjbHdjNmgxVHNoRHVmRnVPamJqVW43OUV5akR5SWlvVWlEZw</description>
+      <category>생활·식품</category>
+      <dropradar:eventName>영주시, 연말 영주로 상권서 쇼핑하면 경품과 상품권 증정</dropradar:eventName>
+      <dropradar:startDate>미정</dropradar:startDate>
+      <dropradar:endDate>미정</dropradar:endDate>
+      <dropradar:announceDate>미정</dropradar:announceDate>
+      <dropradar:prizeName>미정</dropradar:prizeName>
+    </item>
+    <item>
+      <title>횡성군, 2026 횡성시장 '연말축제'…구매액별 상품권·경품 증정</title>
+      <link>https://news.google.com/rss/articles/CBMibkFVX3lxTE11Y19vckUzM0pnaUtpVWJwVUZmdVNlUFZnLUJWMWg0VGdKY3cyRHpuTTRSQXhDSnNQc18zR0Y1NWllT25tN0xidlJWOGFCdUdCQzBvejJLMGgtdnpqbHJrQWhqeEcwQzZwejNlQ2t3</link>
+      <guid isPermaLink="false">google_news:99c58aa3d8656fbd</guid>
+      <pubDate>Fri, 18 Dec 2026 09:00:00 +0900</pubDate>
+      <description>이벤트명: 횡성군, 2026 횡성시장 '연말축제'…구매액별 상품권·경품 증정
+시작일: 미정
+종료일: 미정
+발표일: 미정
+경품명: 미정
+출처: 구글 뉴스(국제뉴스)
+https://news.google.com/rss/articles/CBMibkFVX3lxTE11Y19vckUzM0pnaUtpVWJwVUZmdVNlUFZnLUJWMWg0VGdKY3cyRHpuTTRSQXhDSnNQc18zR0Y1NWllT25tN0xidlJWOGFCdUdCQzBvejJLMGgtdnpqbHJrQWhqeEcwQzZwejNlQ2t3</description>
+      <category>생활·식품</category>
+      <dropradar:eventName>횡성군, 2026 횡성시장 '연말축제'…구매액별 상품권·경품 증정</dropradar:eventName>
+      <dropradar:startDate>미정</dropradar:startDate>
+      <dropradar:endDate>미정</dropradar:endDate>
+      <dropradar:announceDate>미정</dropradar:announceDate>
+      <dropradar:prizeName>미정</dropradar:prizeName>
+    </item>
+    <item>
+      <title>횡성군, 2026 횡성시장 연말축제 개최…구매 고객 대상 상품권·경품 증정</title>
+      <link>https://news.google.com/rss/articles/CBMickFVX3lxTE1JaThMX2JQRl93aXpxR05SYWZtVE80cTRScDVOVy1OaEhHYk9wNnZldlJtYVpCUGs4QVVGaGZiNjlIaVVyeFNCekhDOHZKelVXQVk2NWhpT2JHYjhKX05BVnk2WlFob09XSmJHaVdReDBXQQ</link>
+      <guid isPermaLink="false">google_news:93147b9a6971cb53</guid>
+      <pubDate>Fri, 18 Dec 2026 09:00:00 +0900</pubDate>
+      <description>이벤트명: 횡성군, 2026 횡성시장 연말축제 개최…구매 고객 대상 상품권·경품 증정
+시작일: 미정
+종료일: 미정
+발표일: 미정
+경품명: 미정
+출처: 구글 뉴스(웹이코노미)
+https://news.google.com/rss/articles/CBMickFVX3lxTE1JaThMX2JQRl93aXpxR05SYWZtVE80cTRScDVOVy1OaEhHYk9wNnZldlJtYVpCUGs4QVVGaGZiNjlIaVVyeFNCekhDOHZKelVXQVk2NWhpT2JHYjhKX05BVnk2WlFob09XSmJHaVdReDBXQQ</description>
+      <category>생활·식품</category>
+      <dropradar:eventName>횡성군, 2026 횡성시장 연말축제 개최…구매 고객 대상 상품권·경품 증정</dropradar:eventName>
+      <dropradar:startDate>미정</dropradar:startDate>
+      <dropradar:endDate>미정</dropradar:endDate>
+      <dropradar:announceDate>미정</dropradar:announceDate>
+      <dropradar:prizeName>미정</dropradar:prizeName>
+    </item>
+    <item>
+      <title>무신사 뷰티, 연말 결산 행사…올리브영 겨냥 '환승' 혜택도</title>
+      <link>https://news.google.com/rss/articles/CBMiYEFVX3lxTE1CSWZBQUdsYTQ5STFOYVBxOFJCbkxUaFpwMl96RnVLZWozTmhneThBYVZZeEZ2T3pjS0k5U2ZzaEZObmxSRjJCelhjS3FaSzVZSlIwVVVGcnJMMWF4LXZsNdIBYEFVX3lxTE1CSWZBQUdsYTQ5STFOYVBxOFJCbkxUaFpwMl96RnVLZWozTmhneThBYVZZeEZ2T3pjS0k5U2ZzaEZObmxSRjJCelhjS3FaSzVZSlIwVVVGcnJMMWF4LXZsNQ</link>
+      <guid isPermaLink="false">google_news:49ec40af840cfb75</guid>
+      <pubDate>Fri, 18 Dec 2026 09:00:00 +0900</pubDate>
+      <description>이벤트명: 무신사 뷰티, 연말 결산 행사…올리브영 겨냥 '환승' 혜택도
+시작일: 미정
+종료일: 미정
+발표일: 미정
+경품명: 미정
+출처: 구글 뉴스(연합뉴스)
+https://news.google.com/rss/articles/CBMiYEFVX3lxTE1CSWZBQUdsYTQ5STFOYVBxOFJCbkxUaFpwMl96RnVLZWozTmhneThBYVZZeEZ2T3pjS0k5U2ZzaEZObmxSRjJCelhjS3FaSzVZSlIwVVVGcnJMMWF4LXZsNdIBYEFVX3lxTE1CSWZBQUdsYTQ5STFOYVBxOFJCbkxUaFpwMl96RnVLZWozTmhneThBYVZZeEZ2T3pjS0k5U2ZzaEZObmxSRjJCelhjS3FaSzVZSlIwVVVGcnJMMWF4LXZsNQ</description>
+      <category>뷰티·패션</category>
+      <dropradar:eventName>무신사 뷰티, 연말 결산 행사…올리브영 겨냥 '환승' 혜택도</dropradar:eventName>
+      <dropradar:startDate>미정</dropradar:startDate>
+      <dropradar:endDate>미정</dropradar:endDate>
+      <dropradar:announceDate>미정</dropradar:announceDate>
+      <dropradar:prizeName>미정</dropradar:prizeName>
+    </item>
+    <item>
+      <title>롯데칠성음료, '산타의 선물' 경품 행사</title>
+      <link>https://news.google.com/rss/articles/CBMiZEFVX3lxTE9sRE5iOGJWblpnTGZBVFJnRVpPbnpyaWZfZDM1c1Nzb0hyZXhmNDZFSjFReG5NckxJNFg1LVQ0UEhlbC1Xem9qc3NJUXFIbVVSS3JhekxWaWs4MUtmVWJfbl9PeHg</link>
+      <guid isPermaLink="false">google_news:c1851e882da1e85f</guid>
+      <pubDate>Fri, 18 Dec 2026 09:00:00 +0900</pubDate>
+      <description>이벤트명: 롯데칠성음료, '산타의 선물' 경품 행사
+시작일: 미정
+종료일: 미정
+발표일: 미정
+경품명: 미정
+출처: 구글 뉴스(보건신문)
+https://news.google.com/rss/articles/CBMiZEFVX3lxTE9sRE5iOGJWblpnTGZBVFJnRVpPbnpyaWZfZDM1c1Nzb0hyZXhmNDZFSjFReG5NckxJNFg1LVQ0UEhlbC1Xem9qc3NJUXFIbVVSS3JhekxWaWs4MUtmVWJfbl9PeHg</description>
+      <category>생활·식품</category>
+      <dropradar:eventName>롯데칠성음료, '산타의 선물' 경품 행사</dropradar:eventName>
+      <dropradar:startDate>미정</dropradar:startDate>
+      <dropradar:endDate>미정</dropradar:endDate>
+      <dropradar:announceDate>미정</dropradar:announceDate>
+      <dropradar:prizeName>미정</dropradar:prizeName>
+    </item>
+    <item>
+      <title>아에르웍스, 연말 이벤트 ‘산타페스타’...경품 7종 선물</title>
+      <link>https://news.google.com/rss/articles/CBMiZkFVX3lxTE02VnhDWlZTdmpEUXFrUmpWNVlrd1E5cE9VbFZxQ3lvcV9SVGdfTWk4T0FPU21mSDNnUENHMmpIQVNPa0h6aEJlNU01S3JKRUZrY19NcDUtc0s2dmxDS2N5WFd4aUFNZw</link>
+      <guid isPermaLink="false">google_news:de5bd53ad6a059e7</guid>
+      <pubDate>Fri, 18 Dec 2026 09:00:00 +0900</pubDate>
+      <description>이벤트명: 아에르웍스, 연말 이벤트 ‘산타페스타’...경품 7종 선물
+시작일: 미정
+종료일: 미정
+발표일: 미정
+경품명: 미정
+출처: 구글 뉴스(싱글리스트)
+https://news.google.com/rss/articles/CBMiZkFVX3lxTE02VnhDWlZTdmpEUXFrUmpWNVlrd1E5cE9VbFZxQ3lvcV9SVGdfTWk4T0FPU21mSDNnUENHMmpIQVNPa0h6aEJlNU01S3JKRUZrY19NcDUtc0s2dmxDS2N5WFd4aUFNZw</description>
+      <category>기타</category>
+      <dropradar:eventName>아에르웍스, 연말 이벤트 ‘산타페스타’...경품 7종 선물</dropradar:eventName>
+      <dropradar:startDate>미정</dropradar:startDate>
+      <dropradar:endDate>미정</dropradar:endDate>
+      <dropradar:announceDate>미정</dropradar:announceDate>
+      <dropradar:prizeName>미정</dropradar:prizeName>
+    </item>
+    <item>
+      <title>[식품·외식] 동원F&amp;B·풀무원다논, 건강관리 제품군 강화…하이트진로, 일본 기린 라거 맥주 국내 출시 / 동서식품, 양의 해 맞이 한정판 오레오 출시…교촌에프앤비, 연말 할인·경품 행사 / 대상그룹, 베트남 청소년 장학금 지원…롯데웰푸드·배스킨라빈스, 소아암 환아·장</title>
+      <link>https://news.google.com/rss/articles/CBMickFVX3lxTFBidmtJRzZMakVySEx6NHpJMGFwcFBzLUcxVVc2MGlNYkdvVEpNTm9pYTFDNE4xQnhqNVFBbEZCY2toRG8wdU5Qaml0MzZtbERCNWZoMVU4VzhPZVpSdHptV1BJcU0xTFo0U0NXUEZkWVFaUQ</link>
+      <guid isPermaLink="false">google_news:fcacc3c9492be4fd</guid>
+      <pubDate>Fri, 18 Dec 2026 09:00:00 +0900</pubDate>
+      <description>이벤트명: [식품·외식] 동원F&amp;B·풀무원다논, 건강관리 제품군 강화…하이트진로, 일본 기린 라거 맥주 국내 출시 / 동서식품, 양의 해 맞이 한정판 오레오 출시…교촌에프앤비, 연말 할인·경품 행사 / 대상그룹, 베트남 청소년 장학금 지원…롯데웰푸드·배스킨라빈스, 소아암 환아·장
+시작일: 미정
+종료일: 미정
+발표일: 미정
+경품명: 미정
+출처: 구글 뉴스(웹이코노미)
+https://news.google.com/rss/articles/CBMickFVX3lxTFBidmtJRzZMakVySEx6NHpJMGFwcFBzLUcxVVc2MGlNYkdvVEpNTm9pYTFDNE4xQnhqNVFBbEZCY2toRG8wdU5Qaml0MzZtbERCNWZoMVU4VzhPZVpSdHptV1BJcU0xTFo0U0NXUEZkWVFaUQ</description>
+      <category>생활·식품</category>
+      <dropradar:eventName>[식품·외식] 동원F&amp;B·풀무원다논, 건강관리 제품군 강화…하이트진로, 일본 기린 라거 맥주 국내 출시 / 동서식품, 양의 해 맞이 한정판 오레오 출시…교촌에프앤비, 연말 할인·경품 행사 / 대상그룹, 베트남 청소년 장학금 지원…롯데웰푸드·배스킨라빈스, 소아암 환아·장</dropradar:eventName>
+      <dropradar:startDate>미정</dropradar:startDate>
+      <dropradar:endDate>미정</dropradar:endDate>
+      <dropradar:announceDate>미정</dropradar:announceDate>
+      <dropradar:prizeName>미정</dropradar:prizeName>
+    </item>
+    <item>
+      <title>[영화로운 30년]CGV 창립 30주년, 영화 추억 되살릴 특별 이벤트 쏟아진다</title>
+      <link>https://news.google.com/rss/articles/CBMicEFVX3lxTE15b0E4NDBtX183N05RT01nRjd5djFTUkFEc0g3dUoyMDBHTkhPT2R1dV9iTG9LWE1BcUkwOHZqNE9EUDVoVVpYQWRoRS1PLVh5a2MtdUlkYWVRTGV1OVBVQy1YbUpuWmpENnZyYVFwRzc</link>
+      <guid isPermaLink="false">google_news:7ac938ebdde11d46</guid>
+      <pubDate>Fri, 18 Dec 2026 09:00:00 +0900</pubDate>
+      <description>이벤트명: [영화로운 30년]CGV 창립 30주년, 영화 추억 되살릴 특별 이벤트 쏟아진다
+시작일: 미정
+종료일: 미정
+발표일: 미정
+경품명: 미정
+출처: 구글 뉴스(전국뉴스)
+https://news.google.com/rss/articles/CBMicEFVX3lxTE15b0E4NDBtX183N05RT01nRjd5djFTUkFEc0g3dUoyMDBHTkhPT2R1dV9iTG9LWE1BcUkwOHZqNE9EUDVoVVpYQWRoRS1PLVh5a2MtdUlkYWVRTGV1OVBVQy1YbUpuWmpENnZyYVFwRzc</description>
+      <category>문화·티켓</category>
+      <dropradar:eventName>[영화로운 30년]CGV 창립 30주년, 영화 추억 되살릴 특별 이벤트 쏟아진다</dropradar:eventName>
+      <dropradar:startDate>미정</dropradar:startDate>
+      <dropradar:endDate>미정</dropradar:endDate>
+      <dropradar:announceDate>미정</dropradar:announceDate>
+      <dropradar:prizeName>미정</dropradar:prizeName>
+    </item>
+    <item>
+      <title>CGV, ‘창립 30주년 기념’ 고객 감사 이벤트 진행</title>
+      <link>https://news.google.com/rss/articles/CBMia0FVX3lxTE9oU01KTDZyTjVsU0U2VV9hSmRsNFBaM2tHbFRUM0pTdmNuTENxSnc2bkItZHpSWGxYcHNBY1pZSVpDNTNpMEdTbjhkTWN5VVYzSThGVU1xaDZOSFQ5QkhDSjV4UFZEdmE3Q3JN</link>
+      <guid isPermaLink="false">google_news:9678ee24cab507f9</guid>
+      <pubDate>Fri, 18 Dec 2026 09:00:00 +0900</pubDate>
+      <description>이벤트명: CGV, ‘창립 30주년 기념’ 고객 감사 이벤트 진행
+시작일: 미정
+종료일: 미정
+발표일: 미정
+경품명: 미정
+출처: 구글 뉴스(한국증권신문)
+https://news.google.com/rss/articles/CBMia0FVX3lxTE9oU01KTDZyTjVsU0U2VV9hSmRsNFBaM2tHbFRUM0pTdmNuTENxSnc2bkItZHpSWGxYcHNBY1pZSVpDNTNpMEdTbjhkTWN5VVYzSThGVU1xaDZOSFQ5QkhDSjV4UFZEdmE3Q3JN</description>
+      <category>기타</category>
+      <dropradar:eventName>CGV, ‘창립 30주년 기념’ 고객 감사 이벤트 진행</dropradar:eventName>
+      <dropradar:startDate>미정</dropradar:startDate>
+      <dropradar:endDate>미정</dropradar:endDate>
+      <dropradar:announceDate>미정</dropradar:announceDate>
+      <dropradar:prizeName>미정</dropradar:prizeName>
     </item>
     <item>
       <title>'듄: 파트 3' 개봉 1주 차 특전 공개... 극장별 특전·증정 일정은?</title>
       <link>https://news.google.com/rss/articles/CBMiakFVX3lxTE85ZUJtU285Q3UtbWM3d2c2c0RCQVJYYWpZNTNnVlFlMFhJNVRTVll6bnFHRXBETGROcmUxY1Yyczd0VUJtcGZ1dkhwcVNvY1JpUzE3VU5EOHc5YTNrQmFtaUNkM1EyTUp4OUE</link>
       <guid isPermaLink="false">google_news:ddb308c682a09db0</guid>
       <pubDate>Fri, 18 Dec 2026 09:00:00 +0900</pubDate>
-      <description>출처: 구글 뉴스(금강일보)
+      <description>이벤트명: '듄: 파트 3' 개봉 1주 차 특전 공개... 극장별 특전·증정 일정은?
+시작일: 미정
+종료일: 미정
+발표일: 미정
+경품명: 미정
+출처: 구글 뉴스(금강일보)
 https://news.google.com/rss/articles/CBMiakFVX3lxTE85ZUJtU285Q3UtbWM3d2c2c0RCQVJYYWpZNTNnVlFlMFhJNVRTVll6bnFHRXBETGROcmUxY1Yyczd0VUJtcGZ1dkhwcVNvY1JpUzE3VU5EOHc5YTNrQmFtaUNkM1EyTUp4OUE</description>
       <category>기타</category>
+      <dropradar:eventName>'듄: 파트 3' 개봉 1주 차 특전 공개... 극장별 특전·증정 일정은?</dropradar:eventName>
+      <dropradar:startDate>미정</dropradar:startDate>
+      <dropradar:endDate>미정</dropradar:endDate>
+      <dropradar:announceDate>미정</dropradar:announceDate>
+      <dropradar:prizeName>미정</dropradar:prizeName>
+    </item>
+    <item>
+      <title>GTA 6 무료 증정…캘리포니아 경품 이벤트</title>
+      <link>https://news.google.com/rss/articles/CBMiZEFVX3lxTFBkRlRkcVg3Z0FjWUVQSDhqZkJpZ0tjVkhDakp0ZVlKUnRNZTR1aEJHWlV1Yk9GdFc3cVVwZFlVM0Nncl8tTmpkWlhuMmN1MENCSlZ4WWtSbHV0a2IyMFZQckVkNVI</link>
+      <guid isPermaLink="false">google_news:da011eb8b3bd41a3</guid>
+      <pubDate>Fri, 18 Dec 2026 09:00:00 +0900</pubDate>
+      <description>이벤트명: GTA 6 무료 증정…캘리포니아 경품 이벤트
+시작일: 미정
+종료일: 미정
+발표일: 미정
+경품명: 미정
+출처: 구글 뉴스(라디오코리아)
+https://news.google.com/rss/articles/CBMiZEFVX3lxTFBkRlRkcVg3Z0FjWUVQSDhqZkJpZ0tjVkhDakp0ZVlKUnRNZTR1aEJHWlV1Yk9GdFc3cVVwZFlVM0Nncl8tTmpkWlhuMmN1MENCSlZ4WWtSbHV0a2IyMFZQckVkNVI</description>
+      <category>기타</category>
+      <dropradar:eventName>GTA 6 무료 증정…캘리포니아 경품 이벤트</dropradar:eventName>
+      <dropradar:startDate>미정</dropradar:startDate>
+      <dropradar:endDate>미정</dropradar:endDate>
+      <dropradar:announceDate>미정</dropradar:announceDate>
+      <dropradar:prizeName>미정</dropradar:prizeName>
+    </item>
+    <item>
+      <title>’치이카와 이벤트’ 눈물의 중단…일본 초밥집의 ’재고 털기’</title>
+      <link>https://news.google.com/rss/articles/CBMiZ0FVX3lxTE5xenVrQmdIT3NJZDZHRTAxWjRsMGtXUFJPNk9abV9oVFVIWGtKVHlNWEpQblNrc0xKUjlMUHNXQXZtbGNWcTRtejg4cjF6d0E5TUhuUGxaMjlJaDgwWkdETnFCM0NZOGs</link>
+      <guid isPermaLink="false">google_news:865c89e15779a2d1</guid>
+      <pubDate>Fri, 18 Dec 2026 09:00:00 +0900</pubDate>
+      <description>이벤트명: ’치이카와 이벤트’ 눈물의 중단…일본 초밥집의 ’재고 털기’
+시작일: 미정
+종료일: 미정
+발표일: 미정
+경품명: 미정
+출처: 구글 뉴스(연합뉴스TV)
+https://news.google.com/rss/articles/CBMiZ0FVX3lxTE5xenVrQmdIT3NJZDZHRTAxWjRsMGtXUFJPNk9abV9oVFVIWGtKVHlNWEpQblNrc0xKUjlMUHNXQXZtbGNWcTRtejg4cjF6d0E5TUhuUGxaMjlJaDgwWkdETnFCM0NZOGs</description>
+      <category>기타</category>
+      <dropradar:eventName>’치이카와 이벤트’ 눈물의 중단…일본 초밥집의 ’재고 털기’</dropradar:eventName>
+      <dropradar:startDate>미정</dropradar:startDate>
+      <dropradar:endDate>미정</dropradar:endDate>
+      <dropradar:announceDate>미정</dropradar:announceDate>
+      <dropradar:prizeName>미정</dropradar:prizeName>
+    </item>
+    <item>
+      <title>인천교통공사, G20 정상회의 인천 유치 퀴즈 이벤트···경품 제공</title>
+      <link>https://news.google.com/rss/articles/CBMicEFVX3lxTFBXUEI5VDlabHpoUDJSSGZBdDVtUlRUZ2FCZHZteFRjUWFhQnRaMFVqUzdwYVBDRS1hOTNUZFlxendNYTRTYW1jazVHZ2tadndiXzY5RnQ2MEZ6QW5DUmgzdTEtTzhDbXdWbjg2RUpWNDY</link>
+      <guid isPermaLink="false">google_news:e09f3a34d621da08</guid>
+      <pubDate>Fri, 18 Dec 2026 09:00:00 +0900</pubDate>
+      <description>이벤트명: 인천교통공사, G20 정상회의 인천 유치 퀴즈 이벤트···경품 제공
+시작일: 미정
+종료일: 미정
+발표일: 미정
+경품명: 미정
+출처: 구글 뉴스(인천투데이)
+태그: 퀴즈
+https://news.google.com/rss/articles/CBMicEFVX3lxTFBXUEI5VDlabHpoUDJSSGZBdDVtUlRUZ2FCZHZteFRjUWFhQnRaMFVqUzdwYVBDRS1hOTNUZFlxendNYTRTYW1jazVHZ2tadndiXzY5RnQ2MEZ6QW5DUmgzdTEtTzhDbXdWbjg2RUpWNDY</description>
+      <category>기타</category>
+      <dropradar:eventName>인천교통공사, G20 정상회의 인천 유치 퀴즈 이벤트···경품 제공</dropradar:eventName>
+      <dropradar:startDate>미정</dropradar:startDate>
+      <dropradar:endDate>미정</dropradar:endDate>
+      <dropradar:announceDate>미정</dropradar:announceDate>
+      <dropradar:prizeName>미정</dropradar:prizeName>
+    </item>
+    <item>
+      <title>신도림테크노마트, 개점 19주년 기념 행사 개최</title>
+      <link>https://news.google.com/rss/articles/CBMioAFBVV95cUxNd0V0MU45YkpCdXJLNXVlY2cwdWs3blUtTzJGbmcxc2NTRVlhOHBMaXo0TDBtSGR0LS1BWjFrOVlTS3czZlNzbVVpOFJhc0JQT2tYdGM0ZnNvZmtVd1FZNDRRbDRpUExucTZlU1U4Z19jejA2RFUxR1hINUl0RklKNUdFRkd0T1h1dkNHdFpZMEdERnpfVVJwTFFQS1psZWpO0gGgAUFVX3lxTE13RXQxTjliSkJ1cks1dWVjZzB1azduVS1PMkZuZzFzY1NFWWE4cExpejRMMG1IZHQtLUFaMWs5WVNLdzNmU3NtVWk4UmFzQlBPa1h0YzRmc29ma1V3UVk0NFFsNGlQTG5xNmVTVThnX2N6MDZEVTFHWEg1SXRGSUo1R0VGR3RPWHV2Q0d0WlkwR0RGel9VUnBMUVBLWmxlak4</link>
+      <guid isPermaLink="false">google_news:46acf646fc2f71d8</guid>
+      <pubDate>Fri, 18 Dec 2026 09:00:00 +0900</pubDate>
+      <description>이벤트명: 신도림테크노마트, 개점 19주년 기념 행사 개최
+시작일: 미정
+종료일: 미정
+발표일: 미정
+경품명: 미정
+출처: 구글 뉴스(Chosunbiz)
+https://news.google.com/rss/articles/CBMioAFBVV95cUxNd0V0MU45YkpCdXJLNXVlY2cwdWs3blUtTzJGbmcxc2NTRVlhOHBMaXo0TDBtSGR0LS1BWjFrOVlTS3czZlNzbVVpOFJhc0JQT2tYdGM0ZnNvZmtVd1FZNDRRbDRpUExucTZlU1U4Z19jejA2RFUxR1hINUl0RklKNUdFRkd0T1h1dkNHdFpZMEdERnpfVVJwTFFQS1psZWpO0gGgAUFVX3lxTE13RXQxTjliSkJ1cks1dWVjZzB1azduVS1PMkZuZzFzY1NFWWE4cExpejRMMG1IZHQtLUFaMWs5WVNLdzNmU3NtVWk4UmFzQlBPa1h0YzRmc29ma1V3UVk0NFFsNGlQTG5xNmVTVThnX2N6MDZEVTFHWEg1SXRGSUo1R0VGR3RPWHV2Q0d0WlkwR0RGel9VUnBMUVBLWmxlak4</description>
+      <category>생활·식품</category>
+      <dropradar:eventName>신도림테크노마트, 개점 19주년 기념 행사 개최</dropradar:eventName>
+      <dropradar:startDate>미정</dropradar:startDate>
+      <dropradar:endDate>미정</dropradar:endDate>
+      <dropradar:announceDate>미정</dropradar:announceDate>
+      <dropradar:prizeName>미정</dropradar:prizeName>
+    </item>
+    <item>
+      <title>바흐 호아 산(Bach Hoa XANH) 슈퍼마켓에서 5만 VND 이상 아이스크림을 구매하시면 자동차, TV, 세탁기를 받을 수 있는 행운권 추첨에 참여하실 수 있습니다.</title>
+      <link>https://news.google.com/rss/articles/CBMiswFBVV95cUxPR0lWbm1vMXpKX2pQUXZsM2FCYlBwUUJSNFZnZm53RFFTMDNHbEFMdElyTHBGbFdHQ3RIQXlTYzl1a0VrYWxacTZQeVlEeUs0SXpKWTdUeXQ4UTc1ODNJQl9oRWFjXzJFVUFKdXc5OFBIZWd4TU96OU9oNmZHNFp0Sk5SZGh6U2NKcEtLVHJFb01hQUk4N3NOSE5GYVU0N3JheFc4YzhKOEdnelVYMWNXS2pzUQ</link>
+      <guid isPermaLink="false">google_news:0b0ae43b9f7b457d</guid>
+      <pubDate>Fri, 18 Dec 2026 09:00:00 +0900</pubDate>
+      <description>이벤트명: 바흐 호아 산(Bach Hoa XANH) 슈퍼마켓에서 5만 VND 이상 아이스크림을 구매하시면 자동차, TV, 세탁기를 받을 수 있는 행운권 추첨에 참여하실 수 있습니다.
+시작일: 미정
+종료일: 미정
+발표일: 미정
+경품명: 미정
+출처: 구글 뉴스(Vietnam.vn)
+https://news.google.com/rss/articles/CBMiswFBVV95cUxPR0lWbm1vMXpKX2pQUXZsM2FCYlBwUUJSNFZnZm53RFFTMDNHbEFMdElyTHBGbFdHQ3RIQXlTYzl1a0VrYWxacTZQeVlEeUs0SXpKWTdUeXQ4UTc1ODNJQl9oRWFjXzJFVUFKdXc5OFBIZWd4TU96OU9oNmZHNFp0Sk5SZGh6U2NKcEtLVHJFb01hQUk4N3NOSE5GYVU0N3JheFc4YzhKOEdnelVYMWNXS2pzUQ</description>
+      <category>가전·디지털</category>
+      <dropradar:eventName>바흐 호아 산(Bach Hoa XANH) 슈퍼마켓에서 5만 VND 이상 아이스크림을 구매하시면 자동차, TV, 세탁기를 받을 수 있는 행운권 추첨에 참여하실 수 있습니다.</dropradar:eventName>
+      <dropradar:startDate>미정</dropradar:startDate>
+      <dropradar:endDate>미정</dropradar:endDate>
+      <dropradar:announceDate>미정</dropradar:announceDate>
+      <dropradar:prizeName>미정</dropradar:prizeName>
+    </item>
+    <item>
+      <title>엘리하이, 신규 TV 광고 온에어 및 이벤트 진행</title>
+      <link>https://news.google.com/rss/articles/CBMiYEFVX3lxTFB4ZDZycDZxR252cW5FM3ZQbllSTnlKWUhmSU5SZmh6SkNiSno5bkctZk1XREM0UE5HRGdQVU5HM3dmTzA4b0tqOXlRZnhBcDV2VDg3R3VuT0FWbzZCajBPeg</link>
+      <guid isPermaLink="false">google_news:b312883b8dfd5506</guid>
+      <pubDate>Fri, 18 Dec 2026 09:00:00 +0900</pubDate>
+      <description>이벤트명: 엘리하이, 신규 TV 광고 온에어 및 이벤트 진행
+시작일: 미정
+종료일: 미정
+발표일: 미정
+경품명: 미정
+출처: 구글 뉴스(마이데일리)
+https://news.google.com/rss/articles/CBMiYEFVX3lxTFB4ZDZycDZxR252cW5FM3ZQbllSTnlKWUhmSU5SZmh6SkNiSno5bkctZk1XREM0UE5HRGdQVU5HM3dmTzA4b0tqOXlRZnhBcDV2VDg3R3VuT0FWbzZCajBPeg</description>
+      <category>가전·디지털</category>
+      <dropradar:eventName>엘리하이, 신규 TV 광고 온에어 및 이벤트 진행</dropradar:eventName>
+      <dropradar:startDate>미정</dropradar:startDate>
+      <dropradar:endDate>미정</dropradar:endDate>
+      <dropradar:announceDate>미정</dropradar:announceDate>
+      <dropradar:prizeName>미정</dropradar:prizeName>
+    </item>
+    <item>
+      <title>진안군 고향사랑기부제 '지정기부' 경품 이벤트</title>
+      <link>https://news.google.com/rss/articles/CBMicEFVX3lxTE9kcjhzeF9lRW4wRGY5TnZyM1ZUTXhHUG1JU1FXeHZHZklOZFVXbVlycVc3TjF4N3RGanRpSWplWG5WcDdaYm9KMzR3dFdhYmxzVGczUTFzWXIwYTB4MktaM3g2WC1oTWRzV3hOT1JzTVo</link>
+      <guid isPermaLink="false">google_news:528bd21f202a802b</guid>
+      <pubDate>Fri, 18 Dec 2026 09:00:00 +0900</pubDate>
+      <description>이벤트명: 진안군 고향사랑기부제 '지정기부' 경품 이벤트
+시작일: 미정
+종료일: 미정
+발표일: 미정
+경품명: 미정
+출처: 구글 뉴스(SK브로드밴드 회사소개)
+https://news.google.com/rss/articles/CBMicEFVX3lxTE9kcjhzeF9lRW4wRGY5TnZyM1ZUTXhHUG1JU1FXeHZHZklOZFVXbVlycVc3TjF4N3RGanRpSWplWG5WcDdaYm9KMzR3dFdhYmxzVGczUTFzWXIwYTB4MktaM3g2WC1oTWRzV3hOT1JzTVo</description>
+      <category>기타</category>
+      <dropradar:eventName>진안군 고향사랑기부제 '지정기부' 경품 이벤트</dropradar:eventName>
+      <dropradar:startDate>미정</dropradar:startDate>
+      <dropradar:endDate>미정</dropradar:endDate>
+      <dropradar:announceDate>미정</dropradar:announceDate>
+      <dropradar:prizeName>미정</dropradar:prizeName>
+    </item>
+    <item>
+      <title>가평군 고향사랑 기부 이벤트…네이버페이·피자 선물로 쏜다</title>
+      <link>https://news.google.com/rss/articles/CBMib0FVX3lxTFBmR1RlOE1qOFhrNXlNWjh0cjEwVWVTc0FQbjFoUUxRSmhMS1cxdzZqODR0WHpPSXZOZlQtcy1NQ3ZDSWZzZEQyVXZ2cTVHazdJSVNFcE1MVzJCRWN5eFFPdHVjX1RRTDRvNGhFR1kzOA</link>
+      <guid isPermaLink="false">google_news:1f3ca4bbbb0d51d1</guid>
+      <pubDate>Fri, 18 Dec 2026 09:00:00 +0900</pubDate>
+      <description>이벤트명: 가평군 고향사랑 기부 이벤트…네이버페이·피자 선물로 쏜다
+시작일: 미정
+종료일: 미정
+발표일: 미정
+경품명: 미정
+출처: 구글 뉴스(기호일보)
+https://news.google.com/rss/articles/CBMib0FVX3lxTFBmR1RlOE1qOFhrNXlNWjh0cjEwVWVTc0FQbjFoUUxRSmhMS1cxdzZqODR0WHpPSXZOZlQtcy1NQ3ZDSWZzZEQyVXZ2cTVHazdJSVNFcE1MVzJCRWN5eFFPdHVjX1RRTDRvNGhFR1kzOA</description>
+      <category>기타</category>
+      <dropradar:eventName>가평군 고향사랑 기부 이벤트…네이버페이·피자 선물로 쏜다</dropradar:eventName>
+      <dropradar:startDate>미정</dropradar:startDate>
+      <dropradar:endDate>미정</dropradar:endDate>
+      <dropradar:announceDate>미정</dropradar:announceDate>
+      <dropradar:prizeName>미정</dropradar:prizeName>
+    </item>
+    <item>
+      <title>싸이번, 네이버페이 증정하는 티코마스 포토 리뷰 이벤트</title>
+      <link>https://news.google.com/rss/articles/CBMib0FVX3lxTE9JeGVsRnlQZnZIX1RXRmkwMHdXamd2YXRnelFtR015VGo5OUNrVGVrXzFoaHA0WjBSdVIteGFfMC0zVEh3cDZ4NE1GSzBhZWVQYkxhX1FQZzJqTS1uand1VVlzRjN2amR2NGwxT3Rpdw</link>
+      <guid isPermaLink="false">google_news:0b50f34578a6384a</guid>
+      <pubDate>Fri, 18 Dec 2026 09:00:00 +0900</pubDate>
+      <description>이벤트명: 싸이번, 네이버페이 증정하는 티코마스 포토 리뷰 이벤트
+시작일: 미정
+종료일: 미정
+발표일: 미정
+경품명: 미정
+출처: 구글 뉴스(아이러브PC방)
+https://news.google.com/rss/articles/CBMib0FVX3lxTE9JeGVsRnlQZnZIX1RXRmkwMHdXamd2YXRnelFtR015VGo5OUNrVGVrXzFoaHA0WjBSdVIteGFfMC0zVEh3cDZ4NE1GSzBhZWVQYkxhX1FQZzJqTS1uand1VVlzRjN2amR2NGwxT3Rpdw</description>
+      <category>기타</category>
+      <dropradar:eventName>싸이번, 네이버페이 증정하는 티코마스 포토 리뷰 이벤트</dropradar:eventName>
+      <dropradar:startDate>미정</dropradar:startDate>
+      <dropradar:endDate>미정</dropradar:endDate>
+      <dropradar:announceDate>미정</dropradar:announceDate>
+      <dropradar:prizeName>미정</dropradar:prizeName>
+    </item>
+    <item>
+      <title>교촌치킨, 연말 맞아 앱에서 경품형 쿠폰 이벤트 실시</title>
+      <link>https://news.google.com/rss/articles/CBMiekFVX3lxTE5LZjdFeWFodnU0aWh6V19Qei1hOVRfTC1zczhOa2llYVRvc214ZlpEeTZUc2lVZzg1UVVrZGg3eXE5ZThGdGRRM3labE5xcmR2RENiRE8tamF1QVg0WmVuWGlXMzVCM1NnRzZRZDB3N21MWnIxOTlyZEVR</link>
+      <guid isPermaLink="false">google_news:bef3855a2b34da26</guid>
+      <pubDate>Fri, 18 Dec 2026 09:00:00 +0900</pubDate>
+      <description>이벤트명: 교촌치킨, 연말 맞아 앱에서 경품형 쿠폰 이벤트 실시
+시작일: 미정
+종료일: 미정
+발표일: 미정
+경품명: 미정
+출처: 구글 뉴스(로이슈)
+https://news.google.com/rss/articles/CBMiekFVX3lxTE5LZjdFeWFodnU0aWh6V19Qei1hOVRfTC1zczhOa2llYVRvc214ZlpEeTZUc2lVZzg1UVVrZGg3eXE5ZThGdGRRM3labE5xcmR2RENiRE8tamF1QVg0WmVuWGlXMzVCM1NnRzZRZDB3N21MWnIxOTlyZEVR</description>
+      <category>생활·식품</category>
+      <dropradar:eventName>교촌치킨, 연말 맞아 앱에서 경품형 쿠폰 이벤트 실시</dropradar:eventName>
+      <dropradar:startDate>미정</dropradar:startDate>
+      <dropradar:endDate>미정</dropradar:endDate>
+      <dropradar:announceDate>미정</dropradar:announceDate>
+      <dropradar:prizeName>미정</dropradar:prizeName>
+    </item>
+    <item>
+      <title>'럭키박스 드립니다' 교촌치킨, 연말연시 맞아 회원 대상 이벤트 진행</title>
+      <link>https://news.google.com/rss/articles/CBMieEFVX3lxTE15NkNycVFEeGhTWUlwY0xuRnZZWTdhMHhGMVMtLW83QzVIbjBXZmI3N28wSnRiZi1BVlVXdDFtNm8zV2ttbTE3UDdxa1VZMUJKMm0ySG5hb3B0enF2ZFJ0WTI5RldlQ04tYWtRVDF5SFMyU0dib1JwQQ</link>
+      <guid isPermaLink="false">google_news:b16f8d5bfc6afd80</guid>
+      <pubDate>Fri, 18 Dec 2026 09:00:00 +0900</pubDate>
+      <description>이벤트명: '럭키박스 드립니다' 교촌치킨, 연말연시 맞아 회원 대상 이벤트 진행
+시작일: 미정
+종료일: 미정
+발표일: 미정
+경품명: 미정
+출처: 구글 뉴스(스포츠조선)
+https://news.google.com/rss/articles/CBMieEFVX3lxTE15NkNycVFEeGhTWUlwY0xuRnZZWTdhMHhGMVMtLW83QzVIbjBXZmI3N28wSnRiZi1BVlVXdDFtNm8zV2ttbTE3UDdxa1VZMUJKMm0ySG5hb3B0enF2ZFJ0WTI5RldlQ04tYWtRVDF5SFMyU0dib1JwQQ</description>
+      <category>생활·식품</category>
+      <dropradar:eventName>'럭키박스 드립니다' 교촌치킨, 연말연시 맞아 회원 대상 이벤트 진행</dropradar:eventName>
+      <dropradar:startDate>미정</dropradar:startDate>
+      <dropradar:endDate>미정</dropradar:endDate>
+      <dropradar:announceDate>미정</dropradar:announceDate>
+      <dropradar:prizeName>미정</dropradar:prizeName>
+    </item>
+    <item>
+      <title>bhc, 크리스마스까지 매일 쿠폰 증정…앱 출석 이벤트 진행</title>
+      <link>https://news.google.com/rss/articles/CBMicEFVX3lxTE9hM1ZOUVRYaTJSaC1OekRGRjlGRDd5b0hRblRkczcteDNQVVNPZFRhOTYzUjdyUEhNSUZ0TGxXNllFNXBURWJPSjRNXzE0N0tNd1djT202dHdKRFMtNUREbFpzSUFaNy1vYlEzek44RjI</link>
+      <guid isPermaLink="false">google_news:6b7f67fd57498cd7</guid>
+      <pubDate>Fri, 18 Dec 2026 09:00:00 +0900</pubDate>
+      <description>이벤트명: bhc, 크리스마스까지 매일 쿠폰 증정…앱 출석 이벤트 진행
+시작일: 미정
+종료일: 미정
+발표일: 미정
+경품명: 미정
+출처: 구글 뉴스(신아일보)
+https://news.google.com/rss/articles/CBMicEFVX3lxTE9hM1ZOUVRYaTJSaC1OekRGRjlGRDd5b0hRblRkczcteDNQVVNPZFRhOTYzUjdyUEhNSUZ0TGxXNllFNXBURWJPSjRNXzE0N0tNd1djT202dHdKRFMtNUREbFpzSUFaNy1vYlEzek44RjI</description>
+      <category>기타</category>
+      <dropradar:eventName>bhc, 크리스마스까지 매일 쿠폰 증정…앱 출석 이벤트 진행</dropradar:eventName>
+      <dropradar:startDate>미정</dropradar:startDate>
+      <dropradar:endDate>미정</dropradar:endDate>
+      <dropradar:announceDate>미정</dropradar:announceDate>
+      <dropradar:prizeName>미정</dropradar:prizeName>
+    </item>
+    <item>
+      <title>퀴즈ㆍ경품 행사ㆍ랜선세미나… 제약사+CSO ‘깐부 마케팅’ 뜬다</title>
+      <link>https://news.google.com/rss/articles/CBMickFVX3lxTFAyYXhkcVh1RzAzT1lGcEZXcWd2UnhBQVRXc0xyTWRJek5QY1NMQVR5MTR6aURJR0dWVHFwMTlYNGxGQzhkdFJtNXFmRlJPRlRNVWc0MkE0UVpxSTlFVlJocGhyeXYxSGpfZ2Y4REg1bnNSQdIBdkFVX3lxTE1nTWJfTmdNamZ3ajZTZUYxZFNNenpDNzZjYkJJUGExLVItT2RraTZzbWgzT2pmamhUblVwZW5HWHpFSTQyZEx6MGpiQjM2NFJsMnoweGlObkk4S1F4aFd2Q0UzYk5LZ3RWYTdEQ2JEX3dtc0NWZlE</link>
+      <guid isPermaLink="false">google_news:a037ec589858a1ec</guid>
+      <pubDate>Fri, 18 Dec 2026 09:00:00 +0900</pubDate>
+      <description>이벤트명: 퀴즈ㆍ경품 행사ㆍ랜선세미나… 제약사+CSO ‘깐부 마케팅’ 뜬다
+시작일: 미정
+종료일: 미정
+발표일: 미정
+경품명: 미정
+출처: 구글 뉴스(메디소비자뉴스)
+태그: 퀴즈
+https://news.google.com/rss/articles/CBMickFVX3lxTFAyYXhkcVh1RzAzT1lGcEZXcWd2UnhBQVRXc0xyTWRJek5QY1NMQVR5MTR6aURJR0dWVHFwMTlYNGxGQzhkdFJtNXFmRlJPRlRNVWc0MkE0UVpxSTlFVlJocGhyeXYxSGpfZ2Y4REg1bnNSQdIBdkFVX3lxTE1nTWJfTmdNamZ3ajZTZUYxZFNNenpDNzZjYkJJUGExLVItT2RraTZzbWgzT2pmamhUblVwZW5HWHpFSTQyZEx6MGpiQjM2NFJsMnoweGlObkk4S1F4aFd2Q0UzYk5LZ3RWYTdEQ2JEX3dtc0NWZlE</description>
+      <category>기타</category>
+      <dropradar:eventName>퀴즈ㆍ경품 행사ㆍ랜선세미나… 제약사+CSO ‘깐부 마케팅’ 뜬다</dropradar:eventName>
+      <dropradar:startDate>미정</dropradar:startDate>
+      <dropradar:endDate>미정</dropradar:endDate>
+      <dropradar:announceDate>미정</dropradar:announceDate>
+      <dropradar:prizeName>미정</dropradar:prizeName>
+    </item>
+    <item>
+      <title>충주의료원, 연말 맞이 SNS 이벤트...지역주민 30명에 경품</title>
+      <link>https://news.google.com/rss/articles/CBMia0FVX3lxTE5WTmx5ZjlQYlVIdjIzbmFHR3NRNE9vb1UyeFNKYmstYkZORHRrRmkyYzFLWUhxOVFGT3BRb1lQSUtZUGJNcXQwbF9pSi1vNnhld09wRENfd2Q5dHJCWi1KMl9ndmdEOEN4STk0</link>
+      <guid isPermaLink="false">google_news:d65e3625c398f37a</guid>
+      <pubDate>Fri, 18 Dec 2026 09:00:00 +0900</pubDate>
+      <description>이벤트명: 충주의료원, 연말 맞이 SNS 이벤트...지역주민 30명에 경품
+시작일: 미정
+종료일: 미정
+발표일: 미정
+경품명: 미정
+출처: 구글 뉴스(퍼블릭뉴스통신)
+https://news.google.com/rss/articles/CBMia0FVX3lxTE5WTmx5ZjlQYlVIdjIzbmFHR3NRNE9vb1UyeFNKYmstYkZORHRrRmkyYzFLWUhxOVFGT3BRb1lQSUtZUGJNcXQwbF9pSi1vNnhld09wRENfd2Q5dHJCWi1KMl9ndmdEOEN4STk0</description>
+      <category>기타</category>
+      <dropradar:eventName>충주의료원, 연말 맞이 SNS 이벤트...지역주민 30명에 경품</dropradar:eventName>
+      <dropradar:startDate>미정</dropradar:startDate>
+      <dropradar:endDate>미정</dropradar:endDate>
+      <dropradar:announceDate>미정</dropradar:announceDate>
+      <dropradar:prizeName>미정</dropradar:prizeName>
+    </item>
+    <item>
+      <title>진안군, 고향사랑기부제 연말 특별 이벤트 진행</title>
+      <link>https://news.google.com/rss/articles/CBMickFVX3lxTE1IOU1XVjhqSGxvMmVBa3h1cU5lc3BkQm9hQWdRYWhGcHFrdnI5NWdpVVZTbHRjUHdJM0VENEZLSW91d0d4aWFja1VIbW1yUVB4Z09yUmptaTRFYmlYZFBaMnFvZUljS1ZxcV80Vzd6V3VEUQ</link>
+      <guid isPermaLink="false">google_news:85cb8f628137f5a5</guid>
+      <pubDate>Fri, 18 Dec 2026 09:00:00 +0900</pubDate>
+      <description>이벤트명: 진안군, 고향사랑기부제 연말 특별 이벤트 진행
+시작일: 미정
+종료일: 미정
+발표일: 미정
+경품명: 미정
+출처: 구글 뉴스(웹이코노미)
+https://news.google.com/rss/articles/CBMickFVX3lxTE1IOU1XVjhqSGxvMmVBa3h1cU5lc3BkQm9hQWdRYWhGcHFrdnI5NWdpVVZTbHRjUHdJM0VENEZLSW91d0d4aWFja1VIbW1yUVB4Z09yUmptaTRFYmlYZFBaMnFvZUljS1ZxcV80Vzd6V3VEUQ</description>
+      <category>기타</category>
+      <dropradar:eventName>진안군, 고향사랑기부제 연말 특별 이벤트 진행</dropradar:eventName>
+      <dropradar:startDate>미정</dropradar:startDate>
+      <dropradar:endDate>미정</dropradar:endDate>
+      <dropradar:announceDate>미정</dropradar:announceDate>
+      <dropradar:prizeName>미정</dropradar:prizeName>
+    </item>
+    <item>
+      <title>bhc, ‘2026 연말 감사제’→타코벨, ‘렛 잇 드립’ 경품 행사 진행</title>
+      <link>https://news.google.com/rss/articles/CBMiZkFVX3lxTE1jTlUxa0xhamVuYjFXb1R5dUZVaWRPcUlJdlA5ZldoMjN0d08zM0gwUkNTSVd0eXNFWHl4VUR6cEpEUEp2clhEMXZGYUVDSVFibHNrWUhYeFdKYmlhZm5OTHA3UldSdw</link>
+      <guid isPermaLink="false">google_news:c3cba7a5709ca34e</guid>
+      <pubDate>Fri, 18 Dec 2026 09:00:00 +0900</pubDate>
+      <description>이벤트명: bhc, ‘2026 연말 감사제’→타코벨, ‘렛 잇 드립’ 경품 행사 진행
+시작일: 미정
+종료일: 미정
+발표일: 미정
+경품명: 미정
+출처: 구글 뉴스(싱글리스트)
+https://news.google.com/rss/articles/CBMiZkFVX3lxTE1jTlUxa0xhamVuYjFXb1R5dUZVaWRPcUlJdlA5ZldoMjN0d08zM0gwUkNTSVd0eXNFWHl4VUR6cEpEUEp2clhEMXZGYUVDSVFibHNrWUhYeFdKYmlhZm5OTHA3UldSdw</description>
+      <category>기타</category>
+      <dropradar:eventName>bhc, ‘2026 연말 감사제’→타코벨, ‘렛 잇 드립’ 경품 행사 진행</dropradar:eventName>
+      <dropradar:startDate>미정</dropradar:startDate>
+      <dropradar:endDate>미정</dropradar:endDate>
+      <dropradar:announceDate>미정</dropradar:announceDate>
+      <dropradar:prizeName>미정</dropradar:prizeName>
+    </item>
+    <item>
+      <title>용인관광 스마트플랫폼 '조아용 산타데이' 이벤트</title>
+      <link>https://news.google.com/rss/articles/CBMibEFVX3lxTFBMRzNQYm5Majk1UG9FeWd6bk53dkl6a2pubFphX1ZqZ284M0FDb1NPa1Z6Tld0X2cxSURndEhxOHBLMUE2TC12OFE3UVBxd3VVcDJaMmY4VVpiRTRSQkpvOWVaeC1yczlJM2cxTA</link>
+      <guid isPermaLink="false">google_news:2895dc9c726bd865</guid>
+      <pubDate>Fri, 18 Dec 2026 09:00:00 +0900</pubDate>
+      <description>이벤트명: 용인관광 스마트플랫폼 '조아용 산타데이' 이벤트
+시작일: 미정
+종료일: 미정
+발표일: 미정
+경품명: 미정
+출처: 구글 뉴스(용인시민신문)
+https://news.google.com/rss/articles/CBMibEFVX3lxTFBMRzNQYm5Majk1UG9FeWd6bk53dkl6a2pubFphX1ZqZ284M0FDb1NPa1Z6Tld0X2cxSURndEhxOHBLMUE2TC12OFE3UVBxd3VVcDJaMmY4VVpiRTRSQkpvOWVaeC1yczlJM2cxTA</description>
+      <category>생활·식품</category>
+      <dropradar:eventName>용인관광 스마트플랫폼 '조아용 산타데이' 이벤트</dropradar:eventName>
+      <dropradar:startDate>미정</dropradar:startDate>
+      <dropradar:endDate>미정</dropradar:endDate>
+      <dropradar:announceDate>미정</dropradar:announceDate>
+      <dropradar:prizeName>미정</dropradar:prizeName>
+    </item>
+    <item>
+      <title>비엣뱅크는 매달 진행되는 "즐거움 쌓기 - 즐거움 가득한 여행" 이벤트의 당첨자 20명을 선정했습니다.</title>
+      <link>https://news.google.com/rss/articles/CBMioAFBVV95cUxPdkoyN0Z1eXcyUTM4TEx6RFplQjRFd2lmSHlFcUtYZEk1R2gxb29veDE5dWNiTnZWM0V5LUlBTVBVTVI3NVBHZHYtUlpMU0ZtaUc3MTFtWVhZOFJpNHQzcGdqbi1kQWhuXzBuMHI2ZDB2OWdjd3E2b281YlQtRnh6d2kyQk56TXFHOEZpQVB0cVE2cnFVd1hwdGM1bDVpRnh0</link>
+      <guid isPermaLink="false">google_news:7bfbc79ba2f10028</guid>
+      <pubDate>Fri, 18 Dec 2026 09:00:00 +0900</pubDate>
+      <description>이벤트명: 비엣뱅크는 매달 진행되는 "즐거움 쌓기 - 즐거움 가득한 여행" 이벤트의 당첨자 20명을 선정했습니다.
+시작일: 미정
+종료일: 미정
+발표일: 미정
+경품명: 미정
+출처: 구글 뉴스(Vietnam.vn)
+https://news.google.com/rss/articles/CBMioAFBVV95cUxPdkoyN0Z1eXcyUTM4TEx6RFplQjRFd2lmSHlFcUtYZEk1R2gxb29veDE5dWNiTnZWM0V5LUlBTVBVTVI3NVBHZHYtUlpMU0ZtaUc3MTFtWVhZOFJpNHQzcGdqbi1kQWhuXzBuMHI2ZDB2OWdjd3E2b281YlQtRnh6d2kyQk56TXFHOEZpQVB0cVE2cnFVd1hwdGM1bDVpRnh0</description>
+      <category>여행·숙박</category>
+      <dropradar:eventName>비엣뱅크는 매달 진행되는 "즐거움 쌓기 - 즐거움 가득한 여행" 이벤트의 당첨자 20명을 선정했습니다.</dropradar:eventName>
+      <dropradar:startDate>미정</dropradar:startDate>
+      <dropradar:endDate>미정</dropradar:endDate>
+      <dropradar:announceDate>미정</dropradar:announceDate>
+      <dropradar:prizeName>미정</dropradar:prizeName>
+    </item>
+    <item>
+      <title>제주신화월드, 연말 관광객 맞이…크리스마스 공연·쇼핑·경품 행사 다채</title>
+      <link>https://news.google.com/rss/articles/CBMiakFVX3lxTFBHMDctamw2Ti0xTHBXbE5tRlExSHRYRHJJM2dZV0sxNlZ1LWJ6S1FTRGRPZTR1VzR2dEVpOFdleElOVmRXa3hldWlBTVZXU3R6OUFHM3E0ZHpkTnFfaDYzSl9OUDJyU3o1WEHSAW5BVV95cUxOTU9Wblc0X2pWT3VLUmVzUElKUmg0ZW1hNnpxT1FnYlNld2djZ3BVTWJ4SVNNZXNrY2tTeUp1Yk5ja0ZNZ1pEbkJicEZPWTc4RWNZODJ4ZW5La3l3VkhRRkZ5N0ZURW56Wm9zclBuQQ</link>
+      <guid isPermaLink="false">google_news:57d285d339b9e165</guid>
+      <pubDate>Fri, 18 Dec 2026 09:00:00 +0900</pubDate>
+      <description>이벤트명: 제주신화월드, 연말 관광객 맞이…크리스마스 공연·쇼핑·경품 행사 다채
+시작일: 미정
+종료일: 미정
+발표일: 미정
+경품명: 미정
+출처: 구글 뉴스(제주뉴스)
+https://news.google.com/rss/articles/CBMiakFVX3lxTFBHMDctamw2Ti0xTHBXbE5tRlExSHRYRHJJM2dZV0sxNlZ1LWJ6S1FTRGRPZTR1VzR2dEVpOFdleElOVmRXa3hldWlBTVZXU3R6OUFHM3E0ZHpkTnFfaDYzSl9OUDJyU3o1WEHSAW5BVV95cUxOTU9Wblc0X2pWT3VLUmVzUElKUmg0ZW1hNnpxT1FnYlNld2djZ3BVTWJ4SVNNZXNrY2tTeUp1Yk5ja0ZNZ1pEbkJicEZPWTc4RWNZODJ4ZW5La3l3VkhRRkZ5N0ZURW56Wm9zclBuQQ</description>
+      <category>문화·티켓</category>
+      <dropradar:eventName>제주신화월드, 연말 관광객 맞이…크리스마스 공연·쇼핑·경품 행사 다채</dropradar:eventName>
+      <dropradar:startDate>미정</dropradar:startDate>
+      <dropradar:endDate>미정</dropradar:endDate>
+      <dropradar:announceDate>미정</dropradar:announceDate>
+      <dropradar:prizeName>미정</dropradar:prizeName>
+    </item>
+    <item>
+      <title>Gas South는 "모든 주문에 큰 당첨 기회" 프로그램의 첫 번째 추첨 결과를 발표했습니다.</title>
+      <link>https://news.google.com/rss/articles/CBMisgFBVV95cUxPckVoa1Q3bldUdFlRTXZDenBCVmNSZTVra3FMYTFOcXg1QkVlUURHWVlqQ0ZiZGVrcGdRdG02LXJodlREcGdfQmp0WEVPWG9pMTFkRzE3ZTlGV255Z19aQzdUQ0p5UzdLZW52QUtqRDNlLTRzQ2pFYmNFWHBrTUpwUlpsYUNHRXdETHF0YTZvdnA4OWlvbGdRdHA4OGR2dEpTWXVjbXZaVnpRQU8yZkNGN2Jn</link>
+      <guid isPermaLink="false">google_news:936c0b9c27ed3b35</guid>
+      <pubDate>Fri, 18 Dec 2026 09:00:00 +0900</pubDate>
+      <description>이벤트명: Gas South는 "모든 주문에 큰 당첨 기회" 프로그램의 첫 번째 추첨 결과를 발표했습니다.
+시작일: 미정
+종료일: 미정
+발표일: 미정
+경품명: 미정
+출처: 구글 뉴스(Vietnam.vn)
+https://news.google.com/rss/articles/CBMisgFBVV95cUxPckVoa1Q3bldUdFlRTXZDenBCVmNSZTVra3FMYTFOcXg1QkVlUURHWVlqQ0ZiZGVrcGdRdG02LXJodlREcGdfQmp0WEVPWG9pMTFkRzE3ZTlGV255Z19aQzdUQ0p5UzdLZW52QUtqRDNlLTRzQ2pFYmNFWHBrTUpwUlpsYUNHRXdETHF0YTZvdnA4OWlvbGdRdHA4OGR2dEpTWXVjbXZaVnpRQU8yZkNGN2Jn</description>
+      <category>기타</category>
+      <dropradar:eventName>Gas South는 "모든 주문에 큰 당첨 기회" 프로그램의 첫 번째 추첨 결과를 발표했습니다.</dropradar:eventName>
+      <dropradar:startDate>미정</dropradar:startDate>
+      <dropradar:endDate>미정</dropradar:endDate>
+      <dropradar:announceDate>미정</dropradar:announceDate>
+      <dropradar:prizeName>미정</dropradar:prizeName>
+    </item>
+    <item>
+      <title>롯데칠성음료, 칠성몰서 연말 경품 행사 '산타의 선물' 진행</title>
+      <link>https://news.google.com/rss/articles/CBMibkFVX3lxTFAyZEk5WmE0LU5QM0xrQ1RQYV9GU1p5cTNOS0V2NHNNWjRkLTRGelRBRGR0Uy1teDJZUXVmeW92NjVHeU9ySUVUak8ybVpGQkFSQUZEeXBZQTBPRkQxTXpWOXJuR3RRT1pnMUlKOFBR0gFuQVVfeXFMUDJkSTlaYTQtTlAzTGtDVFBhX0ZTWnlxM05LRXY0c01aNGQtNEZ6VEFEZHRTLW14MllRdWZ5b3Y2NUd5T3JJRVRqTzJtWkZCQVJBRkR5cFlBME9GRDFNelY5cm5HdFFPWmcxSUo4UFE</link>
+      <guid isPermaLink="false">google_news:04a772c4c87919bd</guid>
+      <pubDate>Fri, 18 Dec 2026 09:00:00 +0900</pubDate>
+      <description>이벤트명: 롯데칠성음료, 칠성몰서 연말 경품 행사 '산타의 선물' 진행
+시작일: 미정
+종료일: 미정
+발표일: 미정
+경품명: 미정
+출처: 구글 뉴스(뉴스드림)
+https://news.google.com/rss/articles/CBMibkFVX3lxTFAyZEk5WmE0LU5QM0xrQ1RQYV9GU1p5cTNOS0V2NHNNWjRkLTRGelRBRGR0Uy1teDJZUXVmeW92NjVHeU9ySUVUak8ybVpGQkFSQUZEeXBZQTBPRkQxTXpWOXJuR3RRT1pnMUlKOFBR0gFuQVVfeXFMUDJkSTlaYTQtTlAzTGtDVFBhX0ZTWnlxM05LRXY0c01aNGQtNEZ6VEFEZHRTLW14MllRdWZ5b3Y2NUd5T3JJRVRqTzJtWkZCQVJBRkR5cFlBME9GRDFNelY5cm5HdFFPWmcxSUo4UFE</description>
+      <category>생활·식품</category>
+      <dropradar:eventName>롯데칠성음료, 칠성몰서 연말 경품 행사 '산타의 선물' 진행</dropradar:eventName>
+      <dropradar:startDate>미정</dropradar:startDate>
+      <dropradar:endDate>미정</dropradar:endDate>
+      <dropradar:announceDate>미정</dropradar:announceDate>
+      <dropradar:prizeName>미정</dropradar:prizeName>
+    </item>
+    <item>
+      <title>롯데칠성음료, 칠성몰서 크리스마스 경품행사 '수고했어 2026, 산타의 선물' 진행</title>
+      <link>https://news.google.com/rss/articles/CBMiZEFVX3lxTE1uaXlhcTJXYVJaWDBnZmJZajR5UXVsSEowcXB2eXQza19yV2tiQ0RneHNqOXdGQ3lyVmdWZDRlNFZzLWZZMUpqZ2xWWjFYSEZGSXdjSzVNaWdwTVhSX3IxNEd5YnY</link>
+      <guid isPermaLink="false">google_news:1409d0556a8703fd</guid>
+      <pubDate>Fri, 18 Dec 2026 09:00:00 +0900</pubDate>
+      <description>이벤트명: 롯데칠성음료, 칠성몰서 크리스마스 경품행사 '수고했어 2026, 산타의 선물' 진행
+시작일: 미정
+종료일: 미정
+발표일: 미정
+경품명: 미정
+출처: 구글 뉴스(베타뉴스)
+https://news.google.com/rss/articles/CBMiZEFVX3lxTE1uaXlhcTJXYVJaWDBnZmJZajR5UXVsSEowcXB2eXQza19yV2tiQ0RneHNqOXdGQ3lyVmdWZDRlNFZzLWZZMUpqZ2xWWjFYSEZGSXdjSzVNaWdwTVhSX3IxNEd5YnY</description>
+      <category>생활·식품</category>
+      <dropradar:eventName>롯데칠성음료, 칠성몰서 크리스마스 경품행사 '수고했어 2026, 산타의 선물' 진행</dropradar:eventName>
+      <dropradar:startDate>미정</dropradar:startDate>
+      <dropradar:endDate>미정</dropradar:endDate>
+      <dropradar:announceDate>미정</dropradar:announceDate>
+      <dropradar:prizeName>미정</dropradar:prizeName>
+    </item>
+    <item>
+      <title>경기도 온라인 여론조사 패널 8만명 돌파…신규 가입 이벤트</title>
+      <link>https://news.google.com/rss/articles/CBMiakFVX3lxTE5SNVpodlUzUW4wSHBHci1iUnZPMjFiUmk3Qks4U3BZU01MbDBpOElVNWlyNUNhZ0dDN3JlRVV5VFZLWUlTMXFWa21TRkdyTGM2SWdWdUpGSnRzVU1kZENtN1dITTJER2RZS0HSAW9BVV95cUxQVDU2czByUlcyamJCWkZIN2ZodjNrOUNOUEUxbktIbEwyS3BiSE1ycGZoU080b0xZUXhHU3NDYkhGVnZvajZ1R3Y0TS1XQzBVdFIyQkZlRTRSbnlEN0EzMFRsQkJzY0s0T0drUlhnLTg</link>
+      <guid isPermaLink="false">google_news:47eedfcd386ab785</guid>
+      <pubDate>Fri, 18 Dec 2026 09:00:00 +0900</pubDate>
+      <description>이벤트명: 경기도 온라인 여론조사 패널 8만명 돌파…신규 가입 이벤트
+시작일: 미정
+종료일: 미정
+발표일: 미정
+경품명: 미정
+출처: 구글 뉴스(머니투데이)
+https://news.google.com/rss/articles/CBMiakFVX3lxTE5SNVpodlUzUW4wSHBHci1iUnZPMjFiUmk3Qks4U3BZU01MbDBpOElVNWlyNUNhZ0dDN3JlRVV5VFZLWUlTMXFWa21TRkdyTGM2SWdWdUpGSnRzVU1kZENtN1dITTJER2RZS0HSAW9BVV95cUxQVDU2czByUlcyamJCWkZIN2ZodjNrOUNOUEUxbktIbEwyS3BiSE1ycGZoU080b0xZUXhHU3NDYkhGVnZvajZ1R3Y0TS1XQzBVdFIyQkZlRTRSbnlEN0EzMFRsQkJzY0s0T0drUlhnLTg</description>
+      <category>기타</category>
+      <dropradar:eventName>경기도 온라인 여론조사 패널 8만명 돌파…신규 가입 이벤트</dropradar:eventName>
+      <dropradar:startDate>미정</dropradar:startDate>
+      <dropradar:endDate>미정</dropradar:endDate>
+      <dropradar:announceDate>미정</dropradar:announceDate>
+      <dropradar:prizeName>미정</dropradar:prizeName>
+    </item>
+    <item>
+      <title>경기도 온라인 여론조사 패널 8만명 돌파…신규 가입 이벤트 진행</title>
+      <link>https://news.google.com/rss/articles/CBMia0FVX3lxTFA5MkdyakxuZmdtb185aGpWbzlNTUJYaDZkOFBmMGZsSWxtX2dFWFJYOEcyamtYMkQzSFg0T09ldTRaTjl5d1Bnc3V5UEZkTVpCVnFXTzhiM1hCYm9VRUpsWDRGUjJMNnFRenI4</link>
+      <guid isPermaLink="false">google_news:01f6fd97b4f3500b</guid>
+      <pubDate>Fri, 18 Dec 2026 09:00:00 +0900</pubDate>
+      <description>이벤트명: 경기도 온라인 여론조사 패널 8만명 돌파…신규 가입 이벤트 진행
+시작일: 미정
+종료일: 미정
+발표일: 미정
+경품명: 미정
+출처: 구글 뉴스(프레시안)
+https://news.google.com/rss/articles/CBMia0FVX3lxTFA5MkdyakxuZmdtb185aGpWbzlNTUJYaDZkOFBmMGZsSWxtX2dFWFJYOEcyamtYMkQzSFg0T09ldTRaTjl5d1Bnc3V5UEZkTVpCVnFXTzhiM1hCYm9VRUpsWDRGUjJMNnFRenI4</description>
+      <category>기타</category>
+      <dropradar:eventName>경기도 온라인 여론조사 패널 8만명 돌파…신규 가입 이벤트 진행</dropradar:eventName>
+      <dropradar:startDate>미정</dropradar:startDate>
+      <dropradar:endDate>미정</dropradar:endDate>
+      <dropradar:announceDate>미정</dropradar:announceDate>
+      <dropradar:prizeName>미정</dropradar:prizeName>
+    </item>
+    <item>
+      <title>남해군, 제3회 남해보물초 시금치 축제 기념 SNS 댓글 이벤트 진행</title>
+      <link>https://news.google.com/rss/articles/CBMiREFVX3lxTE5TSHhjNWhidDVfY2ZZYkQ4Q1lfU2t4N2pKcFhNWEZZbUpRaFBtQ3RmSnlpdkE5alhPQno2ajdyNW1vTHd2</link>
+      <guid isPermaLink="false">google_news:11add5dc0b359aaf</guid>
+      <pubDate>Fri, 18 Dec 2026 09:00:00 +0900</pubDate>
+      <description>이벤트명: 남해군, 제3회 남해보물초 시금치 축제 기념 SNS 댓글 이벤트 진행
+시작일: 미정
+종료일: 미정
+발표일: 미정
+경품명: 미정
+출처: 구글 뉴스(이트레블뉴스)
+태그: 댓글
+https://news.google.com/rss/articles/CBMiREFVX3lxTE5TSHhjNWhidDVfY2ZZYkQ4Q1lfU2t4N2pKcFhNWEZZbUpRaFBtQ3RmSnlpdkE5alhPQno2ajdyNW1vTHd2</description>
+      <category>기타</category>
+      <dropradar:eventName>남해군, 제3회 남해보물초 시금치 축제 기념 SNS 댓글 이벤트 진행</dropradar:eventName>
+      <dropradar:startDate>미정</dropradar:startDate>
+      <dropradar:endDate>미정</dropradar:endDate>
+      <dropradar:announceDate>미정</dropradar:announceDate>
+      <dropradar:prizeName>미정</dropradar:prizeName>
+    </item>
+    <item>
+      <title>‘2026 K예술영재 프로젝트’, 내년 1월 페스티벌 개최...연말 맞아 응원 댓글 이벤트 진행</title>
+      <link>https://news.google.com/rss/articles/CBMifEFVX3lxTE5uS1dpRlFTWEpEeGtFZDl0a0tJRTNSRmxoOVRyc2d1MFZqalFqV0puWUNSMkZHRzNmRkhYZmNFT2pzQ18zVmU3NnNRc1FNR1NBNmdQZzRoQXBaZ28zMVBkLVh0UTZ0X3BlYmsxN2VLSVFqYXlWUzZzaElldzI</link>
+      <guid isPermaLink="false">google_news:b7bfcb6715cc8b6c</guid>
+      <pubDate>Fri, 18 Dec 2026 09:00:00 +0900</pubDate>
+      <description>이벤트명: ‘2026 K예술영재 프로젝트’, 내년 1월 페스티벌 개최...연말 맞아 응원 댓글 이벤트 진행
+시작일: 미정
+종료일: 미정
+발표일: 미정
+경품명: 미정
+출처: 구글 뉴스(글로벌에픽)
+태그: 댓글
+https://news.google.com/rss/articles/CBMifEFVX3lxTE5uS1dpRlFTWEpEeGtFZDl0a0tJRTNSRmxoOVRyc2d1MFZqalFqV0puWUNSMkZHRzNmRkhYZmNFT2pzQ18zVmU3NnNRc1FNR1NBNmdQZzRoQXBaZ28zMVBkLVh0UTZ0X3BlYmsxN2VLSVFqYXlWUzZzaElldzI</description>
+      <category>기타</category>
+      <dropradar:eventName>‘2026 K예술영재 프로젝트’, 내년 1월 페스티벌 개최...연말 맞아 응원 댓글 이벤트 진행</dropradar:eventName>
+      <dropradar:startDate>미정</dropradar:startDate>
+      <dropradar:endDate>미정</dropradar:endDate>
+      <dropradar:announceDate>미정</dropradar:announceDate>
+      <dropradar:prizeName>미정</dropradar:prizeName>
+    </item>
+    <item>
+      <title>Q가 없는 QnA 그리고 구독자 이벤트</title>
+      <link>https://news.google.com/rss/articles/CBMiO0FVX3lxTE1ZUnBCeE54SE5kRHVGQjBlR0NFakFxdlpnZzh1SFI3eHJVbmRRUXRBVFZ5NzJHQ0JaTElz</link>
+      <guid isPermaLink="false">google_news:99a4c9f1262b1953</guid>
+      <pubDate>Fri, 18 Dec 2026 09:00:00 +0900</pubDate>
+      <description>이벤트명: Q가 없는 QnA 그리고 구독자 이벤트
+시작일: 미정
+종료일: 미정
+발표일: 미정
+경품명: 미정
+출처: 구글 뉴스(Howl.Link)
+https://news.google.com/rss/articles/CBMiO0FVX3lxTE1ZUnBCeE54SE5kRHVGQjBlR0NFakFxdlpnZzh1SFI3eHJVbmRRUXRBVFZ5NzJHQ0JaTElz</description>
+      <category>기타</category>
+      <dropradar:eventName>Q가 없는 QnA 그리고 구독자 이벤트</dropradar:eventName>
+      <dropradar:startDate>미정</dropradar:startDate>
+      <dropradar:endDate>미정</dropradar:endDate>
+      <dropradar:announceDate>미정</dropradar:announceDate>
+      <dropradar:prizeName>미정</dropradar:prizeName>
+    </item>
+    <item>
+      <title>명륜진사갈비, 연말 모임 ‘결제자 룰렛’ 이벤트 진행</title>
+      <link>https://news.google.com/rss/articles/CBMickFVX3lxTE9tQzVHZ24wZXhRVEdEa21sYWVhblNBVC1HcjZ0dG9Qa1UyVElmSThiTURocTRjaDhfcU1SQW00cDBKQ0xEVm44WmpVYWF5QzBBSzJOd3FpRnNUVXdUbGlraGNtYTNuSEdIOWxRQWtJcTA1Z9IBckFVX3lxTE9tQzVHZ24wZXhRVEdEa21sYWVhblNBVC1HcjZ0dG9Qa1UyVElmSThiTURocTRjaDhfcU1SQW00cDBKQ0xEVm44WmpVYWF5QzBBSzJOd3FpRnNUVXdUbGlraGNtYTNuSEdIOWxRQWtJcTA1Zw</link>
+      <guid isPermaLink="false">google_news:bc5921cab76b5b33</guid>
+      <pubDate>Fri, 18 Dec 2026 09:00:00 +0900</pubDate>
+      <description>이벤트명: 명륜진사갈비, 연말 모임 ‘결제자 룰렛’ 이벤트 진행
+시작일: 미정
+종료일: 미정
+발표일: 미정
+경품명: 미정
+출처: 구글 뉴스(메가경제)
+태그: 구매필요, 룰렛
+https://news.google.com/rss/articles/CBMickFVX3lxTE9tQzVHZ24wZXhRVEdEa21sYWVhblNBVC1HcjZ0dG9Qa1UyVElmSThiTURocTRjaDhfcU1SQW00cDBKQ0xEVm44WmpVYWF5QzBBSzJOd3FpRnNUVXdUbGlraGNtYTNuSEdIOWxRQWtJcTA1Z9IBckFVX3lxTE9tQzVHZ24wZXhRVEdEa21sYWVhblNBVC1HcjZ0dG9Qa1UyVElmSThiTURocTRjaDhfcU1SQW00cDBKQ0xEVm44WmpVYWF5QzBBSzJOd3FpRnNUVXdUbGlraGNtYTNuSEdIOWxRQWtJcTA1Zw</description>
+      <category>기타</category>
+      <dropradar:eventName>명륜진사갈비, 연말 모임 ‘결제자 룰렛’ 이벤트 진행</dropradar:eventName>
+      <dropradar:startDate>미정</dropradar:startDate>
+      <dropradar:endDate>미정</dropradar:endDate>
+      <dropradar:announceDate>미정</dropradar:announceDate>
+      <dropradar:prizeName>미정</dropradar:prizeName>
+    </item>
+    <item>
+      <title>진안군, 602명에게 혜택 팡팡! 고향사랑기부제 대규모 연말 이벤트 실시</title>
+      <link>https://news.google.com/rss/articles/CBMiZkFVX3lxTFB2UU1CU0MwdEJzUXR5dzYzZThESHhsNF9nSWdzWndxLUdYRGszbWplV21WZ3FtU1F5aHBRRVhLTEd0T0xNeG9IZmNmSUpPaDd3amw2bjRyMGNZR2VlRWh4aFp5SXppQQ</link>
+      <guid isPermaLink="false">google_news:5d207675d4d46bce</guid>
+      <pubDate>Fri, 18 Dec 2026 09:00:00 +0900</pubDate>
+      <description>이벤트명: 진안군, 602명에게 혜택 팡팡! 고향사랑기부제 대규모 연말 이벤트 실시
+시작일: 미정
+종료일: 미정
+발표일: 미정
+경품명: 미정
+출처: 구글 뉴스(한국미디어뉴스)
+https://news.google.com/rss/articles/CBMiZkFVX3lxTFB2UU1CU0MwdEJzUXR5dzYzZThESHhsNF9nSWdzWndxLUdYRGszbWplV21WZ3FtU1F5aHBRRVhLTEd0T0xNeG9IZmNmSUpPaDd3amw2bjRyMGNZR2VlRWh4aFp5SXppQQ</description>
+      <category>기타</category>
+      <dropradar:eventName>진안군, 602명에게 혜택 팡팡! 고향사랑기부제 대규모 연말 이벤트 실시</dropradar:eventName>
+      <dropradar:startDate>미정</dropradar:startDate>
+      <dropradar:endDate>미정</dropradar:endDate>
+      <dropradar:announceDate>미정</dropradar:announceDate>
+      <dropradar:prizeName>미정</dropradar:prizeName>
+    </item>
+    <item>
+      <title>JW 메리어트 서울, 연말 투숙객 추첨에 리모와 캐리어 등 600만 원 상당 경품</title>
+      <link>https://news.google.com/rss/articles/CBMibEFVX3lxTE1XczlDMDVubWQxT3JHMzlnM2RFOHRPUDBtWUdyTjQxeG1iTExVS2g1cFFoSTRvNjY1NE90eEVaMGxtOGlEMTNLTTZPR2swb3VOcDAtOHFsc0FoalFRYmxoUW5rQTc0dF9UUzg3ZQ</link>
+      <guid isPermaLink="false">google_news:dadb1ecb6caeac3c</guid>
+      <pubDate>Fri, 18 Dec 2026 09:00:00 +0900</pubDate>
+      <description>이벤트명: JW 메리어트 서울, 연말 투숙객 추첨에 리모와 캐리어 등 600만 원 상당 경품
+시작일: 미정
+종료일: 미정
+발표일: 미정
+경품명: 미정
+출처: 구글 뉴스(뉴스탭)
+https://news.google.com/rss/articles/CBMibEFVX3lxTE1XczlDMDVubWQxT3JHMzlnM2RFOHRPUDBtWUdyTjQxeG1iTExVS2g1cFFoSTRvNjY1NE90eEVaMGxtOGlEMTNLTTZPR2swb3VOcDAtOHFsc0FoalFRYmxoUW5rQTc0dF9UUzg3ZQ</description>
+      <category>기타</category>
+      <dropradar:eventName>JW 메리어트 서울, 연말 투숙객 추첨에 리모와 캐리어 등 600만 원 상당 경품</dropradar:eventName>
+      <dropradar:startDate>미정</dropradar:startDate>
+      <dropradar:endDate>미정</dropradar:endDate>
+      <dropradar:announceDate>미정</dropradar:announceDate>
+      <dropradar:prizeName>미정</dropradar:prizeName>
     </item>
   </channel>
 </rss>

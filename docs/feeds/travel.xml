@@ -1,28 +1,67 @@
 <?xml version='1.0' encoding='utf-8'?>
-<rss version="2.0">
+<rss xmlns:dropradar="https://devtoxa.github.io/drop-radar/ns" version="2.0">
   <channel>
     <title>DropRadar - 여행·숙박</title>
     <link>https://devtoxa.github.io/drop-radar/feeds/travel.xml</link>
     <description>여행·숙박 경품 응모 이벤트</description>
     <language>ko-KR</language>
-    <lastBuildDate>Fri, 18 Dec 2026 10:42:39 +0900</lastBuildDate>
+    <lastBuildDate>Fri, 18 Dec 2026 11:01:28 +0900</lastBuildDate>
     <item>
       <title>롯데호텔 제주 크리스마스·연말연시 특별 이벤트</title>
       <link>https://news.google.com/rss/articles/CBMiZ0FVX3lxTE56a0hILXFtaEQtM0NMTWZvdk9vd2ZlMXlKTFVEdFlaa2ROWXIwTVQwQWVVLVJITmhvbXN4U28zbDRQWlVqeVJLaVJaMm5YUVpHYlVfZG14MS1nZE9VdjlDdTdCMnduckk</link>
       <guid isPermaLink="false">google_news:273645ab3de68ab4</guid>
       <pubDate>Fri, 18 Dec 2026 09:00:00 +0900</pubDate>
-      <description>출처: 구글 뉴스(제민일보)
+      <description>이벤트명: 롯데호텔 제주 크리스마스·연말연시 특별 이벤트
+시작일: 미정
+종료일: 미정
+발표일: 미정
+경품명: 미정
+출처: 구글 뉴스(제민일보)
 https://news.google.com/rss/articles/CBMiZ0FVX3lxTE56a0hILXFtaEQtM0NMTWZvdk9vd2ZlMXlKTFVEdFlaa2ROWXIwTVQwQWVVLVJITmhvbXN4U28zbDRQWlVqeVJLaVJaMm5YUVpHYlVfZG14MS1nZE9VdjlDdTdCMnduckk</description>
       <category>여행·숙박</category>
+      <dropradar:eventName>롯데호텔 제주 크리스마스·연말연시 특별 이벤트</dropradar:eventName>
+      <dropradar:startDate>미정</dropradar:startDate>
+      <dropradar:endDate>미정</dropradar:endDate>
+      <dropradar:announceDate>미정</dropradar:announceDate>
+      <dropradar:prizeName>미정</dropradar:prizeName>
     </item>
     <item>
       <title>"호텔·셰프 요리부터 인기 간편식까지"…신세계라이브쇼핑, 연말 '미식' 행사</title>
       <link>https://news.google.com/rss/articles/CBMicEFVX3lxTE9XSmZLbElZSHRHZUNqSlcyS3Bid0FKNk5LVHNCblhzUnVFMkhNZHlmOFEyb3kxUzVqQTVFVXg0S2xyejlJb0lBWEZjVXV4R0x1aU9GUnNraUtHSHRwNVRZVHcyR3l2dzN1dnIzem5neGU</link>
       <guid isPermaLink="false">google_news:61164106d12919b8</guid>
       <pubDate>Fri, 18 Dec 2026 09:00:00 +0900</pubDate>
-      <description>출처: 구글 뉴스(신아일보)
+      <description>이벤트명: "호텔·셰프 요리부터 인기 간편식까지"…신세계라이브쇼핑, 연말 '미식' 행사
+시작일: 미정
+종료일: 미정
+발표일: 미정
+경품명: 미정
+출처: 구글 뉴스(신아일보)
 https://news.google.com/rss/articles/CBMicEFVX3lxTE9XSmZLbElZSHRHZUNqSlcyS3Bid0FKNk5LVHNCblhzUnVFMkhNZHlmOFEyb3kxUzVqQTVFVXg0S2xyejlJb0lBWEZjVXV4R0x1aU9GUnNraUtHSHRwNVRZVHcyR3l2dzN1dnIzem5neGU</description>
       <category>여행·숙박</category>
+      <dropradar:eventName>"호텔·셰프 요리부터 인기 간편식까지"…신세계라이브쇼핑, 연말 '미식' 행사</dropradar:eventName>
+      <dropradar:startDate>미정</dropradar:startDate>
+      <dropradar:endDate>미정</dropradar:endDate>
+      <dropradar:announceDate>미정</dropradar:announceDate>
+      <dropradar:prizeName>미정</dropradar:prizeName>
+    </item>
+    <item>
+      <title>비엣뱅크는 매달 진행되는 "즐거움 쌓기 - 즐거움 가득한 여행" 이벤트의 당첨자 20명을 선정했습니다.</title>
+      <link>https://news.google.com/rss/articles/CBMioAFBVV95cUxPdkoyN0Z1eXcyUTM4TEx6RFplQjRFd2lmSHlFcUtYZEk1R2gxb29veDE5dWNiTnZWM0V5LUlBTVBVTVI3NVBHZHYtUlpMU0ZtaUc3MTFtWVhZOFJpNHQzcGdqbi1kQWhuXzBuMHI2ZDB2OWdjd3E2b281YlQtRnh6d2kyQk56TXFHOEZpQVB0cVE2cnFVd1hwdGM1bDVpRnh0</link>
+      <guid isPermaLink="false">google_news:7bfbc79ba2f10028</guid>
+      <pubDate>Fri, 18 Dec 2026 09:00:00 +0900</pubDate>
+      <description>이벤트명: 비엣뱅크는 매달 진행되는 "즐거움 쌓기 - 즐거움 가득한 여행" 이벤트의 당첨자 20명을 선정했습니다.
+시작일: 미정
+종료일: 미정
+발표일: 미정
+경품명: 미정
+출처: 구글 뉴스(Vietnam.vn)
+https://news.google.com/rss/articles/CBMioAFBVV95cUxPdkoyN0Z1eXcyUTM4TEx6RFplQjRFd2lmSHlFcUtYZEk1R2gxb29veDE5dWNiTnZWM0V5LUlBTVBVTVI3NVBHZHYtUlpMU0ZtaUc3MTFtWVhZOFJpNHQzcGdqbi1kQWhuXzBuMHI2ZDB2OWdjd3E2b281YlQtRnh6d2kyQk56TXFHOEZpQVB0cVE2cnFVd1hwdGM1bDVpRnh0</description>
+      <category>여행·숙박</category>
+      <dropradar:eventName>비엣뱅크는 매달 진행되는 "즐거움 쌓기 - 즐거움 가득한 여행" 이벤트의 당첨자 20명을 선정했습니다.</dropradar:eventName>
+      <dropradar:startDate>미정</dropradar:startDate>
+      <dropradar:endDate>미정</dropradar:endDate>
+      <dropradar:announceDate>미정</dropradar:announceDate>
+      <dropradar:prizeName>미정</dropradar:prizeName>
     </item>
   </channel>
 </rss>

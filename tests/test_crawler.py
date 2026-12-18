@@ -134,8 +134,88 @@ class RssTest(unittest.TestCase):
         node = root.find("./channel/item")
         self.assertIsNotNone(node)
         self.assertIn("10 Dec 2026", node.findtext("pubDate"))
-        self.assertIn("당첨 발표일: 2026-12-28", node.findtext("description"))
+        self.assertIn("발표일: 2026-12-28", node.findtext("description"))
         self.assertEqual(node.findtext("guid"), "danawa:abc")
+
+
+class DateExtractTest(unittest.TestCase):
+    def test_korean_range_and_announce(self):
+        start, end, announce = crawler.extract_event_dates(
+            "이벤트 기간 12월 18일부터 12월 24일까지, 당첨자 발표 12월 28일", TODAY)
+        self.assertEqual((str(start), str(end), str(announce)),
+                         ("2026-12-18", "2026-12-24", "2026-12-28"))
+
+    def test_full_date_deadline_and_announce(self):
+        start, end, announce = crawler.extract_event_dates(
+            "응모는 2026-12-31까지, 발표일: 2027-01-05", TODAY)
+        self.assertIsNone(start)
+        self.assertEqual((str(end), str(announce)), ("2026-12-31", "2027-01-05"))
+
+    def test_slash_range_and_announce_after_date(self):
+        start, end, announce = crawler.extract_event_dates(
+            "12/20~12/27 진행, 12월 30일 발표", TODAY)
+        self.assertEqual((str(start), str(end), str(announce)),
+                         ("2026-12-20", "2026-12-27", "2026-12-30"))
+
+    def test_no_context_no_dates(self):
+        self.assertEqual(crawler.extract_event_dates("경품 이벤트 개최 2026-12-18", TODAY),
+                         (None, None, None))
+
+    def test_day_only_patterns(self):
+        start, end, _ = crawler.extract_event_dates("영주로서 16~20일 연말 쇼핑 이벤트", TODAY)
+        self.assertEqual((str(start), str(end)), ("2026-12-16", "2026-12-20"))
+        _, end, _ = crawler.extract_event_dates("칠성몰서 28일까지 크리스마스 경품 행사", TODAY)
+        self.assertEqual(str(end), "2026-12-28")
+
+    def test_prize_name_extraction(self):
+        self.assertEqual(
+            crawler.extract_prize_name("경품: 네이버페이 1만원권 10명 응모기간 12월"),
+            "네이버페이 1만원권 10명")
+        self.assertEqual(crawler.extract_prize_name("경품 이벤트"), "")
+
+
+class ColumnTest(unittest.TestCase):
+    def test_description_columns_always_visible(self):
+        item = make(announce=None, end=None)
+        item["start_date"] = None
+        item["prize"] = ""
+        desc = crawler.item_description(item)
+        lines = desc.splitlines()
+        self.assertEqual(lines[0], "이벤트명: 테스트 경품 이벤트")
+        self.assertEqual(lines[1], "시작일: 미정")
+        self.assertEqual(lines[2], "종료일: 미정")
+        self.assertEqual(lines[3], "발표일: 미정")
+        self.assertEqual(lines[4], "경품명: 미정")
+        self.assertTrue(lines[5].startswith("출처: "))
+
+    def test_namespace_elements_and_name_fields(self):
+        item = crawler.new_item("google_news", "구글 뉴스(X)", "", "테스트 이벤트",
+                                "https://example.com/a", prize="상품권")
+        self.assertEqual(item["event_name"], "테스트 이벤트")
+        self.assertEqual(item["prize_name"], "상품권")
+        item.update({"first_seen": "2026-12-18", "last_seen": "2026-12-18"})
+        data = crawler.build_rss([item], "테스트", "https://example.com/", "설명",
+                                 datetime(2026, 12, 18, 10, 0, tzinfo=crawler.KST))
+        self.assertIn(b"dropradar:eventName", data)
+        self.assertIn(b"dropradar:prizeName", data)
+        root = ET.fromstring(data)
+        ns = {"dropradar": crawler.DROPRADAR_NS}
+        node = root.find("./channel/item")
+        self.assertEqual(node.findtext("dropradar:eventName", namespaces=ns), "테스트 이벤트")
+        self.assertEqual(node.findtext("dropradar:startDate", namespaces=ns), "미정")
+        self.assertEqual(node.findtext("dropradar:prizeName", namespaces=ns), "상품권")
+
+    def test_prune_disabled_sources(self):
+        existing = {
+            "compuzone:1": {**make(guid="compuzone:1"), "source_key": "compuzone"},
+            "quasarzone:2": {**make(guid="quasarzone:2"), "source_key": "quasarzone"},
+            "danawa:3": make(guid="danawa:3"),
+        }
+        config = {"sources": {"compuzone": {"enabled": False},
+                              "quasarzone": {"enabled": False},
+                              "danawa": {"enabled": True}}}
+        kept = crawler.prune_disabled_sources(existing, config)
+        self.assertEqual(list(kept), ["danawa:3"])
 
 
 if __name__ == "__main__":

@@ -1,8 +1,9 @@
 #!/usr/bin/env python3
 """DropRadar 경품 이벤트 RSS 수집기.
 
-다나와·퀘이사존·컴퓨존 이벤트와 구글 뉴스 검색 RSS에서 경품 응모 이벤트를
-모아 docs/rss.xml, docs/feeds/<category>.xml, docs/data.json 을 생성한다.
+구글 뉴스 검색 RSS를 주력으로, 정상 동작하는 다나와 이벤트를 함께 모아
+docs/rss.xml, docs/feeds/<category>.xml, docs/data.json 을 생성한다.
+(컴퓨존·퀘이사존 파서는 남아 있지만 config에서 비활성화돼 있다.)
 Python 표준 라이브러리만 사용한다.
 
 누적 규칙:
@@ -33,6 +34,8 @@ ROOT = Path(__file__).resolve().parent
 KST = timezone(timedelta(hours=9))
 USER_AGENT = "DropRadar/1.0 (personal RSS aggregator; +https://github.com/devtoxa/drop-radar)"
 RETENTION_DAYS = 14
+DROPRADAR_NS = "https://devtoxa.github.io/drop-radar/ns"
+ET.register_namespace("dropradar", DROPRADAR_NS)
 
 CATEGORIES = {
     "pc-it": "PC/IT",
@@ -150,6 +153,127 @@ def parse_korean_date(text: str, today: date) -> date | None:
     return candidate
 
 
+# 날짜 토큰: 2026-12-24 / 2026.12.24 / 2026년 12월 24일 / 12월 24일 / 12/24
+DATE_TOKEN = (
+    r"(?:20\d{2}[.\-/년]\s*\d{1,2}[.\-/월]\s*\d{1,2}일?"
+    r"|\d{1,2}월\s*\d{1,2}일"
+    r"|\d{1,2}/\d{1,2})"
+)
+
+
+def parse_date_token(token: str, today: date) -> date | None:
+    token = token.strip()
+    d = parse_date(token)
+    if d:
+        return d
+    d = parse_korean_date(token, today)
+    if d:
+        return d
+    m = re.fullmatch(r"(\d{1,2})/(\d{1,2})", token)
+    if m:
+        return parse_korean_date(f"{m.group(1)}월 {m.group(2)}일", today)
+    return None
+
+
+def extract_event_dates(text: str, today: date) -> tuple[date | None, date | None, date | None]:
+    """텍스트에서 (시작일, 종료일, 발표일)을 문맥 패턴으로만 추출한다.
+
+    날짜를 추정해 만들지 않는다. 문맥(기간/마감/발표 등)이 없는 맨 날짜는
+    기사 발행일일 수 있어 무시한다.
+    """
+    text = re.sub(r"\s+", " ", text or "")
+    start = end = announce = None
+
+    # 발표일: "당첨자 발표 12월 28일", "발표일: 2026-12-28", "12월 28일 발표"
+    m = re.search(r"(?:당첨자?\s*발표|발표일|당첨\s*안내)\s*[:：]?\s*(" + DATE_TOKEN + r")", text)
+    if not m:
+        m = re.search(r"(" + DATE_TOKEN + r")\s*(?:에\s*)?(?:당첨자?\s*)?발표", text)
+    if m:
+        announce = parse_date_token(m.group(1), today)
+
+    # 기간 범위: "12월 18일 ~ 12월 24일", "12/18부터 12/24까지", "2026-12-18 - 2026-12-24"
+    m = re.search(
+        r"(" + DATE_TOKEN + r")\s*(?:부터)?\s*[~～\-–]\s*(" + DATE_TOKEN + r")", text)
+    if not m:
+        m = re.search(r"(" + DATE_TOKEN + r")\s*부터\s*(" + DATE_TOKEN + r")\s*까지", text)
+    if m:
+        start = parse_date_token(m.group(1), today)
+        end = parse_date_token(m.group(2), today)
+        if start and end and end < start:
+            try:
+                end = date(end.year + 1, end.month, end.day)
+            except ValueError:
+                end = None
+
+    # 종료일만: "~12월 24일까지", "마감 12월 24일", "응모기간 ... 12월 24일"
+    if end is None:
+        m = re.search(r"(" + DATE_TOKEN + r")\s*까지", text)
+        if not m:
+            m = re.search(r"(?:마감|종료|응모\s*기간|참여\s*기간|이벤트\s*기간)[^0-9]{0,12}(" + DATE_TOKEN + r")", text)
+        if m:
+            cand = parse_date_token(m.group(1), today)
+            if cand and cand != announce:
+                end = cand
+
+    # 시작일만: "12월 18일부터", "시작 12월 18일"
+    if start is None:
+        m = re.search(r"(" + DATE_TOKEN + r")\s*부터", text)
+        if not m:
+            m = re.search(r"(?:시작일|개시일)\s*[:：]?\s*(" + DATE_TOKEN + r")", text)
+        if m:
+            cand = parse_date_token(m.group(1), today)
+            if cand and cand != announce and cand != end:
+                start = cand
+    # 일 단위 표기: "16~20일", "28일까지" (월 생략 시 이번 달, 지났으면 다음 달)
+    def day_only(day: int) -> date | None:
+        if not 1 <= day <= 31:
+            return None
+        year, month = today.year, today.month
+        if day < today.day:
+            month += 1
+            if month > 12:
+                year, month = year + 1, 1
+        try:
+            return date(year, month, day)
+        except ValueError:
+            return None
+
+    if start is None and end is None:
+        m = re.search(r"(?<![0-9월])(\d{1,2})\s*[~～]\s*(\d{1,2})일", text)
+        if m:
+            d1, d2 = int(m.group(1)), int(m.group(2))
+            try:
+                cand_start = date(today.year, today.month, d1)
+                cand_end = date(today.year, today.month, d2)
+            except ValueError:
+                cand_start = cand_end = None
+            if cand_start and cand_end:
+                if cand_end < today:  # 이미 끝난 범위면 다음 달 행사로 본다
+                    cand_start, cand_end = day_only(d1), day_only(d2)
+                start, end = cand_start, cand_end
+    if end is None:
+        m = re.search(r"(?<![0-9월])(\d{1,2})일까지", text)
+        if m:
+            cand = day_only(int(m.group(1)))
+            if cand and cand != announce:
+                end = cand
+    return start, end, announce
+
+
+def extract_prize_name(text: str) -> str:
+    """본문에서 경품명을 문맥 패턴으로만 추출한다. 못 찾으면 빈 문자열."""
+    text = re.sub(r"\s+", " ", text or "")
+    m = re.search(r"경품\s*[:：]\s*(.+?)(?:응모\s*기간|참여\s*기간|이벤트\s*기간|당첨자|자세한|참여\s*방법|$)", text)
+    if m:
+        prize = m.group(1).strip(" .·ㆍ")[:200]
+        if len(prize) >= 2:
+            return prize
+    m = re.search(r"([가-힣A-Za-z0-9][가-힣A-Za-z0-9 ,·/()\-]{1,50}?)(?:을|를)?\s*경품으로\s*(?:증정|제공|드립니다|준비)", text)
+    if m:
+        return m.group(1).strip()[:200]
+    return ""
+
+
 def normalize_url(url: str) -> str:
     parts = urllib.parse.urlsplit(url.strip())
     query = urllib.parse.parse_qsl(parts.query)
@@ -204,16 +328,19 @@ def is_excluded(title: str) -> bool:
 def new_item(source, source_name, source_id, title, url, start=None, end=None,
              announce=None, prize="", default_category="etc", extra_tags_text=""):
     title = re.sub(r"\s*\(새 창\)\s*$", "", title).strip()
+    prize = (prize or "").strip()
     return {
         "guid": make_guid(source, source_id, url),
         "title": title,
+        "event_name": title,
         "url": normalize_url(url),
         "source": source_name,
         "source_key": source,
         "start_date": start.isoformat() if start else None,
         "end_date": end.isoformat() if end else None,
         "announce_date": announce.isoformat() if announce else None,
-        "prize": (prize or "").strip(),
+        "prize": prize,
+        "prize_name": prize,
         "category": classify(title, prize, default_category),
         "tags": make_tags(title, extra_tags_text),
     }
@@ -419,8 +546,12 @@ def parse_compuzone_detail(detail_html: str, event_no: str, url: str, start, end
 # ---------------------------------------------------------------- 구글 뉴스
 
 def collect_google_news(cfg: dict, existing: dict, today: date) -> list[dict]:
-    delay = cfg.get("delay", 0.4)
+    delay = cfg.get("delay", 1.5)
+    fetch_original = cfg.get("fetch_original", True)
+    original_budget = cfg.get("max_original_fetches", 80)
+    original_delay = cfg.get("original_delay", 0.3)
     items = []
+    seen_guids = set()
     for query in cfg.get("queries", []):
         url = ("https://news.google.com/rss/search?q=" + urllib.parse.quote(query)
                + "&hl=ko&gl=KR&ceid=KR:ko")
@@ -428,6 +559,10 @@ def collect_google_news(cfg: dict, existing: dict, today: date) -> list[dict]:
             xml_text = fetch(url, delay=delay)
         except Exception as e:  # noqa: BLE001
             log(f"[google_news] 검색 실패 '{query}': {e}")
+            if "429" in str(e):
+                delay = min(delay * 2, 10.0)
+                log(f"[google_news] 429 감지, 검색 간격을 {delay}초로 늘림")
+                time.sleep(delay)
             continue
         try:
             root = ET.fromstring(xml_text)
@@ -439,22 +574,42 @@ def collect_google_news(cfg: dict, existing: dict, today: date) -> list[dict]:
             title = (node.findtext("title") or "").strip()
             link = (node.findtext("link") or "").strip()
             source_name = (node.findtext("source") or "구글 뉴스").strip()
+            description = clean_text(node.findtext("description") or "")
             if not title or not link:
                 continue
             # 제목 끝의 " - 언론사" 제거
             title = re.sub(r"\s+-\s+[^-]{1,30}$", "", title).strip()
             if is_excluded(title):
                 continue
-            # '경품'만 언급한 일반 기사(봇테크 등)를 거르기 위해 행사 신호를 요구한다.
+            # '경품'만 언급한 일반 기사를 거르기 위해 행사 신호를 요구한다.
             if not any(s in title for s in ["이벤트", "추첨", "응모", "증정", "행사", "퀴즈", "룰렛", "체험단"]):
                 continue
-            start, end = parse_period(title)
-            announce = None
-            m = re.search(r"발표[^0-9]*(20\d{2}[.\-/]\d{1,2}[.\-/]\d{1,2})", title)
-            if m:
-                announce = parse_date(m.group(1))
+            guid = make_guid("google_news", "", link)
+            if guid in seen_guids:
+                continue
+            seen_guids.add(guid)
+            start, end, announce = extract_event_dates(f"{title} {description}", today)
+            prize = extract_prize_name(f"{title} {description}")
+            old = existing.get(guid)
+            if old:
+                start = start or parse_date(old.get("start_date") or "")
+                end = end or parse_date(old.get("end_date") or "")
+                announce = announce or parse_date(old.get("announce_date") or "")
+                prize = prize or old.get("prize", "")
+            # 날짜/경품이 비어 있으면 원본 기사를 열어 본문에서 추출한다.
+            if fetch_original and original_budget > 0 and (end is None or announce is None or not prize):
+                original_budget -= 1
+                try:
+                    article = clean_text(fetch(link, delay=original_delay, timeout=12))[:30000]
+                    a_start, a_end, a_announce = extract_event_dates(article, today)
+                    start = start or a_start
+                    end = end or a_end
+                    announce = announce or a_announce
+                    prize = prize or extract_prize_name(article)
+                except Exception as e:  # noqa: BLE001 - 원본 실패는 무시
+                    log(f"[google_news] 원본 추출 실패 {link[:80]}: {e}")
             item = new_item("google_news", f"구글 뉴스({source_name})", "", title, link,
-                            start, end, announce, default_category="etc")
+                            start, end, announce, prize=prize, default_category="etc")
             items.append(item)
             count += 1
         log(f"[google_news] '{query}': {count}건")
@@ -473,6 +628,33 @@ COLLECTORS = {
 
 def normalize_title(title: str) -> str:
     return re.sub(r"[^0-9a-z가-힣]", "", title.lower())
+
+
+def ensure_item_fields(item: dict) -> dict:
+    """기존 아카이브 항목에 event_name/prize_name 컬럼을 채운다."""
+    item = dict(item)
+    item["event_name"] = item.get("event_name") or item.get("title", "")
+    item["prize_name"] = item.get("prize_name") or item.get("prize", "")
+    return item
+
+
+def prune_disabled_sources(existing: dict, config: dict) -> dict:
+    """config에서 꺼진 소스의 아카이브 항목을 제거한다(되살아나지 않게)."""
+    disabled = {name for name, cfg in config.get("sources", {}).items()
+                if not cfg.get("enabled", True)}
+    if not disabled:
+        return existing
+    kept = {}
+    removed = 0
+    for guid, item in existing.items():
+        source_key = item.get("source_key") or guid.split(":", 1)[0]
+        if source_key in disabled:
+            removed += 1
+            continue
+        kept[guid] = item
+    if removed:
+        log(f"[prune] 비활성 소스 {sorted(disabled)} 항목 {removed}건 제거")
+    return kept
 
 
 def merge_items(existing: dict, collected: list[dict], today: date) -> dict:
@@ -495,10 +677,12 @@ def merge_items(existing: dict, collected: list[dict], today: date) -> dict:
         if guid in merged:
             old = merged[guid]
             updated = {**old}
-            for field in ["title", "url", "source", "start_date", "end_date",
-                          "announce_date", "prize", "category", "tags"]:
+            for field in ["title", "event_name", "url", "source", "start_date", "end_date",
+                          "announce_date", "prize", "prize_name", "category", "tags"]:
                 if item.get(field):
                     updated[field] = item[field]
+            updated["event_name"] = updated.get("title", "")
+            updated["prize_name"] = updated.get("prize", "")
             updated["last_seen"] = today.isoformat()
             merged[guid] = updated
         else:
@@ -519,14 +703,14 @@ def in_feed(item: dict, today: date) -> bool:
 
 
 def item_description(item: dict) -> str:
-    lines = []
-    if item.get("start_date") or item.get("end_date"):
-        lines.append(f"기간: {item.get('start_date') or '?'} ~ {item.get('end_date') or '?'}")
-    if item.get("announce_date"):
-        lines.append(f"당첨 발표일: {item['announce_date']}")
-    if item.get("prize"):
-        lines.append(f"경품: {item['prize']}")
-    lines.append(f"출처: {item.get('source', '')}")
+    lines = [
+        f"이벤트명: {item.get('event_name') or item.get('title') or '미정'}",
+        f"시작일: {item.get('start_date') or '미정'}",
+        f"종료일: {item.get('end_date') or '미정'}",
+        f"발표일: {item.get('announce_date') or '미정'}",
+        f"경품명: {item.get('prize_name') or item.get('prize') or '미정'}",
+        f"출처: {item.get('source', '')}",
+    ]
     if item.get("tags"):
         lines.append("태그: " + ", ".join(item["tags"]))
     lines.append(item["url"])
@@ -552,6 +736,13 @@ def build_rss(items: list[dict], title: str, link: str, description: str, now: d
         ET.SubElement(node, "pubDate").text = format_datetime(pub)
         ET.SubElement(node, "description").text = item_description(item)
         ET.SubElement(node, "category").text = CATEGORIES.get(item.get("category", "etc"), "기타")
+        ET.SubElement(node, f"{{{DROPRADAR_NS}}}eventName").text = (
+            item.get("event_name") or item.get("title") or "미정")
+        ET.SubElement(node, f"{{{DROPRADAR_NS}}}startDate").text = item.get("start_date") or "미정"
+        ET.SubElement(node, f"{{{DROPRADAR_NS}}}endDate").text = item.get("end_date") or "미정"
+        ET.SubElement(node, f"{{{DROPRADAR_NS}}}announceDate").text = item.get("announce_date") or "미정"
+        ET.SubElement(node, f"{{{DROPRADAR_NS}}}prizeName").text = (
+            item.get("prize_name") or item.get("prize") or "미정")
     ET.indent(rss, space="  ")
     return ET.tostring(rss, encoding="utf-8", xml_declaration=True)
 
@@ -583,6 +774,8 @@ def main(argv=None) -> int:
         except (json.JSONDecodeError, KeyError) as e:
             log(f"[warn] 기존 data.json 읽기 실패, 새로 시작: {e}")
 
+    existing = {g: ensure_item_fields(i) for g, i in prune_disabled_sources(existing, config).items()}
+
     collected: list[dict] = []
     stats = {}
     for name, cfg in config.get("sources", {}).items():
@@ -602,14 +795,14 @@ def main(argv=None) -> int:
             log(f"[{name}] 수집 실패: {e}")
 
     merged = merge_items(existing, collected, today)
-    all_items = sort_items(list(merged.values()))
+    all_items = sort_items([ensure_item_fields(i) for i in merged.values()])
     feed_items = [i for i in all_items if in_feed(i, today)]
 
     base_url = config.get("base_url", "").rstrip("/") + "/"
     site_title = config.get("title", "DropRadar")
     (docs / "rss.xml").write_bytes(build_rss(
         feed_items, site_title, base_url,
-        "사람들이 좋아할 만한 경품 응모 이벤트 모음 (다나와·퀘이사존·컴퓨존·구글 뉴스)", now))
+        "사람들이 좋아할 만한 경품 응모 이벤트 모음 (구글 뉴스·다나와)", now))
     for slug, label in CATEGORIES.items():
         cat_items = [i for i in feed_items if i.get("category") == slug]
         (docs / "feeds" / f"{slug}.xml").write_bytes(build_rss(

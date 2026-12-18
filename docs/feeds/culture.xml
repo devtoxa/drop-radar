@@ -1,19 +1,48 @@
 <?xml version='1.0' encoding='utf-8'?>
-<rss version="2.0">
+<rss xmlns:dropradar="https://devtoxa.github.io/drop-radar/ns" version="2.0">
   <channel>
     <title>DropRadar - 문화·티켓</title>
     <link>https://devtoxa.github.io/drop-radar/feeds/culture.xml</link>
     <description>문화·티켓 경품 응모 이벤트</description>
     <language>ko-KR</language>
-    <lastBuildDate>Fri, 18 Dec 2026 10:42:39 +0900</lastBuildDate>
+    <lastBuildDate>Fri, 18 Dec 2026 11:01:28 +0900</lastBuildDate>
     <item>
       <title>[영화로운 30년]CGV 창립 30주년, 영화 추억 되살릴 특별 이벤트 쏟아진다</title>
       <link>https://news.google.com/rss/articles/CBMicEFVX3lxTE15b0E4NDBtX183N05RT01nRjd5djFTUkFEc0g3dUoyMDBHTkhPT2R1dV9iTG9LWE1BcUkwOHZqNE9EUDVoVVpYQWRoRS1PLVh5a2MtdUlkYWVRTGV1OVBVQy1YbUpuWmpENnZyYVFwRzc</link>
       <guid isPermaLink="false">google_news:7ac938ebdde11d46</guid>
       <pubDate>Fri, 18 Dec 2026 09:00:00 +0900</pubDate>
-      <description>출처: 구글 뉴스(전국뉴스)
+      <description>이벤트명: [영화로운 30년]CGV 창립 30주년, 영화 추억 되살릴 특별 이벤트 쏟아진다
+시작일: 미정
+종료일: 미정
+발표일: 미정
+경품명: 미정
+출처: 구글 뉴스(전국뉴스)
 https://news.google.com/rss/articles/CBMicEFVX3lxTE15b0E4NDBtX183N05RT01nRjd5djFTUkFEc0g3dUoyMDBHTkhPT2R1dV9iTG9LWE1BcUkwOHZqNE9EUDVoVVpYQWRoRS1PLVh5a2MtdUlkYWVRTGV1OVBVQy1YbUpuWmpENnZyYVFwRzc</description>
       <category>문화·티켓</category>
+      <dropradar:eventName>[영화로운 30년]CGV 창립 30주년, 영화 추억 되살릴 특별 이벤트 쏟아진다</dropradar:eventName>
+      <dropradar:startDate>미정</dropradar:startDate>
+      <dropradar:endDate>미정</dropradar:endDate>
+      <dropradar:announceDate>미정</dropradar:announceDate>
+      <dropradar:prizeName>미정</dropradar:prizeName>
+    </item>
+    <item>
+      <title>제주신화월드, 연말 관광객 맞이…크리스마스 공연·쇼핑·경품 행사 다채</title>
+      <link>https://news.google.com/rss/articles/CBMiakFVX3lxTFBHMDctamw2Ti0xTHBXbE5tRlExSHRYRHJJM2dZV0sxNlZ1LWJ6S1FTRGRPZTR1VzR2dEVpOFdleElOVmRXa3hldWlBTVZXU3R6OUFHM3E0ZHpkTnFfaDYzSl9OUDJyU3o1WEHSAW5BVV95cUxOTU9Wblc0X2pWT3VLUmVzUElKUmg0ZW1hNnpxT1FnYlNld2djZ3BVTWJ4SVNNZXNrY2tTeUp1Yk5ja0ZNZ1pEbkJicEZPWTc4RWNZODJ4ZW5La3l3VkhRRkZ5N0ZURW56Wm9zclBuQQ</link>
+      <guid isPermaLink="false">google_news:57d285d339b9e165</guid>
+      <pubDate>Fri, 18 Dec 2026 09:00:00 +0900</pubDate>
+      <description>이벤트명: 제주신화월드, 연말 관광객 맞이…크리스마스 공연·쇼핑·경품 행사 다채
+시작일: 미정
+종료일: 미정
+발표일: 미정
+경품명: 미정
+출처: 구글 뉴스(제주뉴스)
+https://news.google.com/rss/articles/CBMiakFVX3lxTFBHMDctamw2Ti0xTHBXbE5tRlExSHRYRHJJM2dZV0sxNlZ1LWJ6S1FTRGRPZTR1VzR2dEVpOFdleElOVmRXa3hldWlBTVZXU3R6OUFHM3E0ZHpkTnFfaDYzSl9OUDJyU3o1WEHSAW5BVV95cUxOTU9Wblc0X2pWT3VLUmVzUElKUmg0ZW1hNnpxT1FnYlNld2djZ3BVTWJ4SVNNZXNrY2tTeUp1Yk5ja0ZNZ1pEbkJicEZPWTc4RWNZODJ4ZW5La3l3VkhRRkZ5N0ZURW56Wm9zclBuQQ</description>
+      <category>문화·티켓</category>
+      <dropradar:eventName>제주신화월드, 연말 관광객 맞이…크리스마스 공연·쇼핑·경품 행사 다채</dropradar:eventName>
+      <dropradar:startDate>미정</dropradar:startDate>
+      <dropradar:endDate>미정</dropradar:endDate>
+      <dropradar:announceDate>미정</dropradar:announceDate>
+      <dropradar:prizeName>미정</dropradar:prizeName>
     </item>
   </channel>
 </rss>

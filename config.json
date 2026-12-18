@@ -3,7 +3,7 @@
   "sources": {
     "compuzone": {
       "delay": 0.4,
-      "enabled": true,
+      "enabled": false,
       "list_url": "https://www.compuzone.co.kr/event_zone/eventzone_main.htm",
       "max_posts": 90
     },
@@ -13,24 +13,37 @@
       "max_pages": 10
     },
     "google_news": {
-      "delay": 1.0,
+      "delay": 1.5,
       "enabled": true,
       "queries": [
         "\"경품 이벤트\" 응모 when:7d",
         "\"경품 추첨\" 이벤트 when:7d",
         "그래픽카드 OR 키보드 OR 모니터 OR SSD 경품 이벤트 when:7d",
-        "가전 OR 스마트폰 OR 노트북 경품 추첨 when:7d",
+        "게이밍 OR 플레이스테이션 OR 닌텐도 경품 이벤트 when:7d",
+        "가전 OR TV OR 냉장고 OR 세탁기 경품 추첨 when:7d",
+        "스마트폰 OR 노트북 OR 태블릿 OR 워치 경품 이벤트 when:7d",
+        "상품권 OR 기프티콘 OR 네이버페이 경품 이벤트 when:7d",
+        "커피 OR 치킨 OR 배달 쿠폰 경품 이벤트 when:7d",
         "항공권 OR 호텔 OR 숙박 경품 이벤트 when:7d",
-        "자동차 경품 이벤트 응모 when:7d",
-        "상품권 OR 기프티콘 경품 이벤트 when:7d",
-        "화장품 OR 뷰티 경품 이벤트 when:7d",
-        "영화 OR 공연 티켓 경품 이벤트 when:7d",
-        "컴퓨존 OR 다나와 OR 퀘이사존 경품 이벤트 when:7d"
-      ]
+        "여행 OR 리조트 OR 캠핑 경품 이벤트 when:7d",
+        "자동차 OR 전기차 경품 이벤트 응모 when:7d",
+        "화장품 OR 뷰티 OR 향수 경품 이벤트 when:7d",
+        "패션 OR 의류 OR 신발 경품 이벤트 when:7d",
+        "영화 OR 공연 OR 콘서트 티켓 경품 이벤트 when:7d",
+        "공공기관 경품 이벤트 퀴즈 OR 설문 when:7d",
+        "설문조사 경품 추첨 이벤트 when:7d",
+        "퀴즈 이벤트 경품 응모 when:7d",
+        "댓글 이벤트 경품 추첨 when:7d",
+        "룰렛 이벤트 경품 when:7d",
+        "체험단 모집 이벤트 경품 when:7d"
+      ],
+      "fetch_original": true,
+      "max_original_fetches": 80,
+      "original_delay": 0.3
     },
     "quasarzone": {
       "delay": 0.4,
-      "enabled": true,
+      "enabled": false,
       "list_url": "https://quasarzone.com/bbs/qe_event",
       "max_posts": 30
     }
