@@ -5046,8 +5046,9 @@ class _CalendarViewState extends State<CalendarView> {
   ) {
     final isFav = widget.favoriteIds.contains(e.id);
     final expired = isExpiredEvent(e, widget.feedIds);
-    // 모달 날짜 자체가 지났으면 이벤트가 진행 중이어도 행을 회색으로 표시한다.
-    final pastDay = expired || _isPastDay(day);
+    // 기간이 남은 이벤트는 모달 날짜가 지났어도 행을 회색으로 만들지 않는다.
+    // 지난 날짜 줄만 PeriodLines에서 회색으로 표시한다.
+    final pastDay = expired;
     final name = prizeLabel(e);
     final sub = e.displayName != name ? e.displayName : e.category;
     return Container(
