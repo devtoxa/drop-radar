@@ -1,7 +1,11 @@
 import 'dart:convert';
 import 'dart:math' as math;
 
+import 'package:flutter/foundation.dart' show kIsWeb;
+import 'package:flutter/services.dart' show SystemNavigator;
 import 'package:material_ui/material_ui.dart';
+
+import 'exit_app.dart';
 import 'package:http/http.dart' as http;
 import 'package:supabase_flutter/supabase_flutter.dart';
 import 'package:url_launcher/url_launcher.dart';
@@ -469,6 +473,8 @@ class HomePage extends StatefulWidget {
 
 class _HomePageState extends State<HomePage> {
   int _tab = 0;
+  int _resetCounter = 0;
+  bool _exited = false;
   late Future<List<PrizeEvent>> _eventsFuture;
   Set<String> _favoriteIds = {};
   List<PrizeEvent> _favoriteEvents = []; // 피드에서 사라진 만료 즐겨찾기 포함
@@ -518,6 +524,42 @@ class _HomePageState extends State<HomePage> {
     } catch (_) {
       // 테이블이 아직 없으면 조용히 넘어감 (README의 SQL 실행 필요)
     }
+  }
+
+
+  void _goHome() {
+    setState(() {
+      _tab = 0;
+      _resetCounter++; // 검색·필터·페이지 상태 초기화 (뷰 재생성)
+    });
+  }
+
+  Future<void> _confirmExit() async {
+    final ok = await showDialog<bool>(
+      context: context,
+      builder: (ctx) => AlertDialog(
+        title: const Text('종료하시겠습니까?'),
+        content: const Text('DropRadar를 종료합니다.'),
+        actions: [
+          TextButton(
+            onPressed: () => Navigator.pop(ctx, false),
+            child: const Text('취소'),
+          ),
+          FilledButton(
+            onPressed: () => Navigator.pop(ctx, true),
+            child: const Text('종료'),
+          ),
+        ],
+      ),
+    );
+    if (ok != true || !mounted) return;
+    if (!kIsWeb) {
+      await SystemNavigator.pop();
+      return;
+    }
+    // 웹: 스크립트로 연 창이면 닫히고, 아니면 안내 화면으로 대체
+    tryCloseWindow();
+    if (mounted) setState(() => _exited = true);
   }
 
   Future<void> _refresh() async {
@@ -720,11 +762,38 @@ class _HomePageState extends State<HomePage> {
 
   @override
   Widget build(BuildContext context) {
+    if (_exited) {
+      return Scaffold(
+        body: Center(
+          child: Column(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              const Icon(Icons.radar, size: 56, color: Color(0xFF03C75A)),
+              const SizedBox(height: 16),
+              const Text('종료되었습니다.',
+                  style: TextStyle(fontSize: 20, fontWeight: FontWeight.bold)),
+              const SizedBox(height: 8),
+              const Text('브라우저 탭을 닫아 종료하세요.'),
+              const SizedBox(height: 20),
+              FilledButton(
+                onPressed: () => setState(() => _exited = false),
+                child: const Text('다시 열기'),
+              ),
+            ],
+          ),
+        ),
+      );
+    }
     return Scaffold(
       appBar: AppBar(
-        title: Row(
-          mainAxisSize: MainAxisSize.min,
-          children: [
+        title: InkWell(
+          onTap: _goHome,
+          borderRadius: BorderRadius.circular(8),
+          child: Padding(
+            padding: const EdgeInsets.symmetric(horizontal: 4, vertical: 4),
+            child: Row(
+              mainAxisSize: MainAxisSize.min,
+              children: [
             ClipRRect(
               borderRadius: BorderRadius.circular(7),
               child: Image.asset(
@@ -734,15 +803,25 @@ class _HomePageState extends State<HomePage> {
                 fit: BoxFit.cover,
               ),
             ),
-            const SizedBox(width: 9),
-            const Text('DropRadar'),
-          ],
+                const SizedBox(width: 9),
+                const Text('DropRadar'),
+              ],
+            ),
+          ),
         ),
         actions: [
           IconButton(
             icon: const Icon(Icons.refresh),
             tooltip: '새로고침',
             onPressed: _refresh,
+          ),
+          IconButton(
+            icon: const Icon(Icons.help_outline),
+            tooltip: '도움말',
+            onPressed: () => Navigator.push(
+              context,
+              MaterialPageRoute(builder: (_) => const HelpPage()),
+            ),
           ),
           if (_user == null)
             TextButton.icon(
@@ -762,6 +841,11 @@ class _HomePageState extends State<HomePage> {
                 const PopupMenuItem(value: 'logout', child: Text('로그아웃')),
               ],
             ),
+          IconButton(
+            icon: const Icon(Icons.power_settings_new),
+            tooltip: '종료',
+            onPressed: _confirmExit,
+          ),
         ],
       ),
       body: FutureBuilder<List<PrizeEvent>>(
@@ -795,6 +879,7 @@ class _HomePageState extends State<HomePage> {
             index: _tab,
             children: [
               PrizeGridView(
+                key: ValueKey('grid-$_resetCounter'),
                 events: gridEvents,
                 feedIds: feedIds,
                 favoriteIds: _favoriteIds,
@@ -804,11 +889,13 @@ class _HomePageState extends State<HomePage> {
                 onLogin: _showAuthDialog,
               ),
               CalendarView(
+                key: ValueKey('cal-$_resetCounter'),
                 events: events,
                 favoriteIds: _favoriteIds,
                 onToggleFavorite: _toggleFavorite,
               ),
               RadarView(
+                key: ValueKey('radar-$_resetCounter'),
                 events: events,
                 favoriteIds: _favoriteIds,
                 isLoggedIn: _user != null,
@@ -827,6 +914,126 @@ class _HomePageState extends State<HomePage> {
           NavigationDestination(icon: Icon(Icons.table_chart), label: 'Grid'),
           NavigationDestination(icon: Icon(Icons.calendar_month), label: '캘린더'),
           NavigationDestination(icon: Icon(Icons.radar), label: '레이더'),
+        ],
+      ),
+    );
+  }
+}
+
+
+// ─────────────────────────────────────────────────────────────
+// 도움말 페이지
+// ─────────────────────────────────────────────────────────────
+class HelpPage extends StatelessWidget {
+  const HelpPage({super.key});
+
+  Widget _section(String title, IconData icon, List<String> lines) {
+    return Card(
+      margin: const EdgeInsets.only(bottom: 12),
+      child: Padding(
+        padding: const EdgeInsets.all(16),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Row(children: [
+              Icon(icon, color: const Color(0xFF03C75A), size: 20),
+              const SizedBox(width: 8),
+              Text(title,
+                  style: const TextStyle(
+                      fontSize: 16, fontWeight: FontWeight.bold)),
+            ]),
+            const SizedBox(height: 10),
+            for (final line in lines)
+              Padding(
+                padding: const EdgeInsets.only(bottom: 6),
+                child: Text(line, style: const TextStyle(height: 1.45)),
+              ),
+          ],
+        ),
+      ),
+    );
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return Scaffold(
+      appBar: AppBar(title: const Text('도움말')),
+      body: ListView(
+        padding: const EdgeInsets.all(16),
+        children: [
+          _section('DropRadar 소개', Icons.radar, const [
+            '경품 응모 이벤트 소식을 모아 보여주는 앱입니다.',
+            '이벤트 정보는 RSS 피드로 수집·갱신되며, 앱을 열 때마다 최신 피드를 가져와 표시합니다.',
+            '상단 DropRadar 로고를 누르면 홈(Grid)으로 돌아가고 검색·필터가 초기화됩니다. 오른쪽 위 전원 버튼으로 종료할 수 있습니다.',
+          ]),
+          _section('Grid 사용법', Icons.table_chart, const [
+            '표 형태로 경품명/이벤트명과 기간을 한눈에 봅니다. 마감 임박 순으로 정렬됩니다.',
+            '검색창에서 이벤트명·경품명으로 찾을 수 있고, 카테고리 칩과 "즐겨찾기만" 토글로 좁힐 수 있습니다.',
+            '아래 페이지 번호로 넘기며 봅니다(페이지당 10개). 행을 누르면 원본 이벤트 페이지가 열립니다.',
+          ]),
+          _section('캘린더 사용법', Icons.calendar_month, const [
+            '주간/월간으로 전환할 수 있습니다.',
+            '날짜 아래 사각형 점은 그날 시작·마감·발표되는 이벤트가 있다는 뜻입니다.',
+            '날짜를 누르면 아래에 그날의 이벤트만 목록으로 나옵니다.',
+          ]),
+          _section('레이더 사용법', Icons.radar, const [
+            '점 하나가 이벤트 하나입니다. 중심에 가까울수록 날짜가 가깝습니다.',
+            '레이블은 카테고리 아이콘 + 상품명이며, 상품이 여러 개면 한 점에 여러 줄로 표시됩니다.',
+            '오른쪽 아래 날짜 필터로 탐지 범위를 7일 / 한달 / 그외로 바꿀 수 있습니다.',
+            '핀치·마우스 휠·+/- 버튼으로 확대/축소하고, 드래그로 이동, 초기화 버튼으로 원래대로 돌립니다.',
+            '점을 누르면 아래에 이벤트 상세가 나옵니다.',
+          ]),
+          _section('날짜 색상 규칙', Icons.palette, const [
+            '■ 초록: 시작일',
+            '■ 빨강: 마감일',
+            '■ 파랑: 발표일',
+            '전 뷰 공통 규칙입니다.',
+          ]),
+          _section('추적중과 ? 표시', Icons.help_outline, const [
+            '날짜나 경품명을 아직 확인하지 못한 항목은 "추적중"으로 표시됩니다.',
+            '레이더 "그외" 범위에서는 날짜가 없는 이벤트가 노란 ? 마커로 표시됩니다.',
+            '의미분석이 주기적으로 원본을 읽어 빈 날짜·상품명을 채워 나갑니다.',
+          ]),
+          _section('즐겨찾기와 로그인', Icons.star, const [
+            '별 아이콘을 누르면 즐겨찾기에 추가/해제됩니다. 로그인이 필요합니다.',
+            '로그인은 이메일/비밀번호 직접 입력 또는 Google 로그인을 쓸 수 있습니다.',
+            'Grid와 레이더에서 "즐겨찾기만" 토글을 켜면 즐겨찾기한 이벤트만 보입니다.',
+            '피드에서 사라진 즐겨찾기는 Grid에서 회색 "만료됨" 배지로 표시됩니다.',
+          ]),
+          Card(
+            child: Padding(
+              padding: const EdgeInsets.all(16),
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  const Row(children: [
+                    Icon(Icons.link, color: Color(0xFF03C75A), size: 20),
+                    SizedBox(width: 8),
+                    Text('링크',
+                        style: TextStyle(
+                            fontSize: 16, fontWeight: FontWeight.bold)),
+                  ]),
+                  const SizedBox(height: 8),
+                  ListTile(
+                    contentPadding: EdgeInsets.zero,
+                    title: const Text('RSS 피드'),
+                    subtitle: const Text(rssUrl),
+                    trailing: const Icon(Icons.open_in_new, size: 18),
+                    onTap: () => launchUrl(Uri.parse(rssUrl)),
+                  ),
+                  ListTile(
+                    contentPadding: EdgeInsets.zero,
+                    title: const Text('개인정보처리방침'),
+                    subtitle: const Text(
+                        'https://devtoxa.github.io/drop_radar/privacy.html'),
+                    trailing: const Icon(Icons.open_in_new, size: 18),
+                    onTap: () => launchUrl(Uri.parse(
+                        'https://devtoxa.github.io/drop_radar/privacy.html')),
+                  ),
+                ],
+              ),
+            ),
+          ),
         ],
       ),
     );
