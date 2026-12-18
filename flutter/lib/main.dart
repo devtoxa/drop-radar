@@ -1141,6 +1141,86 @@ class _SearchHomeViewState extends State<SearchHomeView> {
     setState(() => _query = q);
   }
 
+  /// 키워드 칩을 가운데로 몰지 않고 줄마다 정렬·크기·간격을 바꿔
+  /// 조금 흩어진 느낌으로 배치한다. 좁은 화면에서는 줄당 개수를 줄이고
+  /// Wrap으로 감싸 화면 밖으로 나가지 않게 한다.
+  Widget _scatteredChips(
+    List<({String label, IconData icon})> items, {
+    required int seed,
+  }) {
+    return LayoutBuilder(
+      builder: (context, constraints) {
+        final width = constraints.maxWidth;
+        final maxPerRow = width >= 640 ? 4 : (width >= 420 ? 3 : 2);
+        const chunkPattern = [3, 2, 4, 2, 3, 2];
+        const alignments = [-0.85, 0.55, -0.25, 0.9, -0.6, 0.15];
+        const fontSizes = [14.0, 13.0, 15.0, 13.5, 14.5, 13.0];
+        const spacings = [10.0, 14.0, 8.0, 16.0, 10.0, 12.0];
+        const indents = [0.0, 36.0, 12.0, 48.0, 20.0, 4.0];
+
+        final rows = <Widget>[];
+        var index = 0;
+        var rowNo = 0;
+        while (index < items.length) {
+          final want = chunkPattern[(rowNo + seed) % chunkPattern.length];
+          final take = math.min(math.min(want, maxPerRow), items.length - index);
+          final slice = items.sublist(index, index + take);
+          final alignX = alignments[(rowNo + seed) % alignments.length];
+          final indent = width >= 420
+              ? indents[(rowNo + seed) % indents.length]
+              : indents[(rowNo + seed) % indents.length] / 3;
+          rows.add(
+            Padding(
+              padding: EdgeInsets.only(
+                left: alignX < 0 ? indent : 0,
+                right: alignX >= 0 ? indent : 0,
+                bottom: 10,
+              ),
+              child: Align(
+                alignment: Alignment(alignX, 0),
+                child: Wrap(
+                  alignment: alignX < 0
+                      ? WrapAlignment.start
+                      : WrapAlignment.end,
+                  spacing: spacings[(rowNo + seed) % spacings.length],
+                  runSpacing: 8,
+                  children: [
+                    for (var i = 0; i < slice.length; i++)
+                      Padding(
+                        // 칩마다 세로 위치를 살짝 어긋나게
+                        padding: EdgeInsets.only(top: (i % 3) * 3.0),
+                        child: ActionChip(
+                          avatar: Icon(slice[i].icon,
+                              size: 15 + (i % 2) * 2),
+                          label: Text(
+                            slice[i].label,
+                            style: TextStyle(
+                              fontSize: fontSizes[
+                                  (index + i + seed) % fontSizes.length],
+                            ),
+                          ),
+                          labelPadding: EdgeInsets.symmetric(
+                            horizontal: 4 + ((index + i) % 3) * 3.0,
+                          ),
+                          onPressed: () => _setQuery(slice[i].label),
+                        ),
+                      ),
+                  ],
+                ),
+              ),
+            ),
+          );
+          index += take;
+          rowNo++;
+        }
+        return Column(
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: rows,
+        );
+      },
+    );
+  }
+
   @override
   Widget build(BuildContext context) {
     final q = _query.trim();
@@ -1149,11 +1229,11 @@ class _SearchHomeViewState extends State<SearchHomeView> {
 
     return Center(
       child: ConstrainedBox(
-        constraints: const BoxConstraints(maxWidth: 760),
+        constraints: const BoxConstraints(maxWidth: 880),
         child: ListView(
           padding: const EdgeInsets.fromLTRB(20, 24, 20, 24),
           children: [
-            SizedBox(height: q.isEmpty ? 72 : 24),
+            SizedBox(height: q.isEmpty ? 64 : 24),
             Center(
               child: ClipRRect(
                 borderRadius: BorderRadius.circular(20),
@@ -1208,32 +1288,20 @@ class _SearchHomeViewState extends State<SearchHomeView> {
             ),
             const SizedBox(height: 20),
             if (q.isEmpty) ...[
-              Wrap(
-                alignment: WrapAlignment.center,
-                spacing: 8,
-                runSpacing: 8,
-                children: [
+              _scatteredChips(
+                [
                   for (final s in _suggestions)
-                    ActionChip(
-                      avatar: const Icon(Icons.trending_up, size: 16),
-                      label: Text(s),
-                      onPressed: () => _setQuery(s),
-                    ),
+                    (label: s, icon: Icons.trending_up),
                 ],
+                seed: 0,
               ),
-              const SizedBox(height: 16),
-              Wrap(
-                alignment: WrapAlignment.center,
-                spacing: 8,
-                runSpacing: 8,
-                children: [
+              const SizedBox(height: 14),
+              _scatteredChips(
+                [
                   for (final c in categories)
-                    ActionChip(
-                      avatar: Icon(categoryStyle(c).$1, size: 16),
-                      label: Text(c),
-                      onPressed: () => _setQuery(c),
-                    ),
+                    (label: c, icon: categoryStyle(c).$1),
                 ],
+                seed: 3,
               ),
             ] else ...[
               Text(
