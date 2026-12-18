@@ -491,12 +491,19 @@ const expiredColor = Color(0xFF9AA0A6); // 지난 이벤트 회색 (전 뷰 공�
 
 /// 지난 이벤트인지: 마감일이 지났거나 피드에서 사라진 경우.
 /// 레이더·Search·캘린더·즐겨찾기 모두 이 판정으로 회색 표시한다.
-bool isExpiredEvent(PrizeEvent e, Set<String> feedIds, [DateTime? today]) {
+bool isPastDate(DateTime? d, [DateTime? today]) {
+  if (d == null) return false;
   final now = DateTime.now();
   final t = today ?? DateTime(now.year, now.month, now.day);
-  final end = e.endDate;
-  return !feedIds.contains(e.id) ||
-      (end != null && DateTime(end.year, end.month, end.day).isBefore(t));
+  return DateTime(d.year, d.month, d.day).isBefore(t);
+}
+
+bool isExpiredEvent(PrizeEvent e, Set<String> feedIds, [DateTime? today]) {
+  if (!feedIds.contains(e.id)) return true;
+  if (isPastDate(e.endDate, today)) return true;
+  // 마감일이 없어도 알려진 날짜가 전부 지났으면 지난 이벤트다.
+  final dates = [e.startDate, e.endDate, e.announceDate].whereType<DateTime>();
+  return dates.isNotEmpty && dates.every((d) => isPastDate(d, today));
 }
 
 /// 지난 이벤트 배지 (Search·캘린더 모달·즐겨찾기 공용)
@@ -660,12 +667,14 @@ class PeriodLines extends StatelessWidget {
   Widget build(BuildContext context) {
     // 모바일에서는 "시작: 2026.12.18" 대신 범례 색 + "12.18"로 줄인다.
     final compact = isCompactWidth(context);
-    Widget line(Color c, String label, DateTime? d) => Padding(
+    Widget line(Color c, String label, DateTime? d) {
+      final past = dimmed || isPastDate(d);
+      return Padding(
       padding: const EdgeInsets.symmetric(vertical: 1.5),
       child: Row(
         mainAxisSize: MainAxisSize.min,
         children: [
-          SquareDot(color: dimmed ? Colors.grey.shade400 : c, size: 8),
+          SquareDot(color: past ? Colors.grey.shade400 : c, size: 8),
           const SizedBox(width: 5),
           Flexible(
             child: Text(
@@ -677,14 +686,16 @@ class PeriodLines extends StatelessWidget {
               style: TextStyle(
                 fontSize: fontSize,
                 height: 1.3,
-                color: dimmed ? Colors.grey.shade500 : c,
-                decoration: dimmed ? TextDecoration.lineThrough : null,
+                color: past ? Colors.grey.shade500 : c,
+                decoration: past ? TextDecoration.lineThrough : null,
               ),
             ),
           ),
         ],
       ),
-    );
+      );
+    }
+
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       mainAxisSize: MainAxisSize.min,
@@ -2200,7 +2211,10 @@ class _SearchAutocompleteFieldState extends State<SearchAutocompleteField> {
                             color: Colors.grey.shade500)),
                   ),
                   for (final r in relatedEvents)
-                    InkWell(
+                    Builder(builder: (context) {
+                      final expired = isExpiredEvent(
+                          r.event, widget.events.map((e) => e.id).toSet());
+                      return InkWell(
                       borderRadius: BorderRadius.circular(14),
                       onTap: () {
                         setState(() {
@@ -2215,8 +2229,11 @@ class _SearchAutocompleteFieldState extends State<SearchAutocompleteField> {
                             horizontal: 16, vertical: 9),
                         child: Row(
                           children: [
-                            const Icon(Icons.card_giftcard,
-                                size: 17, color: Color(0xFF03C75A)),
+                            Icon(Icons.card_giftcard,
+                                size: 17,
+                                color: expired
+                                    ? Colors.grey.shade400
+                                    : const Color(0xFF03C75A)),
                             const SizedBox(width: 10),
                             Expanded(
                               child: Column(
@@ -2225,9 +2242,15 @@ class _SearchAutocompleteFieldState extends State<SearchAutocompleteField> {
                                   Text(prizeLabel(r.event),
                                       maxLines: 1,
                                       overflow: TextOverflow.ellipsis,
-                                      style: const TextStyle(
+                                      style: TextStyle(
                                           fontSize: 14,
-                                          fontWeight: FontWeight.w600)),
+                                          fontWeight: FontWeight.w600,
+                                          color: expired
+                                              ? Colors.grey.shade500
+                                              : null,
+                                          decoration: expired
+                                              ? TextDecoration.lineThrough
+                                              : null)),
                                   Text(r.event.displayName,
                                       maxLines: 1,
                                       overflow: TextOverflow.ellipsis,
@@ -2240,7 +2263,8 @@ class _SearchAutocompleteFieldState extends State<SearchAutocompleteField> {
                           ],
                         ),
                       ),
-                    ),
+                      );
+                    }),
                   const SizedBox(height: 6),
                 ],
               ],
@@ -4865,11 +4889,11 @@ class _CalendarViewState extends State<CalendarView> {
                           runSpacing: 4,
                           children: [
                             if (_sameDay(e.startDate, day))
-                              _typeChip(startColor, '시작'),
+                              _typeChip(expired || _isPastDay(day) ? expiredColor : startColor, '시작'),
                             if (_sameDay(e.endDate, day))
-                              _typeChip(endColor, '마감'),
+                              _typeChip(expired || _isPastDay(day) ? expiredColor : endColor, '마감'),
                             if (_sameDay(e.announceDate, day))
-                              _typeChip(announceColor, '발표'),
+                              _typeChip(expired || _isPastDay(day) ? expiredColor : announceColor, '발표'),
                           ],
                         ),
                         const SizedBox(height: 5),
@@ -5679,7 +5703,7 @@ class _RadarViewState extends State<RadarView>
                           IconButton(
                             icon: Icon(
                               isFavorite ? Icons.star : Icons.star_border,
-                              color: isFavorite ? Colors.amber : Colors.grey,
+                              color: marker.expired ? Colors.grey.shade400 : isFavorite ? Colors.amber : Colors.grey,
                             ),
                             tooltip: isFavorite ? '즐겨찾기 삭제' : '즐겨찾기 추가',
                             onPressed: () {
@@ -5725,7 +5749,12 @@ class _RadarViewState extends State<RadarView>
                                 style: TextStyle(
                                   fontSize: 15,
                                   height: 1.4,
-                                  color: Colors.grey.shade700,
+                                  color: marker.expired
+                                      ? Colors.grey.shade500
+                                      : Colors.grey.shade700,
+                                  decoration: marker.expired
+                                      ? TextDecoration.lineThrough
+                                      : null,
                                 ),
                               ),
                             ],
