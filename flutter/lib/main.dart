@@ -532,6 +532,44 @@ class DateLegend extends StatelessWidget {
   }
 }
 
+/// ? 추적중 / ! 직접 확인 필요 범례 (레이더 상태 마커·필터 설명)
+class StatusLegend extends StatelessWidget {
+  const StatusLegend({super.key, this.dark = false, this.compact = false});
+
+  final bool compact;
+  final bool dark;
+
+  @override
+  Widget build(BuildContext context) {
+    Widget item(String symbol, String label) => Row(
+      mainAxisSize: MainAxisSize.min,
+      children: [
+        Text(
+          symbol,
+          style: TextStyle(
+            fontSize: compact ? 13 : 14,
+            fontWeight: FontWeight.w800,
+            color: const Color(0xFFFFC107),
+          ),
+        ),
+        const SizedBox(width: 4),
+        Text(
+          label,
+          style: TextStyle(
+            fontSize: compact ? 12 : 13,
+            color: dark ? const Color(0xFFD9F7E5) : null,
+          ),
+        ),
+      ],
+    );
+    return Wrap(
+      spacing: compact ? 10 : 16,
+      runSpacing: 4,
+      children: [item('?', '추적중'), item('!', '직접 확인 필요')],
+    );
+  }
+}
+
 /// 기간 한 칸: ■ 시작: 날짜 / ■ 마감: 날짜 / ■ 발표: 날짜 3줄
 class PeriodLines extends StatelessWidget {
   const PeriodLines({
@@ -2249,7 +2287,7 @@ class HelpPage extends StatelessWidget {
           _section('레이더 사용법', Icons.radar, const [
             '레이더는 화면 전체를 채우는 직사각형 패널로 표시됩니다. 점 하나가 이벤트 하나입니다. 날짜가 속한 링 구간이 가까울수록 날짜가 가깝고, 같은 구간 안에서는 점들이 구간 전체에 골고루 퍼져 표시됩니다. 카테고리·날짜 필터와 확대 버튼은 패널 가장자리 오버레이로 떠 있어 점을 가리지 않습니다.',
             '레이더에는 점만 표시됩니다. 상품명·이벤트명은 점을 눌렀을 때 모달에서 확인하세요.',
-            '오른쪽 아래 필터로 날짜 종류(전체/시작/마감/발표), 탐지 범위(7일/한달/전체), 상태(전체/?만/!만)를 함께 바꿀 수 있습니다. 날짜 종류를 고르면 그 날짜 기준으로 점이 표시되고, ?만은 추적중, !만은 직접 확인 필요 마커만 보여줍니다(?/!를 고르면 범위는 전체로 맞춰집니다).',
+            '오른쪽 아래 필터로 날짜 종류(전체/시작/마감/발표), 탐지 범위(7일/한달/전체), 상태(전체/?/!)를 함께 바꿀 수 있습니다. 화면 위쪽 범례에 ?는 추적중, !는 직접 확인 필요라고 표시됩니다. 날짜 종류를 고르면 그 날짜 기준으로 점이 표시되고, ?를 고르면 추적중 마커만, !를 고르면 직접 확인 필요 마커만 보여줍니다(?/!를 고르면 범위는 전체로 맞춰집니다).',
             '핀치·마우스 휠·+/- 버튼으로 확대/축소하고, 드래그로 이동, 초기화 버튼으로 원래대로 돌립니다.',
             '점을 누르면 모달로 이벤트 상세가 열립니다. 오른쪽 위 X 버튼이나 바깥 영역을 눌러 닫을 수 있고, 모달에서 즐겨찾기와 이벤트 페이지 이동도 할 수 있습니다.',
           ]),
@@ -4200,14 +4238,16 @@ enum _RadarRange {
   };
 }
 
-/// 레이더 상태 필터: 전체 / 추적중(?)만 / 직접 확인 필요(!)만
+/// 레이더 상태 필터: 전체 / ?(추적중) / !(직접 확인 필요)
+/// 버튼에는 ?와 !만 표시하고, 뜻은 화면 범례로 설명한다.
 enum _RadarStatus {
-  all('전체'),
-  tracking('?만'),
-  robots('!만');
+  all('전체', '전체'),
+  tracking('?', '? 추적중'),
+  robots('!', '! 직접 확인 필요');
 
-  const _RadarStatus(this.label);
+  const _RadarStatus(this.label, this.description);
   final String label;
+  final String description;
 }
 
 class _RadarMarker {
@@ -4368,7 +4408,7 @@ List<_RadarMarker> buildRadarMarkers(
       }
     }
     if (statusFilter != _RadarStatus.all) {
-      // ?만/!만: 날짜가 전혀 없는 해당 상태 마커만 남긴다.
+      // ?/!: 날짜가 전혀 없는 해당 상태 마커만 남긴다.
       // 기간·날짜 종류 필터와 겹쳐 비지 않도록 이 판정이 우선한다.
       final hasAnyEventDate =
           e.startDate != null || e.endDate != null || e.announceDate != null;
@@ -4842,7 +4882,8 @@ class _RadarViewState extends State<RadarView>
   /// 오버레이 컨트롤이 점을 가리지 않도록, 점이 찍히는 영역을
   /// 패널 가장자리에서 안쪽으로 잡는다. 패널 배경 자체는 화면 전체를 채운다.
   Rect _plotRect(Size size) {
-    final compactHeight = size.height < 560;
+    // ?/! 설명 범례가 보이도록 아주 낮은 화면을 빼고는 범례 줄 높이를 확보한다.
+    final compactHeight = size.height < 400;
     final top = compactHeight ? 56.0 : 94.0;
     // 좁은 화면에서는 확대 버튼 줄과 필터 두 줄이 겹치지 않게
     // 아래 오버레이 영역을 더 높게 잡는다. 상태·날짜 종류·기간
@@ -4888,7 +4929,7 @@ class _RadarViewState extends State<RadarView>
         final size = Size(constraints.maxWidth, constraints.maxHeight);
         final plotRect = _plotRect(size);
         final wide = size.width >= 700;
-        final showLegendRow = size.height >= 560;
+        final showLegendRow = size.height >= 400;
         final markers = buildRadarMarkers(
           filtered,
           _range,
@@ -4903,7 +4944,7 @@ class _RadarViewState extends State<RadarView>
             : size.width < 520
                   ? '${markers.length}개 탐지 중'
                   : '${_range.label} · ${_kindFilter?.label ?? '전체'} · '
-                        '상태 ${_statusFilter.label} 기준 '
+                        '상태 ${_statusFilter.description} 기준 '
                         '이벤트 ${markers.length}개 탐지 중 · 점을 눌러 상세를 보세요.';
         final kindFilterBox = _radarFilterBox([
           _radarFilterItem(
@@ -4945,10 +4986,8 @@ class _RadarViewState extends State<RadarView>
         final statusFilterBox = _radarFilterBox([
           for (final st in _RadarStatus.values)
             _radarFilterItem(
+              // ?와 ! 기호 자체가 표시라 별도 점은 붙이지 않는다.
               label: st.label,
-              dotColor: st == _RadarStatus.all
-                  ? null
-                  : const Color(0xFFFFC107),
               selected: _statusFilter == st,
               selectedColor: st == _RadarStatus.all
                   ? const Color(0xFF03C75A)
@@ -5049,7 +5088,15 @@ class _RadarViewState extends State<RadarView>
                 child: Row(
                   children: [
                     _overlayPill(
-                      DateLegend(dark: true, compact: size.width < 520),
+                      Wrap(
+                        spacing: size.width < 520 ? 10 : 16,
+                        runSpacing: 4,
+                        crossAxisAlignment: WrapCrossAlignment.center,
+                        children: [
+                          DateLegend(dark: true, compact: size.width < 520),
+                          StatusLegend(dark: true, compact: size.width < 520),
+                        ],
+                      ),
                     ),
                     const SizedBox(width: 8),
                     Flexible(
