@@ -68,6 +68,7 @@ class PrizeEvent {
     this.searchTags = const [],
     this.robotsBlocked = false,
     this.isEvent,
+    this.mergedIds = const [],
   });
 
   final String id; // RSS guid (고정 ID, 즐겨찾기 키)
@@ -84,6 +85,7 @@ class PrizeEvent {
   final List<String> searchTags; // 사전 분석 태그 (없으면 빈 목록)
   final bool robotsBlocked; // robots.txt로 수집이 막혀 직접 확인 필요
   final bool? isEvent; // 실제 응모 이벤트 판정 (null이면 판정 전)
+  final List<String> mergedIds; // 병합으로 흡수된 동일 이벤트의 다른 guid
 
   String get displayName =>
       (eventName != null && eventName!.isNotEmpty) ? eventName! : title;
@@ -140,6 +142,142 @@ class PrizeEvent {
   }
 }
 
+
+// ─────────────────────────────────────────────────────────────
+// 동일 이벤트 그룹: 병합된 guid·같은 링크·이벤트명+상품명+마감일이
+// 같은 항목은 하나의 이벤트로 묶는다. 즐겨찾기는 그룹 단위로
+// 함께 켜지고 꺼지며, 목록에는 대표 하나만 보여준다.
+// ─────────────────────────────────────────────────────────────
+String _normEventKey(String s) =>
+    s.toLowerCase().replaceAll(RegExp(r'[^0-9a-z가-힣ㄱ-ㅎ]'), '');
+
+/// 링크 비교용 정규화: www·추적 파라미터·끝 슬래시 차이는 같은 링크로 본다.
+String _normLinkKey(String link) {
+  final raw = link.trim();
+  if (raw.isEmpty) return '';
+  final uri = Uri.tryParse(raw);
+  if (uri == null || uri.host.isEmpty) return raw.toLowerCase();
+  var host = uri.host.toLowerCase();
+  if (host.startsWith('www.')) host = host.substring(4);
+  var path = uri.path;
+  if (path.length > 1 && path.endsWith('/')) {
+    path = path.substring(0, path.length - 1);
+  }
+  final params = uri.queryParameters.entries
+      .where(
+        (e) =>
+            !e.key.toLowerCase().startsWith('utm_') &&
+            !{'fbclid', 'gclid', 'ref', 'source'}.contains(
+              e.key.toLowerCase(),
+            ),
+      )
+      .map((e) => '${e.key}=${e.value}')
+      .toList()
+    ..sort();
+  return '$host$path${params.isEmpty ? '' : '?${params.join('&')}'}';
+}
+
+List<String> _sameEventKeys(PrizeEvent e) {
+  final keys = <String>[];
+  final linkKey = _normLinkKey(e.link);
+  if (linkKey.isNotEmpty) keys.add('link:$linkKey');
+  // 이벤트명+상품명+마감일이 모두 확인될 때만 같은 이벤트로 본다.
+  if (e.hasActualPrize && e.endDate != null) {
+    final name = _normEventKey(e.displayName);
+    final prize = _normEventKey(e.prizeName!);
+    if (name.isNotEmpty && prize.isNotEmpty) {
+      final d = e.endDate!;
+      keys.add(
+        'name:$name|$prize|${d.year}-${d.month}-${d.day}',
+      );
+    }
+  }
+  return keys;
+}
+
+/// pool 안 이벤트들을 동일 이벤트 그룹으로 묶어 guid → 그룹 guid 집합 반환.
+/// 병합으로 흡수된 guid(mergedIds)는 pool에 없어도 그룹에 포함된다.
+Map<String, Set<String>> sameEventGroups(List<PrizeEvent> pool) {
+  final parent = <String, String>{};
+  String find(String id) {
+    parent.putIfAbsent(id, () => id);
+    var root = id;
+    while (parent[root] != root) {
+      root = parent[root]!;
+    }
+    var cur = id;
+    while (parent[cur] != root) {
+      final next = parent[cur]!;
+      parent[cur] = root;
+      cur = next;
+    }
+    return root;
+  }
+
+  void union(String a, String b) {
+    final ra = find(a), rb = find(b);
+    if (ra != rb) parent[rb] = ra;
+  }
+
+  for (final e in pool) {
+    find(e.id);
+    for (final mergedId in e.mergedIds) {
+      if (mergedId.isNotEmpty) union(e.id, mergedId);
+    }
+  }
+  final keyOwner = <String, String>{};
+  for (final e in pool) {
+    for (final key in _sameEventKeys(e)) {
+      final owner = keyOwner[key];
+      if (owner == null) {
+        keyOwner[key] = e.id;
+      } else {
+        union(owner, e.id);
+      }
+    }
+  }
+  final byRoot = <String, Set<String>>{};
+  for (final id in parent.keys) {
+    byRoot.putIfAbsent(find(id), () => {}).add(id);
+  }
+  return {for (final id in parent.keys) id: byRoot[find(id)]!};
+}
+
+/// 즐겨찾기 guid들을 동일 이벤트 그룹 전체로 확장한다.
+/// 그룹 중 하나라도 즐겨찾기면 전부 즐겨찾기로 보이게 하기 위함.
+Set<String> expandFavoriteIds(Set<String> favoriteIds, List<PrizeEvent> pool) {
+  if (favoriteIds.isEmpty) return favoriteIds;
+  final groups = sameEventGroups(pool);
+  final expanded = {...favoriteIds};
+  for (final id in favoriteIds) {
+    expanded.addAll(groups[id] ?? {id});
+  }
+  return expanded;
+}
+
+/// 이벤트 e가 속한 동일 이벤트 그룹의 guid 전체.
+Set<String> favoriteGroupIds(PrizeEvent e, List<PrizeEvent> pool) {
+  final groups = sameEventGroups([...pool, e]);
+  return groups[e.id] ?? {e.id};
+}
+
+/// 동일 이벤트는 대표 하나만 남긴다(앞에 있는 항목 우선).
+List<PrizeEvent> dedupeSameEvents(
+  List<PrizeEvent> events,
+  List<PrizeEvent> pool,
+) {
+  final groups = sameEventGroups(pool);
+  final seen = <String>{};
+  return [
+    for (final e in events)
+      if (!(groups[e.id] ?? {e.id}).any(seen.contains))
+        () {
+          seen.addAll(groups[e.id] ?? {e.id});
+          return e;
+        }(),
+  ];
+}
+
 // ─────────────────────────────────────────────────────────────
 // RSS 가져오기: XML → JSON 구조(List<Map>) → PrizeEvent
 // ─────────────────────────────────────────────────────────────
@@ -157,6 +295,10 @@ bool _isRobotsBlocked(String? v) {
 /// 상품명 필터 전 전체 피드 guid. 즐겨찾기 관리에서 "피드에서 사라짐"을
 /// 상품명 없는 항목과 구분하기 위해 보관한다.
 Set<String> allFeedIds = {};
+
+/// 마지막으로 불러온 피드 이벤트. 즐겨찾기 토글 시 동일 이벤트
+/// 그룹을 계산하는 데 쓴다.
+List<PrizeEvent> lastFeedEvents = [];
 
 Future<List<PrizeEvent>> fetchEvents() async {
   final res = await http.get(Uri.parse(rssUrl));
@@ -192,6 +334,8 @@ Future<List<PrizeEvent>> fetchEvents() async {
         'description': textOf(item, 'description'),
         'searchTags': textOf(item, 'searchTags') ?? textOf(item, 'search_tags'),
         'isEvent': textOf(item, 'isEvent') ?? textOf(item, 'is_event'),
+        'mergedGuids':
+            textOf(item, 'mergedGuids') ?? textOf(item, 'merged_guids'),
         'robotsBlocked':
             textOf(item, 'robotsBlocked') ??
             textOf(item, 'robots_blocked') ??
@@ -232,6 +376,11 @@ Future<List<PrizeEvent>> fetchEvents() async {
             'false' => false,
             _ => null,
           },
+          mergedIds: (j['mergedGuids'] ?? '')
+              .split(RegExp(r'[,\s]+'))
+              .map((t) => t.trim())
+              .where((t) => t.isNotEmpty)
+              .toList(),
           searchTags: (j['searchTags'] ?? '')
               .split(RegExp(r'[,|]'))
               .map((t) => t.trim())
@@ -264,6 +413,8 @@ Future<List<PrizeEvent>> fetchEvents() async {
     seenKeys.add(nameKey);
     return true;
   });
+
+  lastFeedEvents = events;
 
   // 마감 임박 순 (날짜 없는 건 뒤로)
   events.sort((a, b) {
@@ -675,7 +826,11 @@ class _HomePageState extends State<HomePage> {
       await _showAuthDialog();
       return;
     }
-    final isFav = _favoriteIds.contains(e.id);
+    // 동일 이벤트(병합된 guid·같은 링크·이벤트명+상품명+마감일)는
+    // 그룹 전체가 함께 즐겨찾기/해제된다.
+    final pool = [...lastFeedEvents, ..._favoriteEvents];
+    final groupIds = favoriteGroupIds(e, pool);
+    final isFav = groupIds.any(_favoriteIds.contains);
     try {
       await ensureSupabase();
       if (isFav) {
@@ -683,30 +838,45 @@ class _HomePageState extends State<HomePage> {
             .from('prize_favorites')
             .delete()
             .eq('user_id', _user!.id)
-            .eq('event_id', e.id);
+            .inFilter('event_id', groupIds.toList());
       } else {
-        // 정규화 구조: 카테고리 → 이벤트 → 즐겨찾기(연결) 순서로 저장
-        final cat = await supabase
-            .from('event_categories')
-            .upsert({'name': e.category}, onConflict: 'name')
-            .select('id')
-            .single();
-        await supabase
-            .from('prize_events')
-            .upsert(e.toEventRow(cat['id'] as int), onConflict: 'id');
-        await supabase
-            .from('prize_favorites')
-            .upsert(
-              {'user_id': _user!.id, 'event_id': e.id},
-              onConflict: 'user_id,event_id',
-              ignoreDuplicates: true,
-            );
+        // 정규화 구조: 카테고리 → 이벤트 → 즐겨찾기(연결) 순서로 저장.
+        // 그룹 멤버마다 이벤트 행과 즐겨찾기 연결을 함께 만든다.
+        final groupEvents = <String, PrizeEvent>{e.id: e};
+        for (final event in pool) {
+          groupEvents.putIfAbsent(event.id, () => event);
+        }
+        final categoryIds = <String, int>{};
+        for (final id in groupIds) {
+          // 병합으로 흡수돼 피드에 없는 guid는 대표 이벤트 정보로 행을 만든다.
+          final event = groupEvents[id] ?? e;
+          var categoryId = categoryIds[event.category];
+          if (categoryId == null) {
+            final cat = await supabase
+                .from('event_categories')
+                .upsert({'name': event.category}, onConflict: 'name')
+                .select('id')
+                .single();
+            categoryId = cat['id'] as int;
+            categoryIds[event.category] = categoryId;
+          }
+          final row = event.toEventRow(categoryId)..['id'] = id;
+          await supabase.from('prize_events').upsert(row, onConflict: 'id');
+        }
+        await supabase.from('prize_favorites').upsert(
+          [
+            for (final id in groupIds)
+              {'user_id': _user!.id, 'event_id': id},
+          ],
+          onConflict: 'user_id,event_id',
+          ignoreDuplicates: true,
+        );
       }
       setState(() {
         if (isFav) {
-          _favoriteIds.remove(e.id);
+          _favoriteIds.removeAll(groupIds);
         } else {
-          _favoriteIds.add(e.id);
+          _favoriteIds.addAll(groupIds);
         }
       });
     } catch (err) {
@@ -994,18 +1164,27 @@ class _HomePageState extends State<HomePage> {
           final feedIds = events.map((e) => e.id).toSet();
           // Search 즐겨찾기 필터에서 만료된 즐겨찾기도 보이게 병합
           // (피드에 있는 이벤트는 피드 쪽 정보를 우선)
-          final searchEvents = [
+          // 동일 이벤트는 대표 하나만, 즐겨찾기는 그룹 전체로 확장해
+          // 어느 guid로 즐겨찾기했든 같은 이벤트 전체가 별로 보이게 한다.
+          final searchEvents = dedupeSameEvents(
+            [
+              ...events,
+              for (final e in _favoriteEvents)
+                if (!feedIds.contains(e.id)) e,
+            ],
+            [...events, ..._favoriteEvents],
+          );
+          final expandedFavoriteIds = expandFavoriteIds(_favoriteIds, [
             ...events,
-            for (final e in _favoriteEvents)
-              if (!feedIds.contains(e.id)) e,
-          ];
+            ..._favoriteEvents,
+          ]);
           return IndexedStack(
             index: _tab,
             children: [
               RadarView(
                 key: ValueKey('radar-$_resetCounter'),
                 events: events,
-                favoriteIds: _favoriteIds,
+                favoriteIds: expandedFavoriteIds,
                 isLoggedIn: _user != null,
                 onToggleFavorite: _toggleFavorite,
                 onLogin: _showAuthDialog,
@@ -1015,7 +1194,7 @@ class _HomePageState extends State<HomePage> {
                 key: ValueKey('search-$_resetCounter'),
                 events: searchEvents,
                 feedIds: feedIds,
-                favoriteIds: _favoriteIds,
+                favoriteIds: expandedFavoriteIds,
                 isLoggedIn: _user != null,
                 onToggleFavorite: _toggleFavorite,
                 onRefresh: _refresh,
@@ -1024,7 +1203,7 @@ class _HomePageState extends State<HomePage> {
               CalendarView(
                 key: ValueKey('cal-$_resetCounter'),
                 events: events,
-                favoriteIds: _favoriteIds,
+                favoriteIds: expandedFavoriteIds,
                 isLoggedIn: _user != null,
                 onToggleFavorite: _toggleFavorite,
                 onLogin: _showAuthDialog,
@@ -1033,7 +1212,7 @@ class _HomePageState extends State<HomePage> {
                 key: ValueKey('fav-$_resetCounter'),
                 events: searchEvents,
                 feedIds: allFeedIds,
-                favoriteIds: _favoriteIds,
+                favoriteIds: expandedFavoriteIds,
                 isLoggedIn: _user != null,
                 onToggleFavorite: _toggleFavorite,
                 onRefresh: _refresh,
@@ -1943,7 +2122,7 @@ class HelpPage extends StatelessWidget {
             '의미분석이 주기적으로 원본을 읽어 빈 날짜·상품명을 채워 나갑니다.',
           ]),
           _section('즐겨찾기와 로그인', Icons.star, const [
-            '별 아이콘을 누르면 즐겨찾기에 추가/해제됩니다. 로그인이 필요합니다.',
+            '별 아이콘을 누르면 즐겨찾기에 추가/해제됩니다. 로그인이 필요합니다. 같은 이벤트가 여러 건으로 나뉘어 있어도 하나를 즐겨찾기하면 동일 이벤트 전체가 함께 즐겨찾기되고, 해제할 때도 함께 해제됩니다. 즐겨찾기 목록에는 동일 이벤트가 한 건만 표시됩니다.',
             '로그인은 이메일/비밀번호 직접 입력 또는 Google 로그인을 쓸 수 있습니다.',
             '하단 즐겨찾기 탭이나 오른쪽 위 회원정보 메뉴의 "즐겨찾기 관리"에서 즐겨찾기 목록을 모아 보고 별을 눌러 해제할 수 있습니다.',
             '이미 지난 즐겨찾기는 목록 아래쪽에 취소선과 회색, "만료됨" 배지로 표시됩니다.',
@@ -2635,7 +2814,12 @@ class FavoritesView extends StatelessWidget {
     final now = DateTime.now();
     final today = DateTime(now.year, now.month, now.day);
     // 상품명이 없는 즐겨찾기도 여기서 볼 수 있게 병합본에서 고른다.
-    final favorites = events.where((e) => favoriteIds.contains(e.id)).toList()
+    // 동일 이벤트 그룹은 대표 하나만 보여 중복을 막는다.
+    final favorites =
+        dedupeSameEvents(
+          events.where((e) => favoriteIds.contains(e.id)).toList(),
+          events,
+        )
       ..sort((a, b) {
         final ap = _isPast(a, today), bp = _isPast(b, today);
         if (ap != bp) return ap ? 1 : -1; // 지난 것은 아래로
