@@ -65,8 +65,12 @@ MAX_CONTENT_CHARS = 1500  # description+content 부분 상한
 # 대신 워크플로 30분 타임아웃을 넘지 않게 시간 예산 가드를 둔다.
 LINK_TIMEOUT = 12
 LINK_FETCH_LIMIT = 80
-LINK_WORKERS = 8  # 링크 본문 병렬 fetch 동시 실행 상한
-LINK_PER_DOMAIN = 4  # 같은 도메인 동시 요청 상한 (구글 뉴스 리다이렉트 등 같은 호스트가 많아 4로 둔다)
+# 대상 서버에 부담을 주지 않게 공손하게: 전체 동시 4개, 같은 도메인은
+# 동시 2개까지만, 같은 도메인 요청 시작 간격은 최소 1초를 둔다.
+# 403/429를 받은 도메인은 이번 실행에서 더 이상 요청하지 않는다.
+LINK_WORKERS = 4  # 링크 본문 병렬 fetch 동시 실행 상한
+LINK_PER_DOMAIN = 2  # 같은 도메인 동시 요청 상한
+LINK_DOMAIN_INTERVAL = 1.0  # 같은 도메인 요청 시작 사이 최소 간격(초)
 LINK_RETRY_DAYS = 7
 TIME_BUDGET_SECONDS = 20 * 60  # 이 시간이 지나면 새 항목을 시작하지 않는다
 MIN_CONTENT_CHARS = 250  # 이보다 짧으면 본문이 부족하다고 본다
@@ -481,45 +485,86 @@ def _is_target(item: dict, today: date, fetch_link) -> bool:
     return bool(fetch_link) and needs_link_fetch(item, today)
 
 
+def _blocked_status(error: Exception) -> int | None:
+    """403/429 차단 응답이면 상태 코드를, 아니면 None을 반환한다."""
+    code = getattr(error, "code", None)
+    if code in (403, 429):
+        return code
+    m = re.search(r"HTTP Error (403|429)\b", str(error))
+    return int(m.group(1)) if m else None
+
+
 def prefetch_link_bodies(targets: list[tuple[int, dict]], fetch_link,
                          workers: int = LINK_WORKERS,
-                         clock=time.monotonic) -> dict[int, str]:
+                         clock=time.monotonic,
+                         domain_interval: float = LINK_DOMAIN_INTERVAL,
+                         sleep_fn=time.sleep) -> dict[int, str]:
     """대상 항목들의 원본 링크 본문을 병렬로 미리 가져온다.
 
     targets는 (원래 인덱스, 항목) 목록이며 반환 dict도 원래 인덱스 기준이라
-    완료 순서와 무관하게 항목 순서가 유지된다. 한 링크의 실패(403 등)는
-    그 항목만 빈 본문으로 두고 전체를 막지 않는다. 동시 실행은 workers개,
-    같은 도메인은 LINK_PER_DOMAIN개까지로 제한한다.
+    완료 순서와 무관하게 항목 순서가 유지된다. 한 링크의 실패는 그 항목만
+    빈 본문으로 두고 전체를 막지 않는다.
+
+    대상 서버 부담을 줄이기 위해 전체 동시 실행은 LINK_WORKERS개,
+    같은 도메인은 LINK_PER_DOMAIN개까지로 제한하고, 같은 도메인 요청
+    시작 사이에는 domain_interval초 이상 간격을 둔다. 403/429를 받은
+    도메인은 이번 실행에서 더 이상 요청하지 않는다(우회 시도 없음).
     """
     if not targets:
         return {}
     started = clock()
+    effective_workers = max(1, min(workers, LINK_WORKERS))
     semaphores: dict[str, threading.Semaphore] = {}
-    sem_lock = threading.Lock()
+    last_start: dict[str, float] = {}
+    blocked_domains: set[str] = set()
+    state_lock = threading.Lock()
 
-    def domain_semaphore(url: str) -> threading.Semaphore:
-        host = urlsplit(url).netloc.lower() or url
-        with sem_lock:
+    def host_of(url: str) -> str:
+        return urlsplit(url).netloc.lower() or url
+
+    def domain_semaphore(host: str) -> threading.Semaphore:
+        with state_lock:
             return semaphores.setdefault(
                 host, threading.Semaphore(LINK_PER_DOMAIN))
 
     def fetch_one(entry: tuple[int, dict]) -> tuple[int, str, str]:
         index, item = entry
         url = item["url"]
-        with domain_semaphore(url):
+        host = host_of(url)
+        with domain_semaphore(host):
+            with state_lock:
+                if host in blocked_domains:
+                    return index, "", f"도메인 차단으로 건너뜀 ({host})"
+                prev = last_start.get(host)
+                wait = (prev + domain_interval - clock()
+                        if prev is not None else 0.0)
+                # 간격 대기는 도메인 슬롯을 잡은 채로 해야 다음 요청과
+                # 시작 간격이 보장된다. 시작 시각을 먼저 예약한다.
+                start_at = clock() + max(0.0, wait)
+                last_start[host] = start_at
+            if wait > 0:
+                sleep_fn(wait)
             try:
                 return index, fetch_link(url) or "", ""
             except Exception as e:  # noqa: BLE001 - 차단 등은 우회 없이 기록만
+                status = _blocked_status(e)
+                if status:
+                    with state_lock:
+                        blocked_domains.add(host)
+                    log(f"[enrich] {host} {status} 응답, "
+                        f"이번 실행에서 이 도메인은 더 이상 요청하지 않음")
                 return index, "", str(e)
 
     bodies: dict[int, str] = {}
-    succeeded = failed = 0
-    with ThreadPoolExecutor(max_workers=max(1, workers)) as pool:
+    succeeded = failed = skipped = 0
+    with ThreadPoolExecutor(max_workers=effective_workers) as pool:
         futures = [pool.submit(fetch_one, entry) for entry in targets]
         for future in as_completed(futures):
             index, body, error = future.result()
             bodies[index] = body
-            if error:
+            if error.startswith("도메인 차단으로 건너뜀"):
+                skipped += 1
+            elif error:
                 failed += 1
                 url = dict(targets)[index]["url"]
                 log(f"[enrich] 링크 분석 실패 {url[:80]}: {error}")
@@ -528,8 +573,10 @@ def prefetch_link_bodies(targets: list[tuple[int, dict]], fetch_link,
             else:
                 failed += 1
     log(f"[enrich] 링크 병렬 fetch {len(targets)}건: 성공 {succeeded}건, "
-        f"실패 {failed}건, 소요 {clock() - started:.1f}초 "
-        f"(동시 {max(1, workers)}개, 도메인당 {LINK_PER_DOMAIN}개)")
+        f"실패 {failed}건, 도메인 차단으로 건너뜀 {skipped}건, "
+        f"소요 {clock() - started:.1f}초 "
+        f"(동시 {effective_workers}개, 도메인당 {LINK_PER_DOMAIN}개, "
+        f"도메인 간격 {domain_interval:.0f}초)")
     return bodies
 
 
@@ -545,7 +592,9 @@ def enrich_items(items: list[dict], infer, today: date,
                  link_limit: int = LINK_FETCH_LIMIT,
                  deadline: float | None = None,
                  clock=time.monotonic,
-                 link_workers: int = LINK_WORKERS) -> tuple[int, int]:
+                 link_workers: int = LINK_WORKERS,
+                 link_domain_interval: float = LINK_DOMAIN_INTERVAL,
+                 sleep_fn=time.sleep) -> tuple[int, int]:
     """빈 칸 있는 항목을 분석해 채운다. (분석 건수, 채워진 필드 수) 반환.
 
     fetch_link(url)->본문 텍스트가 주어지면, 내용이 부족한 항목들의 원본
@@ -579,7 +628,9 @@ def enrich_items(items: list[dict], infer, today: date,
     link_targets = [(index, item) for index, item, _, link_due in selected
                     if link_due][:link_limit]
     bodies = prefetch_link_bodies(link_targets, fetch_link,
-                                  workers=link_workers, clock=clock) \
+                                  workers=link_workers, clock=clock,
+                                  domain_interval=link_domain_interval,
+                                  sleep_fn=sleep_fn) \
         if link_targets else {}
 
     # 3) 순차 추론 + 동적 시간 관리

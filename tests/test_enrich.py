@@ -381,7 +381,8 @@ class LinkLimitAndTimeBudgetTest(unittest.TestCase):
                               ensure_ascii=False)
 
         checked, _ = enrich.enrich_items(
-            items, fake_infer, TODAY, fetch_link=fake_fetch)
+            items, fake_infer, TODAY, fetch_link=fake_fetch,
+            link_domain_interval=0)
         self.assertEqual(checked, 55)
         self.assertEqual(len(fetched), 55)  # 40건 상한에 걸리지 않는다
 
@@ -406,7 +407,8 @@ class LinkLimitAndTimeBudgetTest(unittest.TestCase):
         # 셋째는 평균 기준 20+10>25라 시작하지 않고 중단
         checked, _ = enrich.enrich_items(
             items, fake_infer, TODAY, fetch_link=fake_fetch,
-            deadline=25.0, clock=fake_clock)
+            deadline=25.0, clock=fake_clock,
+            link_domain_interval=0)
         self.assertEqual(checked, 2)
         for rest in items[2:]:
             # 남은 항목은 건드리지 않아 다음 실행 대상에 그대로 남는다
@@ -416,7 +418,8 @@ class LinkLimitAndTimeBudgetTest(unittest.TestCase):
         # 다음 실행(예산 충분)에서는 남은 항목이 이어서 처리된다
         checked2, _ = enrich.enrich_items(
             items, fake_infer, TODAY, fetch_link=fake_fetch,
-            deadline=10_000.0, clock=fake_clock)
+            deadline=10_000.0, clock=fake_clock,
+            link_domain_interval=0)
         self.assertEqual(checked2, 3)
 
 
@@ -491,7 +494,7 @@ class DynamicProcessingTest(unittest.TestCase):
 
         enrich.enrich_items(
             items, lambda it, today: "{}", TODAY,
-            fetch_link=fake_fetch, link_workers=8)
+            fetch_link=fake_fetch, link_workers=8, link_domain_interval=0)
         self.assertLessEqual(max_active[0], enrich.LINK_PER_DOMAIN)
 
     def test_estimate_capacity(self):
@@ -514,7 +517,8 @@ class DynamicProcessingTest(unittest.TestCase):
         # 예산 35초: 첫 항목 후 평균 20초, 남은 15초로는 다음 항목 불가
         checked, _ = enrich.enrich_items(
             items, slow_infer, TODAY, fetch_link=lambda url: LinkFetchTest.BODY,
-            deadline=35.0, clock=lambda: now[0])
+            deadline=35.0, clock=lambda: now[0],
+            link_domain_interval=0)
         self.assertEqual(checked, 1)
         for rest in items[1:]:
             self.assertNotIn("link_checked_at", rest)
@@ -523,8 +527,69 @@ class DynamicProcessingTest(unittest.TestCase):
         # 다음 실행에서는 남은 항목이 이어서 처리된다
         checked2, _ = enrich.enrich_items(
             items, slow_infer, TODAY, fetch_link=lambda url: LinkFetchTest.BODY,
-            deadline=10_000.0, clock=lambda: now[0])
+            deadline=10_000.0, clock=lambda: now[0],
+            link_domain_interval=0)
         self.assertEqual(checked2, 3)
+
+
+class PoliteFetchTest(unittest.TestCase):
+    """대상 서버에 부담을 주지 않는 공손한 fetch 설정."""
+
+    def test_polite_defaults(self):
+        self.assertLessEqual(enrich.LINK_WORKERS, 4)
+        self.assertLessEqual(enrich.LINK_PER_DOMAIN, 2)
+        self.assertGreaterEqual(enrich.LINK_DOMAIN_INTERVAL, 1.0)
+        self.assertIn("DropRadar", enrich.crawler.USER_AGENT)
+
+    def test_domain_interval_enforced(self):
+        # 같은 도메인 요청 시작 간격이 최소 간격 이상인지 가짜 시계로 확인
+        items = [make(f"경품 행사 {i}", guid=f"google_news:{i}",
+                      url=f"https://same.example.com/{i}") for i in range(4)]
+        now = [100.0]
+        starts = []
+
+        def fake_sleep(seconds):
+            now[0] += seconds
+
+        def fake_fetch(url):
+            starts.append(now[0])
+            return LinkFetchTest.BODY
+
+        bodies = enrich.prefetch_link_bodies(
+            list(enumerate(items)), fake_fetch, workers=4,
+            clock=lambda: now[0], domain_interval=1.0, sleep_fn=fake_sleep)
+        self.assertEqual(len(bodies), 4)
+        starts.sort()
+        for earlier, later in zip(starts, starts[1:]):
+            self.assertGreaterEqual(later - earlier, 1.0)
+
+    def test_blocked_domain_not_requested_again(self):
+        # 403/429를 받은 도메인은 이번 실행에서 다시 요청하지 않는다
+        for status in (403, 429):
+            items = [make(f"경품 행사 {i}", guid=f"google_news:{i}",
+                          url=f"https://blocked.example.com/{i}")
+                     for i in range(5)]
+            items.append(make("다른 도메인 행사", guid="google_news:z",
+                              url="https://ok.example.com/1"))
+            calls = []
+
+            def fake_fetch(url, status=status):
+                calls.append(url)
+                if "blocked" in url:
+                    raise OSError(f"HTTP Error {status}: Blocked")
+                return LinkFetchTest.BODY
+
+            bodies = enrich.prefetch_link_bodies(
+                list(enumerate(items)), fake_fetch, workers=4,
+                domain_interval=0)
+            blocked_calls = [u for u in calls if "blocked" in u]
+            # 도메인당 동시 2개라 처음 두 건까지는 나갈 수 있지만,
+            # 차단이 확인된 뒤 나머지 3건은 요청 자체를 하지 않는다
+            self.assertLessEqual(len(blocked_calls), enrich.LINK_PER_DOMAIN)
+            self.assertIn("https://ok.example.com/1", calls)
+            self.assertEqual(bodies[5], LinkFetchTest.BODY)
+            for i in range(5):
+                self.assertEqual(bodies[i], "")
 
 
 if __name__ == "__main__":
