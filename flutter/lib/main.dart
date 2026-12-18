@@ -1998,7 +1998,10 @@ List<String> searchSuggestions(
   void add(String? raw, double weight) {
     final label = raw?.trim() ?? '';
     if (label.isEmpty || label.length > 30) return;
-    if (label == '추적중' || label == '직접 확인 필요' || label == '확인 필요' || label == '미정') return;
+    if (label == '추적중' ||
+        label == '직접 확인 필요' ||
+        label == '확인 필요' ||
+        label == '미정') return;
     final key = _norm(label);
     if (key.isEmpty) return;
     final prev = pool[key];
@@ -2687,7 +2690,7 @@ class HelpPage extends StatelessWidget {
             '아래 페이지 번호로 넘기며 봅니다(페이지당 8개). 행을 누르면 이동 확인 후 원본 이벤트 페이지가 열립니다. 모바일에서는 기간이 범례 색(■ 시작 ■ 마감 ■ 발표)과 짧은 날짜(예: 12.18)로 표시됩니다.',
           ]),
           _section('캘린더 사용법', Icons.calendar_month, const [
-            '상단 탭에서 오늘/주간/월간/연간으로 나눠 볼 수 있습니다. 모든 보기는 잔디 형태로, 칸 색이 진할수록 그날 이벤트가 많습니다. 시작(초록)·마감(빨강)·발표(파랑) 세 종류로 나뉘며, 오늘 탭은 시작/마감/발표 내부 탭을 눌러 아래 목록을 종류별로 바꿔 보고 연간 탭은 연도를 골라 한 해를 세 표로 보여줍니다. 오늘 탭 목록 행을 누르면 모달 없이 이동 확인 후 이벤트 페이지로 이동하고, 주간/월간/연간 칸을 누르면 그날 이벤트 모달이 해당 종류 필터로 열립니다.',
+            '상단 탭에서 오늘/주간/월간/연간으로 나눠 볼 수 있습니다. 모든 보기는 잔디 형태로, 칸 색이 진할수록 그날 이벤트가 많습니다. 시작(초록)·마감(빨강)·발표(파랑) 세 종류로 나뉘며, 오늘 탭은 시작/마감/발표 내부 탭을 눌러 아래 목록을 종류별로 바꿔 보고 연간 탭은 연도를 골라 한 해를 세 표로 보여줍니다. 모바일에서 연간 표가 화면보다 넓으면 올해는 이번 달, 다른 해는 선택한 달 위치로 자동 스크롤됩니다. 오늘 탭 목록 행을 누르면 모달 없이 이동 확인 후 이벤트 페이지로 이동하고, 주간/월간/연간 칸을 누르면 그날 이벤트 모달이 해당 종류 필터로 열립니다.',
             '날짜 칸 안에는 이벤트명 글자 없이 색 아이콘만 표시됩니다. 초록은 시작, 빨강은 마감, 파랑은 발표이고, 아이콘이 많으면 "+N건"으로 축약됩니다. 어떤 이벤트인지는 날짜를 눌러 모달에서 확인하세요.',
             '날짜를 누르면 그날의 이벤트가 표 형태 모달로 열립니다. 모달 위쪽 시작/마감/발표 칩을 눌러 종류별로 걸러 볼 수 있고 목록은 페이지당 8개로 나눠 보며, 오른쪽 위 X 버튼이나 바깥 영역을 눌러 닫을 수 있습니다.',
             '캘린더에는 날짜가 있는 이벤트만 표시됩니다. 시작/마감/발표 중 일부 날짜만 확인된 이벤트는 있는 날짜 칸에 표시되고, 없는 날짜는 기간 표시와 모달 배지에서 ? 추적중/미확인 또는 ! 직접 확인 필요로 구분됩니다. 날짜가 하나도 없는 이벤트는 캘린더에 넣지 않습니다.',
@@ -2696,7 +2699,7 @@ class HelpPage extends StatelessWidget {
           _section('레이더 사용법', Icons.radar, const [
             '레이더는 화면 전체를 채우는 직사각형 패널로 표시됩니다. 점 하나가 이벤트 하나입니다. 날짜가 속한 링 구간이 가까울수록 날짜가 가깝고, 같은 구간 안에서는 점들이 구간 전체에 골고루 퍼져 표시됩니다. 왼쪽 위 범례(시작·마감·발표·? 추적중/미확인·! 직접 확인 필요)를 눌러 토글 필터로 거를 수 있습니다.',
             '레이더 배경은 검은색이고, 점 색상은 상태 색상(시작 초록·마감 빨강·발표 파랑·?/! 노란색)을 따르고, 지난 이벤트는 레이더에 표시하지 않습니다. 레이더에는 점만 표시됩니다. 상품명·이벤트명은 점을 눌렀을 때 모달에서 확인하세요.',
-            '레이더는 검은 배경에 녹색 스캔이 돕니다. 왼쪽 범례(시작/마감/발표/? 추적중/미확인/! 직접 확인 필요)를 누르면 그 상태만 걸러 보고 다시 누르면 해제됩니다. 지난 이벤트는 레이더에 표시하지 않습니다. 범례 오른쪽 전체/즐겨찾기 토글로 전체 이벤트와 즐겨찾기한 이벤트만 보기를 바꿀 수 있습니다(즐겨찾기는 로그인 필요). 왼쪽 위 아이콘에서는 카테고리·즐겨찾기·탐지 범위(7일/한달/전체)·확대를 바꿀 수 있습니다.',
+            '레이더는 검은 배경에 녹색 스캔이 돕니다. 왼쪽 범례(시작/마감/발표/? 추적중/미확인/! 직접 확인 필요)를 누르면 그 상태만 걸러 보고 다시 누르면 해제됩니다. 지난 이벤트는 레이더에 표시하지 않습니다. 범례 오른쪽 전체/즐겨찾기 토글로 전체 이벤트와 즐겨찾기한 이벤트만 보기를 바꿀 수 있습니다(즐겨찾기는 로그인 필요). 왼쪽 위 토글 버튼으로 필터 그룹 패널 전체를 접어 레이더를 넓게 볼 수 있고, 접힌 상태에서는 적용 중 필터 개수가 배지로 표시됩니다.',
             '핀치·마우스 휠로 확대/축소하고 드래그로 이동할 수 있습니다. 확대·이동 중에도 패널 배경색이 화면 전체를 채워 흰 여백이 드러나지 않습니다.',
             '점을 누르면 모달로 이벤트 상세가 열립니다. 오른쪽 위 X 버튼이나 바깥 영역을 눌러 닫을 수 있고, 모달에서 즐겨찾기와 이벤트 페이지 이동도 할 수 있습니다.',
           ]),
@@ -2944,8 +2947,7 @@ class _SearchViewState extends State<SearchView> {
 
   /// 상단 검색 영역. 검색 전에는 로고+큰 검색창+칩(구글 느낌),
   /// 검색 후에는 로고를 접고 검색창+결과 안내만 남겨 목록을 넓게 본다.
-  Widget _searchHeader(String q, int total,
-      {bool hasRecommendations = false}) {
+  Widget _searchHeader(String q, int total, {bool hasRecommendations = false}) {
     final categories =
         categoriesOf(widget.events.where((e) => e.hasActualPrize).toList());
     final typing = _typed.trim().isNotEmpty && _typed.trim() != q;
@@ -3807,6 +3809,10 @@ class _CalendarViewState extends State<CalendarView> {
   bool get _yearly => _mode == _CalendarMode.yearly;
   late int _year; // 연간 보기 연도 필터
   bool _favoritesOnly = false;
+  // 연간 잔디 표(시작/마감/발표) 가로 스크롤: 모바일에서 해당 월이
+  // 보이도록 자동 이동시키기 위해 표마다 컨트롤러를 둔다.
+  final Map<String, ScrollController> _grassScrollCtrls = {};
+  final Map<String, String> _grassScrolledKey = {};
   String _todayType = 'all'; // 오늘 내부 탭: all/start/end/announce
   int _todayPage = 0;
 
@@ -3816,6 +3822,14 @@ class _CalendarViewState extends State<CalendarView> {
     final now = DateTime.now();
     _selected = DateTime(now.year, now.month, now.day);
     _year = now.year;
+  }
+
+  @override
+  void dispose() {
+    for (final c in _grassScrollCtrls.values) {
+      c.dispose();
+    }
+    super.dispose();
   }
 
   @override
@@ -4365,7 +4379,34 @@ class _CalendarViewState extends State<CalendarView> {
               ),
             );
             if (gridW <= c.maxWidth) return content;
+            // 모바일처럼 표가 화면보다 넓으면, 올해는 이번 달,
+            // 다른 해는 선택한 달이 보이도록 가로 스크롤을 맞춘다.
+            // 연도/달/화면 너비가 바뀔 때만 이동하고, 사용자가 직접
+            // 스크롤한 뒤의 재빌드에서는 위치를 되돌리지 않는다.
+            final now = DateTime.now();
+            final targetMonth = _year == now.year ? now.month : _selected.month;
+            final targetCol = DateTime(_year, targetMonth, 1)
+                    .difference(firstSunday)
+                    .inDays ~/
+                7;
+            final ctrl = _grassScrollCtrls.putIfAbsent(
+              type,
+              () => ScrollController(),
+            );
+            final scrollKey = '$_year|$targetMonth|${c.maxWidth.round()}';
+            if (_grassScrolledKey[type] != scrollKey) {
+              _grassScrolledKey[type] = scrollKey;
+              final maxOffset = gridW - c.maxWidth;
+              final offset = (labelW + targetCol * step - c.maxWidth * 0.35)
+                  .clamp(0.0, maxOffset);
+              WidgetsBinding.instance.addPostFrameCallback((_) {
+                if (!mounted || !ctrl.hasClients) return;
+                if (_grassScrolledKey[type] != scrollKey) return;
+                ctrl.jumpTo(offset.clamp(0.0, ctrl.position.maxScrollExtent));
+              });
+            }
             return SingleChildScrollView(
+              controller: ctrl,
               scrollDirection: Axis.horizontal,
               child: content,
             );
@@ -5552,12 +5593,11 @@ List<_RadarMarker> buildRadarMarkers(
     }
     // 시작·마감·발표가 전부 지난 이벤트는 레이더에 표시하지 않는다.
     // (마감은 지났지만 발표가 남은 경우처럼 남은 날짜가 있으면 그 날짜로 표시)
-    final allDates = [e.startDate, e.endDate, e.announceDate]
-        .whereType<DateTime>()
-        .toList();
+    final allDates =
+        [e.startDate, e.endDate, e.announceDate].whereType<DateTime>().toList();
     if (allDates.isNotEmpty &&
-        allDates.every(
-            (d) => DateTime(d.year, d.month, d.day).isBefore(today))) {
+        allDates
+            .every((d) => DateTime(d.year, d.month, d.day).isBefore(today))) {
       continue;
     }
     if (statusFilter != _RadarStatus.all) {
@@ -5798,6 +5838,14 @@ class _RadarViewState extends State<RadarView>
   _RadarRange _range = _RadarRange.week;
   _RadarKind? _kindFilter; // null = 전체 날짜 종류
   _RadarStatus _statusFilter = _RadarStatus.all;
+  bool _filterPanelOpen = true; // 상단 토글 필터 그룹 패널 펼침 여부
+
+  /// 접힌 패널 배지에 표시할 적용 중 필터 개수
+  int get _activeFilterCount =>
+      (_kindFilter != null ? 1 : 0) +
+      (_statusFilter != _RadarStatus.all ? 1 : 0) +
+      (_favoritesOnly ? 1 : 0) +
+      (_category != null ? 1 : 0);
 
   void _zoomBy(double factor, Size size) {
     final current = _zoom.value.getMaxScaleOnAxis();
@@ -6058,10 +6106,13 @@ class _RadarViewState extends State<RadarView>
   /// 오버레이 컨트롤이 점을 가리지 않도록, 점이 찍히는 영역을
   /// 패널 가장자리에서 안쪽으로 잡는다. 패널 배경 자체는 화면 전체를 채운다.
   Rect _plotRect(Size size) {
-    // 필터는 왼쪽 위 아이콘 하나로 합쳐 평소에는 접혀 있으므로,
-    // 위쪽 범례·탐지 상태 줄만 피하고 아래는 패널 끝까지 점을 찍는다.
+    // 필터 그룹 패널을 접으면 위쪽 여백을 줄여 레이더를 더 넓게 쓴다.
     final compactHeight = size.height < 400;
-    final top = compactHeight ? 56.0 : 62.0;
+    final top = compactHeight
+        ? 56.0
+        : _filterPanelOpen
+            ? 62.0
+            : 50.0;
     const bottom = 14.0;
     final rect = Rect.fromLTRB(10, top, size.width - 10, size.height - bottom);
     // 아주 낮은 화면에서도 영역이 뒤집히지 않게 최소 높이를 보장한다.
@@ -6108,6 +6159,55 @@ class _RadarViewState extends State<RadarView>
               ),
             ),
           ],
+        ),
+      ),
+    );
+  }
+
+  /// 필터 그룹 패널 접기/펼치기 버튼. 접힌 상태에서는 적용 중
+  /// 필터 개수를 배지로 보여준다.
+  Widget _filterPanelToggle() {
+    final count = _activeFilterCount;
+    return Tooltip(
+      message: _filterPanelOpen ? '필터 패널 숨기기' : '필터 패널 보기',
+      child: InkWell(
+        onTap: () => setState(() => _filterPanelOpen = !_filterPanelOpen),
+        child: Container(
+          height: 34,
+          padding: const EdgeInsets.symmetric(horizontal: 8),
+          decoration: BoxDecoration(
+            color: Colors.black.withValues(alpha: 0.85),
+            border: Border.all(color: const Color(0xFF1E7A46)),
+          ),
+          child: Row(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              const Icon(Icons.tune, size: 17, color: Color(0xFF7FE3A8)),
+              if (!_filterPanelOpen && count > 0) ...[
+                const SizedBox(width: 5),
+                Container(
+                  padding:
+                      const EdgeInsets.symmetric(horizontal: 5, vertical: 1),
+                  color: const Color(0xFF03C75A),
+                  child: Text(
+                    '$count',
+                    style: const TextStyle(
+                      color: Colors.white,
+                      fontSize: 11,
+                      fontWeight: FontWeight.w800,
+                    ),
+                  ),
+                ),
+              ],
+              Icon(
+                _filterPanelOpen
+                    ? Icons.keyboard_arrow_up
+                    : Icons.keyboard_arrow_down,
+                size: 17,
+                color: const Color(0xFF7FE3A8),
+              ),
+            ],
+          ),
         ),
       ),
     );
@@ -6207,114 +6307,120 @@ class _RadarViewState extends State<RadarView>
                 right: 12,
                 top: 8,
                 child: Row(
+                  crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    Flexible(
-                      child: Align(
-                        alignment: Alignment.centerLeft,
-                        child: _overlayPill(
-                          Wrap(
-                            spacing: size.width < 520 ? 10 : 16,
-                            runSpacing: 4,
-                            crossAxisAlignment: WrapCrossAlignment.center,
-                            children: [
-                              // 왼쪽 범례 자체가 토글 필터다.
-                              // 시작/마감/발표=날짜 종류, ?/!=상태
-                              for (final k in _RadarKind.values)
+                    _filterPanelToggle(),
+                    const SizedBox(width: 8),
+                    if (_filterPanelOpen)
+                      Flexible(
+                        child: Align(
+                          alignment: Alignment.centerLeft,
+                          child: _overlayPill(
+                            Wrap(
+                              spacing: size.width < 520 ? 10 : 16,
+                              runSpacing: 4,
+                              crossAxisAlignment: WrapCrossAlignment.center,
+                              children: [
+                                // 왼쪽 범례 자체가 토글 필터다.
+                                // 시작/마감/발표=날짜 종류, ?/!=상태
+                                for (final k in _RadarKind.values)
+                                  _legendToggle(
+                                    marker: SquareDot(color: k.color, size: 9),
+                                    label: k.shortLabel,
+                                    selected: _kindFilter == k,
+                                    color: k.color,
+                                    onTap: () => setState(() {
+                                      _kindFilter = _kindFilter == k ? null : k;
+                                      _statusFilter = _RadarStatus.all;
+                                      _selected = null;
+                                    }),
+                                  ),
                                 _legendToggle(
-                                  marker: SquareDot(color: k.color, size: 9),
-                                  label: k.shortLabel,
-                                  selected: _kindFilter == k,
-                                  color: k.color,
+                                  marker: const Text('?',
+                                      style: TextStyle(
+                                          fontSize: 14,
+                                          fontWeight: FontWeight.w900,
+                                          color: statusColor)),
+                                  label: '추적중/미확인',
+                                  selected:
+                                      _statusFilter == _RadarStatus.tracking,
+                                  color: statusColor,
                                   onTap: () => setState(() {
-                                    _kindFilter = _kindFilter == k ? null : k;
-                                    _statusFilter = _RadarStatus.all;
+                                    final on =
+                                        _statusFilter != _RadarStatus.tracking;
+                                    _statusFilter = on
+                                        ? _RadarStatus.tracking
+                                        : _RadarStatus.all;
+                                    if (on) {
+                                      _range = _RadarRange.all;
+                                      _kindFilter = null;
+                                    }
                                     _selected = null;
                                   }),
                                 ),
-                              _legendToggle(
-                                marker: const Text('?',
-                                    style: TextStyle(
-                                        fontSize: 14,
-                                        fontWeight: FontWeight.w900,
-                                        color: statusColor)),
-                                label: '추적중/미확인',
-                                selected:
-                                    _statusFilter == _RadarStatus.tracking,
-                                color: statusColor,
-                                onTap: () => setState(() {
-                                  final on =
-                                      _statusFilter != _RadarStatus.tracking;
-                                  _statusFilter = on
-                                      ? _RadarStatus.tracking
-                                      : _RadarStatus.all;
-                                  if (on) {
-                                    _range = _RadarRange.all;
-                                    _kindFilter = null;
-                                  }
-                                  _selected = null;
-                                }),
-                              ),
-                              _legendToggle(
-                                marker: const Text('!',
-                                    style: TextStyle(
-                                        fontSize: 14,
-                                        fontWeight: FontWeight.w900,
-                                        color: statusColor)),
-                                label: '직접 확인 필요',
-                                selected: _statusFilter == _RadarStatus.robots,
-                                color: statusColor,
-                                onTap: () => setState(() {
-                                  final on =
-                                      _statusFilter != _RadarStatus.robots;
-                                  _statusFilter = on
-                                      ? _RadarStatus.robots
-                                      : _RadarStatus.all;
-                                  if (on) {
-                                    _range = _RadarRange.all;
-                                    _kindFilter = null;
-                                  }
-                                  _selected = null;
-                                }),
-                              ),
-                              // 전체/즐겨찾기 토글
-                              Container(
-                                width: 1,
-                                height: 16,
-                                color: const Color(0xFF1E7A46),
-                              ),
-                              _legendToggle(
-                                marker: const Icon(Icons.radar,
-                                    size: 13, color: Color(0xFF7FE3A8)),
-                                label: '전체',
-                                selected: !_favoritesOnly,
-                                color: const Color(0xFF03C75A),
-                                onTap: () => setState(() {
-                                  _favoritesOnly = false;
-                                  _selected = null;
-                                }),
-                              ),
-                              _legendToggle(
-                                marker: const Icon(Icons.star,
-                                    size: 13, color: Colors.amber),
-                                label: '즐겨찾기',
-                                selected: _favoritesOnly,
-                                color: Colors.amber,
-                                onTap: () {
-                                  if (!widget.isLoggedIn) {
-                                    widget.onLogin();
-                                    return;
-                                  }
-                                  setState(() {
-                                    _favoritesOnly = true;
+                                _legendToggle(
+                                  marker: const Text('!',
+                                      style: TextStyle(
+                                          fontSize: 14,
+                                          fontWeight: FontWeight.w900,
+                                          color: statusColor)),
+                                  label: '직접 확인 필요',
+                                  selected:
+                                      _statusFilter == _RadarStatus.robots,
+                                  color: statusColor,
+                                  onTap: () => setState(() {
+                                    final on =
+                                        _statusFilter != _RadarStatus.robots;
+                                    _statusFilter = on
+                                        ? _RadarStatus.robots
+                                        : _RadarStatus.all;
+                                    if (on) {
+                                      _range = _RadarRange.all;
+                                      _kindFilter = null;
+                                    }
                                     _selected = null;
-                                  });
-                                },
-                              ),
-                            ],
+                                  }),
+                                ),
+                                // 전체/즐겨찾기 토글
+                                Container(
+                                  width: 1,
+                                  height: 16,
+                                  color: const Color(0xFF1E7A46),
+                                ),
+                                _legendToggle(
+                                  marker: const Icon(Icons.radar,
+                                      size: 13, color: Color(0xFF7FE3A8)),
+                                  label: '전체',
+                                  selected: !_favoritesOnly,
+                                  color: const Color(0xFF03C75A),
+                                  onTap: () => setState(() {
+                                    _favoritesOnly = false;
+                                    _selected = null;
+                                  }),
+                                ),
+                                _legendToggle(
+                                  marker: const Icon(Icons.star,
+                                      size: 13, color: Colors.amber),
+                                  label: '즐겨찾기',
+                                  selected: _favoritesOnly,
+                                  color: Colors.amber,
+                                  onTap: () {
+                                    if (!widget.isLoggedIn) {
+                                      widget.onLogin();
+                                      return;
+                                    }
+                                    setState(() {
+                                      _favoritesOnly = true;
+                                      _selected = null;
+                                    });
+                                  },
+                                ),
+                              ],
+                            ),
                           ),
                         ),
                       ),
-                    ),
+                    if (!_filterPanelOpen) const Spacer(),
                     const SizedBox(width: 8),
                     Flexible(
                       child: Align(
