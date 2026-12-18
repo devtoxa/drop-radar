@@ -35,7 +35,11 @@
         "퀴즈 이벤트 경품 응모 when:7d",
         "댓글 이벤트 경품 추첨 when:7d",
         "룰렛 이벤트 경품 when:7d",
-        "체험단 모집 이벤트 경품 when:7d"
+        "체험단 모집 이벤트 경품 when:7d",
+        "\"경품 응모\" 이벤트 when:7d",
+        "선착순 경품 이벤트 응모 when:7d",
+        "앱테크 경품 이벤트 응모 when:7d",
+        "출석체크 경품 이벤트 when:7d"
       ],
       "fetch_original": true,
       "max_original_fetches": 80,
@@ -46,7 +50,31 @@
       "enabled": false,
       "list_url": "https://quasarzone.com/bbs/qe_event",
       "max_posts": 30
+    },
+    "bing_news": {
+      "delay": 2.0,
+      "enabled": true,
+      "queries": [
+        "경품 이벤트 응모",
+        "경품 추첨 이벤트",
+        "상품권 경품 이벤트",
+        "노트북 OR 스마트폰 경품 이벤트",
+        "치킨 OR 커피 경품 이벤트",
+        "퀴즈 OR 설문 경품 이벤트",
+        "댓글 이벤트 경품",
+        "룰렛 이벤트 경품",
+        "체험단 모집 경품",
+        "항공권 OR 숙박 경품 이벤트"
+      ],
+      "fetch_original": true,
+      "max_original_fetches": 40,
+      "original_delay": 0.5
     }
   },
-  "title": "DropRadar"
+  "title": "DropRadar",
+  "bot": {
+    "enabled": true,
+    "settings_url": "https://vsnxiflwjdhrkofzvejc.supabase.co",
+    "settings_publishable_key": "sb_publishable_GBqSRLqtw5Wp_6wTE1GFNQ_JZ6Uz0VX"
+  }
 }

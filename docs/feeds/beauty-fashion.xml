@@ -1,11 +1,11 @@
 <?xml version='1.0' encoding='utf-8'?>
-<rss version="2.0">
+<rss xmlns:atom="http://www.w3.org/2005/Atom" xmlns:dropradar="https://devtoxa.github.io/drop_radar/ns" version="2.0">
   <channel>
     <title>DropRadar - 뷰티·패션</title>
     <link>https://devtoxa.github.io/drop_radar/feeds/beauty-fashion.xml</link>
     <description>뷰티·패션 경품 응모 이벤트</description>
     <language>ko-KR</language>
-    <lastBuildDate>Fri, 18 Dec 2026 17:15:22 +0900</lastBuildDate>
+    <lastBuildDate>Fri, 18 Dec 2026 18:27:05 +0900</lastBuildDate>
     <image>
       <url>https://devtoxa.github.io/drop_radar/icon.svg</url>
       <title>DropRadar</title>
@@ -13,5 +13,31 @@
       <width>144</width>
       <height>144</height>
     </image>
+    <item>
+      <title>올리브영 가방 가져오면 15만원어치 화장품 준다…무신사뷰티 '갈아타영' 뭐길래</title>
+      <link>https://news.google.com/rss/articles/CBMiVkFVX3lxTE5wdk5OMWlPRmJIRjI0WGpySVNuaWdiLXQtVEZaUVVXRk9aZ0FnR2NjSEZ4ZlB1SERQUDlON1lTT3VpcGp4bXdHMUZWUHRoNEg0aVRxNFl3</link>
+      <guid isPermaLink="false">google_news:c8cb74601ff70ba7</guid>
+      <pubDate>Fri, 18 Dec 2026 09:00:00 +0900</pubDate>
+      <atom:updated>2026-12-18T09:00:00+09:00</atom:updated>
+      <description>이벤트명: 올리브영 가방 가져오면 15만원어치 화장품 준다…무신사뷰티 '갈아타영' 뭐길래
+시작일: 추적중
+종료일: 추적중
+발표일: 추적중
+경품명: 추적중
+출처: 구글 뉴스(지디넷코리아)
+https://news.google.com/rss/articles/CBMiVkFVX3lxTE5wdk5OMWlPRmJIRjI0WGpySVNuaWdiLXQtVEZaUVVXRk9aZ0FnR2NjSEZ4ZlB1SERQUDlON1lTT3VpcGp4bXdHMUZWUHRoNEg0aVRxNFl3</description>
+      <category>뷰티·패션</category>
+      <dropradar:eventName>올리브영 가방 가져오면 15만원어치 화장품 준다…무신사뷰티 '갈아타영' 뭐길래</dropradar:eventName>
+      <dropradar:startDate>추적중</dropradar:startDate>
+      <dropradar:endDate>추적중</dropradar:endDate>
+      <dropradar:announceDate>추적중</dropradar:announceDate>
+      <dropradar:prizeName>추적중</dropradar:prizeName>
+      <dropradar:searchTags />
+      <dropradar:robotsBlocked>false</dropradar:robotsBlocked>
+      <dropradar:status>tracking</dropradar:status>
+      <dropradar:isEvent />
+      <dropradar:eventSignals />
+      <dropradar:mergedGuids />
+    </item>
   </channel>
 </rss>

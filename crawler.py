@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """DropRadar 경품 이벤트 RSS 수집기.
 
-구글 뉴스 검색 RSS를 주력으로, 정상 동작하는 다나와 이벤트를 함께 모아
+구글 뉴스·빙 뉴스 검색 RSS를 주력으로, 정상 동작하는 다나와 이벤트를 함께 모아
 docs/rss.xml, docs/feeds/<category>.xml, docs/data.json 을 생성한다.
 (컴퓨존·퀘이사존 파서는 남아 있지만 config에서 비활성화돼 있다.)
 Python 표준 라이브러리만 사용한다.
@@ -962,7 +962,29 @@ def parse_compuzone_detail(detail_html: str, event_no: str, url: str, start, end
 
 # ---------------------------------------------------------------- 구글 뉴스
 
-def collect_google_news(cfg: dict, existing: dict, today: date) -> list[dict]:
+def _bing_original_url(link: str) -> str:
+    """빙 뉴스 apiclick 리다이렉트에서 원본 기사 URL을 꺼낸다."""
+    parts = urllib.parse.urlsplit(link)
+    if parts.hostname and parts.hostname.endswith("bing.com"):
+        url = urllib.parse.parse_qs(parts.query).get("url", [""])[0]
+        if url.startswith(("http://", "https://")):
+            return url
+    return link
+
+
+def _news_source_name(node) -> str:
+    name = (node.findtext("source") or "").strip()
+    if name:
+        return name
+    for child in node:  # 빙 뉴스는 네임스페이스 Source 요소
+        if child.tag.rsplit("}", 1)[-1] == "Source" and (child.text or "").strip():
+            return child.text.strip()
+    return ""
+
+
+def collect_news_rss(cfg: dict, existing: dict, today: date, source_key: str,
+                     label: str, feed_url) -> list[dict]:
+    """뉴스 검색 RSS(구글/빙) 공통 수집기. robots·간격·필터 규칙 동일."""
     delay = cfg.get("delay", 1.5)
     fetch_original = cfg.get("fetch_original", True)
     original_budget = cfg.get("max_original_fetches", 80)
@@ -970,27 +992,31 @@ def collect_google_news(cfg: dict, existing: dict, today: date) -> list[dict]:
     items = []
     seen_guids = set()
     for query in cfg.get("queries", []):
-        url = ("https://news.google.com/rss/search?q=" + urllib.parse.quote(query)
-               + "&hl=ko&gl=KR&ceid=KR:ko")
+        url = feed_url(query)
         try:
             xml_text = fetch(url, delay=delay)
         except Exception as e:  # noqa: BLE001
-            log(f"[google_news] 검색 실패 '{query}': {e}")
+            log(f"[{source_key}] 검색 실패 '{query}': {e}")
             if "429" in str(e):
                 delay = min(delay * 2, 10.0)
-                log(f"[google_news] 429 감지, 검색 간격을 {delay}초로 늘림")
+                log(f"[{source_key}] 429 감지, 검색 간격을 {delay}초로 늘림")
                 time.sleep(delay)
             continue
         try:
             root = ET.fromstring(xml_text)
-        except ET.ParseError as e:
-            log(f"[google_news] XML 파싱 실패 '{query}': {e}")
-            continue
+        except ET.ParseError:
+            # 빙 뉴스는 xmlns URL에 &를 그대로 넣어 XML이 깨질 때가 있다.
+            try:
+                root = ET.fromstring(re.sub(
+                    r"&(?!amp;|lt;|gt;|quot;|apos;|#)", "&amp;", xml_text))
+            except ET.ParseError as e:
+                log(f"[{source_key}] XML 파싱 실패 '{query}': {e}")
+                continue
         count = 0
         for node in root.findall("./channel/item"):
             title = (node.findtext("title") or "").strip()
-            link = (node.findtext("link") or "").strip()
-            source_name = (node.findtext("source") or "구글 뉴스").strip()
+            link = _bing_original_url((node.findtext("link") or "").strip())
+            source_name = _news_source_name(node) or label
             description = clean_text(node.findtext("description") or "")
             if not title or not link:
                 continue
@@ -998,13 +1024,16 @@ def collect_google_news(cfg: dict, existing: dict, today: date) -> list[dict]:
             title = re.sub(r"\s+-\s+[^-]{1,30}$", "", title).strip()
             if is_excluded(title):
                 continue
+            # 수집 범위는 국내만: 한글 제목이 아닌 해외 기사는 받지 않는다.
+            if not re.search(r"[가-힣]", title):
+                continue
             # 상품명(리스트)이 나올 수 있는 항목만 받는다.
             # 강한 경품 신호나 상품 후보어가 없는 일반 행사 기사는 거른다.
             # 이미 아카이브에 있는 항목은 갱신을 위해 통과시킨다.
-            if make_guid("google_news", "", link) not in existing and not has_prize_potential(
+            if make_guid(source_key, "", link) not in existing and not has_prize_potential(
                     title, description):
                 continue
-            guid = make_guid("google_news", "", link)
+            guid = make_guid(source_key, "", link)
             if guid in seen_guids:
                 continue
             seen_guids.add(guid)
@@ -1037,17 +1066,35 @@ def collect_google_news(cfg: dict, existing: dict, today: date) -> list[dict]:
                 except RobotsDisallowedError:
                     # robots로 막힌 항목은 억지로 채우지 않고 직접 확인 필요로 남긴다.
                     robots_blocked = True
-                    log(f"[google_news] robots.txt 금지로 원본을 열지 않음 {link[:80]}")
+                    log(f"[{source_key}] robots.txt 금지로 원본을 열지 않음 {link[:80]}")
                 except Exception as e:  # noqa: BLE001 - 원본 실패는 무시
-                    log(f"[google_news] 원본 추출 실패 {link[:80]}: {e}")
-            item = new_item("google_news", f"구글 뉴스({source_name})", "", title, link,
+                    log(f"[{source_key}] 원본 추출 실패 {link[:80]}: {e}")
+            item = new_item(source_key, f"{label}({source_name})", "", title, link,
                             start, end, announce, prize=prize, default_category="etc",
                             description=description, content=content)
             item["robots_blocked"] = robots_blocked
             items.append(item)
             count += 1
-        log(f"[google_news] '{query}': {count}건")
+        log(f"[{source_key}] '{query}': {count}건")
     return items
+
+
+def collect_google_news(cfg: dict, existing: dict, today: date) -> list[dict]:
+    return collect_news_rss(
+        cfg, existing, today, "google_news", "구글 뉴스",
+        lambda q: ("https://news.google.com/rss/search?q="
+                   + urllib.parse.quote(q) + "&hl=ko&gl=KR&ceid=KR:ko"))
+
+
+def collect_bing_news(cfg: dict, existing: dict, today: date) -> list[dict]:
+    # 빙 뉴스 검색 RSS. robots.txt가 /news/search 를 막지 않는 것을
+    # 확인했고 fetch()가 매번 robots를 검사한다. qft interval="7"은
+    # 최근 1주 기사만 받는 빙 뉴스 기간 필터다.
+    return collect_news_rss(
+        cfg, existing, today, "bing_news", "빙 뉴스",
+        lambda q: ("https://www.bing.com/news/search?q="
+                   + urllib.parse.quote(q)
+                   + "&format=rss&setlang=ko&cc=KR&qft=interval%3D%227%22"))
 
 
 COLLECTORS = {
@@ -1055,6 +1102,7 @@ COLLECTORS = {
     "quasarzone": collect_quasarzone,
     "compuzone": collect_compuzone,
     "google_news": collect_google_news,
+    "bing_news": collect_bing_news,
 }
 
 
@@ -1901,6 +1949,53 @@ def sort_items(items: list[dict]) -> list[dict]:
     return sorted(by_deadline, key=lambda i: i.get("first_seen") or "", reverse=True)
 
 
+def bot_enabled(config: dict) -> bool:
+    """봇 전체 on/off. config의 bot.enabled가 false면 수집하지 않는다."""
+    return bool(config.get("bot", {}).get("enabled", True))
+
+
+def fetch_remote_bot_settings(config: dict) -> dict:
+    """관리자 페이지가 Supabase bot_settings에 저장한 on/off를 읽는다.
+
+    publishable key(공개 키)로 읽기만 한다. 테이블이 없거나 네트워크가
+    안 되면 빈 dict를 돌려 config 설정을 그대로 쓴다.
+    반환: {"bot_enabled": bool, "source_<이름>_enabled": bool, ...}
+    """
+    bot_cfg = config.get("bot", {})
+    url = bot_cfg.get("settings_url", "")
+    key = bot_cfg.get("settings_publishable_key", "")
+    if not url or not key:
+        return {}
+    try:
+        req = urllib.request.Request(
+            url.rstrip("/") + "/rest/v1/bot_settings?select=key,value",
+            headers={"apikey": key, "Authorization": f"Bearer {key}"})
+        with urllib.request.urlopen(req, timeout=10) as resp:
+            rows = json.loads(resp.read().decode("utf-8"))
+        settings = {r["key"]: r["value"] for r in rows
+                    if isinstance(r, dict) and "key" in r}
+        if settings:
+            log(f"[bot] 관리자 설정 적용: {settings}")
+        return settings
+    except Exception as e:  # noqa: BLE001 - 설정 못 읽으면 config대로
+        log(f"[bot] 관리자 설정 읽기 실패(무시): {e}")
+        return {}
+
+
+def apply_bot_settings(config: dict, settings: dict) -> dict:
+    """관리자 on/off 설정을 config에 반영한 복사본을 돌려준다."""
+    if not settings:
+        return config
+    config = json.loads(json.dumps(config))
+    if "bot_enabled" in settings:
+        config.setdefault("bot", {})["enabled"] = bool(settings["bot_enabled"])
+    for name, cfg in config.get("sources", {}).items():
+        key = f"source_{name}_enabled"
+        if key in settings:
+            cfg["enabled"] = bool(settings[key])
+    return config
+
+
 def main(argv=None) -> int:
     parser = argparse.ArgumentParser(description="DropRadar 경품 이벤트 RSS 수집기")
     parser.add_argument("--config", default=str(ROOT / "config.json"))
@@ -1912,6 +2007,7 @@ def main(argv=None) -> int:
     args = parser.parse_args(argv)
 
     config = json.loads(Path(args.config).read_text(encoding="utf-8"))
+    config = apply_bot_settings(config, fetch_remote_bot_settings(config))
 
     if args.merge_archives:
         item_lists = []
@@ -1944,6 +2040,13 @@ def main(argv=None) -> int:
 
     collected: list[dict] = []
     stats = {}
+    if not bot_enabled(config):
+        log("[bot] 봇이 꺼져 있어 수집을 건너뜁니다 (config bot.enabled / 관리자 설정)")
+        merged = merge_items(existing, [], today)
+        all_items = sort_items([ensure_item_fields(i) for i in merged.values()])
+        feed_items = write_outputs(all_items, config, now, docs)
+        log(f"아카이브 전체 {len(all_items)}건, RSS 포함 {len(feed_items)}건")
+        return 0
     for name, cfg in config.get("sources", {}).items():
         if not cfg.get("enabled", True):
             continue

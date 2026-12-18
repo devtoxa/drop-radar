@@ -796,3 +796,31 @@ class PrizeCategoryTest(unittest.TestCase):
         item = crawler.ensure_item_fields(
             {"guid": "x:2", "title": "t", "prize_name": "맘스터치 상품권"})
         self.assertEqual(item["prize_name"], "맘스터치 상품권")
+
+
+class BingNewsBotTest(unittest.TestCase):
+    def test_bing_original_url_extracted(self):
+        link = ("http://www.bing.com/news/apiclick.aspx?ref=FexRss"
+                 "&url=https%3a%2f%2fwww.example.co.kr%2fnews%2f1&c=1")
+        self.assertEqual(crawler._bing_original_url(link),
+                         "https://www.example.co.kr/news/1")
+        self.assertEqual(crawler._bing_original_url("https://example.com/a"),
+                         "https://example.com/a")
+
+    def test_bing_collector_registered_and_robots_checked(self):
+        self.assertIn("bing_news", crawler.COLLECTORS)
+        # 빙 뉴스 피드도 구글 뉴스 예외가 아니라 robots 검사를 거친다.
+        self.assertFalse(crawler.is_google_news_rss_feed(
+            "https://www.bing.com/news/search?q=x&format=rss"))
+
+    def test_bot_on_off_and_admin_settings(self):
+        config = {"bot": {"enabled": True},
+                  "sources": {"bing_news": {"enabled": True},
+                              "danawa": {"enabled": True}}}
+        self.assertTrue(crawler.bot_enabled(config))
+        off = crawler.apply_bot_settings(
+            config, {"bot_enabled": False, "source_bing_news_enabled": False})
+        self.assertFalse(crawler.bot_enabled(off))
+        self.assertFalse(off["sources"]["bing_news"]["enabled"])
+        self.assertTrue(off["sources"]["danawa"]["enabled"])
+        self.assertTrue(config["sources"]["bing_news"]["enabled"])  # 원본 유지

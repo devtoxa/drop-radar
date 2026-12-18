@@ -22,6 +22,7 @@ import 'package:xml/xml.dart';
 // secret key(sb_secret_...)는 절대 앱에 넣지 마세요.
 // ─────────────────────────────────────────────────────────────
 const supabaseUrl = 'https://vsnxiflwjdhrkofzvejc.supabase.co';
+const adminEmail = 'louis.develog@gmail.com'; // 관리자 본인 계정만 관리자 메뉴 표시
 const supabasePublishableKey = 'sb_publishable_GBqSRLqtw5Wp_6wTE1GFNQ_JZ6Uz0VX';
 
 const rssUrl = 'https://devtoxa.github.io/drop_radar/rss.xml';
@@ -1242,6 +1243,11 @@ class _HomePageState extends State<HomePage> {
                 } else {
                   setState(() => _tab = 3);
                 }
+              } else if (v == 'admin') {
+                await Navigator.push(
+                  context,
+                  MaterialPageRoute(builder: (_) => const AdminPage()),
+                );
               } else if (v == 'logout') {
                 await supabase.auth.signOut();
               }
@@ -1267,6 +1273,17 @@ class _HomePageState extends State<HomePage> {
                       Icon(Icons.star, size: 18, color: Colors.amber),
                       SizedBox(width: 8),
                       Text('즐겨찾기 관리'),
+                    ],
+                  ),
+                ),
+              if (_user?.email == adminEmail)
+                const PopupMenuItem(
+                  value: 'admin',
+                  child: Row(
+                    children: [
+                      Icon(Icons.admin_panel_settings, size: 18),
+                      SizedBox(width: 8),
+                      Text('관리자'),
                     ],
                   ),
                 ),
@@ -2190,6 +2207,127 @@ class _SearchAutocompleteFieldState extends State<SearchAutocompleteField> {
 // ─────────────────────────────────────────────────────────────
 // 도움말 페이지
 // ─────────────────────────────────────────────────────────────
+
+/// 관리자 페이지: 본인 계정(adminEmail)으로 로그인했을 때만 메뉴에 보인다.
+/// 봇 on/off는 Supabase bot_settings에 저장되고, 수집 봇(crawler.py)이
+/// 실행 시작 때 읽어 반영한다. 쓰기는 RLS로 관리자 이메일만 허용된다.
+class AdminPage extends StatefulWidget {
+  const AdminPage({super.key});
+  @override
+  State<AdminPage> createState() => _AdminPageState();
+}
+
+class _AdminPageState extends State<AdminPage> {
+  static const _sources = {
+    'google_news': '구글 뉴스',
+    'bing_news': '빙 뉴스',
+    'danawa': '다나와',
+    'compuzone': '컴퓨존',
+    'quasarzone': '퀘이사존',
+  };
+  final Map<String, bool> _values = {
+    'bot_enabled': true,
+    'source_google_news_enabled': true,
+    'source_bing_news_enabled': true,
+    'source_danawa_enabled': true,
+    'source_compuzone_enabled': false,
+    'source_quasarzone_enabled': false,
+  };
+  bool _loading = true;
+  String? _error;
+
+  @override
+  void initState() {
+    super.initState();
+    _load();
+  }
+
+  Future<void> _load() async {
+    try {
+      final rows = await supabase.from('bot_settings').select('key,value');
+      for (final r in rows) {
+        final k = r['key'] as String?;
+        if (k != null && _values.containsKey(k)) {
+          _values[k] = r['value'] == true;
+        }
+      }
+    } catch (e) {
+      _error = 'bot_settings 테이블을 읽지 못했습니다. flutter/supabase.sql을 '
+          'Supabase SQL Editor에서 실행했는지 확인하세요.\n$e';
+    }
+    if (mounted) setState(() => _loading = false);
+  }
+
+  Future<void> _toggle(String key, bool value) async {
+    setState(() => _values[key] = value);
+    try {
+      await supabase.from('bot_settings').upsert(
+          {'key': key, 'value': value}, onConflict: 'key');
+      if (mounted) {
+        ScaffoldMessenger.of(context).showSnackBar(const SnackBar(
+            content: Text('저장됐어요. 다음 수집 실행부터 반영됩니다.')));
+      }
+    } catch (e) {
+      if (mounted) {
+        setState(() => _values[key] = !value);
+        ScaffoldMessenger.of(context)
+            .showSnackBar(SnackBar(content: Text('저장 실패: $e')));
+      }
+    }
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final user = supabase.auth.currentUser;
+    if (user?.email != adminEmail) {
+      return Scaffold(
+        appBar: AppBar(title: const Text('관리자')),
+        body: const Center(child: Text('관리자만 접근할 수 있습니다.')),
+      );
+    }
+    return Scaffold(
+      appBar: AppBar(title: const Text('관리자')),
+      body: _loading
+          ? const Center(child: CircularProgressIndicator())
+          : ListView(
+              padding: const EdgeInsets.all(16),
+              children: [
+                if (_error != null)
+                  Card(
+                    color: Colors.amber.shade50,
+                    child: Padding(
+                      padding: const EdgeInsets.all(12),
+                      child: Text(_error!),
+                    ),
+                  ),
+                SwitchListTile(
+                  title: const Text('수집 봇 전체'),
+                  subtitle: const Text('끄면 수집 실행이 건너뛰어집니다'),
+                  value: _values['bot_enabled']!,
+                  onChanged: (v) => _toggle('bot_enabled', v),
+                ),
+                const Divider(),
+                for (final e in _sources.entries)
+                  SwitchListTile(
+                    title: Text(e.value),
+                    subtitle: Text(e.key),
+                    value: _values['source_${e.key}_enabled']!,
+                    onChanged: (v) =>
+                        _toggle('source_${e.key}_enabled', v),
+                  ),
+                const Divider(),
+                const ListTile(
+                  title: Text('수집 상태'),
+                  subtitle: Text('수집은 하루 1회 새벽 실행 예정이며, '
+                      '설정 변경은 다음 실행부터 반영됩니다. '
+                      '실행 기록은 GitHub Actions에서 확인할 수 있습니다.'),
+                ),
+              ],
+            ),
+    );
+  }
+}
+
 class HelpPage extends StatelessWidget {
   const HelpPage({super.key});
 

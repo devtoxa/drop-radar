@@ -162,3 +162,29 @@ grant select on public.prize_events to anon, authenticated;
 grant insert, update on public.prize_events to authenticated;
 grant select, insert, delete on public.prize_favorites to authenticated;
 grant usage, select on all sequences in schema public to authenticated;
+
+-- ─────────────────────────────────────────────
+-- 6) 관리자 봇 설정 (bot_settings)
+--    읽기: 누구나(수집 봇이 publishable key로 읽음)
+--    쓰기: 관리자 본인 이메일로 로그인한 경우만
+-- ─────────────────────────────────────────────
+create table if not exists public.bot_settings (
+  key text primary key,
+  value boolean not null,
+  updated_at timestamptz not null default now()
+);
+
+alter table public.bot_settings enable row level security;
+
+drop policy if exists "bot_settings_select" on public.bot_settings;
+create policy "bot_settings_select" on public.bot_settings
+  for select to anon, authenticated using (true);
+
+drop policy if exists "bot_settings_admin_write" on public.bot_settings;
+create policy "bot_settings_admin_write" on public.bot_settings
+  for all to authenticated
+  using ((auth.jwt() ->> 'email') = 'louis.develog@gmail.com')
+  with check ((auth.jwt() ->> 'email') = 'louis.develog@gmail.com');
+
+grant select on public.bot_settings to anon, authenticated;
+grant insert, update, delete on public.bot_settings to authenticated;

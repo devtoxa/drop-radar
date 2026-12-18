@@ -9,7 +9,7 @@
 > Pages는 `main` 브랜치 `/docs`에서 배포되며, 앱 빌드 결과는 `docs/app/`에 커밋됩니다.
 
 사람들이 좋아할 만한 경품 응모 이벤트를 여러 웹에서 모아 RSS 피드로 만드는 프로젝트입니다.
-GitHub Actions가 3시간마다 수집해 GitHub Pages(`docs/`)에 정적 파일로 배포합니다.
+GitHub Actions가 하루 1회 새벽에 수집해(예정, 아래 자동 업데이트 참고) GitHub Pages(`docs/`)에 정적 파일로 배포합니다.
 Python 표준 라이브러리만 사용하므로 외부 패키지 설치가 필요 없습니다.
 
 ## 피드 주소
@@ -26,6 +26,7 @@ Python 표준 라이브러리만 사용하므로 외부 패키지 설치가 필�
 
 | 소스 | 방식 | 비고 |
 |---|---|---|
+| 빙 뉴스 검색 RSS | 국내(한글 제목·cc=KR) 최근 1주 검색어 피드 + 원본 기사 추출 | robots.txt 검사 후 허용된 경로만 수집 |
 | 구글 뉴스 검색 RSS (주력) | 카테고리별 검색어 피드(`when:7d`) + 원본 기사 본문에서 날짜/경품 추출 | 429가 나면 검색 간격을 늘리고 로그를 남김 |
 | 다나와 이벤트 | 진행 중 목록(페이지네이션) + 상세 페이지 경품 추출 | 시작일·종료일·발표일·경품명이 구조화돼 있음 |
 | 퀘이사존/컴퓨존 | 파서는 남아 있지만 `enabled: false`로 비활성 | 켜면 다시 수집되며, 꺼진 소스의 아카이브 항목은 자동 정리됨 |
@@ -129,6 +130,33 @@ Disallow된 경로는 열지 않습니다. robots.txt를 못 읽으면(네트워
 수집합니다. 예외는 이 피드 경로에만 한정하고, 기사 원본 링크 본문
 fetch와 다른 사이트 크롤링은 계속 robots.txt를 준수합니다.
 
+## 구조 다이어그램
+
+```mermaid
+flowchart LR
+  A[수집 봇<br/>구글 뉴스·빙 뉴스·다나와] --> B[의미분석<br/>Qwen2.5-1.5B]
+  B --> C[RSS 피드<br/>rss.xml · data.json]
+  C --> D[Flutter 앱<br/>레이더·Search·캘린더·즐겨찾기]
+  E[관리자 페이지<br/>본인 계정만] -->|봇 on/off| F[(Supabase<br/>bot_settings)]
+  F -->|실행 시작 때 읽음| A
+  D -->|즐겨찾기·로그인| G[(Supabase<br/>Auth·즐겨찾기)]
+```
+
+## 봇 on/off와 관리자 페이지
+
+- 봇 전체: `config.json`의 `bot.enabled`를 `false`로 바꾸면 수집 실행이
+  건너뛰어집니다. 소스별로는 각 소스의 `enabled`로 켜고 끕니다.
+- 관리자 페이지: 앱 오른쪽 위 회원정보 메뉴의 "관리자"는 본인 계정
+  (`louis.develog@gmail.com`)으로 로그인했을 때만 보입니다. 여기서 봇
+  전체/소스별 on/off를 바꾸면 Supabase `bot_settings` 테이블에 저장되고,
+  수집 봇이 실행 시작 때 읽어 다음 실행부터 반영합니다.
+- 처음 한 번은 `flutter/supabase.sql`을 Supabase SQL Editor에서 실행해
+  `bot_settings` 테이블과 관리자 전용 쓰기 정책(RLS)을 만들어야 합니다.
+  비밀키는 코드에 넣지 않으며, 봇은 publishable key로 설정만 읽습니다.
+- 수집 범위는 국내만입니다(한글 제목, 빙 뉴스 cc=KR). robots.txt 정책은
+  새 소스에도 그대로 적용됩니다(차단 시 수집 안 함, 구글 뉴스 RSS 피드
+  경로만 예외).
+
 ## 소스/검색어 추가법
 
 `config.json`에서 관리합니다.
@@ -146,7 +174,8 @@ fetch와 다른 사이트 크롤링은 계속 robots.txt를 준수합니다.
 
 ## 자동 업데이트
 
-`.github/workflows/update.yml`이 3시간 간격 cron과 수동 실행(`workflow_dispatch`)으로
+`.github/workflows/update.yml`이 하루 1회 새벽 cron(한국 시간 04:17,
+UTC `17 19 * * *`로 변경 예정)과 수동 실행(`workflow_dispatch`)으로
 크롤러를 돌리고, `docs/` 변경분을 커밋/푸시합니다. GitHub Pages 소스를
 `main` 브랜치의 `/docs` 폴더로 설정하면 `rss.xml`에 바로 접근할 수 있습니다.
 전부 무료 범위 안에서 동작합니다.
@@ -213,7 +242,7 @@ docs/                   GitHub Pages 배포물 (rss.xml, feeds/*.xml, data.json,
 .github/workflows/      update.yml(수집 3시간), enrich.yml(의미분석 6시간)
 ```
 
-테스트는 2026-12-18 기준 108개가 통과합니다
+테스트는 2026-12-18 기준 111개가 통과합니다
 (`python3 -m unittest discover -s tests`).
 
 ## 비용
