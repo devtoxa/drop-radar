@@ -330,6 +330,77 @@ List<String> radarPrizeLabels(PrizeEvent e) {
   return [name.length > 14 ? '${name.substring(0, 14)}…' : name];
 }
 
+/// 이벤트 목록에서 카테고리 이름들을 등장 순서대로 뽑는다.
+List<String> categoriesOf(List<PrizeEvent> events) {
+  final seen = <String>{};
+  return [for (final e in events) if (seen.add(e.category)) e.category];
+}
+
+/// Grid/레이더 공용 필터: 카테고리 칩 + "즐겨찾기만" 토글
+class EventFilterBar extends StatelessWidget {
+  const EventFilterBar({
+    super.key,
+    required this.categories,
+    required this.category,
+    required this.favoritesOnly,
+    required this.onCategory,
+    required this.onFavoritesOnly,
+  });
+
+  final List<String> categories;
+  final String? category; // null = 전체
+  final bool favoritesOnly;
+  final void Function(String?) onCategory;
+  final void Function(bool) onFavoritesOnly;
+
+  @override
+  Widget build(BuildContext context) {
+    Widget chip(String label, bool selected, VoidCallback onTap,
+        {IconData? icon}) {
+      return Padding(
+        padding: const EdgeInsets.only(right: 6),
+        child: selected
+            ? FilledButton.icon(
+                onPressed: onTap,
+                style: FilledButton.styleFrom(
+                  backgroundColor: Colors.black,
+                  minimumSize: const Size(0, 34),
+                  padding: const EdgeInsets.symmetric(horizontal: 12),
+                ),
+                icon: icon == null ? const SizedBox.shrink() : Icon(icon, size: 15),
+                label: Text(label),
+              )
+            : OutlinedButton.icon(
+                onPressed: onTap,
+                style: OutlinedButton.styleFrom(
+                  minimumSize: const Size(0, 34),
+                  padding: const EdgeInsets.symmetric(horizontal: 12),
+                ),
+                icon: icon == null ? const SizedBox.shrink() : Icon(icon, size: 15),
+                label: Text(label),
+              ),
+      );
+    }
+
+    return SizedBox(
+      height: 42,
+      child: ListView(
+        scrollDirection: Axis.horizontal,
+        padding: const EdgeInsets.symmetric(horizontal: 12),
+        children: [
+          chip('즐겨찾기만', favoritesOnly,
+              () => onFavoritesOnly(!favoritesOnly),
+              icon: favoritesOnly ? Icons.star : Icons.star_border),
+          chip('전체', category == null, () => onCategory(null)),
+          for (final c in categories)
+            chip(c, category == c, () => onCategory(c),
+                icon: categoryStyle(c).$1),
+        ],
+      ),
+    );
+  }
+}
+
 Future<void> openEventLink(PrizeEvent e) async {
   final uri = Uri.tryParse(e.link);
   if (uri != null && uri.hasScheme) {
@@ -400,6 +471,7 @@ class _HomePageState extends State<HomePage> {
   int _tab = 0;
   late Future<List<PrizeEvent>> _eventsFuture;
   Set<String> _favoriteIds = {};
+  List<PrizeEvent> _favoriteEvents = []; // 피드에서 사라진 만료 즐겨찾기 포함
   User? _user;
 
   @override
@@ -419,19 +491,29 @@ class _HomePageState extends State<HomePage> {
 
   Future<void> _loadFavoriteIds() async {
     if (!supabaseConfigured || _user == null) {
-      setState(() => _favoriteIds = {});
+      setState(() {
+        _favoriteIds = {};
+        _favoriteEvents = [];
+      });
       return;
     }
     try {
       final rows = await supabase
           .from('prize_favorites')
-          .select('event_id')
+          .select('event_id, prize_events(*, event_categories(name))')
           .eq('user_id', _user!.id);
       if (!mounted) return;
       setState(() {
         _favoriteIds = {
           for (final r in rows as List) (r as Map)['event_id'] as String,
         };
+        _favoriteEvents = [
+          for (final r in rows as List)
+            if ((r as Map)['prize_events'] is Map)
+              PrizeEvent.fromEventRow(
+                (r['prize_events'] as Map).cast<String, dynamic>(),
+              ),
+        ];
       });
     } catch (_) {
       // 테이블이 아직 없으면 조용히 넘어감 (README의 SQL 실행 필요)
@@ -701,14 +783,25 @@ class _HomePageState extends State<HomePage> {
             );
           }
           final events = snap.data ?? [];
+          final feedIds = events.map((e) => e.id).toSet();
+          // Grid 즐겨찾기 필터에서 만료된 즐겨찾기도 보이게 병합
+          // (피드에 있는 이벤트는 피드 쪽 정보를 우선)
+          final gridEvents = [
+            ...events,
+            for (final e in _favoriteEvents)
+              if (!feedIds.contains(e.id)) e,
+          ];
           return IndexedStack(
             index: _tab,
             children: [
               PrizeGridView(
-                events: events,
+                events: gridEvents,
+                feedIds: feedIds,
                 favoriteIds: _favoriteIds,
+                isLoggedIn: _user != null,
                 onToggleFavorite: _toggleFavorite,
                 onRefresh: _refresh,
+                onLogin: _showAuthDialog,
               ),
               CalendarView(
                 events: events,
@@ -718,15 +811,10 @@ class _HomePageState extends State<HomePage> {
               RadarView(
                 events: events,
                 favoriteIds: _favoriteIds,
-                onToggleFavorite: _toggleFavorite,
-                active: _tab == 2,
-              ),
-              FavoritesView(
-                user: _user,
-                favoriteIds: _favoriteIds,
-                feedIds: events.map((e) => e.id).toSet(),
+                isLoggedIn: _user != null,
                 onToggleFavorite: _toggleFavorite,
                 onLogin: _showAuthDialog,
+                active: _tab == 2,
               ),
             ],
           );
@@ -739,7 +827,6 @@ class _HomePageState extends State<HomePage> {
           NavigationDestination(icon: Icon(Icons.table_chart), label: 'Grid'),
           NavigationDestination(icon: Icon(Icons.calendar_month), label: '캘린더'),
           NavigationDestination(icon: Icon(Icons.radar), label: '레이더'),
-          NavigationDestination(icon: Icon(Icons.star), label: '즐겨찾기'),
         ],
       ),
     );
@@ -940,15 +1027,21 @@ class PrizeGridView extends StatefulWidget {
   const PrizeGridView({
     super.key,
     required this.events,
+    required this.feedIds,
     required this.favoriteIds,
+    required this.isLoggedIn,
     required this.onToggleFavorite,
     required this.onRefresh,
+    required this.onLogin,
   });
 
-  final List<PrizeEvent> events;
+  final List<PrizeEvent> events; // 피드 + 만료 즐겨찾기 병합본
+  final Set<String> feedIds;
   final Set<String> favoriteIds;
+  final bool isLoggedIn;
   final void Function(PrizeEvent) onToggleFavorite;
   final Future<void> Function() onRefresh;
+  final VoidCallback onLogin;
 
   @override
   State<PrizeGridView> createState() => _PrizeGridViewState();
@@ -957,6 +1050,8 @@ class PrizeGridView extends StatefulWidget {
 class _PrizeGridViewState extends State<PrizeGridView> {
   static const _pageSize = 10;
   String _query = '';
+  String? _category;
+  bool _favoritesOnly = false;
   int _page = 0;
 
   @override
@@ -964,6 +1059,10 @@ class _PrizeGridViewState extends State<PrizeGridView> {
     final q = _query.trim();
     final filtered =
         widget.events.where((e) {
+          if (_category != null && e.category != _category) return false;
+          if (_favoritesOnly && !widget.favoriteIds.contains(e.id)) {
+            return false;
+          }
           return q.isEmpty ||
               e.displayName.contains(q) ||
               (e.prizeName?.contains(q) ?? false);
@@ -1000,6 +1099,25 @@ class _PrizeGridViewState extends State<PrizeGridView> {
                 }),
               ),
             ),
+            EventFilterBar(
+              categories: categoriesOf(widget.events),
+              category: _category,
+              favoritesOnly: _favoritesOnly,
+              onCategory: (c) => setState(() {
+                _category = c;
+                _page = 0;
+              }),
+              onFavoritesOnly: (v) {
+                if (v && !widget.isLoggedIn) {
+                  widget.onLogin();
+                  return;
+                }
+                setState(() {
+                  _favoritesOnly = v;
+                  _page = 0;
+                });
+              },
+            ),
             Padding(
               padding: const EdgeInsets.symmetric(horizontal: 12),
               child: _gridHeader(),
@@ -1009,10 +1127,17 @@ class _PrizeGridViewState extends State<PrizeGridView> {
                 onRefresh: widget.onRefresh,
                 child: pageItems.isEmpty
                     ? ListView(
-                        children: const [
+                        children: [
                           Padding(
-                            padding: EdgeInsets.all(32),
-                            child: Center(child: Text('표시할 이벤트가 없습니다.')),
+                            padding: const EdgeInsets.all(32),
+                            child: Center(
+                              child: Text(
+                                _favoritesOnly
+                                    ? '즐겨찾기가 없습니다.\n별을 눌러 추가해보세요.'
+                                    : '표시할 이벤트가 없습니다.',
+                                textAlign: TextAlign.center,
+                              ),
+                            ),
                           ),
                         ],
                       )
@@ -1078,7 +1203,14 @@ class _PrizeGridViewState extends State<PrizeGridView> {
     final isFav = widget.favoriteIds.contains(e.id);
     final name = prizeLabel(e);
     final sub = e.displayName != name ? e.displayName : e.category;
-    return Container(
+    final now = DateTime.now();
+    final today = DateTime(now.year, now.month, now.day);
+    final expired =
+        !widget.feedIds.contains(e.id) ||
+        (e.endDate != null && e.endDate!.isBefore(today));
+    return Opacity(
+      opacity: expired ? 0.55 : 1,
+      child: Container(
       decoration: BoxDecoration(
         color: isFav ? const Color(0xFFFFF6D6) : Colors.white,
         border: const Border(
@@ -1124,15 +1256,42 @@ class _PrizeGridViewState extends State<PrizeGridView> {
                     crossAxisAlignment: CrossAxisAlignment.start,
                     mainAxisAlignment: MainAxisAlignment.center,
                     children: [
-                      Text(
-                        name,
-                        maxLines: 2,
-                        overflow: TextOverflow.ellipsis,
-                        style: const TextStyle(
-                          fontSize: 15,
-                          height: 1.3,
-                          fontWeight: FontWeight.w600,
-                        ),
+                      Row(
+                        children: [
+                          Flexible(
+                            child: Text(
+                              name,
+                              maxLines: 2,
+                              overflow: TextOverflow.ellipsis,
+                              style: const TextStyle(
+                                fontSize: 15,
+                                height: 1.3,
+                                fontWeight: FontWeight.w600,
+                              ),
+                            ),
+                          ),
+                          if (expired) ...[
+                            const SizedBox(width: 6),
+                            Container(
+                              padding: const EdgeInsets.symmetric(
+                                horizontal: 7,
+                                vertical: 2,
+                              ),
+                              decoration: BoxDecoration(
+                                color: Colors.grey.shade200,
+                                borderRadius: BorderRadius.circular(999),
+                              ),
+                              child: Text(
+                                '만료됨',
+                                style: TextStyle(
+                                  fontSize: 11,
+                                  fontWeight: FontWeight.w600,
+                                  color: Colors.grey.shade600,
+                                ),
+                              ),
+                            ),
+                          ],
+                        ],
                       ),
                       const SizedBox(height: 3),
                       Text(
@@ -1162,6 +1321,7 @@ class _PrizeGridViewState extends State<PrizeGridView> {
             ],
           ),
         ),
+      ),
       ),
     );
   }
@@ -1603,12 +1763,16 @@ List<_RadarMarker> buildRadarMarkers(List<PrizeEvent> events) {
     return (h % 3600) / 3600 * 2 * math.pi;
   }
 
+  // 점 하나 = 이벤트 하나. 시작/마감/발표 중 가장 가까운 다가오는 날짜가
+  // 링 위치와 색을 정하고, 스캔 강조도 이벤트 단위로 일어난다.
   for (final e in events) {
     final dates = <(_RadarKind, DateTime?)>[
       (_RadarKind.start, e.startDate),
       (_RadarKind.end, e.endDate),
       (_RadarKind.announce, e.announceDate),
     ];
+    _RadarKind? bestKind;
+    int? bestDays;
     for (final (kind, date) in dates) {
       if (date == null) continue;
       final days = DateTime(
@@ -1617,16 +1781,21 @@ List<_RadarMarker> buildRadarMarkers(List<PrizeEvent> events) {
         date.day,
       ).difference(today).inDays;
       if (days < 0) continue; // 지난 날짜는 표시하지 않음
-      markers.add(
-        _RadarMarker(
-          event: e,
-          kind: kind,
-          daysLeft: days,
-          angle: angleFor('${e.id}-${kind.name}'),
-          fraction: fractionFor(days),
-        ),
-      );
+      if (bestDays == null || days < bestDays) {
+        bestKind = kind;
+        bestDays = days;
+      }
     }
+    if (bestKind == null || bestDays == null) continue;
+    markers.add(
+      _RadarMarker(
+        event: e,
+        kind: bestKind,
+        daysLeft: bestDays,
+        angle: angleFor(e.id),
+        fraction: fractionFor(bestDays),
+      ),
+    );
   }
   return markers;
 }
@@ -1636,13 +1805,17 @@ class RadarView extends StatefulWidget {
     super.key,
     required this.events,
     required this.favoriteIds,
+    required this.isLoggedIn,
     required this.onToggleFavorite,
+    required this.onLogin,
     required this.active,
   });
 
   final List<PrizeEvent> events;
   final Set<String> favoriteIds;
+  final bool isLoggedIn;
   final void Function(PrizeEvent) onToggleFavorite;
+  final VoidCallback onLogin;
   final bool active;
 
   @override
@@ -1653,6 +1826,8 @@ class _RadarViewState extends State<RadarView>
     with SingleTickerProviderStateMixin {
   late final AnimationController _scan;
   _RadarMarker? _selected;
+  String? _category;
+  bool _favoritesOnly = false;
 
   @override
   void initState() {
@@ -1682,7 +1857,12 @@ class _RadarViewState extends State<RadarView>
 
   @override
   Widget build(BuildContext context) {
-    final markers = buildRadarMarkers(widget.events);
+    final filtered = widget.events.where((e) {
+      if (_category != null && e.category != _category) return false;
+      if (_favoritesOnly && !widget.favoriteIds.contains(e.id)) return false;
+      return true;
+    }).toList();
+    final markers = buildRadarMarkers(filtered);
     return Center(
       child: ConstrainedBox(
         constraints: const BoxConstraints(maxWidth: 680),
@@ -1695,6 +1875,26 @@ class _RadarViewState extends State<RadarView>
                 child: DateLegend(),
               ),
             ),
+            EventFilterBar(
+              categories: categoriesOf(widget.events),
+              category: _category,
+              favoritesOnly: _favoritesOnly,
+              onCategory: (c) => setState(() {
+                _category = c;
+                _selected = null;
+              }),
+              onFavoritesOnly: (v) {
+                if (v && !widget.isLoggedIn) {
+                  widget.onLogin();
+                  return;
+                }
+                setState(() {
+                  _favoritesOnly = v;
+                  _selected = null;
+                });
+              },
+            ),
+            const SizedBox(height: 4),
             Flexible(
               flex: 3,
               child: Padding(
@@ -1753,8 +1953,10 @@ class _RadarViewState extends State<RadarView>
                   ? Center(
                       child: Text(
                         markers.isEmpty
-                            ? '탐지된 이벤트가 없습니다.'
-                            : '마커 ${markers.length}개 탐지 중 · 마커를 눌러보세요.',
+                            ? (_favoritesOnly
+                                  ? '즐겨찾기한 이벤트가 레이더에 없습니다.'
+                                  : '탐지된 이벤트가 없습니다.')
+                            : '이벤트 ${markers.length}개 탐지 중 · 점을 눌러보세요.',
                         style: TextStyle(color: Colors.grey.shade600),
                       ),
                     )
@@ -1929,16 +2131,26 @@ class _RadarPainter extends CustomPainter {
       if (glow > 0.45 || isFav || isSelected) {
         final labels = radarPrizeLabels(m.event);
         final labelAlpha = isFav || isSelected ? 1.0 : (0.35 + 0.65 * glow);
+        final (catIcon, catColor) = categoryStyle(m.event.category);
         final tp = TextPainter(
           text: TextSpan(
             children: [
               for (var i = 0; i < labels.length; i++) ...[
+                // 카테고리 아이콘 + 상품명 (여러 개면 한 점에 여러 줄)
                 TextSpan(
-                  text: '▪ ',
+                  text: String.fromCharCode(catIcon.codePoint),
                   style: TextStyle(
-                    color: m.color.withValues(alpha: labelAlpha),
+                    color: catColor.withValues(alpha: labelAlpha),
+                    fontSize: labels.length > 1 ? 12 : 12.5,
+                    fontFamily: catIcon.fontFamily,
+                    package: catIcon.fontPackage,
+                    height: 1.3,
+                  ),
+                ),
+                TextSpan(
+                  text: ' ',
+                  style: TextStyle(
                     fontSize: labels.length > 1 ? 10.5 : 11,
-                    fontWeight: FontWeight.w700,
                     height: 1.3,
                   ),
                 ),
@@ -1999,136 +2211,4 @@ class _RadarPainter extends CustomPainter {
       old.markers != markers ||
       old.selected != selected ||
       old.favoriteIds != favoriteIds;
-}
-
-// ─────────────────────────────────────────────────────────────
-// 4) 즐겨찾기 뷰: Supabase favorites 조회 (마감일 순)
-// ─────────────────────────────────────────────────────────────
-class FavoritesView extends StatefulWidget {
-  const FavoritesView({
-    super.key,
-    required this.user,
-    required this.favoriteIds,
-    required this.feedIds,
-    required this.onToggleFavorite,
-    required this.onLogin,
-  });
-
-  final User? user;
-  final Set<String> favoriteIds;
-  final Set<String> feedIds;
-  final void Function(PrizeEvent) onToggleFavorite;
-  final VoidCallback onLogin;
-
-  @override
-  State<FavoritesView> createState() => _FavoritesViewState();
-}
-
-class _FavoritesViewState extends State<FavoritesView> {
-  Future<List<PrizeEvent>>? _future;
-  String? _loadedForUserId;
-  int _loadedCount = -1;
-
-  Future<List<PrizeEvent>> _load() async {
-    final rows = await supabase
-        .from('prize_favorites')
-        .select('created_at, prize_events(*, event_categories(name))')
-        .eq('user_id', widget.user!.id);
-    final items = [
-      for (final r in rows as List)
-        if ((r as Map)['prize_events'] is Map)
-          PrizeEvent.fromEventRow(
-            (r['prize_events'] as Map).cast<String, dynamic>(),
-          ),
-    ];
-    // 마감 임박 순 (날짜 없는 건 뒤로)
-    items.sort((a, b) {
-      final ae = a.endDate, be = b.endDate;
-      if (ae == null && be == null) return 0;
-      if (ae == null) return 1;
-      if (be == null) return -1;
-      return ae.compareTo(be);
-    });
-    return items;
-  }
-
-  @override
-  Widget build(BuildContext context) {
-    if (!supabaseConfigured) {
-      return const Center(
-        child: Padding(
-          padding: EdgeInsets.all(24),
-          child: Text(
-            'main.dart 상단에 Supabase URL과 publishable key를 넣으면\n즐겨찾기를 쓸 수 있습니다.',
-            textAlign: TextAlign.center,
-          ),
-        ),
-      );
-    }
-    if (widget.user == null) {
-      return Center(
-        child: Column(
-          mainAxisSize: MainAxisSize.min,
-          children: [
-            const Text('로그인하면 즐겨찾기를 저장할 수 있습니다.'),
-            const SizedBox(height: 12),
-            FilledButton(onPressed: widget.onLogin, child: const Text('로그인')),
-          ],
-        ),
-      );
-    }
-    // 사용자나 즐겨찾기 개수가 바뀌면 다시 조회
-    if (_future == null ||
-        _loadedForUserId != widget.user!.id ||
-        _loadedCount != widget.favoriteIds.length) {
-      _loadedForUserId = widget.user!.id;
-      _loadedCount = widget.favoriteIds.length;
-      _future = _load();
-    }
-    return FutureBuilder<List<PrizeEvent>>(
-      future: _future,
-      builder: (context, snap) {
-        if (snap.connectionState == ConnectionState.waiting) {
-          return const Center(child: CircularProgressIndicator());
-        }
-        if (snap.hasError) {
-          return Center(
-            child: Padding(
-              padding: const EdgeInsets.all(24),
-              child: Text(
-                '즐겨찾기 조회 실패\n${snap.error}\n\nsupabase.sql을 실행했는지 확인해주세요.',
-                textAlign: TextAlign.center,
-              ),
-            ),
-          );
-        }
-        final items = snap.data ?? [];
-        if (items.isEmpty) {
-          return const Center(
-            child: Text(
-              '아직 즐겨찾기가 없습니다.\nGrid에서 별을 눌러보세요.',
-              textAlign: TextAlign.center,
-            ),
-          );
-        }
-        return ListView.builder(
-          itemCount: items.length,
-          itemBuilder: (_, i) {
-            final e = items[i];
-            final now = DateTime.now();
-            final today = DateTime(now.year, now.month, now.day);
-            final expired =
-                !widget.feedIds.contains(e.id) ||
-                (e.endDate != null && e.endDate!.isBefore(today));
-            return EventCard(
-              event: e,
-              isFavorite: true,
-              expired: expired,
-              onToggleFavorite: () => widget.onToggleFavorite(e),
-            );
-          },
-        );
-      },
-    );
-  }
 }
