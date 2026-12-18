@@ -487,6 +487,39 @@ const startColor = Color(0xFF03C75A); // 시작일 초록
 const endColor = Color(0xFFE5484D); // 마감일 빨강
 const announceColor = Color(0xFF2F6FED); // 발표일 파랑
 const headerGreen = Color(0xFFDFF5E7); // Search 헤더 연녹색
+const expiredColor = Color(0xFF9AA0A6); // 지난/삭제된 이벤트 회색 (전 뷰 공통)
+
+/// 지난/삭제된 이벤트인지: 마감일이 지났거나 피드에서 사라진 경우.
+/// 레이더·Search·캘린더·즐겨찾기 모두 이 판정으로 회색 표시한다.
+bool isExpiredEvent(PrizeEvent e, Set<String> feedIds, [DateTime? today]) {
+  final now = DateTime.now();
+  final t = today ?? DateTime(now.year, now.month, now.day);
+  final end = e.endDate;
+  return !feedIds.contains(e.id) ||
+      (end != null && DateTime(end.year, end.month, end.day).isBefore(t));
+}
+
+/// 지난/삭제된 이벤트 배지 (Search·캘린더 모달·즐겨찾기 공용)
+class ExpiredBadge extends StatelessWidget {
+  const ExpiredBadge({super.key});
+
+  @override
+  Widget build(BuildContext context) => Container(
+    padding: const EdgeInsets.symmetric(horizontal: 7, vertical: 2),
+    decoration: BoxDecoration(
+      color: Colors.grey.shade200,
+      borderRadius: BorderRadius.circular(999),
+    ),
+    child: Text(
+      '만료됨',
+      style: TextStyle(
+        fontSize: 11,
+        fontWeight: FontWeight.w600,
+        color: Colors.grey.shade600,
+      ),
+    ),
+  );
+}
 
 /// 모바일 너비 여부. 좁은 화면에서는 범례 + 축약 표기로 바꿔
 /// 글자가 잘리거나 가로로 넘치지 않게 한다.
@@ -546,6 +579,7 @@ class DateLegend extends StatelessWidget {
         item(startColor, compact ? '시작' : '시작일'),
         item(endColor, compact ? '마감' : '마감일'),
         item(announceColor, compact ? '발표' : '발표일'),
+        item(expiredColor, compact ? '지난' : '지난/삭제'),
       ],
     );
   }
@@ -584,7 +618,25 @@ class StatusLegend extends StatelessWidget {
     return Wrap(
       spacing: compact ? 10 : 16,
       runSpacing: 4,
-      children: [item('?', '추적중'), item('!', '직접 확인 필요')],
+      crossAxisAlignment: WrapCrossAlignment.center,
+      children: [
+        item('?', '추적중'),
+        item('!', '직접 확인 필요'),
+        Row(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            const SquareDot(color: expiredColor, size: 9),
+            const SizedBox(width: 4),
+            Text(
+              compact ? '지난' : '지난/삭제',
+              style: TextStyle(
+                fontSize: compact ? 12 : 13,
+                color: dark ? const Color(0xFFD9F7E5) : null,
+              ),
+            ),
+          ],
+        ),
+      ],
     );
   }
 }
@@ -1341,7 +1393,9 @@ class _HomePageState extends State<HomePage> {
             children: [
               RadarView(
                 key: ValueKey('radar-$_resetCounter'),
-                events: events,
+                // 피드에서 사라진 즐겨찾기도 회색 점으로 보이게 병합본 전달
+                events: searchEvents,
+                feedIds: feedIds,
                 favoriteIds: expandedFavoriteIds,
                 isLoggedIn: _user != null,
                 onToggleFavorite: _toggleFavorite,
@@ -1360,7 +1414,9 @@ class _HomePageState extends State<HomePage> {
               ),
               CalendarView(
                 key: ValueKey('cal-$_resetCounter'),
-                events: events,
+                // 피드에서 사라진 즐겨찾기도 회색으로 보이게 병합본 전달
+                events: searchEvents,
+                feedIds: feedIds,
                 favoriteIds: expandedFavoriteIds,
                 isLoggedIn: _user != null,
                 onToggleFavorite: _toggleFavorite,
@@ -2379,9 +2435,10 @@ class HelpPage extends StatelessWidget {
             rule(startColor, '초록: 시작일'),
             rule(endColor, '빨강: 마감일'),
             rule(announceColor, '파랑: 발표일'),
+            rule(expiredColor, '회색: 지난/삭제된 이벤트'),
             const Padding(
               padding: EdgeInsets.only(bottom: 8),
-              child: Text('전 뷰 공통 규칙입니다.',
+              child: Text('전 뷰 공통 규칙입니다. 마감일이 지났거나 피드에서 사라진 이벤트는 레이더·Search·캘린더·즐겨찾기 모두 회색으로 표시되고, 목록에서는 아래쪽에 취소선과 "만료됨" 배지가 붙습니다.',
                   style: TextStyle(height: 1.45)),
             ),
           ],
@@ -2399,7 +2456,7 @@ class HelpPage extends StatelessWidget {
         children: [
           _section('DropRadar 소개', Icons.radar, const [
             '경품 응모 이벤트 소식을 모아 보여주는 앱입니다.',
-            '이벤트 정보는 RSS 피드로 수집·갱신되며, 앱을 열 때마다 최신 피드를 가져와 표시합니다.',
+            '이벤트 정보는 RSS 피드로 수집됩니다. 이미 있는 이벤트가 다시 수집되면 새 항목을 쌓지 않고 기존 항목이 수정되는 업데이트 방식이며, 앱을 열 때마다 최신 피드를 가져와 표시합니다.',
             '앱을 열면 레이더가 메인으로 먼저 나옵니다. 하단 탭은 레이더·Search·캘린더·즐겨찾기이고, 즐겨찾기 탭은 로그인 전에는 희미하게 표시되며 누르면 로그인 안내가 뜹니다. Search는 상단 검색 영역 아래에 이벤트 목록이 바로 이어지는 한 화면입니다. 상단 DropRadar 로고를 누르면 레이더 메인으로 돌아가 검색·필터가 초기화됩니다. 오른쪽 위 전원 버튼으로 종료할 수 있습니다.',
           ]),
           _section('Search 사용법', Icons.search, const [
@@ -2416,7 +2473,7 @@ class HelpPage extends StatelessWidget {
           _section('레이더 사용법', Icons.radar, const [
             '레이더는 화면 전체를 채우는 직사각형 패널로 표시됩니다. 점 하나가 이벤트 하나입니다. 날짜가 속한 링 구간이 가까울수록 날짜가 가깝고, 같은 구간 안에서는 점들이 구간 전체에 골고루 퍼져 표시됩니다. 필터는 오른쪽 위 아이콘 하나로 합쳐져 있어, 누르면 카테고리·즐겨찾기·상태·날짜 종류·탐지 범위·확대를 한 패널에서 바꿀 수 있고 평소에는 접혀 있어 점을 가리지 않습니다. 기본값과 다른 필터가 있으면 아이콘에 개수가 표시됩니다.',
             '레이더에는 점만 표시됩니다. 상품명·이벤트명은 점을 눌렀을 때 모달에서 확인하세요.',
-            '오른쪽 위 필터 아이콘을 눌러 날짜 종류(전체/시작/마감/발표), 탐지 범위(7일/한달/전체), 상태(전체/?/!)를 함께 바꿀 수 있습니다. 화면 위쪽 범례에 ?는 추적중, !는 직접 확인 필요라고 표시됩니다. 날짜 종류를 고르면 그 날짜 기준으로 점이 표시되고, ?를 고르면 추적중 마커만, !를 고르면 직접 확인 필요 마커만 보여줍니다(?/!를 고르면 범위는 전체로 맞춰집니다).',
+            '탐지 범위를 "전체"로 두면 지난/삭제된 이벤트도 바깥 구간에 회색 점으로 표시됩니다. 오른쪽 위 필터 아이콘을 눌러 날짜 종류(전체/시작/마감/발표), 탐지 범위(7일/한달/전체), 상태(전체/?/!)를 함께 바꿀 수 있습니다. 화면 위쪽 범례에 ?는 추적중, !는 직접 확인 필요라고 표시됩니다. 날짜 종류를 고르면 그 날짜 기준으로 점이 표시되고, ?를 고르면 추적중 마커만, !를 고르면 직접 확인 필요 마커만 보여줍니다(?/!를 고르면 범위는 전체로 맞춰집니다).',
             '핀치·마우스 휠로 확대/축소하고 드래그로 이동하며, 필터 패널 안의 +/-·초기화 버튼으로도 확대를 조절할 수 있습니다. 확대·이동 중에도 패널 배경색이 화면 전체를 채워 흰 여백이 드러나지 않습니다.',
             '점을 누르면 모달로 이벤트 상세가 열립니다. 오른쪽 위 X 버튼이나 바깥 영역을 눌러 닫을 수 있고, 모달에서 즐겨찾기와 이벤트 페이지 이동도 할 수 있습니다.',
           ]),
@@ -2771,10 +2828,23 @@ class _SearchViewState extends State<SearchView> {
       if (_favoritesOnly && !widget.favoriteIds.contains(e.id)) return false;
       return true;
     }).toList();
-    // 검색어가 있으면 의미분석 관련도 순, 없으면 마감 임박순
+    // 검색어가 있으면 의미분석 관련도 순, 없으면 마감 임박순.
+    // 지난/삭제된 이벤트는 회색으로 표시하고 목록 아래쪽으로 보낸다.
     final filtered = q.isEmpty
-        ? (base..sort(compareByEnd))
-        : semanticSearch(base, q).map((r) => r.event).toList();
+        ? (base
+            ..sort((a, b) {
+              final ae = isExpiredEvent(a, widget.feedIds);
+              final be = isExpiredEvent(b, widget.feedIds);
+              if (ae != be) return ae ? 1 : -1;
+              return compareByEnd(a, b);
+            }))
+        : () {
+            final results = semanticSearch(base, q).map((r) => r.event).toList();
+            return [
+              ...results.where((e) => !isExpiredEvent(e, widget.feedIds)),
+              ...results.where((e) => isExpiredEvent(e, widget.feedIds)),
+            ];
+          }();
 
     final total = filtered.length;
     final totalPages = total == 0 ? 1 : (total + _pageSize - 1) ~/ _pageSize;
@@ -2933,16 +3003,12 @@ class _SearchViewState extends State<SearchView> {
     final isFav = widget.favoriteIds.contains(e.id);
     final name = prizeLabel(e);
     final sub = e.displayName != name ? e.displayName : e.category;
-    final now = DateTime.now();
-    final today = DateTime(now.year, now.month, now.day);
-    final expired =
-        !widget.feedIds.contains(e.id) ||
-        (e.endDate != null && e.endDate!.isBefore(today));
+    final expired = isExpiredEvent(e, widget.feedIds);
     return Opacity(
-      opacity: expired ? 0.55 : 1,
+      opacity: expired ? 0.65 : 1,
       child: Container(
       decoration: BoxDecoration(
-        color: Colors.white,
+        color: expired ? Colors.grey.shade100 : Colors.white,
         border: const Border(
           left: BorderSide(color: Color(0xFFE3E3E6)),
           right: BorderSide(color: Color(0xFFE3E3E6)),
@@ -2965,7 +3031,11 @@ class _SearchViewState extends State<SearchView> {
                   child: IconButton(
                     icon: Icon(
                       isFav ? Icons.star : Icons.star_border,
-                      color: isFav ? Colors.amber : Colors.grey,
+                      color: expired
+                          ? Colors.grey.shade400
+                          : isFav
+                          ? Colors.amber
+                          : Colors.grey,
                     ),
                     tooltip: isFav ? '즐겨찾기 삭제' : '즐겨찾기 추가',
                     onPressed: () => widget.onToggleFavorite(e),
@@ -2997,29 +3067,16 @@ class _SearchViewState extends State<SearchView> {
                                 fontSize: isCompactWidth(context) ? 14 : 15,
                                 height: 1.3,
                                 fontWeight: FontWeight.w600,
+                                color: expired ? Colors.grey.shade500 : null,
+                                decoration: expired
+                                    ? TextDecoration.lineThrough
+                                    : null,
                               ),
                             ),
                           ),
                           if (expired) ...[
                             const SizedBox(width: 6),
-                            Container(
-                              padding: const EdgeInsets.symmetric(
-                                horizontal: 7,
-                                vertical: 2,
-                              ),
-                              decoration: BoxDecoration(
-                                color: Colors.grey.shade200,
-                                borderRadius: BorderRadius.circular(999),
-                              ),
-                              child: Text(
-                                '만료됨',
-                                style: TextStyle(
-                                  fontSize: 11,
-                                  fontWeight: FontWeight.w600,
-                                  color: Colors.grey.shade600,
-                                ),
-                              ),
-                            ),
+                            const ExpiredBadge(),
                           ],
                         ],
                       ),
@@ -3032,6 +3089,9 @@ class _SearchViewState extends State<SearchView> {
                           fontSize: 12.5,
                           height: 1.3,
                           color: Colors.grey.shade600,
+                          decoration: expired
+                              ? TextDecoration.lineThrough
+                              : null,
                         ),
                       ),
                     ],
@@ -3045,7 +3105,7 @@ class _SearchViewState extends State<SearchView> {
                     horizontal: 12,
                     vertical: 12,
                   ),
-                  child: PeriodLines(event: e),
+                  child: PeriodLines(event: e, dimmed: expired),
                 ),
               ),
             ],
@@ -3157,8 +3217,7 @@ class FavoritesView extends StatelessWidget {
   final VoidCallback onLogin;
 
   bool _isPast(PrizeEvent e, DateTime today) =>
-      !feedIds.contains(e.id) ||
-      (e.endDate != null && e.endDate!.isBefore(today));
+      isExpiredEvent(e, feedIds, today);
 
   @override
   Widget build(BuildContext context) {
@@ -3407,24 +3466,7 @@ class FavoritesView extends StatelessWidget {
                           ),
                           if (past) ...[
                             const SizedBox(width: 6),
-                            Container(
-                              padding: const EdgeInsets.symmetric(
-                                horizontal: 7,
-                                vertical: 2,
-                              ),
-                              decoration: BoxDecoration(
-                                color: Colors.grey.shade200,
-                                borderRadius: BorderRadius.circular(999),
-                              ),
-                              child: Text(
-                                '만료됨',
-                                style: TextStyle(
-                                  fontSize: 11,
-                                  fontWeight: FontWeight.w600,
-                                  color: Colors.grey.shade600,
-                                ),
-                              ),
-                            ),
+                            const ExpiredBadge(),
                           ],
                         ],
                       ),
@@ -3467,13 +3509,15 @@ class CalendarView extends StatefulWidget {
   const CalendarView({
     super.key,
     required this.events,
+    required this.feedIds,
     required this.favoriteIds,
     required this.isLoggedIn,
     required this.onToggleFavorite,
     required this.onLogin,
   });
 
-  final List<PrizeEvent> events;
+  final List<PrizeEvent> events; // 피드 + 피드에서 사라진 즐겨찾기 병합본
+  final Set<String> feedIds; // 삭제(피드에서 사라짐) 판정용
   final Set<String> favoriteIds;
   final bool isLoggedIn;
   final void Function(PrizeEvent) onToggleFavorite;
@@ -3766,7 +3810,13 @@ class _CalendarViewState extends State<CalendarView> {
 
 
   /// 잔디 칸 색: 건수가 많을수록 진해진다 (오늘/주간/월간/연간 공통).
-  Color _grassColor(BuildContext context, Color color, int n) {
+  /// 지난 날짜 칸은 종류 색 대신 회색 농도로 표시한다.
+  Color _grassColor(
+    BuildContext context,
+    Color color,
+    int n, {
+    bool past = false,
+  }) {
     if (n == 0) {
       return Theme.of(context).colorScheme.surfaceContainerHighest;
     }
@@ -3777,7 +3827,16 @@ class _CalendarViewState extends State<CalendarView> {
         : n <= 4
         ? 0.72
         : 1.0;
-    return color.withValues(alpha: alpha);
+    return (past ? expiredColor : color).withValues(alpha: alpha);
+  }
+
+  bool _isPastDay(DateTime day) {
+    final now = DateTime.now();
+    return DateTime(
+      day.year,
+      day.month,
+      day.day,
+    ).isBefore(DateTime(now.year, now.month, now.day));
   }
 
   /// 연간 보기 연도 필터: 이벤트 날짜에 있는 연도 + 올해를 고를 수 있다.
@@ -3867,7 +3926,8 @@ class _CalendarViewState extends State<CalendarView> {
     final firstSunday = jan1.subtract(Duration(days: jan1.weekday % 7));
     final dec31 = DateTime(_year, 12, 31);
     final weeks = (dec31.difference(firstSunday).inDays ~/ 7) + 1;
-    Color cellColor(int n) => _grassColor(context, color, n);
+    Color cellColor(int n, {bool past = false}) =>
+        _grassColor(context, color, n, past: past);
 
     return Column(
       mainAxisSize: MainAxisSize.min,
@@ -3993,7 +4053,10 @@ class _CalendarViewState extends State<CalendarView> {
                                         width: cell,
                                         height: cell,
                                         decoration: BoxDecoration(
-                                          color: cellColor(n),
+                                          color: cellColor(
+                                            n,
+                                            past: _isPastDay(day),
+                                          ),
                                           borderRadius:
                                               BorderRadius.circular(2),
                                           border: isToday
@@ -4182,6 +4245,7 @@ class _CalendarViewState extends State<CalendarView> {
         const <(PrizeEvent, Color)>[];
     final isSelected = _sameDay(day, _selected);
     final isToday = _sameDay(day, DateTime.now());
+    final pastDay = _isPastDay(day); // 지난 날짜는 회색으로 표시
     final dimmed = _weekly && day.month != _selected.month;
     final weekendColor = day.weekday == DateTime.sunday
         ? endColor
@@ -4224,7 +4288,9 @@ class _CalendarViewState extends State<CalendarView> {
                 style: TextStyle(
                   fontSize: 14,
                   height: 1.15,
-                  color: dimmed
+                  color: pastDay
+                      ? expiredColor
+                      : dimmed
                       ? theme.colorScheme.onSurfaceVariant.withValues(
                           alpha: 0.45,
                         )
@@ -4242,9 +4308,9 @@ class _CalendarViewState extends State<CalendarView> {
                     height: stripH,
                     decoration: BoxDecoration(
                       color: dimmed
-                          ? _grassColor(context, color, n)
+                          ? _grassColor(context, color, n, past: pastDay)
                                 .withValues(alpha: 0.45)
-                          : _grassColor(context, color, n),
+                          : _grassColor(context, color, n, past: pastDay),
                       borderRadius: BorderRadius.circular(2),
                     ),
                     alignment: Alignment.centerRight,
@@ -4563,12 +4629,15 @@ class _CalendarViewState extends State<CalendarView> {
     StateSetter setModalState,
   ) {
     final isFav = widget.favoriteIds.contains(e.id);
+    final expired = isExpiredEvent(e, widget.feedIds);
     final name = prizeLabel(e);
     final sub = e.displayName != name ? e.displayName : e.category;
     return Container(
-      decoration: const BoxDecoration(
-        color: Colors.white,
-        border: Border(bottom: BorderSide(color: Color(0xFFE3E3E6))),
+      decoration: BoxDecoration(
+        color: expired ? Colors.grey.shade100 : Colors.white,
+        border: const Border(
+          bottom: BorderSide(color: Color(0xFFE3E3E6)),
+        ),
       ),
       child: InkWell(
         onTap: () => openEventLink(context, e),
@@ -4586,7 +4655,11 @@ class _CalendarViewState extends State<CalendarView> {
                   child: IconButton(
                     icon: Icon(
                       isFav ? Icons.star : Icons.star_border,
-                      color: isFav ? Colors.amber : Colors.grey,
+                      color: expired
+                          ? Colors.grey.shade400
+                          : isFav
+                          ? Colors.amber
+                          : Colors.grey,
                     ),
                     tooltip: isFav ? '즐겨찾기 삭제' : '즐겨찾기 추가',
                     onPressed: () {
@@ -4632,15 +4705,29 @@ class _CalendarViewState extends State<CalendarView> {
                         ),
                         const SizedBox(height: 5),
                       ],
-                      Text(
-                        name,
-                        maxLines: 2,
-                        overflow: TextOverflow.ellipsis,
-                        style: TextStyle(
-                          fontSize: isCompactWidth(context) ? 14 : 15,
-                          height: 1.3,
-                          fontWeight: FontWeight.w600,
-                        ),
+                      Row(
+                        children: [
+                          Flexible(
+                            child: Text(
+                              name,
+                              maxLines: 2,
+                              overflow: TextOverflow.ellipsis,
+                              style: TextStyle(
+                                fontSize: isCompactWidth(context) ? 14 : 15,
+                                height: 1.3,
+                                fontWeight: FontWeight.w600,
+                                color: expired ? Colors.grey.shade500 : null,
+                                decoration: expired
+                                    ? TextDecoration.lineThrough
+                                    : null,
+                              ),
+                            ),
+                          ),
+                          if (expired) ...[
+                            const SizedBox(width: 6),
+                            const ExpiredBadge(),
+                          ],
+                        ],
                       ),
                       const SizedBox(height: 4),
                       Text(
@@ -4651,6 +4738,9 @@ class _CalendarViewState extends State<CalendarView> {
                           fontSize: 12.5,
                           height: 1.3,
                           color: Colors.grey.shade600,
+                          decoration: expired
+                              ? TextDecoration.lineThrough
+                              : null,
                         ),
                       ),
                     ],
@@ -4664,7 +4754,7 @@ class _CalendarViewState extends State<CalendarView> {
                     horizontal: 12,
                     vertical: 10,
                   ),
-                  child: PeriodLines(event: e),
+                  child: PeriodLines(event: e, dimmed: expired),
                 ),
               ),
             ],
@@ -4831,6 +4921,7 @@ class _RadarMarker {
     required this.fraction,
     required this.x,
     required this.y,
+    this.expired = false,
   });
 
   final PrizeEvent event;
@@ -4840,18 +4931,21 @@ class _RadarMarker {
   final double fraction; // 중심에서 사각형 경계까지의 비율 0~1
   final double x; // 정규화 좌표 -1~1 (직사각형 패널에 맞춰 가로로 늘어난다)
   final double y; // 정규화 좌표 -1~1
+  final bool expired; // 지난/삭제된 이벤트: 회색 점으로 표시
 
-  bool get isTracking => kind == null;
+  bool get isTracking => kind == null && !expired;
 
   /// 날짜 없음: robots 차단이면 !, 아니면 ? (추적중)
   String get markerChar => event.robotsBlocked ? '!' : '?';
 
-  Color get color => switch (kind) {
-    _RadarKind.start => startColor,
-    _RadarKind.end => endColor,
-    _RadarKind.announce => announceColor,
-    null => const Color(0xFFFFC107), // 추적중 ? / 직접 확인 필요 !
-  };
+  Color get color => expired
+      ? expiredColor
+      : switch (kind) {
+          _RadarKind.start => startColor,
+          _RadarKind.end => endColor,
+          _RadarKind.announce => announceColor,
+          null => const Color(0xFFFFC107), // 추적중 ? / 직접 확인 필요 !
+        };
 
   String get kindLabel => switch (kind) {
     _RadarKind.start => '시작일',
@@ -4877,6 +4971,7 @@ class _RadarCandidate {
     required this.outer,
     required this.dateUnit,
     required this.originalIndex,
+    this.expired = false,
   });
 
   final PrizeEvent event;
@@ -4887,6 +4982,7 @@ class _RadarCandidate {
   final double outer;
   final double dateUnit;
   final int originalIndex;
+  final bool expired;
 }
 
 class _RadarPlacement {
@@ -4927,6 +5023,7 @@ class _RadarPlacement {
 List<_RadarMarker> buildRadarMarkers(
   List<PrizeEvent> events,
   _RadarRange range, {
+  required Set<String> feedIds, // 삭제(피드에서 사라짐) 판정용
   _RadarKind? kindFilter, // null = 전체(가장 가까운 날짜 기준)
   _RadarStatus statusFilter = _RadarStatus.all,
   double aspect = 1, // 점 영역 가로/세로 비율 (직사각형 패널 간격 보정용)
@@ -4964,6 +5061,8 @@ List<_RadarMarker> buildRadarMarkers(
           ];
     _RadarKind? bestKind;
     int? bestDays;
+    _RadarKind? pastKind;
+    int? pastDays;
     var hasAnyDate = false;
     for (final (kind, date) in dates) {
       if (date == null) continue;
@@ -4973,12 +5072,20 @@ List<_RadarMarker> buildRadarMarkers(
         date.month,
         date.day,
       ).difference(today).inDays;
-      if (days < 0) continue; // 지난 날짜는 표시하지 않음
+      if (days < 0) {
+        // 지난 날짜는 회색 점 후보로 기억한다 (가장 최근에 지난 날짜 기준).
+        if (pastDays == null || days > pastDays) {
+          pastKind = kind;
+          pastDays = days;
+        }
+        continue;
+      }
       if (bestDays == null || days < bestDays) {
         bestKind = kind;
         bestDays = days;
       }
     }
+    final expired = isExpiredEvent(e, feedIds, today);
     if (statusFilter != _RadarStatus.all) {
       // ?/! 마커는 상태 필터와 무관하게 항상 레이더에 표시한다.
       final hasAnyEventDate =
@@ -5002,7 +5109,25 @@ List<_RadarMarker> buildRadarMarkers(
       continue;
     }
     if (bestDays == null) {
-      // 날짜가 전혀 없으면 추적중(?)/직접 확인 필요(!)로, 전부 지났으면 제외.
+      // 지난/삭제된 이벤트는 "전체" 범위의 바깥 구간에 회색 점으로 표시한다.
+      if (expired && range == _RadarRange.all) {
+        final (band, inner, outer, _) = _RadarRange.all.bandFor(null);
+        candidates.add(
+          _RadarCandidate(
+            event: e,
+            kind: pastKind,
+            daysLeft: pastDays,
+            band: band,
+            inner: inner,
+            outer: outer,
+            dateUnit: hash01(e.id, 'expired-radius'),
+            originalIndex: index,
+            expired: true,
+          ),
+        );
+        continue;
+      }
+      // 날짜가 전혀 없으면 추적중(?)/직접 확인 필요(!)로 표시한다.
       // 날짜 종류 필터 중에는 그 날짜가 없는 항목을 추적중으로 보여주지 않는다.
       // ?/! 마커는 기간·날짜 종류 필터와 무관하게 항상 표시한다.
       if (hasAnyDate || !e.isTrackingOrBlocked) continue;
@@ -5033,6 +5158,8 @@ List<_RadarMarker> buildRadarMarkers(
         outer: outer,
         dateUnit: dateUnit,
         originalIndex: index,
+        // 마감은 지났지만 발표가 남았거나 피드에서 사라진 경우도 회색 점
+        expired: expired,
       ),
     );
   }
@@ -5165,6 +5292,7 @@ List<_RadarMarker> buildRadarMarkers(
         fraction: math.max(placement.x.abs(), placement.y.abs()),
         x: placement.x,
         y: placement.y,
+        expired: placement.candidate.expired,
       ),
   ];
 }
@@ -5176,6 +5304,7 @@ class RadarView extends StatefulWidget {
   const RadarView({
     super.key,
     required this.events,
+    required this.feedIds,
     required this.favoriteIds,
     required this.isLoggedIn,
     required this.onToggleFavorite,
@@ -5183,7 +5312,8 @@ class RadarView extends StatefulWidget {
     required this.active,
   });
 
-  final List<PrizeEvent> events;
+  final List<PrizeEvent> events; // 피드 + 피드에서 사라진 즐겨찾기 병합본
+  final Set<String> feedIds; // 삭제(피드에서 사라짐) 판정용
   final Set<String> favoriteIds;
   final bool isLoggedIn;
   final void Function(PrizeEvent) onToggleFavorite;
@@ -5326,7 +5456,9 @@ class _RadarViewState extends State<RadarView>
       builder: (dialogContext) {
         final size = MediaQuery.sizeOf(dialogContext);
         final wide = size.width >= 700;
-        final statusText = marker.isTracking
+        final statusText = marker.expired
+            ? '지난/삭제된 이벤트 · 회색 표시'
+            : marker.isTracking
             ? (e.robotsBlocked
                   ? '직접 확인 필요 · robots.txt로 수집 제한'
                   : '추적중 · 날짜 확인 중')
@@ -5403,10 +5535,16 @@ class _RadarViewState extends State<RadarView>
                           children: [
                             Text(
                               prizeLabel(e),
-                              style: const TextStyle(
+                              style: TextStyle(
                                 fontSize: 20,
                                 height: 1.35,
                                 fontWeight: FontWeight.w800,
+                                color: marker.expired
+                                    ? Colors.grey.shade500
+                                    : null,
+                                decoration: marker.expired
+                                    ? TextDecoration.lineThrough
+                                    : null,
                               ),
                             ),
                             if (e.displayName != prizeLabel(e)) ...[
@@ -5430,7 +5568,11 @@ class _RadarViewState extends State<RadarView>
                               ),
                             ),
                             const SizedBox(height: 10),
-                            PeriodLines(event: e, fontSize: 14),
+                            PeriodLines(
+                              event: e,
+                              fontSize: 14,
+                              dimmed: marker.expired,
+                            ),
                             const SizedBox(height: 20),
                             Row(
                               mainAxisAlignment: MainAxisAlignment.end,
@@ -5512,6 +5654,7 @@ class _RadarViewState extends State<RadarView>
         final markers = buildRadarMarkers(
           filtered,
           _range,
+          feedIds: widget.feedIds,
           kindFilter: _kindFilter,
           statusFilter: _statusFilter,
           aspect: plotRect.width / plotRect.height,
@@ -6025,7 +6168,9 @@ class _RadarPainter extends CustomPainter {
       if (diff < 0) diff += 2 * math.pi;
       final glow = math.exp(-diff * 1.1); // 스윕 직후 1, 멀어지면 0
       final isSelected = selected != null && m.event.id == selected!.event.id;
-      final alpha = (0.30 + 0.70 * glow).clamp(0.0, 1.0);
+      final alpha = m.expired
+          ? (0.35 + 0.35 * glow).clamp(0.0, 1.0)
+          : (0.30 + 0.70 * glow).clamp(0.0, 1.0);
       final markerSize = 10.0 + 5.0 * glow; // 즐겨찾기 강조 없음
 
       if (isSelected) {
