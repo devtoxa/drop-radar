@@ -469,6 +469,22 @@ const endColor = Color(0xFFE5484D); // 마감일 빨강
 const announceColor = Color(0xFF2F6FED); // 발표일 파랑
 const headerGreen = Color(0xFFDFF5E7); // Search 헤더 연녹색
 
+/// 모바일 너비 여부. 좁은 화면에서는 범례 + 축약 표기로 바꿔
+/// 글자가 잘리거나 가로로 넘치지 않게 한다.
+bool isCompactWidth(BuildContext context) =>
+    MediaQuery.sizeOf(context).width < 520;
+
+/// 모바일 기간 칸용 짧은 날짜: 올해면 MM.DD, 다른 해면 YY.MM.DD.
+/// 날짜 종류는 색 범례(■ 시작 ■ 마감 ■ 발표)로 구분한다.
+String fmtDateShort(DateTime? d, {bool robotsBlocked = false}) {
+  if (d == null) return robotsBlocked ? '직접 확인' : '추적중';
+  final mm = d.month.toString().padLeft(2, '0');
+  final dd = d.day.toString().padLeft(2, '0');
+  return d.year == DateTime.now().year
+      ? '$mm.$dd'
+      : '${d.year % 100}.$mm.$dd';
+}
+
 /// 사각형 점 마커 (범례·기간·캘린더·레이더 공용)
 class SquareDot extends StatelessWidget {
   const SquareDot({super.key, required this.color, this.size = 9});
@@ -483,7 +499,10 @@ class SquareDot extends StatelessWidget {
 
 /// ■ 시작일 ■ 마감일 ■ 발표일 범례
 class DateLegend extends StatelessWidget {
-  const DateLegend({super.key, this.dark = false});
+  const DateLegend({super.key, this.dark = false, this.compact = false});
+
+  /// 모바일: 시작일/마감일/발표일 대신 시작/마감/발표로 짧게
+  final bool compact;
 
   /// 레이더 오버레이처럼 어두운 배경 위에 올릴 때 밝은 글자로 표시
   final bool dark;
@@ -497,17 +516,17 @@ class DateLegend extends StatelessWidget {
         const SizedBox(width: 5),
         Text(label,
             style: TextStyle(
-                fontSize: 13,
+                fontSize: compact ? 12 : 13,
                 color: dark ? const Color(0xFFD9F7E5) : null)),
       ],
     );
     return Wrap(
-      spacing: 16,
+      spacing: compact ? 10 : 16,
       runSpacing: 4,
       children: [
-        item(startColor, '시작일'),
-        item(endColor, '마감일'),
-        item(announceColor, '발표일'),
+        item(startColor, compact ? '시작' : '시작일'),
+        item(endColor, compact ? '마감' : '마감일'),
+        item(announceColor, compact ? '발표' : '발표일'),
       ],
     );
   }
@@ -530,6 +549,8 @@ class PeriodLines extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    // 모바일에서는 "시작: 2026.12.18" 대신 범례 색 + "12.18"로 줄인다.
+    final compact = isCompactWidth(context);
     Widget line(Color c, String label, DateTime? d) => Padding(
       padding: const EdgeInsets.symmetric(vertical: 1.5),
       child: Row(
@@ -539,7 +560,9 @@ class PeriodLines extends StatelessWidget {
           const SizedBox(width: 5),
           Flexible(
             child: Text(
-              '$label: ${fmtDate(d, robotsBlocked: event.robotsBlocked)}',
+              compact
+                  ? fmtDateShort(d, robotsBlocked: event.robotsBlocked)
+                  : '$label: ${fmtDate(d, robotsBlocked: event.robotsBlocked)}',
               maxLines: 1,
               overflow: TextOverflow.ellipsis,
               style: TextStyle(
@@ -1109,6 +1132,8 @@ class _HomePageState extends State<HomePage> {
     }
     return Scaffold(
       appBar: AppBar(
+        // 모바일에서 제목과 오른쪽 아이콘 4개가 겹치지 않게 여백을 줄인다.
+        titleSpacing: isCompactWidth(context) ? 8 : null,
         title: InkWell(
           onTap: _goHome,
           borderRadius: BorderRadius.circular(8),
@@ -1127,7 +1152,14 @@ class _HomePageState extends State<HomePage> {
               ),
             ),
                 const SizedBox(width: 9),
-                const Text('DropRadar'),
+                Text(
+                  'DropRadar',
+                  maxLines: 1,
+                  overflow: TextOverflow.ellipsis,
+                  style: TextStyle(
+                    fontSize: isCompactWidth(context) ? 17 : null,
+                  ),
+                ),
               ],
             ),
           ),
@@ -1164,7 +1196,17 @@ class _HomePageState extends State<HomePage> {
             },
             itemBuilder: (_) => [
               if (_user != null)
-                PopupMenuItem(enabled: false, child: Text(_user!.email ?? '')),
+                PopupMenuItem(
+                  enabled: false,
+                  child: ConstrainedBox(
+                    constraints: const BoxConstraints(maxWidth: 220),
+                    child: Text(
+                      _user!.email ?? '',
+                      maxLines: 1,
+                      overflow: TextOverflow.ellipsis,
+                    ),
+                  ),
+                ),
               const PopupMenuItem(
                 value: 'favorites',
                 child: Row(
@@ -2155,7 +2197,7 @@ class HelpPage extends StatelessWidget {
           _section('Search 사용법', Icons.search, const [
             '상단에서 검색하고, 바로 아래 표에서 경품명/이벤트명과 기간을 한눈에 봅니다. 검색 전에는 마감 임박 순 전체 목록, 검색하면 같은 화면에서 관련도 순 결과로 바뀝니다. 검색창 아래 인기 키워드 칩은 한 줄로 이어져 있어 옆으로 밀거나 마우스 휠을 굴려 넘겨볼 수 있습니다.',
             '검색창에 입력하면 구글처럼 아래 작은 박스에 추천 검색어가 뜹니다. 추천을 누르거나 엔터를 눌러야 검색이 실행되고, 입력 중에는 결과가 전부 다시 나열되지 않습니다. 검색은 상품명·이벤트명·카테고리·설명을 의미분석해 관련도 순으로 보여줍니다. 추천 박스에는 비슷한 검색어와 실제 관련 이벤트가 함께 뜨고, 초성(ㅇㅇㅍㄷ)으로 입력해도 아이패드 같은 단어를 추천합니다. 예를 들어 "아이패드"를 입력하면 태블릿·에어팟이, "치킨"을 입력하면 음식·상품권이 추천되고, "폰"으로 검색하면 스마트폰 경품도, "상품권"으로 검색하면 쿠폰·기프트카드도 함께 나옵니다. 검색 태그가 없는 이벤트도 상품명·이벤트명·설명에서 뽑은 단어로 추천됩니다. 카테고리 칩과 "즐겨찾기만" 토글로 더 좁힐 수 있고, "검색 지우기"를 누르면 전체 목록으로 돌아갑니다.',
-            '아래 페이지 번호로 넘기며 봅니다(페이지당 8개). 행을 누르면 이동 확인 후 원본 이벤트 페이지가 열립니다.',
+            '아래 페이지 번호로 넘기며 봅니다(페이지당 8개). 행을 누르면 이동 확인 후 원본 이벤트 페이지가 열립니다. 모바일에서는 기간이 범례 색(■ 시작 ■ 마감 ■ 발표)과 짧은 날짜(예: 12.18)로 표시됩니다.',
           ]),
           _section('캘린더 사용법', Icons.calendar_month, const [
             '주간/월간으로 전환할 수 있습니다.',
@@ -2394,9 +2436,10 @@ class _SearchViewState extends State<SearchView> {
                       width: 48, height: 48, fit: BoxFit.cover),
                 ),
                 const SizedBox(width: 12),
-                const Text('DropRadar',
-                    style:
-                        TextStyle(fontSize: 32, fontWeight: FontWeight.bold)),
+                Text('DropRadar',
+                    style: TextStyle(
+                        fontSize: isCompactWidth(context) ? 26 : 32,
+                        fontWeight: FontWeight.bold)),
               ],
             ),
             const SizedBox(height: 6),
@@ -2411,7 +2454,9 @@ class _SearchViewState extends State<SearchView> {
             controller: _searchCtrl,
             events:
                 widget.events.where((e) => e.hasActualPrize).toList(),
-            hintText: '상품명·이벤트·카테고리 검색 (예: 폰, 상품권)',
+            hintText: isCompactWidth(context)
+                ? '경품 검색 (예: 폰, 상품권)'
+                : '상품명·이벤트·카테고리 검색 (예: 폰, 상품권)',
             extraSuggestions: categories,
             pill: true,
             onTextChanged: (v) => setState(() => _typed = v),
@@ -2539,9 +2584,18 @@ class _SearchViewState extends State<SearchView> {
                             },
                           ),
                           const SizedBox(height: 12),
+                          if (isCompactWidth(context))
+                            const Padding(
+                              padding: EdgeInsets.fromLTRB(16, 0, 16, 8),
+                              child: Align(
+                                alignment: Alignment.centerLeft,
+                                child: DateLegend(compact: true),
+                              ),
+                            ),
                           Padding(
-                            padding:
-                                const EdgeInsets.symmetric(horizontal: 16),
+                            padding: EdgeInsets.symmetric(
+                              horizontal: isCompactWidth(context) ? 10 : 16,
+                            ),
                             child: _listHeader(),
                           ),
                         ],
@@ -2563,7 +2617,9 @@ class _SearchViewState extends State<SearchView> {
                       )
                     else
                       SliverPadding(
-                        padding: const EdgeInsets.symmetric(horizontal: 16),
+                        padding: EdgeInsets.symmetric(
+                          horizontal: isCompactWidth(context) ? 10 : 16,
+                        ),
                         sliver: SliverList(
                           delegate: SliverChildBuilderDelegate(
                             (_, i) => _listRow(pageItems[i]),
@@ -2601,6 +2657,7 @@ class _SearchViewState extends State<SearchView> {
   }
 
   Widget _listHeader() {
+    final compact = isCompactWidth(context);
     return Container(
       decoration: BoxDecoration(
         color: headerGreen,
@@ -2609,7 +2666,7 @@ class _SearchViewState extends State<SearchView> {
       child: Row(
         children: [
           SizedBox(
-            width: 46,
+            width: compact ? 40 : 46,
             child: Container(
               padding: const EdgeInsets.symmetric(vertical: 9),
               decoration: const BoxDecoration(
@@ -2619,14 +2676,15 @@ class _SearchViewState extends State<SearchView> {
               child: const Icon(Icons.star, size: 17, color: Color(0xFF0B7A3E)),
             ),
           ),
-          _headerCell('경품명 / 이벤트명', flex: 5),
-          _headerCell('기간', flex: 4),
+          _headerCell(compact ? '경품/이벤트' : '경품명 / 이벤트명', flex: 6),
+          _headerCell('기간', flex: 3),
         ],
       ),
     );
   }
 
   Widget _listRow(PrizeEvent e) {
+    final compact = isCompactWidth(context);
     final isFav = widget.favoriteIds.contains(e.id);
     final name = prizeLabel(e);
     final sub = e.displayName != name ? e.displayName : e.category;
@@ -2653,7 +2711,7 @@ class _SearchViewState extends State<SearchView> {
             crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [
               SizedBox(
-                width: 46,
+                width: isCompactWidth(context) ? 40 : 46,
                 child: Container(
                   alignment: Alignment.center,
                   decoration: const BoxDecoration(
@@ -2670,7 +2728,7 @@ class _SearchViewState extends State<SearchView> {
                 ),
               ),
               Expanded(
-                flex: 5,
+                flex: 6,
                 child: Container(
                   padding: const EdgeInsets.symmetric(
                     horizontal: 12,
@@ -2690,8 +2748,8 @@ class _SearchViewState extends State<SearchView> {
                               name,
                               maxLines: 2,
                               overflow: TextOverflow.ellipsis,
-                              style: const TextStyle(
-                                fontSize: 15,
+                              style: TextStyle(
+                                fontSize: isCompactWidth(context) ? 14 : 15,
                                 height: 1.3,
                                 fontWeight: FontWeight.w600,
                               ),
@@ -2736,7 +2794,7 @@ class _SearchViewState extends State<SearchView> {
                 ),
               ),
               Expanded(
-                flex: 4,
+                flex: 3,
                 child: Padding(
                   padding: const EdgeInsets.symmetric(
                     horizontal: 12,
@@ -2770,7 +2828,10 @@ class _SearchViewState extends State<SearchView> {
                 onPressed: () => setState(() => _page = p),
                 style: FilledButton.styleFrom(
                   backgroundColor: const Color(0xFF03C75A),
-                  minimumSize: const Size(38, 38),
+                  minimumSize: Size(
+                    isCompactWidth(context) ? 34 : 38,
+                    38,
+                  ),
                   padding: EdgeInsets.zero,
                 ),
                 child: Text('${p + 1}'),
@@ -2778,7 +2839,10 @@ class _SearchViewState extends State<SearchView> {
             : OutlinedButton(
                 onPressed: () => setState(() => _page = p),
                 style: OutlinedButton.styleFrom(
-                  minimumSize: const Size(38, 38),
+                  minimumSize: Size(
+                    isCompactWidth(context) ? 34 : 38,
+                    38,
+                  ),
                   padding: EdgeInsets.zero,
                 ),
                 child: Text('${p + 1}'),
@@ -2814,8 +2878,8 @@ class _SearchViewState extends State<SearchView> {
           const SizedBox(height: 6),
           Text(
             total == 0
-                ? '총 0건 · 페이지당 $_pageSize개'
-                : '총 $total건 · ${start + 1}-${start + count} / $total · 페이지당 $_pageSize개',
+                ? '총 0건'
+                : '총 $total건 · ${start + 1}-${start + count} / $total',
             style: TextStyle(fontSize: 12.5, color: Colors.grey.shade600),
           ),
         ],
@@ -2916,26 +2980,31 @@ class FavoritesView extends StatelessWidget {
           children: [
             Padding(
               padding: const EdgeInsets.fromLTRB(16, 16, 16, 12),
-              child: Row(
+              child: Wrap(
+                crossAxisAlignment: WrapCrossAlignment.center,
+                spacing: 8,
+                runSpacing: 4,
                 children: [
                   const Icon(Icons.star, color: Colors.amber, size: 22),
-                  const SizedBox(width: 8),
                   const Text(
                     '즐겨찾기 관리',
                     style: TextStyle(fontSize: 17, fontWeight: FontWeight.bold),
                   ),
-                  const SizedBox(width: 10),
                   Text(
-                    '전체 ${favorites.length}건 · 진행 중 '
-                    '${favorites.length - pastCount}건 · 지난 것 $pastCount건',
+                    '전체 ${favorites.length} · 진행 '
+                    '${favorites.length - pastCount} · 지난 것 $pastCount건',
                     style: TextStyle(fontSize: 13, color: Colors.grey.shade600),
                   ),
+                  if (isCompactWidth(context))
+                    const DateLegend(compact: true),
                 ],
               ),
             ),
             Padding(
-              padding: const EdgeInsets.symmetric(horizontal: 16),
-              child: _header(),
+              padding: EdgeInsets.symmetric(
+                horizontal: isCompactWidth(context) ? 10 : 16,
+              ),
+              child: _header(context),
             ),
             Expanded(
               child: RefreshIndicator(
@@ -2956,7 +3025,12 @@ class FavoritesView extends StatelessWidget {
                         ],
                       )
                     : ListView.builder(
-                        padding: const EdgeInsets.fromLTRB(16, 0, 16, 16),
+                        padding: EdgeInsets.fromLTRB(
+                          isCompactWidth(context) ? 10 : 16,
+                          0,
+                          isCompactWidth(context) ? 10 : 16,
+                          16,
+                        ),
                         itemCount: favorites.length,
                         itemBuilder: (_, i) =>
                             _row(context, favorites[i], today),
@@ -2986,7 +3060,8 @@ class FavoritesView extends StatelessWidget {
     );
   }
 
-  Widget _header() {
+  Widget _header(BuildContext context) {
+    final compact = isCompactWidth(context);
     return Container(
       decoration: BoxDecoration(
         color: headerGreen,
@@ -2995,7 +3070,7 @@ class FavoritesView extends StatelessWidget {
       child: Row(
         children: [
           SizedBox(
-            width: 46,
+            width: compact ? 40 : 46,
             child: Container(
               padding: const EdgeInsets.symmetric(vertical: 9),
               decoration: const BoxDecoration(
@@ -3005,8 +3080,8 @@ class FavoritesView extends StatelessWidget {
               child: const Icon(Icons.star, size: 17, color: Color(0xFF0B7A3E)),
             ),
           ),
-          _headerCell('경품명 / 이벤트명', flex: 5),
-          _headerCell('기간', flex: 4),
+          _headerCell(compact ? '경품/이벤트' : '경품명 / 이벤트명', flex: 6),
+          _headerCell('기간', flex: 3),
         ],
       ),
     );
@@ -3017,7 +3092,7 @@ class FavoritesView extends StatelessWidget {
     final name = prizeLabel(e);
     final sub = e.displayName != name ? e.displayName : e.category;
     final nameStyle = TextStyle(
-      fontSize: 15,
+      fontSize: isCompactWidth(context) ? 14 : 15,
       height: 1.3,
       fontWeight: FontWeight.w600,
       color: past ? Colors.grey.shade500 : null,
@@ -3045,7 +3120,7 @@ class FavoritesView extends StatelessWidget {
             crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [
               SizedBox(
-                width: 46,
+                width: isCompactWidth(context) ? 40 : 46,
                 child: Container(
                   alignment: Alignment.center,
                   decoration: const BoxDecoration(
@@ -3062,7 +3137,7 @@ class FavoritesView extends StatelessWidget {
                 ),
               ),
               Expanded(
-                flex: 5,
+                flex: 6,
                 child: Container(
                   padding: const EdgeInsets.symmetric(
                     horizontal: 12,
@@ -3120,7 +3195,7 @@ class FavoritesView extends StatelessWidget {
                 ),
               ),
               Expanded(
-                flex: 4,
+                flex: 3,
                 child: Padding(
                   padding: const EdgeInsets.symmetric(
                     horizontal: 12,
@@ -3237,7 +3312,12 @@ class _CalendarViewState extends State<CalendarView> {
     // 달력만 크게 보여주고, 날짜를 누르면 그날 이벤트를 표 모달로 띄운다.
     // (모바일/태블릿/PC 모두 목록이 화면 밖으로 밀려 안 보이는 문제 방지)
     return SingleChildScrollView(
-      padding: const EdgeInsets.fromLTRB(12, 12, 12, 16),
+      padding: EdgeInsets.fromLTRB(
+        isCompactWidth(context) ? 6 : 12,
+        12,
+        isCompactWidth(context) ? 6 : 12,
+        16,
+      ),
       child: Center(
         child: ConstrainedBox(
           constraints: const BoxConstraints(maxWidth: 920),
@@ -3343,7 +3423,7 @@ class _CalendarViewState extends State<CalendarView> {
               ],
             ),
             const SizedBox(height: 8),
-            const DateLegend(),
+            DateLegend(compact: isCompactWidth(context)),
             const SizedBox(height: 10),
             Row(
               children: [
@@ -3489,7 +3569,7 @@ class _CalendarViewState extends State<CalendarView> {
                 ? Border.all(color: theme.colorScheme.primary)
                 : null,
           ),
-          padding: const EdgeInsets.fromLTRB(5, 4, 4, 4),
+          padding: EdgeInsets.fromLTRB(cellW < 58 ? 3 : 5, 4, 2, 4),
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
@@ -3528,7 +3608,7 @@ class _CalendarViewState extends State<CalendarView> {
                         color: dimmed ? color.withValues(alpha: 0.45) : color,
                         size: fontSize - 3,
                       ),
-                      const SizedBox(width: 4),
+                      SizedBox(width: cellW < 58 ? 2 : 4),
                       Expanded(
                         child: Text(
                           shortCalendarName(event),
@@ -3663,6 +3743,11 @@ class _CalendarViewState extends State<CalendarView> {
               ],
             ),
           ),
+        if (isCompactWidth(context) && dayEvents.isNotEmpty)
+          const Padding(
+            padding: EdgeInsets.fromLTRB(16, 0, 16, 8),
+            child: DateLegend(compact: true),
+          ),
         const Divider(height: 1),
         Flexible(
           child: dayEvents.isEmpty
@@ -3711,6 +3796,7 @@ class _CalendarViewState extends State<CalendarView> {
   }
 
   Widget _modalListHeader() {
+    final compact = isCompactWidth(context);
     Widget cell(String label, int flex) => Expanded(
       flex: flex,
       child: Container(
@@ -3731,12 +3817,12 @@ class _CalendarViewState extends State<CalendarView> {
       ),
       child: Row(
         children: [
-          const SizedBox(
-            width: 46,
-            child: Icon(Icons.star, size: 17, color: Color(0xFF0B7A3E)),
+          SizedBox(
+            width: compact ? 40 : 46,
+            child: const Icon(Icons.star, size: 17, color: Color(0xFF0B7A3E)),
           ),
-          cell('경품명 / 이벤트명', 5),
-          cell('기간', 4),
+          cell(compact ? '경품/이벤트' : '경품명 / 이벤트명', 6),
+          cell('기간', 3),
         ],
       ),
     );
@@ -3762,7 +3848,7 @@ class _CalendarViewState extends State<CalendarView> {
             crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [
               SizedBox(
-                width: 46,
+                width: isCompactWidth(context) ? 40 : 46,
                 child: Container(
                   alignment: Alignment.center,
                   decoration: const BoxDecoration(
@@ -3782,7 +3868,7 @@ class _CalendarViewState extends State<CalendarView> {
                 ),
               ),
               Expanded(
-                flex: 5,
+                flex: 6,
                 child: Container(
                   padding: const EdgeInsets.symmetric(
                     horizontal: 12,
@@ -3821,8 +3907,8 @@ class _CalendarViewState extends State<CalendarView> {
                         name,
                         maxLines: 2,
                         overflow: TextOverflow.ellipsis,
-                        style: const TextStyle(
-                          fontSize: 15,
+                        style: TextStyle(
+                          fontSize: isCompactWidth(context) ? 14 : 15,
                           height: 1.3,
                           fontWeight: FontWeight.w600,
                         ),
@@ -3843,7 +3929,7 @@ class _CalendarViewState extends State<CalendarView> {
                 ),
               ),
               Expanded(
-                flex: 4,
+                flex: 3,
                 child: Padding(
                   padding: const EdgeInsets.symmetric(
                     horizontal: 12,
@@ -4455,7 +4541,10 @@ class _RadarViewState extends State<RadarView>
     return InkWell(
       onTap: onTap,
       child: Container(
-        padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 7),
+        padding: EdgeInsets.symmetric(
+          horizontal: MediaQuery.sizeOf(context).width < 430 ? 6 : 8,
+          vertical: 7,
+        ),
         color: selected ? selectedColor : Colors.transparent,
         child: Row(
           mainAxisSize: MainAxisSize.min,
@@ -4472,7 +4561,7 @@ class _RadarViewState extends State<RadarView>
               label,
               style: TextStyle(
                 color: selected ? Colors.white : const Color(0xFF7FE3A8),
-                fontSize: 13,
+                fontSize: MediaQuery.sizeOf(context).width < 430 ? 12 : 13,
                 fontWeight: FontWeight.w700,
               ),
             ),
@@ -4838,7 +4927,9 @@ class _RadarViewState extends State<RadarView>
                 top: 60,
                 child: Row(
                   children: [
-                    _overlayPill(const DateLegend(dark: true)),
+                    _overlayPill(
+                      DateLegend(dark: true, compact: size.width < 520),
+                    ),
                     const SizedBox(width: 8),
                     Flexible(
                       child: Align(
