@@ -240,7 +240,7 @@ Future<List<PrizeEvent>> fetchEvents() async {
         ),
       )
       // 실제 경품이 확인된 이벤트만 앱에 표시한다. 상품명이 비어 있는
-      // 항목은 의미분석으로 채워진 뒤에야 Search/캘린더/레이더에 나온다.
+      // 항목은 의미분석으로 채워진 뒤에야 레이더/Search/캘린더에 나온다.
       // 실제 응모 이벤트가 아니라고 판정된(is_event=false) 항목도 숨긴다.
       // 판정 전(null) 항목은 상품명 기준만으로 표시한다.
       .where((e) => e.hasActualPrize && e.isEvent != false)
@@ -570,7 +570,7 @@ class HomePage extends StatefulWidget {
 }
 
 class _HomePageState extends State<HomePage> {
-  int _tab = 0; // 0: Search(검색+목록 합본) 1: 캘린더 2: 레이더 3: 즐겨찾기
+  int _tab = 0; // 0: 레이더(메인) 1: Search(검색+목록 합본) 2: 캘린더 3: 즐겨찾기
   int _resetCounter = 0;
   bool _exited = false;
   late Future<List<PrizeEvent>> _eventsFuture;
@@ -627,7 +627,7 @@ class _HomePageState extends State<HomePage> {
 
   void _goHome() {
     setState(() {
-      _tab = 0;
+      _tab = 0; // 레이더 메인으로 복귀
       _resetCounter++; // 검색·필터·페이지 상태 초기화 (뷰 재생성)
     });
   }
@@ -1002,6 +1002,15 @@ class _HomePageState extends State<HomePage> {
           return IndexedStack(
             index: _tab,
             children: [
+              RadarView(
+                key: ValueKey('radar-$_resetCounter'),
+                events: events,
+                favoriteIds: _favoriteIds,
+                isLoggedIn: _user != null,
+                onToggleFavorite: _toggleFavorite,
+                onLogin: _showAuthDialog,
+                active: _tab == 0,
+              ),
               SearchView(
                 key: ValueKey('search-$_resetCounter'),
                 events: searchEvents,
@@ -1019,15 +1028,6 @@ class _HomePageState extends State<HomePage> {
                 isLoggedIn: _user != null,
                 onToggleFavorite: _toggleFavorite,
                 onLogin: _showAuthDialog,
-              ),
-              RadarView(
-                key: ValueKey('radar-$_resetCounter'),
-                events: events,
-                favoriteIds: _favoriteIds,
-                isLoggedIn: _user != null,
-                onToggleFavorite: _toggleFavorite,
-                onLogin: _showAuthDialog,
-                active: _tab == 2,
               ),
               FavoritesView(
                 key: ValueKey('fav-$_resetCounter'),
@@ -1047,9 +1047,9 @@ class _HomePageState extends State<HomePage> {
         selectedIndex: _tab,
         onDestinationSelected: (i) => setState(() => _tab = i),
         destinations: const [
+          NavigationDestination(icon: Icon(Icons.radar), label: '레이더'),
           NavigationDestination(icon: Icon(Icons.search), label: 'Search'),
           NavigationDestination(icon: Icon(Icons.calendar_month), label: '캘린더'),
-          NavigationDestination(icon: Icon(Icons.radar), label: '레이더'),
           NavigationDestination(icon: Icon(Icons.star), label: '즐겨찾기'),
         ],
       ),
@@ -1916,7 +1916,7 @@ class HelpPage extends StatelessWidget {
           _section('DropRadar 소개', Icons.radar, const [
             '경품 응모 이벤트 소식을 모아 보여주는 앱입니다.',
             '이벤트 정보는 RSS 피드로 수집·갱신되며, 앱을 열 때마다 최신 피드를 가져와 표시합니다.',
-            '앱을 열면 Search 탭이 먼저 나옵니다. Search는 상단 검색 영역 아래에 이벤트 목록이 바로 이어지는 한 화면이고, 하단 탭은 Search·캘린더·레이더·즐겨찾기입니다. 상단 DropRadar 로고를 누르면 Search로 돌아가 검색·필터가 초기화됩니다. 오른쪽 위 전원 버튼으로 종료할 수 있습니다.',
+            '앱을 열면 레이더가 메인으로 먼저 나옵니다. 하단 탭은 레이더·Search·캘린더·즐겨찾기이고, Search는 상단 검색 영역 아래에 이벤트 목록이 바로 이어지는 한 화면입니다. 상단 DropRadar 로고를 누르면 레이더 메인으로 돌아가 검색·필터가 초기화됩니다. 오른쪽 위 전원 버튼으로 종료할 수 있습니다.',
           ]),
           _section('Search 사용법', Icons.search, const [
             '상단에서 검색하고, 바로 아래 표에서 경품명/이벤트명과 기간을 한눈에 봅니다. 검색 전에는 마감 임박 순 전체 목록, 검색하면 같은 화면에서 관련도 순 결과로 바뀝니다.',
@@ -1947,7 +1947,7 @@ class HelpPage extends StatelessWidget {
             '로그인은 이메일/비밀번호 직접 입력 또는 Google 로그인을 쓸 수 있습니다.',
             '하단 즐겨찾기 탭이나 오른쪽 위 회원정보 메뉴의 "즐겨찾기 관리"에서 즐겨찾기 목록을 모아 보고 별을 눌러 해제할 수 있습니다.',
             '이미 지난 즐겨찾기는 목록 아래쪽에 취소선과 회색, "만료됨" 배지로 표시됩니다.',
-            'Search·캘린더·레이더에서 "즐겨찾기만" 토글을 켜면 즐겨찾기한 이벤트만 보입니다.',
+            '레이더·Search·캘린더에서 "즐겨찾기만" 토글을 켜면 즐겨찾기한 이벤트만 보입니다.',
           ]),
           Card(
             child: Padding(
@@ -2019,7 +2019,7 @@ class HelpPage extends StatelessWidget {
 }
 
 // ─────────────────────────────────────────────────────────────
-// 1) Search 뷰: 상단 검색 영역 아래에 이벤트 목록이 바로 이어진다.
+// 2) Search 뷰: 상단 검색 영역 아래에 이벤트 목록이 바로 이어진다.
 //    검색하면 같은 화면에서 목록이 검색 결과로 바뀐다.
 //    목록 컬럼: ★ | 경품명/이벤트명 | 기간(■ 시작/마감/발표 3줄), 페이지당 8개
 // ─────────────────────────────────────────────────────────────
@@ -2880,7 +2880,7 @@ class FavoritesView extends StatelessWidget {
 }
 
 // ─────────────────────────────────────────────────────────────
-// 2) 캘린더 뷰: 주간/월간 토글, 시작/마감/발표 사각형 점 마커
+// 3) 캘린더 뷰: 주간/월간 토글, 시작/마감/발표 사각형 점 마커
 // ─────────────────────────────────────────────────────────────
 class CalendarView extends StatefulWidget {
   const CalendarView({
@@ -3579,7 +3579,7 @@ class _CalendarViewState extends State<CalendarView> {
 }
 
 // ─────────────────────────────────────────────────────────────
-// 3) 레이더 뷰: 화면을 채우는 각진 사각형 패널 + 동심 사각형 링
+// 1) 레이더 뷰 (메인): 화면을 채우는 각진 사각형 패널 + 동심 사각형 링
 //    오른쪽 아래 날짜 필터(7일/한달/전체, 기본 7일)로 탐지 범위를 바꾸고,
 //    핀치/휠/버튼으로 확대·이동할 수 있다. 날짜가 없는 이벤트는
 //    "전체" 범위에서 ?(추적중)/!(robots 차단, 직접 확인 필요) 마커로 표시한다.
