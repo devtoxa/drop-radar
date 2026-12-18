@@ -313,13 +313,21 @@ String prizeLabel(PrizeEvent e) {
   return e.displayName;
 }
 
-/// 레이더 레이블용: 쉼표 나열 중 첫 번째 대표 상품만 짧게
-String radarPrizeLabel(PrizeEvent e) {
+/// 레이더 레이블용: 상품명 목록(최대 3개)을 그룹 덩어리로 표시
+List<String> radarPrizeLabels(PrizeEvent e) {
   final p = e.prizeName;
   if (p != null && p.isNotEmpty && p != '추적중') {
-    return p.split(',').first.trim();
+    final labels = p
+        .split(',')
+        .map((v) => v.trim())
+        .where((v) => v.isNotEmpty)
+        .take(3)
+        .map((v) => v.length > 14 ? '${v.substring(0, 14)}…' : v)
+        .toList();
+    if (labels.isNotEmpty) return labels;
   }
-  return e.displayName;
+  final name = e.displayName;
+  return [name.length > 14 ? '${name.substring(0, 14)}…' : name];
 }
 
 Future<void> openEventLink(PrizeEvent e) async {
@@ -1916,36 +1924,62 @@ class _RadarPainter extends CustomPainter {
         Paint()..color = m.color.withValues(alpha: alpha),
       );
 
-      // 상품명 레이블: 스캔 범위 안이거나 즐겨찾기/선택일 때 진하게
+      // 상품명 그룹 레이블: 최대 3개를 한 덩어리 박스에 쌓아 표시.
+      // 스캔 범위 안이거나 즐겨찾기/선택일 때 진하게.
       if (glow > 0.45 || isFav || isSelected) {
-        var label = radarPrizeLabel(m.event);
-        if (label.length > 9) label = '${label.substring(0, 9)}…';
+        final labels = radarPrizeLabels(m.event);
         final labelAlpha = isFav || isSelected ? 1.0 : (0.35 + 0.65 * glow);
         final tp = TextPainter(
           text: TextSpan(
-            text: label,
-            style: TextStyle(
-              color: Colors.white.withValues(alpha: labelAlpha),
-              fontSize: 11,
-              fontWeight: FontWeight.w600,
-            ),
+            children: [
+              for (var i = 0; i < labels.length; i++) ...[
+                TextSpan(
+                  text: '▪ ',
+                  style: TextStyle(
+                    color: m.color.withValues(alpha: labelAlpha),
+                    fontSize: labels.length > 1 ? 10.5 : 11,
+                    fontWeight: FontWeight.w700,
+                    height: 1.3,
+                  ),
+                ),
+                TextSpan(
+                  text: i == labels.length - 1 ? labels[i] : '${labels[i]}\n',
+                  style: TextStyle(
+                    color: Colors.white.withValues(alpha: labelAlpha),
+                    fontSize: labels.length > 1 ? 10.5 : 11,
+                    fontWeight: FontWeight.w600,
+                    height: 1.3,
+                  ),
+                ),
+              ],
+            ],
           ),
           textDirection: TextDirection.ltr,
-        )..layout(maxWidth: half);
-        final labelPos = Offset(
-          (pos.dx + 8).clamp(2.0, size.width - tp.width - 2),
-          (pos.dy - tp.height / 2).clamp(2.0, size.height - tp.height - 2),
+        )..layout(maxWidth: half * 0.72);
+        const padX = 6.0;
+        const padY = 4.0;
+        final boxW = tp.width + padX * 2;
+        final boxH = tp.height + padY * 2;
+        // 오른쪽 공간이 부족하면 마커 왼쪽에 붙인다.
+        var boxX = pos.dx + 9;
+        if (boxX + boxW > size.width - 2) boxX = pos.dx - boxW - 9;
+        final boxPos = Offset(
+          boxX.clamp(2.0, size.width - boxW - 2),
+          (pos.dy - boxH / 2).clamp(2.0, size.height - boxH - 2),
+        );
+        final boxRect = Rect.fromLTWH(boxPos.dx, boxPos.dy, boxW, boxH);
+        canvas.drawRect(
+          boxRect,
+          Paint()..color = Colors.black.withValues(alpha: 0.55 * labelAlpha),
         );
         canvas.drawRect(
-          Rect.fromLTWH(
-            labelPos.dx - 3,
-            labelPos.dy - 1,
-            tp.width + 6,
-            tp.height + 2,
-          ),
-          Paint()..color = Colors.black.withValues(alpha: 0.45 * labelAlpha),
+          boxRect.deflate(0.5),
+          Paint()
+            ..color = m.color.withValues(alpha: 0.65 * labelAlpha)
+            ..style = PaintingStyle.stroke
+            ..strokeWidth = 1,
         );
-        tp.paint(canvas, labelPos);
+        tp.paint(canvas, boxPos + const Offset(padX, padY));
       }
     }
 
