@@ -307,15 +307,6 @@ String fmtDate(DateTime? d, {bool robotsBlocked = false}) => d == null
     : '${d.year}.${d.month.toString().padLeft(2, '0')}.'
           '${d.day.toString().padLeft(2, '0')}';
 
-String dDay(DateTime? end) {
-  if (end == null) return '';
-  final now = DateTime.now();
-  final today = DateTime(now.year, now.month, now.day);
-  final diff = DateTime(end.year, end.month, end.day).difference(today).inDays;
-  if (diff < 0) return '마감';
-  if (diff == 0) return '오늘 마감';
-  return 'D-$diff';
-}
 
 // ─────────────────────────────────────────────────────────────
 // 공통: 시작일/마감일/발표일 3색 + 사각형 점 마커
@@ -579,8 +570,7 @@ class HomePage extends StatefulWidget {
 }
 
 class _HomePageState extends State<HomePage> {
-  int _tab = 0;
-  bool _showSearchHome = true; // 첫 진입은 구글 느낌 검색 홈
+  int _tab = 0; // 0: 홈(검색+Grid 합본) 1: 캘린더 2: 레이더 3: 즐겨찾기
   int _resetCounter = 0;
   bool _exited = false;
   late Future<List<PrizeEvent>> _eventsFuture;
@@ -637,7 +627,7 @@ class _HomePageState extends State<HomePage> {
 
   void _goHome() {
     setState(() {
-      _showSearchHome = true;
+      _tab = 0;
       _resetCounter++; // 검색·필터·페이지 상태 초기화 (뷰 재생성)
     });
   }
@@ -941,10 +931,7 @@ class _HomePageState extends State<HomePage> {
                 if (_user == null) {
                   await _showAuthDialog();
                 } else {
-                  setState(() {
-                    _tab = 3;
-                    _showSearchHome = false;
-                  });
+                  setState(() => _tab = 3);
                 }
               } else if (v == 'logout') {
                 await supabase.auth.signOut();
@@ -1012,19 +999,11 @@ class _HomePageState extends State<HomePage> {
             for (final e in _favoriteEvents)
               if (!feedIds.contains(e.id)) e,
           ];
-          if (_showSearchHome) {
-            return SearchHomeView(
-              key: ValueKey('search-home-$_resetCounter'),
-              events: events,
-              favoriteIds: _favoriteIds,
-              onToggleFavorite: _toggleFavorite,
-            );
-          }
           return IndexedStack(
             index: _tab,
             children: [
-              PrizeGridView(
-                key: ValueKey('grid-$_resetCounter'),
+              HomeGridView(
+                key: ValueKey('home-grid-$_resetCounter'),
                 events: gridEvents,
                 feedIds: feedIds,
                 favoriteIds: _favoriteIds,
@@ -1066,12 +1045,9 @@ class _HomePageState extends State<HomePage> {
       ),
       bottomNavigationBar: NavigationBar(
         selectedIndex: _tab,
-        onDestinationSelected: (i) => setState(() {
-          _tab = i;
-          _showSearchHome = false;
-        }),
+        onDestinationSelected: (i) => setState(() => _tab = i),
         destinations: const [
-          NavigationDestination(icon: Icon(Icons.table_chart), label: 'Grid'),
+          NavigationDestination(icon: Icon(Icons.home), label: '홈'),
           NavigationDestination(icon: Icon(Icons.calendar_month), label: '캘린더'),
           NavigationDestination(icon: Icon(Icons.radar), label: '레이더'),
           NavigationDestination(icon: Icon(Icons.star), label: '즐겨찾기'),
@@ -1547,7 +1523,7 @@ class SearchAutocompleteField extends StatefulWidget {
   final ValueChanged<String> onSubmitted;
   final ValueChanged<String> onTextChanged;
   final List<String> extraSuggestions;
-  final bool pill; // 검색 홈의 큰 둥근 검색창 스타일
+  final bool pill; // 홈 상단의 큰 둥근 검색창 스타일
 
   @override
   State<SearchAutocompleteField> createState() =>
@@ -1857,204 +1833,6 @@ class _SearchAutocompleteFieldState extends State<SearchAutocompleteField> {
 }
 
 // ─────────────────────────────────────────────────────────────
-// 검색 홈: 구글 느낌 (가운데 로고 + 큰 검색창)
-// ─────────────────────────────────────────────────────────────
-class SearchHomeView extends StatefulWidget {
-  const SearchHomeView({
-    super.key,
-    required this.events,
-    required this.favoriteIds,
-    required this.onToggleFavorite,
-  });
-
-  final List<PrizeEvent> events;
-  final Set<String> favoriteIds;
-  final void Function(PrizeEvent) onToggleFavorite;
-
-  @override
-  State<SearchHomeView> createState() => _SearchHomeViewState();
-}
-
-class _SearchHomeViewState extends State<SearchHomeView> {
-  final _ctrl = TextEditingController();
-  String _query = ''; // 확정된 검색어 (추천 선택/엔터/칩)
-  String _typed = ''; // 입력 중인 글자 (추천 박스용, 결과는 안 바꿈)
-
-  static const _suggestions = popularSearchKeywords;
-
-  @override
-  void dispose() {
-    _ctrl.dispose();
-    super.dispose();
-  }
-
-  void _setQuery(String q) {
-    _ctrl.text = q;
-    _ctrl.selection = TextSelection.collapsed(offset: q.length);
-    setState(() {
-      _query = q;
-      _typed = q;
-    });
-  }
-
-  /// 인기 키워드와 카테고리 칩을 한 목록으로 합쳐 한 줄에 4개씩 배치한다.
-  /// 칩 블록 전체는 화면 가운데에 오되, 각 줄 안에서는 왼쪽 정렬로 채운다.
-  /// 좁은 화면에서는 줄당 개수를 줄이되 왼쪽 정렬 원칙은 유지한다.
-  Widget _patternChips(List<({String label, IconData icon})> items) {
-    return LayoutBuilder(
-      builder: (context, constraints) {
-        final width = constraints.maxWidth;
-        final perRow = width >= 560 ? 4 : (width >= 400 ? 3 : 2);
-
-        const spacing = 10.0;
-        // 블록 너비를 제한해 화면 가운데에 두고, 칩 너비는 균등하게 맞춘다.
-        final blockWidth = math.min(width, 720.0);
-        final unit = (blockWidth - spacing * (perRow - 1)) / perRow;
-
-        final rows = <Widget>[];
-        for (var index = 0; index < items.length; index += perRow) {
-          final slice = items.sublist(
-              index, math.min(index + perRow, items.length));
-          rows.add(
-            Padding(
-              padding: const EdgeInsets.only(bottom: 10),
-              child: Row(
-                mainAxisAlignment: MainAxisAlignment.start,
-                children: [
-                  for (var i = 0; i < slice.length; i++) ...[
-                    if (i > 0) const SizedBox(width: spacing),
-                    SizedBox(
-                      width: unit,
-                      child: ActionChip(
-                        avatar: Icon(slice[i].icon, size: 16),
-                        label: Text(
-                          slice[i].label,
-                          maxLines: 1,
-                          overflow: TextOverflow.ellipsis,
-                        ),
-                        labelPadding:
-                            const EdgeInsets.symmetric(horizontal: 2),
-                        onPressed: () => _setQuery(slice[i].label),
-                      ),
-                    ),
-                  ],
-                ],
-              ),
-            ),
-          );
-        }
-        return Center(
-          child: SizedBox(
-            width: blockWidth,
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: rows,
-            ),
-          ),
-        );
-      },
-    );
-  }
-
-  @override
-  Widget build(BuildContext context) {
-    final q = _query.trim();
-    // 입력 중에는 추천 박스만 보여주고, 확정된 검색어의 결과만
-    // 상위 10건까지 보여준다 (전부 나열하지 않음).
-    final typing = _typed.trim().isNotEmpty && _typed.trim() != q;
-    final allResults =
-        q.isEmpty ? const <SearchResult>[] : semanticSearch(widget.events, q);
-    final results = allResults.take(10).toList();
-    final categories = categoriesOf(widget.events);
-
-    return Center(
-      child: ConstrainedBox(
-        constraints: const BoxConstraints(maxWidth: 880),
-        child: ListView(
-          padding: const EdgeInsets.fromLTRB(20, 24, 20, 24),
-          children: [
-            SizedBox(height: q.isEmpty ? 64 : 24),
-            Center(
-              child: ClipRRect(
-                borderRadius: BorderRadius.circular(20),
-                child: Image.asset('assets/icon.png',
-                    width: 88, height: 88, fit: BoxFit.cover),
-              ),
-            ),
-            const SizedBox(height: 16),
-            const Center(
-              child: Text('DropRadar',
-                  style: TextStyle(fontSize: 42, fontWeight: FontWeight.bold)),
-            ),
-            const SizedBox(height: 8),
-            Center(
-              child: Text('어떤 경품을 찾고 계세요?',
-                  style: TextStyle(fontSize: 15, color: Colors.grey.shade600)),
-            ),
-            const SizedBox(height: 28),
-            SearchAutocompleteField(
-              controller: _ctrl,
-              events: widget.events,
-              hintText: '상품명·이벤트·카테고리 검색 (예: 폰, 상품권)',
-              extraSuggestions: categories,
-              pill: true,
-              onTextChanged: (v) => setState(() => _typed = v),
-              onSubmitted: (v) => setState(() {
-                _query = v;
-                _typed = v;
-              }),
-            ),
-            const SizedBox(height: 20),
-            if (typing) ...[
-              // 입력 중에는 추천 박스만, 결과는 확정 후 표시
-            ] else if (q.isEmpty) ...[
-              _patternChips([
-                for (final s in _suggestions)
-                  (label: s, icon: Icons.trending_up),
-                for (final c in categories)
-                  (label: c, icon: categoryStyle(c).$1),
-              ]),
-            ] else ...[
-              Text(
-                results.isEmpty
-                    ? '"$q" 관련 이벤트가 없습니다. 비슷한 검색어로 찾아보세요.'
-                    : '"$q" 관련 ${allResults.length}건 · 관련도 순 상위 ${results.length}건',
-                style: TextStyle(fontSize: 13.5, color: Colors.grey.shade600),
-              ),
-              if (results.isEmpty) ...[
-                const SizedBox(height: 12),
-                Wrap(
-                  spacing: 8,
-                  runSpacing: 8,
-                  children: [
-                    for (final w in relatedTermsFor(
-                            _tokens(q).isEmpty ? q : _tokens(q).last)
-                        .take(6))
-                      ActionChip(
-                        avatar: const Icon(Icons.search, size: 16),
-                        label: Text(w),
-                        onPressed: () => _setQuery(w),
-                      ),
-                  ],
-                ),
-              ],
-              const SizedBox(height: 12),
-              for (final r in results)
-                EventCard(
-                  event: r.event,
-                  isFavorite: widget.favoriteIds.contains(r.event.id),
-                  onToggleFavorite: () => widget.onToggleFavorite(r.event),
-                ),
-            ],
-          ],
-        ),
-      ),
-    );
-  }
-}
-
-
-// ─────────────────────────────────────────────────────────────
 // 도움말 페이지
 // ─────────────────────────────────────────────────────────────
 class HelpPage extends StatelessWidget {
@@ -2138,11 +1916,11 @@ class HelpPage extends StatelessWidget {
           _section('DropRadar 소개', Icons.radar, const [
             '경품 응모 이벤트 소식을 모아 보여주는 앱입니다.',
             '이벤트 정보는 RSS 피드로 수집·갱신되며, 앱을 열 때마다 최신 피드를 가져와 표시합니다.',
-            '앱을 열면 검색 홈이 먼저 나옵니다. 상단 DropRadar 로고를 누르면 검색 홈으로 돌아가고, 하단 탭으로 Grid·캘린더·레이더·즐겨찾기로 이동합니다. 오른쪽 위 전원 버튼으로 종료할 수 있습니다.',
+            '앱을 열면 홈 탭이 먼저 나옵니다. 홈은 상단 검색 영역 아래에 Grid 목록이 바로 이어지는 한 화면이고, 하단 탭은 홈·캘린더·레이더·즐겨찾기입니다. 상단 DropRadar 로고를 누르면 홈으로 돌아가 검색·필터가 초기화됩니다. 오른쪽 위 전원 버튼으로 종료할 수 있습니다.',
           ]),
-          _section('Grid 사용법', Icons.table_chart, const [
-            '표 형태로 경품명/이벤트명과 기간을 한눈에 봅니다. 마감 임박 순으로 정렬됩니다.',
-            '검색창에 입력하면 구글처럼 아래 작은 박스에 추천 검색어가 뜹니다. 추천을 누르거나 엔터를 눌러야 검색이 실행되고, 입력 중에는 결과가 전부 다시 나열되지 않습니다. 검색은 상품명·이벤트명·카테고리·설명을 의미분석해 관련도 순 상위 10건까지 보여줍니다. 추천 박스에는 비슷한 검색어와 실제 관련 이벤트가 함께 뜨고, 초성(ㅇㅇㅍㄷ)으로 입력해도 아이패드 같은 단어를 추천합니다. 예를 들어 "아이패드"를 입력하면 태블릿·에어팟이, "치킨"을 입력하면 음식·상품권이 추천되고, "폰"으로 검색하면 스마트폰 경품도, "상품권"으로 검색하면 쿠폰·기프트카드도 함께 나옵니다. 검색 태그가 없는 이벤트도 상품명·이벤트명·설명에서 뽑은 단어로 추천됩니다. Grid 검색도 같은 방식이며, 카테고리 칩과 "즐겨찾기만" 토글로 좁힐 수 있습니다.',
+          _section('홈(Grid) 사용법', Icons.home, const [
+            '상단에서 검색하고, 바로 아래 Grid 표에서 경품명/이벤트명과 기간을 한눈에 봅니다. 검색 전에는 마감 임박 순 전체 목록, 검색하면 같은 화면에서 관련도 순 결과 Grid로 바뀝니다.',
+            '검색창에 입력하면 구글처럼 아래 작은 박스에 추천 검색어가 뜹니다. 추천을 누르거나 엔터를 눌러야 검색이 실행되고, 입력 중에는 결과가 전부 다시 나열되지 않습니다. 검색은 상품명·이벤트명·카테고리·설명을 의미분석해 관련도 순으로 보여줍니다. 추천 박스에는 비슷한 검색어와 실제 관련 이벤트가 함께 뜨고, 초성(ㅇㅇㅍㄷ)으로 입력해도 아이패드 같은 단어를 추천합니다. 예를 들어 "아이패드"를 입력하면 태블릿·에어팟이, "치킨"을 입력하면 음식·상품권이 추천되고, "폰"으로 검색하면 스마트폰 경품도, "상품권"으로 검색하면 쿠폰·기프트카드도 함께 나옵니다. 검색 태그가 없는 이벤트도 상품명·이벤트명·설명에서 뽑은 단어로 추천됩니다. 카테고리 칩과 "즐겨찾기만" 토글로 더 좁힐 수 있고, "검색 지우기"를 누르면 전체 목록으로 돌아갑니다.',
             '아래 페이지 번호로 넘기며 봅니다(페이지당 8개). 행을 누르면 이동 확인 후 원본 이벤트 페이지가 열립니다.',
           ]),
           _section('캘린더 사용법', Icons.calendar_month, const [
@@ -2240,172 +2018,13 @@ class HelpPage extends StatelessWidget {
   return (Icons.card_giftcard, const Color(0xFF00B578));
 }
 
-class EventCard extends StatelessWidget {
-  const EventCard({
-    super.key,
-    required this.event,
-    required this.isFavorite,
-    required this.onToggleFavorite,
-    this.expired = false,
-  });
-
-  final PrizeEvent event;
-  final bool isFavorite;
-  final bool expired;
-  final VoidCallback onToggleFavorite;
-
-  @override
-  Widget build(BuildContext context) {
-    final e = event;
-    final dd = dDay(e.endDate);
-    final (icon, color) = categoryStyle(e.category);
-    final prize =
-        (e.prizeName != null &&
-            e.prizeName!.isNotEmpty &&
-            e.prizeName != '추적중' &&
-            e.prizeName != '직접 확인 필요')
-        ? '경품 ${e.prizeName}'
-        : (e.robotsBlocked ? '경품 직접 확인 필요' : null);
-
-    return Opacity(
-      opacity: expired ? 0.55 : 1,
-      child: Container(
-        margin: const EdgeInsets.symmetric(horizontal: 16, vertical: 6),
-        decoration: BoxDecoration(
-          color: Colors.white,
-          borderRadius: BorderRadius.circular(18),
-          border: Border.all(color: const Color(0xFFE8E8EB)),
-        ),
-        child: InkWell(
-          borderRadius: BorderRadius.circular(18),
-          onTap: () => openEventLink(context, e),
-          child: Padding(
-            padding: const EdgeInsets.fromLTRB(16, 14, 10, 14),
-            child: Row(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Expanded(
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
-                      Row(
-                        children: [
-                          Container(
-                            width: 28,
-                            height: 28,
-                            decoration: BoxDecoration(
-                              color: color.withValues(alpha: 0.14),
-                              shape: BoxShape.circle,
-                            ),
-                            child: Icon(icon, size: 16, color: color),
-                          ),
-                          const SizedBox(width: 8),
-                          Text(
-                            e.category,
-                            style: const TextStyle(
-                              fontWeight: FontWeight.bold,
-                              fontSize: 14,
-                            ),
-                          ),
-                          const Spacer(),
-                          if (expired)
-                            Container(
-                              padding: const EdgeInsets.symmetric(
-                                horizontal: 8,
-                                vertical: 3,
-                              ),
-                              decoration: BoxDecoration(
-                                color: Colors.grey.shade200,
-                                borderRadius: BorderRadius.circular(999),
-                              ),
-                              child: Text(
-                                '만료됨',
-                                style: TextStyle(
-                                  fontSize: 12,
-                                  fontWeight: FontWeight.w600,
-                                  color: Colors.grey.shade600,
-                                ),
-                              ),
-                            )
-                          else if (dd.isNotEmpty)
-                            Text(
-                              dd,
-                              style: TextStyle(
-                                fontSize: 13,
-                                fontWeight: FontWeight.w600,
-                                color: dd == '오늘 마감' || dd == '마감'
-                                    ? Colors.red
-                                    : Colors.grey.shade600,
-                              ),
-                            ),
-                        ],
-                      ),
-                      const SizedBox(height: 12),
-                      Text(
-                        e.displayName,
-                        maxLines: 2,
-                        overflow: TextOverflow.ellipsis,
-                        style: const TextStyle(
-                          fontSize: 16,
-                          height: 1.35,
-                          fontWeight: FontWeight.w600,
-                        ),
-                      ),
-                      if (prize != null) ...[
-                        const SizedBox(height: 6),
-                        Text(
-                          prize,
-                          maxLines: 1,
-                          overflow: TextOverflow.ellipsis,
-                          style: TextStyle(
-                            fontSize: 13.5,
-                            height: 1.4,
-                            color: Colors.grey.shade600,
-                          ),
-                        ),
-                      ],
-                      const SizedBox(height: 8),
-                      PeriodLines(event: e),
-                    ],
-                  ),
-                ),
-                const SizedBox(width: 10),
-                Column(
-                  children: [
-                    Container(
-                      width: 58,
-                      height: 58,
-                      decoration: BoxDecoration(
-                        color: color.withValues(alpha: 0.10),
-                        borderRadius: BorderRadius.circular(14),
-                      ),
-                      child: Icon(icon, size: 30, color: color),
-                    ),
-                    IconButton(
-                      icon: Icon(
-                        isFavorite ? Icons.star : Icons.star_border,
-                        color: isFavorite ? Colors.amber : Colors.grey,
-                      ),
-                      tooltip: isFavorite ? '즐겨찾기 삭제' : '즐겨찾기 추가',
-                      onPressed: onToggleFavorite,
-                    ),
-                  ],
-                ),
-              ],
-            ),
-          ),
-        ),
-      ),
-    );
-  }
-}
-
 // ─────────────────────────────────────────────────────────────
-// 1) Grid 뷰: 엑셀 표 느낌 격자 + 페이징 (페이지당 8개)
-//    컬럼: ★ | 경품명/이벤트명 | 기간(■ 시작/마감/발표 3줄)
+// 1) 홈(Grid 합본) 뷰: 상단 검색 영역 아래에 Grid 목록이 바로 이어진다.
+//    검색하면 같은 화면에서 목록이 검색 결과 Grid로 바뀐다.
+//    Grid 컬럼: ★ | 경품명/이벤트명 | 기간(■ 시작/마감/발표 3줄), 페이지당 8개
 // ─────────────────────────────────────────────────────────────
-class PrizeGridView extends StatefulWidget {
-  const PrizeGridView({
+class HomeGridView extends StatefulWidget {
+  const HomeGridView({
     super.key,
     required this.events,
     required this.feedIds,
@@ -2425,13 +2044,14 @@ class PrizeGridView extends StatefulWidget {
   final VoidCallback onLogin;
 
   @override
-  State<PrizeGridView> createState() => _PrizeGridViewState();
+  State<HomeGridView> createState() => _HomeGridViewState();
 }
 
-class _PrizeGridViewState extends State<PrizeGridView> {
+class _HomeGridViewState extends State<HomeGridView> {
   static const _pageSize = 8;
   final _searchCtrl = TextEditingController();
   String _query = ''; // 확정된 검색어만 Grid에 반영 (입력 중엔 추천 박스만)
+  String _typed = ''; // 입력 중인 글자 (추천 박스용)
   String? _category;
   bool _favoritesOnly = false;
   int _page = 0;
@@ -2440,6 +2060,162 @@ class _PrizeGridViewState extends State<PrizeGridView> {
   void dispose() {
     _searchCtrl.dispose();
     super.dispose();
+  }
+
+  void _setQuery(String q) {
+    _searchCtrl.text = q;
+    _searchCtrl.selection = TextSelection.collapsed(offset: q.length);
+    setState(() {
+      _query = q;
+      _typed = q;
+      _page = 0;
+    });
+  }
+
+  /// 인기 키워드·카테고리 칩: 한 줄에 4개씩, 블록은 가운데·줄 안은 왼쪽 정렬.
+  Widget _patternChips(List<({String label, IconData icon})> items) {
+    return LayoutBuilder(
+      builder: (context, constraints) {
+        final width = constraints.maxWidth;
+        final perRow = width >= 560 ? 4 : (width >= 400 ? 3 : 2);
+        const spacing = 10.0;
+        final blockWidth = math.min(width, 720.0);
+        final unit = (blockWidth - spacing * (perRow - 1)) / perRow;
+        final rows = <Widget>[];
+        for (var index = 0; index < items.length; index += perRow) {
+          final slice =
+              items.sublist(index, math.min(index + perRow, items.length));
+          rows.add(
+            Padding(
+              padding: const EdgeInsets.only(bottom: 8),
+              child: Row(
+                mainAxisAlignment: MainAxisAlignment.start,
+                children: [
+                  for (var i = 0; i < slice.length; i++) ...[
+                    if (i > 0) const SizedBox(width: spacing),
+                    SizedBox(
+                      width: unit,
+                      child: ActionChip(
+                        avatar: Icon(slice[i].icon, size: 16),
+                        label: Text(slice[i].label,
+                            maxLines: 1, overflow: TextOverflow.ellipsis),
+                        labelPadding:
+                            const EdgeInsets.symmetric(horizontal: 2),
+                        onPressed: () => _setQuery(slice[i].label),
+                      ),
+                    ),
+                  ],
+                ],
+              ),
+            ),
+          );
+        }
+        return Center(
+          child: SizedBox(
+            width: blockWidth,
+            child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start, children: rows),
+          ),
+        );
+      },
+    );
+  }
+
+  /// 상단 검색 영역. 검색 전에는 로고+큰 검색창+칩(구글 느낌),
+  /// 검색 후에는 로고를 접고 검색창+결과 안내만 남겨 Grid를 넓게 본다.
+  Widget _searchHeader(String q, int total) {
+    final categories = categoriesOf(
+        widget.events.where((e) => e.hasActualPrize).toList());
+    final typing = _typed.trim().isNotEmpty && _typed.trim() != q;
+    return Padding(
+      padding: EdgeInsets.fromLTRB(16, q.isEmpty ? 20 : 14, 16, 4),
+      child: Column(
+        children: [
+          if (q.isEmpty) ...[
+            Row(
+              mainAxisAlignment: MainAxisAlignment.center,
+              children: [
+                ClipRRect(
+                  borderRadius: BorderRadius.circular(12),
+                  child: Image.asset('assets/icon.png',
+                      width: 48, height: 48, fit: BoxFit.cover),
+                ),
+                const SizedBox(width: 12),
+                const Text('DropRadar',
+                    style:
+                        TextStyle(fontSize: 32, fontWeight: FontWeight.bold)),
+              ],
+            ),
+            const SizedBox(height: 6),
+            Center(
+              child: Text('어떤 경품을 찾고 계세요?',
+                  style:
+                      TextStyle(fontSize: 14, color: Colors.grey.shade600)),
+            ),
+            const SizedBox(height: 16),
+          ],
+          SearchAutocompleteField(
+            controller: _searchCtrl,
+            events:
+                widget.events.where((e) => e.hasActualPrize).toList(),
+            hintText: '상품명·이벤트·카테고리 검색 (예: 폰, 상품권)',
+            extraSuggestions: categories,
+            pill: true,
+            onTextChanged: (v) => setState(() => _typed = v),
+            onSubmitted: (v) => setState(() {
+              _query = v;
+              _typed = v;
+              _page = 0;
+            }),
+          ),
+          const SizedBox(height: 14),
+          if (q.isEmpty && !typing)
+            _patternChips([
+              for (final k in popularSearchKeywords)
+                (label: k, icon: Icons.trending_up),
+            ])
+          else if (q.isNotEmpty)
+            Row(
+              children: [
+                Expanded(
+                  child: Text(
+                    total == 0
+                        ? '"$q" 관련 이벤트가 없습니다. 비슷한 검색어로 찾아보세요.'
+                        : '"$q" 관련 $total건 · 관련도 순',
+                    style: TextStyle(
+                        fontSize: 13.5, color: Colors.grey.shade600),
+                  ),
+                ),
+                TextButton.icon(
+                  onPressed: () => _setQuery(''),
+                  icon: const Icon(Icons.close, size: 16),
+                  label: const Text('검색 지우기'),
+                ),
+              ],
+            ),
+          if (q.isNotEmpty && total == 0) ...[
+            const SizedBox(height: 8),
+            Align(
+              alignment: Alignment.centerLeft,
+              child: Wrap(
+                spacing: 8,
+                runSpacing: 8,
+                children: [
+                  for (final w in relatedTermsFor(
+                          _tokens(q).isEmpty ? q : _tokens(q).last)
+                      .take(6))
+                    ActionChip(
+                      avatar: const Icon(Icons.search, size: 16),
+                      label: Text(w),
+                      onPressed: () => _setQuery(w),
+                    ),
+                ],
+              ),
+            ),
+          ],
+        ],
+      ),
+    );
   }
 
   @override
@@ -2469,75 +2245,81 @@ class _PrizeGridViewState extends State<PrizeGridView> {
         constraints: const BoxConstraints(maxWidth: 900),
         child: Column(
           children: [
-            Padding(
-              padding: const EdgeInsets.fromLTRB(16, 16, 16, 12),
-              child: SearchAutocompleteField(
-                controller: _searchCtrl,
-                events: widget.events
-                    .where((e) => e.hasActualPrize)
-                    .toList(),
-                hintText: '이벤트명·경품 검색',
-                onTextChanged: (_) {},
-                onSubmitted: (v) => setState(() {
-                  _query = v;
-                  _page = 0;
-                }),
-              ),
-            ),
-            EventFilterBar(
-              categories: categoriesOf(
-                widget.events.where(
-                  (e) =>
-                      e.hasActualPrize ||
-                      (_favoritesOnly && widget.favoriteIds.contains(e.id)),
-                ).toList(),
-              ),
-              category: _category,
-              favoritesOnly: _favoritesOnly,
-              onCategory: (c) => setState(() {
-                _category = c;
-                _page = 0;
-              }),
-              onFavoritesOnly: (v) {
-                if (v && !widget.isLoggedIn) {
-                  widget.onLogin();
-                  return;
-                }
-                setState(() {
-                  _favoritesOnly = v;
-                  _page = 0;
-                });
-              },
-            ),
-            const SizedBox(height: 12),
-            Padding(
-              padding: const EdgeInsets.symmetric(horizontal: 16),
-              child: _gridHeader(),
-            ),
+            // 검색 영역부터 Grid 행까지 한 스크롤로 이어진다.
+            // 추천 박스가 떠도 화면이 넘치지 않고, 아래로 내리면
+            // 검색 영역이 접히듯 지나가 Grid만 넓게 보인다.
             Expanded(
               child: RefreshIndicator(
                 onRefresh: widget.onRefresh,
-                child: pageItems.isEmpty
-                    ? ListView(
+                child: CustomScrollView(
+                  physics: const AlwaysScrollableScrollPhysics(),
+                  slivers: [
+                    SliverToBoxAdapter(
+                      child: Column(
                         children: [
-                          Padding(
-                            padding: const EdgeInsets.all(32),
-                            child: Center(
-                              child: Text(
-                                _favoritesOnly
-                                    ? '즐겨찾기가 없습니다.\n별을 눌러 추가해보세요.'
-                                    : '표시할 이벤트가 없습니다.',
-                                textAlign: TextAlign.center,
-                              ),
+                          _searchHeader(q, total),
+                          const SizedBox(height: 6),
+                          EventFilterBar(
+                            categories: categoriesOf(
+                              widget.events.where(
+                                (e) =>
+                                    e.hasActualPrize ||
+                                    (_favoritesOnly &&
+                                        widget.favoriteIds.contains(e.id)),
+                              ).toList(),
                             ),
+                            category: _category,
+                            favoritesOnly: _favoritesOnly,
+                            onCategory: (c) => setState(() {
+                              _category = c;
+                              _page = 0;
+                            }),
+                            onFavoritesOnly: (v) {
+                              if (v && !widget.isLoggedIn) {
+                                widget.onLogin();
+                                return;
+                              }
+                              setState(() {
+                                _favoritesOnly = v;
+                                _page = 0;
+                              });
+                            },
+                          ),
+                          const SizedBox(height: 12),
+                          Padding(
+                            padding:
+                                const EdgeInsets.symmetric(horizontal: 16),
+                            child: _gridHeader(),
                           ),
                         ],
-                      )
-                    : ListView.builder(
-                        padding: const EdgeInsets.symmetric(horizontal: 16),
-                        itemCount: pageItems.length,
-                        itemBuilder: (_, i) => _gridRow(pageItems[i]),
                       ),
+                    ),
+                    if (pageItems.isEmpty)
+                      SliverToBoxAdapter(
+                        child: Padding(
+                          padding: const EdgeInsets.all(32),
+                          child: Center(
+                            child: Text(
+                              _favoritesOnly
+                                  ? '즐겨찾기가 없습니다.\n별을 눌러 추가해보세요.'
+                                  : '표시할 이벤트가 없습니다.',
+                              textAlign: TextAlign.center,
+                            ),
+                          ),
+                        ),
+                      )
+                    else
+                      SliverPadding(
+                        padding: const EdgeInsets.symmetric(horizontal: 16),
+                        sliver: SliverList(
+                          delegate: SliverChildBuilderDelegate(
+                            (_, i) => _gridRow(pageItems[i]),
+                            childCount: pageItems.length,
+                          ),
+                        ),
+                      ),
+                  ],
+                ),
               ),
             ),
             _pagingBar(total, page, totalPages, start, pageItems.length),
