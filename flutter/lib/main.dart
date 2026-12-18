@@ -2,6 +2,8 @@ import 'dart:convert';
 import 'dart:math' as math;
 
 import 'package:flutter/foundation.dart' show kIsWeb;
+import 'package:flutter/gestures.dart'
+    show GestureBinding, PointerDeviceKind, PointerScrollEvent;
 import 'package:flutter/services.dart'
     show KeyDownEvent, KeyEvent, LogicalKeyboardKey, SystemNavigator;
 import 'package:material_ui/material_ui.dart';
@@ -2114,7 +2116,7 @@ class HelpPage extends StatelessWidget {
             '앱을 열면 레이더가 메인으로 먼저 나옵니다. 하단 탭은 레이더·Search·캘린더·즐겨찾기이고, Search는 상단 검색 영역 아래에 이벤트 목록이 바로 이어지는 한 화면입니다. 상단 DropRadar 로고를 누르면 레이더 메인으로 돌아가 검색·필터가 초기화됩니다. 오른쪽 위 전원 버튼으로 종료할 수 있습니다.',
           ]),
           _section('Search 사용법', Icons.search, const [
-            '상단에서 검색하고, 바로 아래 표에서 경품명/이벤트명과 기간을 한눈에 봅니다. 검색 전에는 마감 임박 순 전체 목록, 검색하면 같은 화면에서 관련도 순 결과로 바뀝니다.',
+            '상단에서 검색하고, 바로 아래 표에서 경품명/이벤트명과 기간을 한눈에 봅니다. 검색 전에는 마감 임박 순 전체 목록, 검색하면 같은 화면에서 관련도 순 결과로 바뀝니다. 검색창 아래 인기 키워드 칩은 한 줄로 이어져 있어 옆으로 밀거나 마우스 휠을 굴려 넘겨볼 수 있습니다.',
             '검색창에 입력하면 구글처럼 아래 작은 박스에 추천 검색어가 뜹니다. 추천을 누르거나 엔터를 눌러야 검색이 실행되고, 입력 중에는 결과가 전부 다시 나열되지 않습니다. 검색은 상품명·이벤트명·카테고리·설명을 의미분석해 관련도 순으로 보여줍니다. 추천 박스에는 비슷한 검색어와 실제 관련 이벤트가 함께 뜨고, 초성(ㅇㅇㅍㄷ)으로 입력해도 아이패드 같은 단어를 추천합니다. 예를 들어 "아이패드"를 입력하면 태블릿·에어팟이, "치킨"을 입력하면 음식·상품권이 추천되고, "폰"으로 검색하면 스마트폰 경품도, "상품권"으로 검색하면 쿠폰·기프트카드도 함께 나옵니다. 검색 태그가 없는 이벤트도 상품명·이벤트명·설명에서 뽑은 단어로 추천됩니다. 카테고리 칩과 "즐겨찾기만" 토글로 더 좁힐 수 있고, "검색 지우기"를 누르면 전체 목록으로 돌아갑니다.',
             '아래 페이지 번호로 넘기며 봅니다(페이지당 8개). 행을 누르면 이동 확인 후 원본 이벤트 페이지가 열립니다.',
           ]),
@@ -2245,6 +2247,7 @@ class SearchView extends StatefulWidget {
 class _SearchViewState extends State<SearchView> {
   static const _pageSize = 8;
   final _searchCtrl = TextEditingController();
+  final _keywordScrollCtrl = ScrollController();
   String _query = ''; // 확정된 검색어만 목록에 반영 (입력 중엔 추천 박스만)
   String _typed = ''; // 입력 중인 글자 (추천 박스용)
   String? _category;
@@ -2254,6 +2257,7 @@ class _SearchViewState extends State<SearchView> {
   @override
   void dispose() {
     _searchCtrl.dispose();
+    _keywordScrollCtrl.dispose();
     super.dispose();
   }
 
@@ -2267,52 +2271,69 @@ class _SearchViewState extends State<SearchView> {
     });
   }
 
-  /// 인기 키워드·카테고리 칩: 한 줄에 4개씩, 블록은 가운데·줄 안은 왼쪽 정렬.
-  Widget _patternChips(List<({String label, IconData icon})> items) {
-    return LayoutBuilder(
-      builder: (context, constraints) {
-        final width = constraints.maxWidth;
-        final perRow = width >= 560 ? 4 : (width >= 400 ? 3 : 2);
-        const spacing = 10.0;
-        final blockWidth = math.min(width, 720.0);
-        final unit = (blockWidth - spacing * (perRow - 1)) / perRow;
-        final rows = <Widget>[];
-        for (var index = 0; index < items.length; index += perRow) {
-          final slice =
-              items.sublist(index, math.min(index + perRow, items.length));
-          rows.add(
-            Padding(
-              padding: const EdgeInsets.only(bottom: 8),
-              child: Row(
-                mainAxisAlignment: MainAxisAlignment.start,
-                children: [
-                  for (var i = 0; i < slice.length; i++) ...[
-                    if (i > 0) const SizedBox(width: spacing),
-                    SizedBox(
-                      width: unit,
-                      child: ActionChip(
-                        avatar: Icon(slice[i].icon, size: 16),
-                        label: Text(slice[i].label,
-                            maxLines: 1, overflow: TextOverflow.ellipsis),
+  /// 인기 키워드 칩: 줄바꿈 없이 한 줄로 이어지는 가로 스크롤.
+  /// 터치·마우스 드래그와 마우스 휠(세로 휠을 가로 이동으로 변환) 모두 지원한다.
+  Widget _keywordChips(List<({String label, IconData icon})> items) {
+    return Center(
+      child: ConstrainedBox(
+        constraints: const BoxConstraints(maxWidth: 720),
+        child: SizedBox(
+          height: 44,
+          child: Listener(
+            onPointerSignal: (event) {
+              if (event is! PointerScrollEvent ||
+                  !_keywordScrollCtrl.hasClients) {
+                return;
+              }
+              final delta = event.scrollDelta.dx.abs() >=
+                      event.scrollDelta.dy.abs()
+                  ? event.scrollDelta.dx
+                  : event.scrollDelta.dy;
+              if (delta == 0) return;
+              final position = _keywordScrollCtrl.position;
+              final target = (position.pixels + delta)
+                  .clamp(position.minScrollExtent, position.maxScrollExtent);
+              // 더 넘길 수 없을 때는 바깥 세로 스크롤이 동작하게 둔다.
+              if (target == position.pixels) return;
+              GestureBinding.instance.pointerSignalResolver.register(
+                event,
+                (_) => _keywordScrollCtrl.jumpTo(target),
+              );
+            },
+            child: ScrollConfiguration(
+              behavior: ScrollConfiguration.of(context).copyWith(
+                dragDevices: const {
+                  PointerDeviceKind.touch,
+                  PointerDeviceKind.mouse,
+                  PointerDeviceKind.trackpad,
+                  PointerDeviceKind.stylus,
+                },
+                scrollbars: false,
+              ),
+              child: SingleChildScrollView(
+                controller: _keywordScrollCtrl,
+                scrollDirection: Axis.horizontal,
+                physics: const BouncingScrollPhysics(),
+                padding: const EdgeInsets.symmetric(horizontal: 2, vertical: 4),
+                child: Row(
+                  children: [
+                    for (var i = 0; i < items.length; i++) ...[
+                      if (i > 0) const SizedBox(width: 8),
+                      ActionChip(
+                        avatar: Icon(items[i].icon, size: 16),
+                        label: Text(items[i].label, maxLines: 1),
                         labelPadding:
                             const EdgeInsets.symmetric(horizontal: 2),
-                        onPressed: () => _setQuery(slice[i].label),
+                        onPressed: () => _setQuery(items[i].label),
                       ),
-                    ),
+                    ],
                   ],
-                ],
+                ),
               ),
             ),
-          );
-        }
-        return Center(
-          child: SizedBox(
-            width: blockWidth,
-            child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start, children: rows),
           ),
-        );
-      },
+        ),
+      ),
     );
   }
 
@@ -2365,7 +2386,7 @@ class _SearchViewState extends State<SearchView> {
           ),
           const SizedBox(height: 14),
           if (q.isEmpty && !typing)
-            _patternChips([
+            _keywordChips([
               for (final k in popularSearchKeywords)
                 (label: k, icon: Icons.trending_up),
             ])
