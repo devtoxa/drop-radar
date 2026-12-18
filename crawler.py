@@ -509,22 +509,48 @@ def has_prize_potential(title: str, description: str = "", prize: str = "") -> b
     return any(kw in text for kw in PRODUCT_CANDIDATE_KEYWORDS)
 
 
-def is_weak_prize_item(item: dict) -> bool:
-    """피드에서 숨길 약한 항목인지 판단한다.
+PLACEHOLDER_PRIZE_NAMES = {"추적중", "직접 확인 필요", "미정"}
 
-    구조화된 다나와 항목은 유지하고, 구글 뉴스 항목 중 의미분석까지
-    마쳤는데도 상품명이 비어 있고 경품 신호가 약한 것만 숨긴다.
+
+def actual_prize_name(item: dict) -> str:
+    """실제로 확인된 상품명만 반환한다(빈 값·표시용 자리표시자는 제외)."""
+    for field in ("prize_name", "prize"):
+        value = str(item.get(field) or "").strip()
+        if value and value not in PLACEHOLDER_PRIZE_NAMES:
+            return value
+    return ""
+
+
+def has_actual_prize(item: dict) -> bool:
+    return bool(actual_prize_name(item))
+
+
+def _semantic_analysis_attempted(item: dict) -> bool:
+    return bool(
+        item.get("semantic_hash")
+        or item.get("semantic_checked_at")
+        or item.get("search_tags_hash")
+        or item.get("link_checked_at")
+    )
+
+
+def is_hidden_no_prize_item(item: dict) -> bool:
+    """피드에서 숨길 상품명 없는 항목인지 판단한다.
+
+    소스(다나와 포함)와 경품 신호 강약에 관계없이, 의미분석을 시도한
+    뒤에도 실제 상품명이 비어 있으면 숨긴다. 아직 분석 전인 항목은
+    다음 의미분석에서 상품명을 채울 기회를 주기 위해 피드에 남긴다.
     아카이브(data.json)에서는 지우지 않으므로 guid 참조는 깨지지 않고,
     나중에 상품명이 채워지면 다시 피드에 나타난다.
     """
-    if item.get("source_key") != "google_news":
+    if has_actual_prize(item):
         return False
-    if item.get("prize_name") or item.get("prize"):
-        return False
-    analyzed = bool(item.get("semantic_hash") or item.get("link_checked_at"))
-    if not analyzed:
-        return False
-    return not has_prize_potential(item.get("title", ""), item.get("description", ""))
+    return _semantic_analysis_attempted(item)
+
+
+# 기존 호출부·테스트와의 호환용 이름. 기준은 위의 실제 상품명 유무다.
+def is_weak_prize_item(item: dict) -> bool:
+    return is_hidden_no_prize_item(item)
 
 
 def new_item(source, source_name, source_id, title, url, start=None, end=None,
@@ -1468,10 +1494,10 @@ def merge_items(existing: dict, collected: list[dict], today: date) -> dict:
 def in_feed(item: dict, today: date) -> bool:
     """오늘 <= (발표일 또는 마감일)+14일. 날짜 없으면 first_seen+14일.
 
-    의미분석 후에도 상품명이 없고 경품 신호가 약한 구글 뉴스 항목은
-    아카이브에는 남기되 피드에서는 숨긴다(is_weak_prize_item).
+    의미분석 후에도 실제 상품명이 없는 항목은 소스와 관계없이
+    아카이브에는 남기되 피드에서는 숨긴다(is_hidden_no_prize_item).
     """
-    if is_weak_prize_item(item):
+    if is_hidden_no_prize_item(item):
         return False
     base = parse_date(item.get("announce_date") or "") or parse_date(item.get("end_date") or "")
     if base is None:
@@ -1619,9 +1645,9 @@ def write_outputs(all_items: list[dict], config: dict, now: datetime,
     today = now.date()
     all_items = sort_items([ensure_item_fields(i) for i in all_items])
     feed_items = [i for i in all_items if in_feed(i, today)]
-    hidden = [i for i in all_items if is_weak_prize_item(i)]
+    hidden = [i for i in all_items if is_hidden_no_prize_item(i)]
     if hidden:
-        log(f"[filter] 상품명 없고 경품 신호 약해 피드에서 숨김 {len(hidden)}건 "
+        log(f"[filter] 의미분석 후에도 실제 상품명 없어 피드에서 숨김 {len(hidden)}건 "
             f"(아카이브에는 보관)")
 
     base_url = config.get("base_url", "").rstrip("/") + "/"

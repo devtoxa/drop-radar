@@ -108,30 +108,41 @@ class FilterTest(unittest.TestCase):
         self.assertFalse(crawler.has_prize_potential("롯데호텔 제주 특별 이벤트"))
         self.assertFalse(crawler.has_prize_potential("개점 19주년 기념 행사 개최"))
 
-    def test_weak_item_hidden_after_analysis_only(self):
+    def test_no_prize_hidden_after_analysis_only(self):
         item = make(title="CGV, 창립 30주년 감사 이벤트")
         item.update({"source_key": "google_news", "prize": "", "prize_name": "",
                      "description": ""})
-        # 분석 전에는 피드에 남겨 의미분석 기회를 준다.
-        self.assertFalse(crawler.is_weak_prize_item(item))
+        # 분석 전에는 피드에 남겨 의미분석 기회를 준다(앱에서는 숨긴다).
+        self.assertFalse(crawler.is_hidden_no_prize_item(item))
         self.assertTrue(crawler.in_feed(item, TODAY))
-        # 분석 후에도 상품명이 비고 신호가 약하면 숨긴다.
+        # 분석 후에도 실제 상품명이 비면 숨긴다.
         item["semantic_hash"] = "abc"
-        self.assertTrue(crawler.is_weak_prize_item(item))
+        self.assertTrue(crawler.is_hidden_no_prize_item(item))
         self.assertFalse(crawler.in_feed(item, TODAY))
         # 상품명이 채워지면 다시 보인다.
         item["prize_name"] = "영화 관람권"
-        self.assertFalse(crawler.is_weak_prize_item(item))
+        self.assertFalse(crawler.is_hidden_no_prize_item(item))
         self.assertTrue(crawler.in_feed(item, TODAY))
 
-    def test_weak_filter_keeps_danawa_and_strong_signal(self):
+    def test_no_prize_filter_applies_to_danawa_and_strong_signal(self):
+        # 다나와/강한 경품 신호여도 실제 상품명이 없으면 분석 후 숨긴다.
         danawa = make(title="MSI 케이스 체험단")
         danawa.update({"prize": "", "prize_name": "", "semantic_hash": "abc"})
-        self.assertFalse(crawler.is_weak_prize_item(danawa))
+        self.assertTrue(crawler.is_hidden_no_prize_item(danawa))
+        self.assertFalse(crawler.in_feed(danawa, TODAY))
         strong = make(title="충주의료원, 지역주민 30명에 경품")
         strong.update({"source_key": "google_news", "prize": "", "prize_name": "",
-                       "description": "", "semantic_hash": "abc"})
-        self.assertFalse(crawler.is_weak_prize_item(strong))
+                       "description": "", "semantic_checked_at": "2026-12-18"})
+        self.assertTrue(crawler.is_hidden_no_prize_item(strong))
+        self.assertFalse(crawler.in_feed(strong, TODAY))
+
+    def test_placeholder_prize_name_is_not_actual_prize(self):
+        for placeholder in ("추적중", "직접 확인 필요", "미정", "  "):
+            item = make()
+            item.update({"prize": placeholder, "prize_name": placeholder,
+                         "link_checked_at": "2026-12-18"})
+            self.assertFalse(crawler.has_actual_prize(item))
+            self.assertTrue(crawler.is_hidden_no_prize_item(item))
 
 
 class ParserTest(unittest.TestCase):

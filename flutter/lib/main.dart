@@ -85,6 +85,16 @@ class PrizeEvent {
   String get displayName =>
       (eventName != null && eventName!.isNotEmpty) ? eventName! : title;
 
+  /// 실제로 확인된 경품명이 있는지. 빈 값과 표시용 자리표시자는 제외한다.
+  bool get hasActualPrize {
+    final p = prizeName?.trim();
+    return p != null &&
+        p.isNotEmpty &&
+        p != '추적중' &&
+        p != '직접 확인 필요' &&
+        p != '미정';
+  }
+
   /// prize_events 테이블 저장용 행 (이벤트 정보는 여기 한 곳에만)
   Map<String, dynamic> toEventRow(int categoryId) => {
     'id': id,
@@ -115,7 +125,9 @@ class PrizeEvent {
       link: row['link'] as String? ?? '',
       category: (cat is Map ? cat['name'] as String? : null) ?? '기타',
       eventName: row['event_name'] as String?,
-      prizeName: row['prize_name'] == '추적중'
+      prizeName: const {'추적중', '직접 확인 필요', '미정'}.contains(
+            row['prize_name'],
+          )
           ? null
           : row['prize_name'] as String?,
       startDate: parseDate(row['start_date']),
@@ -191,7 +203,11 @@ Future<List<PrizeEvent>> fetchEvents() async {
           // RSS의 '추적중'은 미확인 값이라 null로 두고, 표시는
           // 추적중(?)/robots 차단 시 직접 확인 필요(!)로 구분한다.
           eventName: j['eventName'] == '추적중' ? null : j['eventName'],
-          prizeName: j['prizeName'] == '추적중' ? null : j['prizeName'],
+          prizeName: const {'추적중', '직접 확인 필요', '미정'}.contains(
+            j['prizeName'],
+          )
+              ? null
+              : j['prizeName'],
           startDate: DateTime.tryParse(j['startDate'] ?? ''),
           endDate: DateTime.tryParse(j['endDate'] ?? ''),
           announceDate: DateTime.tryParse(j['announceDate'] ?? ''),
@@ -205,6 +221,9 @@ Future<List<PrizeEvent>> fetchEvents() async {
               .toList(),
         ),
       )
+      // 실제 경품이 확인된 이벤트만 앱에 표시한다. 상품명이 비어 있는
+      // 항목은 의미분석으로 채워진 뒤에야 Grid/캘린더/레이더/검색에 나온다.
+      .where((e) => e.hasActualPrize)
       .toList();
 
   // 마감 임박 순 (날짜 없는 건 뒤로)
@@ -346,11 +365,7 @@ class PeriodLines extends StatelessWidget {
 
 /// 경품명이 있으면 경품명, 없거나 미확인('추적중'/'직접 확인 필요')이면 이벤트명
 String prizeLabel(PrizeEvent e) {
-  final p = e.prizeName;
-  if (p != null && p.isNotEmpty && p != '추적중' && p != '직접 확인 필요') {
-    return p;
-  }
-  return e.displayName;
+  return e.hasActualPrize ? e.prizeName!.trim() : e.displayName;
 }
 
 /// 이벤트 목록에서 카테고리 이름들을 등장 순서대로 뽑는다.
@@ -424,9 +439,30 @@ class EventFilterBar extends StatelessWidget {
   }
 }
 
-Future<void> openEventLink(PrizeEvent e) async {
+/// 원본 이벤트 페이지로 이동하기 전에 확인 모달을 띄운다.
+/// Grid 행·카드·캘린더 모달·레이더 상세·검색 결과가 모두 이 함수를 거친다.
+Future<void> openEventLink(BuildContext context, PrizeEvent e) async {
   final uri = Uri.tryParse(e.link);
-  if (uri != null && uri.hasScheme) {
+  if (uri == null || !uri.hasScheme) return;
+  final name = e.hasActualPrize ? e.prizeName!.trim() : e.displayName;
+  final go = await showDialog<bool>(
+    context: context,
+    builder: (dialogContext) => AlertDialog(
+      title: const Text('이벤트 페이지로 이동하시겠습니까?'),
+      content: Text(name),
+      actions: [
+        TextButton(
+          onPressed: () => Navigator.of(dialogContext).pop(false),
+          child: const Text('취소'),
+        ),
+        FilledButton(
+          onPressed: () => Navigator.of(dialogContext).pop(true),
+          child: const Text('이동'),
+        ),
+      ],
+    ),
+  );
+  if (go == true) {
     await launchUrl(uri, mode: LaunchMode.externalApplication);
   }
 }
@@ -1400,7 +1436,7 @@ class HelpPage extends StatelessWidget {
           _section('Grid 사용법', Icons.table_chart, const [
             '표 형태로 경품명/이벤트명과 기간을 한눈에 봅니다. 마감 임박 순으로 정렬됩니다.',
             '검색 홈에서는 상품명·이벤트명·카테고리·설명을 의미분석해 관련도 순으로 찾습니다. 예를 들어 "폰"으로 검색하면 스마트폰 경품도, "상품권"으로 검색하면 쿠폰·기프트카드도 함께 나옵니다. Grid 검색도 같은 방식이며, 카테고리 칩과 "즐겨찾기만" 토글로 좁힐 수 있습니다.',
-            '아래 페이지 번호로 넘기며 봅니다(페이지당 10개). 행을 누르면 원본 이벤트 페이지가 열립니다.',
+            '아래 페이지 번호로 넘기며 봅니다(페이지당 10개). 행을 누르면 이동 확인 후 원본 이벤트 페이지가 열립니다.',
           ]),
           _section('캘린더 사용법', Icons.calendar_month, const [
             '주간/월간으로 전환할 수 있습니다.',
@@ -1417,8 +1453,8 @@ class HelpPage extends StatelessWidget {
           ]),
           _dateColorSection(),
           _section('추적중(?)과 직접 확인 필요(!)', Icons.help_outline, const [
-            '날짜나 경품명을 아직 확인하지 못한 항목은 "추적중"으로 표시되고, 레이더 "전체" 범위에서는 노란 ? 마커로 나옵니다.',
-            '원본 사이트가 robots.txt로 수집을 막은 항목은 억지로 가져오지 않고 "직접 확인 필요"로 표시되며, 레이더에서는 ! 마커로 나옵니다. 링크를 눌러 직접 확인하세요.',
+            '실제 경품명이 확인된 이벤트만 앱에 표시됩니다. 경품명이 비어 있는 항목은 의미분석으로 채워진 뒤에 나타납니다. 날짜가 아직 확인되지 않은 항목은 "추적중"으로 표시되고, 레이더 "전체" 범위에서는 노란 ? 마커로 나옵니다.',
+            '경품명은 확인됐지만 날짜를 robots.txt 제한으로 확인하지 못한 항목은 "직접 확인 필요"로 표시되며, 레이더에서는 ! 마커로 나옵니다. 링크를 눌러 직접 확인하세요.',
             '의미분석이 주기적으로 원본을 읽어 빈 날짜·상품명을 채워 나갑니다.',
           ]),
           _section('즐겨찾기와 로그인', Icons.star, const [
@@ -1534,7 +1570,7 @@ class EventCard extends StatelessWidget {
         ),
         child: InkWell(
           borderRadius: BorderRadius.circular(18),
-          onTap: () => openEventLink(e),
+          onTap: () => openEventLink(context, e),
           child: Padding(
             padding: const EdgeInsets.fromLTRB(16, 14, 10, 14),
             child: Row(
@@ -1695,6 +1731,9 @@ class _PrizeGridViewState extends State<PrizeGridView> {
   Widget build(BuildContext context) {
     final q = _query.trim();
     final base = widget.events.where((e) {
+      // 실제 경품 없는 항목은 숨긴다. 단, 이미 즐겨찾기한 항목은
+      // 해제/만료 확인을 위해 "즐겨찾기만"에서만 예외로 보여준다.
+      if (!e.hasActualPrize && !_favoritesOnly) return false;
       if (_category != null && e.category != _category) return false;
       if (_favoritesOnly && !widget.favoriteIds.contains(e.id)) return false;
       return true;
@@ -1731,7 +1770,13 @@ class _PrizeGridViewState extends State<PrizeGridView> {
               ),
             ),
             EventFilterBar(
-              categories: categoriesOf(widget.events),
+              categories: categoriesOf(
+                widget.events.where(
+                  (e) =>
+                      e.hasActualPrize ||
+                      (_favoritesOnly && widget.favoriteIds.contains(e.id)),
+                ).toList(),
+              ),
               category: _category,
               favoritesOnly: _favoritesOnly,
               onCategory: (c) => setState(() {
@@ -1852,7 +1897,7 @@ class _PrizeGridViewState extends State<PrizeGridView> {
         ),
       ),
       child: InkWell(
-        onTap: () => openEventLink(e),
+        onTap: () => openEventLink(context, e),
         child: IntrinsicHeight(
           child: Row(
             crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -2592,7 +2637,7 @@ class _CalendarViewState extends State<CalendarView> {
         border: Border(bottom: BorderSide(color: Color(0xFFE3E3E6))),
       ),
       child: InkWell(
-        onTap: () => openEventLink(e),
+        onTap: () => openEventLink(context, e),
         child: IntrinsicHeight(
           child: Row(
             crossAxisAlignment: CrossAxisAlignment.stretch,
