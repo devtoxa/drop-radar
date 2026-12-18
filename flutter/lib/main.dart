@@ -725,7 +725,7 @@ class PeriodLines extends StatelessWidget {
                       : missing
                           ? missingColor
                           : c,
-                  decoration: past ? TextDecoration.lineThrough : null,
+                  decoration: dimmed ? TextDecoration.lineThrough : null,
                 ),
               ),
             ),
@@ -2367,9 +2367,8 @@ class _SearchAutocompleteFieldState extends State<SearchAutocompleteField> {
                   ),
                   for (final r in relatedEvents)
                     Builder(builder: (context) {
-                      final expired = isExpiredEvent(r.event,
-                              widget.events.map((e) => e.id).toSet()) ||
-                          hasPastDate(r.event);
+                      final expired = isExpiredEvent(
+                          r.event, widget.events.map((e) => e.id).toSet());
                       return InkWell(
                         borderRadius: BorderRadius.circular(14),
                         onTap: () {
@@ -3236,7 +3235,7 @@ class _SearchViewState extends State<SearchView> {
     final expired = isExpiredEvent(e, widget.feedIds);
     // 캘린더 모달처럼 지난 날짜가 하나라도 있으면 행 전체를 회색으로.
     // 기간 줄은 지난 날짜만 회색이고 남은 마감·발표는 색상을 유지한다.
-    final pastRow = expired || hasPastDate(e);
+    final pastRow = expired; // 기간이 남은 이벤트는 취소선·회색 없이 표시
     return Opacity(
       opacity: pastRow ? 0.65 : 1,
       child: Container(
@@ -5157,7 +5156,7 @@ class _CalendarViewState extends State<CalendarView> {
                                 fontWeight: FontWeight.w600,
                                 color: pastDay ? Colors.grey.shade500 : null,
                                 decoration:
-                                    pastDay ? TextDecoration.lineThrough : null,
+                                    expired ? TextDecoration.lineThrough : null,
                               ),
                             ),
                           ),
@@ -5177,7 +5176,7 @@ class _CalendarViewState extends State<CalendarView> {
                           height: 1.3,
                           color: Colors.grey.shade600,
                           decoration:
-                              pastDay ? TextDecoration.lineThrough : null,
+                              expired ? TextDecoration.lineThrough : null,
                         ),
                       ),
                     ],
