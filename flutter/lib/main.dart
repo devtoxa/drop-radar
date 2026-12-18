@@ -2154,7 +2154,7 @@ class HelpPage extends StatelessWidget {
           _section('레이더 사용법', Icons.radar, const [
             '점 하나가 이벤트 하나입니다. 날짜가 속한 링 구간이 가까울수록 날짜가 가깝고, 같은 구간 안에서는 점들이 구간 전체에 골고루 퍼져 표시됩니다.',
             '레이더에는 점만 표시됩니다. 상품명·이벤트명은 점을 눌렀을 때 모달에서 확인하세요.',
-            '오른쪽 아래 날짜 필터로 탐지 범위를 7일 / 한달 / 전체로 바꿀 수 있습니다.',
+            '오른쪽 아래 필터로 날짜 종류(전체/시작/마감/발표)와 탐지 범위(7일/한달/전체)를 함께 바꿀 수 있습니다. 날짜 종류를 고르면 그 날짜 기준으로 점이 표시됩니다.',
             '핀치·마우스 휠·+/- 버튼으로 확대/축소하고, 드래그로 이동, 초기화 버튼으로 원래대로 돌립니다.',
             '점을 누르면 모달로 이벤트 상세가 열립니다. 오른쪽 위 X 버튼이나 바깥 영역을 눌러 닫을 수 있고, 모달에서 즐겨찾기와 이벤트 페이지 이동도 할 수 있습니다.',
           ]),
@@ -3805,6 +3805,33 @@ class _CalendarViewState extends State<CalendarView> {
 // ─────────────────────────────────────────────────────────────
 enum _RadarKind { start, end, announce }
 
+/// 날짜 종류 필터 공용 (레이더·즐겨찾기): 라벨·색·이벤트 날짜
+extension _RadarKindX on _RadarKind {
+  String get label => switch (this) {
+    _RadarKind.start => '시작일',
+    _RadarKind.end => '마감일',
+    _RadarKind.announce => '발표일',
+  };
+
+  String get shortLabel => switch (this) {
+    _RadarKind.start => '시작',
+    _RadarKind.end => '마감',
+    _RadarKind.announce => '발표',
+  };
+
+  Color get color => switch (this) {
+    _RadarKind.start => startColor,
+    _RadarKind.end => endColor,
+    _RadarKind.announce => announceColor,
+  };
+
+  DateTime? dateOf(PrizeEvent e) => switch (this) {
+    _RadarKind.start => e.startDate,
+    _RadarKind.end => e.endDate,
+    _RadarKind.announce => e.announceDate,
+  };
+}
+
 /// 레이더 날짜 범위 필터
 enum _RadarRange {
   week('7일'),
@@ -3980,8 +4007,9 @@ class _RadarPlacement {
 
 List<_RadarMarker> buildRadarMarkers(
   List<PrizeEvent> events,
-  _RadarRange range,
-) {
+  _RadarRange range, {
+  _RadarKind? kindFilter, // null = 전체(가장 가까운 날짜 기준)
+}) {
   final now = DateTime.now();
   final today = DateTime(now.year, now.month, now.day);
   final candidates = <_RadarCandidate>[];
@@ -4002,11 +4030,14 @@ List<_RadarMarker> buildRadarMarkers(
   // 속한 링 구간과 색을 정하고, 스캔 강조도 이벤트 단위로 일어난다.
   for (var index = 0; index < events.length; index++) {
     final e = events[index];
-    final dates = <(_RadarKind, DateTime?)>[
-      (_RadarKind.start, e.startDate),
-      (_RadarKind.end, e.endDate),
-      (_RadarKind.announce, e.announceDate),
-    ];
+    // 날짜 종류 필터가 있으면 그 날짜 기준으로만 점을 찍는다.
+    final dates = kindFilter != null
+        ? <(_RadarKind, DateTime?)>[(kindFilter, kindFilter.dateOf(e))]
+        : <(_RadarKind, DateTime?)>[
+            (_RadarKind.start, e.startDate),
+            (_RadarKind.end, e.endDate),
+            (_RadarKind.announce, e.announceDate),
+          ];
     _RadarKind? bestKind;
     int? bestDays;
     var hasAnyDate = false;
@@ -4025,8 +4056,9 @@ List<_RadarMarker> buildRadarMarkers(
       }
     }
     if (bestDays == null) {
-      // 날짜가 전혀 없으면 추적중(?)/직접 확인 필요(!)로, 전부 지났으면 제외
-      if (hasAnyDate || !range.includes(null)) continue;
+      // 날짜가 전혀 없으면 추적중(?)/직접 확인 필요(!)로, 전부 지났으면 제외.
+      // 날짜 종류 필터 중에는 그 날짜가 없는 항목을 추적중으로 보여주지 않는다.
+      if (kindFilter != null || hasAnyDate || !range.includes(null)) continue;
       final (band, inner, outer, _) = range.bandFor(null);
       candidates.add(
         _RadarCandidate(
@@ -4217,6 +4249,7 @@ class _RadarViewState extends State<RadarView>
   String? _category;
   bool _favoritesOnly = false;
   _RadarRange _range = _RadarRange.week;
+  _RadarKind? _kindFilter; // null = 전체 날짜 종류
 
   void _zoomBy(double factor, Size size) {
     final current = _zoom.value.getMaxScaleOnAxis();
@@ -4259,6 +4292,55 @@ class _RadarViewState extends State<RadarView>
     _scan.dispose();
     _zoom.dispose();
     super.dispose();
+  }
+
+  /// 레이더 오버레이 필터 박스 (날짜 종류·기간 공용)
+  Widget _radarFilterBox(List<Widget> items) {
+    return Container(
+      decoration: BoxDecoration(
+        color: Colors.black.withValues(alpha: 0.55),
+        border: Border.all(color: const Color(0xFF1E7A46)),
+      ),
+      padding: const EdgeInsets.all(4),
+      child: Row(mainAxisSize: MainAxisSize.min, children: items),
+    );
+  }
+
+  Widget _radarFilterItem({
+    required String label,
+    required bool selected,
+    required Color selectedColor,
+    required VoidCallback onTap,
+    Color? dotColor,
+  }) {
+    return InkWell(
+      onTap: onTap,
+      child: Container(
+        padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 7),
+        color: selected ? selectedColor : Colors.transparent,
+        child: Row(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            if (dotColor != null) ...[
+              Container(
+                width: 8,
+                height: 8,
+                color: selected ? Colors.white : dotColor,
+              ),
+              const SizedBox(width: 5),
+            ],
+            Text(
+              label,
+              style: TextStyle(
+                color: selected ? Colors.white : const Color(0xFF7FE3A8),
+                fontSize: 13,
+                fontWeight: FontWeight.w700,
+              ),
+            ),
+          ],
+        ),
+      ),
+    );
   }
 
   /// 레이더 점을 누르면 이벤트 상세를 모달로 띄운다.
@@ -4416,7 +4498,7 @@ class _RadarViewState extends State<RadarView>
       if (_favoritesOnly && !widget.favoriteIds.contains(e.id)) return false;
       return true;
     }).toList();
-    final markers = buildRadarMarkers(filtered, _range);
+    final markers = buildRadarMarkers(filtered, _range, kindFilter: _kindFilter);
     return Column(
           children: [
             const Padding(
@@ -4533,49 +4615,50 @@ class _RadarViewState extends State<RadarView>
                                 ],
                               ),
                             ),
-                            // 날짜 필터 (오른쪽 아래, 확대와 무관하게 고정)
+                            // 날짜 종류·기간 필터 (오른쪽 아래, 확대와 무관하게 고정)
                             Positioned(
                               right: 12,
                               bottom: 12,
-                              child: Container(
-                                decoration: BoxDecoration(
-                                  color: Colors.black.withValues(alpha: 0.55),
-                                  border: Border.all(
-                                    color: const Color(0xFF1E7A46),
-                                  ),
-                                ),
-                                padding: const EdgeInsets.all(4),
-                                child: Row(
-                                  mainAxisSize: MainAxisSize.min,
-                                  children: [
+                              child: Column(
+                                crossAxisAlignment: CrossAxisAlignment.end,
+                                mainAxisSize: MainAxisSize.min,
+                                children: [
+                                  _radarFilterBox([
+                                    _radarFilterItem(
+                                      label: '전체',
+                                      selected: _kindFilter == null,
+                                      selectedColor: const Color(0xFF03C75A),
+                                      onTap: () => setState(() {
+                                        _kindFilter = null;
+                                        _selected = null;
+                                      }),
+                                    ),
+                                    for (final k in _RadarKind.values)
+                                      _radarFilterItem(
+                                        label: k.shortLabel,
+                                        dotColor: k.color,
+                                        selected: _kindFilter == k,
+                                        selectedColor: k.color,
+                                        onTap: () => setState(() {
+                                          _kindFilter = k;
+                                          _selected = null;
+                                        }),
+                                      ),
+                                  ]),
+                                  const SizedBox(height: 8),
+                                  _radarFilterBox([
                                     for (final r in _RadarRange.values)
-                                      InkWell(
+                                      _radarFilterItem(
+                                        label: r.label,
+                                        selected: _range == r,
+                                        selectedColor: const Color(0xFF03C75A),
                                         onTap: () => setState(() {
                                           _range = r;
                                           _selected = null;
                                         }),
-                                        child: Container(
-                                          padding: const EdgeInsets.symmetric(
-                                            horizontal: 12,
-                                            vertical: 7,
-                                          ),
-                                          color: _range == r
-                                              ? const Color(0xFF03C75A)
-                                              : Colors.transparent,
-                                          child: Text(
-                                            r.label,
-                                            style: TextStyle(
-                                              color: _range == r
-                                                  ? Colors.black
-                                                  : const Color(0xFF7FE3A8),
-                                              fontSize: 13,
-                                              fontWeight: FontWeight.w700,
-                                            ),
-                                          ),
-                                        ),
                                       ),
-                                  ],
-                                ),
+                                  ]),
+                                ],
                               ),
                             ),
                           ],
@@ -4593,7 +4676,7 @@ class _RadarViewState extends State<RadarView>
                     ? (_favoritesOnly
                           ? '${_range.label} 범위 즐겨찾기 이벤트가 없습니다.'
                           : '${_range.label} 범위 탐지된 이벤트가 없습니다.')
-                    : '${_range.label} 범위 이벤트 ${markers.length}개 탐지 중 · 점을 눌러 상세를 보세요.',
+                    : '${_range.label} · ${_kindFilter?.label ?? '전체'} 기준 이벤트 ${markers.length}개 탐지 중 · 점을 눌러 상세를 보세요.',
                 textAlign: TextAlign.center,
                 style: TextStyle(color: Colors.grey.shade600),
               ),
