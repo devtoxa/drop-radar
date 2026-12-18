@@ -1,0 +1,368 @@
+#!/usr/bin/env python3
+"""DropRadar 의미분석 보강기.
+
+docs/data.json 아카이브에서 시작일/종료일/발표일/경품명이 비어 있는 항목만
+골라, 가벼운 로컬 LLM(Qwen2.5-1.5B-Instruct GGUF Q4_K_M, Apache-2.0)을
+프롬프트로 돌려 RSS 구조 JSON을 뽑는다. API가 아니라 모델 파일을 한 번
+다운로드해 캐시에서 재사용하므로 비용이 들지 않는다.
+
+환각 방지:
+- 모델이 낸 날짜는 원문(제목들)에 월/일 숫자나 상대 표현(연말/크리스마스/
+  이달 말 등) 근거가 있을 때만 채택한다.
+- 형식(YYYY-MM-DD)·범위(기준일 -1년 ~ +2년, 시작<=종료)를 검증한다.
+- 경품명은 원문에 부분 문자열로 존재할 때만 채택한다.
+- 기존 값은 덮지 않고 빈 칸만 채운다.
+- semantic_hash(제목 해시)가 같은 항목은 다시 분석하지 않는다.
+
+실행: python3 enrich.py [--limit N] [--dry-run] [--today YYYY-MM-DD]
+의존성: requirements-enrich.txt (llama-cpp-python, huggingface-hub)
+"""
+
+from __future__ import annotations
+
+import argparse
+import calendar
+import hashlib
+import json
+import os
+import re
+import sys
+from datetime import date, datetime, timedelta
+from pathlib import Path
+
+import crawler
+
+ROOT = Path(__file__).resolve().parent
+MODEL_REPO = "Qwen/Qwen2.5-1.5B-Instruct-GGUF"
+MODEL_FILE = "qwen2.5-1.5b-instruct-q4_k_m.gguf"
+MODEL_DIR = Path(os.environ.get(
+    "DROPRADAR_MODEL_DIR", Path.home() / ".cache" / "drop-radar" / "models"))
+FIELDS = ("start_date", "end_date", "announce_date", "prize_name")
+GENERIC_PRIZES = {"경품", "선물", "이벤트", "상품", "혜택", "쿠폰", "포인트"}
+
+
+def log(msg: str) -> None:
+    print(msg, flush=True)
+
+
+# ---------------------------------------------------------------- 대상 선정
+
+def item_text(item: dict) -> str:
+    titles = [item.get("title", "")] + list(item.get("merged_titles", []))
+    return "\n".join(t for t in titles if t)
+
+
+def semantic_hash(item: dict) -> str:
+    return hashlib.sha256(item_text(item).encode("utf-8")).hexdigest()[:16]
+
+
+def missing_fields(item: dict) -> list[str]:
+    return [f for f in FIELDS if not item.get(f)]
+
+
+def needs_enrichment(item: dict) -> bool:
+    """빈 칸이 있고, 제목이 지난 분석 이후 바뀐(또는 처음인) 항목만."""
+    if not missing_fields(item):
+        return False
+    return item.get("semantic_hash") != semantic_hash(item)
+
+
+# ---------------------------------------------------------------- 프롬프트
+
+SYSTEM_PROMPT = """너는 경품 이벤트 제목에서 구조화된 정보를 추출하는 도구다.
+반드시 아래 JSON 형식 하나만 출력하고, 다른 설명은 쓰지 마라.
+{"start_date": "YYYY-MM-DD" 또는 null, "end_date": "YYYY-MM-DD" 또는 null, "announce_date": "YYYY-MM-DD" 또는 null, "prize_name": "경품명" 또는 null}
+
+규칙:
+- 제목에 근거가 있는 값만 채우고, 근거가 없으면 null로 둬라. 추측하지 마라.
+- "연말까지"는 그 해 12월 31일, "크리스마스까지"는 12월 25일, "이달 말까지"는 기준일이 속한 달의 마지막 날로 변환해라.
+- "12월 28일까지"처럼 연도가 없으면 기준일과 같은 해로 보고, 이미 지난 달이면 다음 해로 봐라.
+- prize_name은 제목에 실제로 적힌 경품 이름만 그대로 옮겨라. 이벤트 이름이나 체험단 모집 문구는 경품이 아니므로 null로 둬라.
+- 이미 알고 있는 값은 그대로 유지해라.
+
+예시:
+제목: "bhc, 크리스마스까지 매일 쿠폰 증정 이벤트" (기준일 2026-12-18)
+답: {"start_date": null, "end_date": "2026-12-25", "announce_date": null, "prize_name": "쿠폰"}
+제목: "연말까지 네이버페이 경품 응모, 당첨 발표는 내년 1월 5일" (기준일 2026-12-18)
+답: {"start_date": null, "end_date": "2026-12-31", "announce_date": "2027-01-05", "prize_name": "네이버페이"}"""
+
+
+def build_prompt(item: dict, today: date) -> str:
+    known = {f: item.get(f) or None for f in FIELDS}
+    return (
+        f"기준일: {today.isoformat()}\n"
+        f"처음 발견한 날: {item.get('first_seen') or today.isoformat()}\n"
+        f"이미 알고 있는 값: {json.dumps(known, ensure_ascii=False)}\n"
+        f"이벤트 제목들:\n{item_text(item)}\n\n"
+        "위 제목들에서 시작일, 종료일(마감일), 당첨 발표일, 경품명을 추출해 JSON으로만 답해라."
+    )
+
+
+# ---------------------------------------------------------------- 응답 파싱/검증
+
+def parse_model_json(text: str) -> dict | None:
+    """모델 출력에서 첫 JSON 객체를 꺼낸다. 실패하면 None."""
+    if not text:
+        return None
+    start = text.find("{")
+    if start < 0:
+        return None
+    depth = 0
+    for i in range(start, len(text)):
+        if text[i] == "{":
+            depth += 1
+        elif text[i] == "}":
+            depth -= 1
+            if depth == 0:
+                try:
+                    obj = json.loads(text[start:i + 1])
+                except json.JSONDecodeError:
+                    return None
+                return obj if isinstance(obj, dict) else None
+    return None
+
+
+def _month_end(year: int, month: int) -> date:
+    return date(year, month, calendar.monthrange(year, month)[1])
+
+
+def _shift_month(d: date, months: int) -> tuple[int, int]:
+    total = d.year * 12 + (d.month - 1) + months
+    return total // 12, total % 12 + 1
+
+
+def date_has_evidence(text: str, d: date, today: date) -> bool:
+    """모델이 낸 날짜가 원문에 근거를 갖는지 확인한다."""
+    t = re.sub(r"\s+", " ", text)
+    m, day = d.month, d.day
+    # 명시적 월/일 표기: 12월 28일, 12/28, 12.28, 12-28, 2026-12-28 등
+    explicit = [
+        rf"{m}\s*월\s*{day}\s*일",
+        rf"(?<![0-9]){m}\s*[/.\-]\s*{day}(?![0-9])",
+        rf"{d.year}\s*[.\-/년]\s*{m}\s*[.\-/월]\s*{day}",
+    ]
+    if any(re.search(p, t) for p in explicit):
+        return True
+    # 축약 범위: "18~24일", "18일부터 24일까지" (일 숫자만 있는 경우)
+    if re.search(rf"(?<![0-9]){day}\s*일", t) and (
+            re.search(rf"{m}\s*월", t) or m == today.month
+            or re.search(r"\d{1,2}\s*[~～\-]\s*\d{1,2}\s*일", t)):
+        return True
+    # "16~20일"의 시작일처럼 범위 앞 숫자로만 있는 경우
+    if m == today.month and re.search(
+            rf"(?<![0-9]){day}\s*[~～\-]\s*\d{{1,2}}\s*일", t):
+        return True
+    # 상대 표현
+    if d == date(d.year, 12, 31) and re.search(
+            r"연말\s*(까지|말)|12월\s*말|올해\s*말\s*까지", t):
+        return True
+    if (m, day) == (12, 25) and re.search(r"크리스마스|성탄절", t):
+        return True
+    if d == _month_end(d.year, m):
+        if re.search(rf"{m}\s*월\s*말", t):
+            return True
+        if (d.year, m) == (today.year, today.month) and re.search(
+                r"이달\s*말|이번\s*달\s*말|월말", t):
+            return True
+        ny, nm = _shift_month(today, 1)
+        if (d.year, m) == (ny, nm) and re.search(r"다음\s*달\s*말|내달\s*말", t):
+            return True
+    if d == today and "오늘" in t:
+        return True
+    if d == today + timedelta(days=1) and "내일" in t:
+        return True
+    if d == today + timedelta(days=2) and "모레" in t:
+        return True
+    # 이번 주말(일요일) / 다음 주 X요일
+    sunday = today + timedelta(days=(6 - today.weekday()) % 7)
+    if d == sunday and re.search(r"이번\s*주말|주말까지", t):
+        return True
+    weekday_names = "월화수목금토일"
+    wm = re.search(r"다음\s*주\s*([월화수목금토일])요일", t)
+    if wm:
+        target_wd = weekday_names.index(wm.group(1))
+        next_monday = today + timedelta(days=7 - today.weekday())
+        if d == next_monday + timedelta(days=target_wd):
+            return True
+    return False
+
+
+def _normalize(s: str) -> str:
+    return re.sub(r"[^0-9a-z가-힣]", "", s.lower())
+
+
+def validate_result(result: dict, item: dict, today: date) -> dict:
+    """모델 결과를 검증해 채택할 필드만 반환한다 (빈 칸만)."""
+    text = item_text(item)
+    accepted: dict = {}
+    parsed: dict[str, date] = {}
+    for field in ("start_date", "end_date", "announce_date"):
+        if item.get(field):
+            existing = crawler.parse_date(item[field])
+            if existing:
+                parsed[field] = existing
+            continue
+        raw = result.get(field)
+        if not isinstance(raw, str):
+            continue
+        m = re.fullmatch(r"(\d{4})-(\d{2})-(\d{2})", raw.strip())
+        if not m:
+            continue
+        try:
+            d = date(int(m.group(1)), int(m.group(2)), int(m.group(3)))
+        except ValueError:
+            continue
+        if not (today - timedelta(days=365) <= d <= today + timedelta(days=730)):
+            continue
+        if not date_has_evidence(text, d, today):
+            continue
+        parsed[field] = d
+        accepted[field] = d.isoformat()
+    # 순서 검증: 시작 > 종료면 새로 채운 쪽을 버린다
+    start, end = parsed.get("start_date"), parsed.get("end_date")
+    if start and end and start > end:
+        for field in ("start_date", "end_date"):
+            if field in accepted and not item.get(field):
+                del accepted[field]
+                parsed.pop(field, None)
+    announce = parsed.get("announce_date")
+    if announce and end and announce < end and "announce_date" in accepted:
+        del accepted["announce_date"]
+
+    if not item.get("prize_name"):
+        prize = result.get("prize_name")
+        if isinstance(prize, str):
+            prize = prize.strip()
+            if (2 <= len(prize) <= 80 and prize not in GENERIC_PRIZES
+                    and not re.search(r"체험단|이벤트|행사|프로모션|캠페인", prize)
+                    and _normalize(prize) in _normalize(text)):
+                accepted["prize_name"] = prize
+    return accepted
+
+
+# ---------------------------------------------------------------- 모델 실행
+
+def ensure_model(model_path: str | None = None) -> Path:
+    """모델 파일을 캐시 경로에 한 번만 다운로드한다."""
+    if model_path:
+        return Path(model_path)
+    MODEL_DIR.mkdir(parents=True, exist_ok=True)
+    target = MODEL_DIR / MODEL_FILE
+    if target.exists() and target.stat().st_size > 100_000_000:
+        return target
+    log(f"[enrich] 모델 다운로드: {MODEL_REPO}/{MODEL_FILE}")
+    os.environ.setdefault("HF_HUB_DISABLE_XET", "1")  # xet 전송 타임아웃 회피
+    try:
+        from huggingface_hub import hf_hub_download
+        downloaded = hf_hub_download(
+            repo_id=MODEL_REPO, filename=MODEL_FILE,
+            local_dir=str(MODEL_DIR))
+        return Path(downloaded)
+    except ImportError:
+        import urllib.request
+        url = f"https://huggingface.co/{MODEL_REPO}/resolve/main/{MODEL_FILE}"
+        tmp = target.with_suffix(".part")
+        urllib.request.urlretrieve(url, tmp)  # noqa: S310 - 고정된 공개 모델 URL
+        tmp.rename(target)
+        return target
+
+
+class LocalModel:
+    def __init__(self, model_path: Path):
+        from llama_cpp import Llama
+        self.llm = Llama(
+            model_path=str(model_path),
+            n_ctx=2048,
+            n_threads=os.cpu_count() or 4,
+            verbose=False,
+        )
+
+    def __call__(self, item: dict, today: date) -> str:
+        out = self.llm.create_chat_completion(
+            messages=[
+                {"role": "system", "content": SYSTEM_PROMPT},
+                {"role": "user", "content": build_prompt(item, today)},
+            ],
+            temperature=0,
+            max_tokens=200,
+            response_format={"type": "json_object"},
+        )
+        return out["choices"][0]["message"]["content"] or ""
+
+
+# ---------------------------------------------------------------- 보강 실행
+
+def enrich_items(items: list[dict], infer, today: date,
+                 limit: int = 80) -> tuple[int, int]:
+    """빈 칸 있는 항목을 분석해 채운다. (분석 건수, 채워진 필드 수) 반환."""
+    checked = filled = 0
+    for item in items:
+        if checked >= limit:
+            break
+        if not needs_enrichment(item):
+            continue
+        checked += 1
+        try:
+            raw = infer(item, today)
+        except Exception as e:  # noqa: BLE001 - 한 항목 실패해도 계속
+            log(f"[enrich] 추론 실패 ({item.get('guid')}): {e}")
+            continue
+        result = parse_model_json(raw)
+        accepted = validate_result(result, item, today) if result else {}
+        for field, value in accepted.items():
+            item[field] = value
+            filled += 1
+        if accepted.get("prize_name"):
+            item["prize"] = accepted["prize_name"]
+        if accepted:
+            item["updated_at"] = today.isoformat()
+            log(f"[enrich] {item.get('title', '')[:40]} -> {accepted}")
+        item["semantic_hash"] = semantic_hash(item)
+        item["semantic_checked_at"] = today.isoformat()
+    return checked, filled
+
+
+def fill_stats(items: list[dict]) -> dict:
+    return {f: sum(1 for i in items if i.get(f)) for f in FIELDS}
+
+
+def main(argv=None) -> int:
+    parser = argparse.ArgumentParser(description="DropRadar 의미분석 보강기")
+    parser.add_argument("--limit", type=int, default=80)
+    parser.add_argument("--today", default=None, help="기준 날짜 YYYY-MM-DD")
+    parser.add_argument("--model-path", default=None)
+    parser.add_argument("--dry-run", action="store_true",
+                        help="분석 대상만 세고 모델을 돌리지 않음")
+    args = parser.parse_args(argv)
+
+    today = crawler.parse_date(args.today) if args.today else datetime.now(crawler.KST).date()
+    now = datetime.now(crawler.KST)
+    config = json.loads((ROOT / "config.json").read_text(encoding="utf-8"))
+    data_path = ROOT / "docs" / "data.json"
+    archive = json.loads(data_path.read_text(encoding="utf-8"))
+    items = [crawler.ensure_item_fields(i) for i in archive.get("items", [])]
+
+    before = fill_stats(items)
+    targets = [i for i in items if needs_enrichment(i)]
+    log(f"[enrich] 전체 {len(items)}건, 분석 대상 {len(targets)}건, 채움 {before}")
+    if args.dry_run or not targets:
+        return 0
+
+    model = LocalModel(ensure_model(args.model_path))
+    checked, filled = enrich_items(items, model, today, limit=args.limit)
+    after = fill_stats(items)
+    log(f"[enrich] 분석 {checked}건, 채워진 필드 {filled}개, 채움 {before} -> {after}")
+
+    if filled:
+        crawler.write_outputs(items, config, now)
+    else:
+        # semantic_hash만 갱신된 경우 피드는 건드리지 않고 아카이브만 저장
+        archive = {"generated_at": now.isoformat(),
+                   "count": len(items), "items": crawler.sort_items(items)}
+        data_path.write_text(json.dumps(archive, ensure_ascii=False, indent=2),
+                             encoding="utf-8")
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

@@ -1,0 +1,5 @@
+# 의미분석(enrich.py) 전용 의존성. 크롤러(crawler.py)는 표준 라이브러리만 쓴다.
+# llama-cpp-python은 CPU 휠 인덱스를 써서 소스 빌드를 피한다.
+--extra-index-url https://abetlen.github.io/llama-cpp-python/whl/cpu
+llama-cpp-python>=0.3.0
+huggingface-hub>=0.24

@@ -98,3 +98,22 @@ python3 -m unittest discover -s tests -v   # 단위 테스트
 크롤러를 돌리고, `docs/` 변경분을 커밋/푸시합니다. GitHub Pages 소스를
 `main` 브랜치의 `/docs` 폴더로 설정하면 `rss.xml`에 바로 접근할 수 있습니다.
 전부 무료 범위 안에서 동작합니다.
+
+## 의미분석 보강 (enrich.py)
+
+규칙 파서로 날짜·경품명을 못 채운 항목은 가벼운 로컬 LLM으로 한 번 더
+추출합니다. API가 아니라 모델 파일을 GitHub Actions에서 직접 실행하는
+방식이라 비용이 들지 않습니다.
+
+- 모델: `Qwen/Qwen2.5-1.5B-Instruct-GGUF`의 Q4_K_M 양자화(약 1.1GB,
+  Apache-2.0) + `llama-cpp-python`. 모델은 Actions 캐시에 저장돼
+  처음 한 번만 다운로드합니다.
+- `.github/workflows/enrich.yml`이 6시간 간격으로 실행되며, 수집
+  워크플로(3시간)와 같은 concurrency 그룹을 써서 푸시가 겹치지 않습니다.
+- 시작일/종료일/발표일/경품명 중 비어 있는 항목만, 제목이 바뀐 경우에만
+  분석합니다(`semantic_hash`로 재처리 방지).
+- 환각 방지: 모델이 낸 날짜는 원문에 월/일 숫자나 상대 표현(연말까지,
+  크리스마스까지, 이달 말 등) 근거가 있을 때만 채택하고, 경품명은
+  원문에 실제로 있는 문자열일 때만 채택합니다. 기존 값은 덮지 않습니다.
+- 로컬 실행: `pip install -r requirements-enrich.txt` 후
+  `python3 enrich.py` (`--dry-run`으로 대상만 확인 가능).

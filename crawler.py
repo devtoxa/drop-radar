@@ -1273,6 +1273,28 @@ def main(argv=None) -> int:
 
     merged = merge_items(existing, collected, today)
     all_items = sort_items([ensure_item_fields(i) for i in merged.values()])
+    feed_items = write_outputs(all_items, config, now, docs)
+
+    log(f"소스별: {stats}")
+    log(f"아카이브 전체 {len(all_items)}건, RSS 포함 {len(feed_items)}건")
+    by_cat = {}
+    for i in feed_items:
+        by_cat[i.get("category", "etc")] = by_cat.get(i.get("category", "etc"), 0) + 1
+    log(f"카테고리별(RSS): {by_cat}")
+    return 0
+
+
+def write_outputs(all_items: list[dict], config: dict, now: datetime,
+                  docs: Path | None = None) -> list[dict]:
+    """아카이브(data.json)와 RSS/카테고리 피드를 다시 쓴다.
+
+    enrich.py(의미분석)도 같은 경로로 재생성할 수 있게 분리했다.
+    반환값은 RSS에 포함된 항목 목록.
+    """
+    docs = docs or (ROOT / "docs")
+    (docs / "feeds").mkdir(parents=True, exist_ok=True)
+    today = now.date()
+    all_items = sort_items([ensure_item_fields(i) for i in all_items])
     feed_items = [i for i in all_items if in_feed(i, today)]
 
     base_url = config.get("base_url", "").rstrip("/") + "/"
@@ -1291,15 +1313,9 @@ def main(argv=None) -> int:
         "count": len(all_items),
         "items": all_items,
     }
-    data_path.write_text(json.dumps(archive, ensure_ascii=False, indent=2), encoding="utf-8")
-
-    log(f"소스별: {stats}")
-    log(f"아카이브 전체 {len(all_items)}건, RSS 포함 {len(feed_items)}건")
-    by_cat = {}
-    for i in feed_items:
-        by_cat[i.get("category", "etc")] = by_cat.get(i.get("category", "etc"), 0) + 1
-    log(f"카테고리별(RSS): {by_cat}")
-    return 0
+    (docs / "data.json").write_text(
+        json.dumps(archive, ensure_ascii=False, indent=2), encoding="utf-8")
+    return feed_items
 
 
 if __name__ == "__main__":
