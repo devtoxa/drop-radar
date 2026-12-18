@@ -2288,7 +2288,7 @@ class HelpPage extends StatelessWidget {
             '레이더는 화면 전체를 채우는 직사각형 패널로 표시됩니다. 점 하나가 이벤트 하나입니다. 날짜가 속한 링 구간이 가까울수록 날짜가 가깝고, 같은 구간 안에서는 점들이 구간 전체에 골고루 퍼져 표시됩니다. 카테고리·날짜 필터와 확대 버튼은 패널 가장자리 오버레이로 떠 있어 점을 가리지 않습니다.',
             '레이더에는 점만 표시됩니다. 상품명·이벤트명은 점을 눌렀을 때 모달에서 확인하세요.',
             '오른쪽 아래 필터로 날짜 종류(전체/시작/마감/발표), 탐지 범위(7일/한달/전체), 상태(전체/?/!)를 함께 바꿀 수 있습니다. 화면 위쪽 범례에 ?는 추적중, !는 직접 확인 필요라고 표시됩니다. 날짜 종류를 고르면 그 날짜 기준으로 점이 표시되고, ?를 고르면 추적중 마커만, !를 고르면 직접 확인 필요 마커만 보여줍니다(?/!를 고르면 범위는 전체로 맞춰집니다).',
-            '핀치·마우스 휠·+/- 버튼으로 확대/축소하고, 드래그로 이동, 초기화 버튼으로 원래대로 돌립니다.',
+            '핀치·마우스 휠·+/- 버튼으로 확대/축소하고, 드래그로 이동, 초기화 버튼으로 원래대로 돌립니다. 확대·이동 중에도 패널 배경색이 화면 전체를 채워 흰 여백이 드러나지 않습니다.',
             '점을 누르면 모달로 이벤트 상세가 열립니다. 오른쪽 위 X 버튼이나 바깥 영역을 눌러 닫을 수 있고, 모달에서 즐겨찾기와 이벤트 페이지 이동도 할 수 있습니다.',
           ]),
           _dateColorSection(),
@@ -4601,6 +4601,9 @@ List<_RadarMarker> buildRadarMarkers(
   ];
 }
 
+/// 레이더 패널 배경색. 확대·이동 중 드러나는 영역도 같은 색으로 채운다.
+const radarPanelColor = Color(0xFF062B18);
+
 class RadarView extends StatefulWidget {
   const RadarView({
     super.key,
@@ -4641,11 +4644,23 @@ class _RadarViewState extends State<RadarView>
     final ratio = target / current;
     final center = Offset(size.width / 2, size.height / 2);
     // 화면 중심 기준으로 확대/축소
-    _zoom.value =
+    final next =
         Matrix4.translationValues(center.dx, center.dy, 0) *
         Matrix4.diagonal3Values(ratio, ratio, 1) *
         Matrix4.translationValues(-center.dx, -center.dy, 0) *
         _zoom.value;
+    // 패널이 화면을 항상 덮도록 이동 범위를 제한해 흰 여백이 드러나지 않게 한다.
+    next.setEntry(
+      0,
+      3,
+      next.entry(0, 3).clamp(size.width * (1 - target), 0.0),
+    );
+    next.setEntry(
+      1,
+      3,
+      next.entry(1, 3).clamp(size.height * (1 - target), 0.0),
+    );
+    _zoom.value = next;
   }
 
   void _resetZoom() => _zoom.value = Matrix4.identity();
@@ -5005,13 +5020,17 @@ class _RadarViewState extends State<RadarView>
         ]);
         return Stack(
           children: [
+            // 확대·이동 중에도 패널과 같은 배경색이 화면 전체를 채운다.
+            const Positioned.fill(child: ColoredBox(color: radarPanelColor)),
             // 확대/축소/이동: 핀치·마우스 휠·드래그 (패널 전체가 대상)
             Positioned.fill(
               child: InteractiveViewer(
                 transformationController: _zoom,
                 minScale: 1,
                 maxScale: 4,
-                boundaryMargin: const EdgeInsets.all(80),
+                // 패널 밖으로 끌려 나가 흰 바탕이 보이지 않게 여유 이동을 없앤다.
+                boundaryMargin: EdgeInsets.zero,
+                clipBehavior: Clip.hardEdge,
                 child: GestureDetector(
                   onTapDown: (details) {
                     _RadarMarker? nearest;
@@ -5245,7 +5264,7 @@ class _RadarPainter extends CustomPainter {
         math.sqrt(size.width * size.width + size.height * size.height) / 2;
 
     // 각진 사각형 패널 (rounded 금지)
-    canvas.drawRect(rect, Paint()..color = const Color(0xFF062B18));
+    canvas.drawRect(rect, Paint()..color = radarPanelColor);
     canvas.clipRect(rect);
 
     // 십자 그리드
