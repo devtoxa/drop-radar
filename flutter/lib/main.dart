@@ -345,7 +345,7 @@ class EventFilterBar extends StatelessWidget {
     Widget chip(String label, bool selected, VoidCallback onTap,
         {IconData? icon}) {
       return Padding(
-        padding: const EdgeInsets.only(right: 6),
+        padding: const EdgeInsets.only(right: 8),
         child: selected
             ? FilledButton.icon(
                 onPressed: onTap,
@@ -370,10 +370,10 @@ class EventFilterBar extends StatelessWidget {
     }
 
     return SizedBox(
-      height: 42,
+      height: 48,
       child: ListView(
         scrollDirection: Axis.horizontal,
-        padding: const EdgeInsets.symmetric(horizontal: 12),
+        padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 4),
         children: [
           chip('즐겨찾기만', favoritesOnly,
               () => onFavoritesOnly(!favoritesOnly),
@@ -428,7 +428,7 @@ class DropRadarApp extends StatelessWidget {
           padding: EdgeInsets.symmetric(horizontal: 8, vertical: 6),
         ),
         navigationBarTheme: const NavigationBarThemeData(
-          height: 76,
+          height: 80,
           labelTextStyle: WidgetStatePropertyAll(
             TextStyle(fontSize: 13, height: 1.35),
           ),
@@ -914,9 +914,9 @@ class HelpPage extends StatelessWidget {
 
   Widget _section(String title, IconData icon, List<String> lines) {
     return Card(
-      margin: const EdgeInsets.only(bottom: 12),
+      margin: const EdgeInsets.only(bottom: 16),
       child: Padding(
-        padding: const EdgeInsets.all(16),
+        padding: const EdgeInsets.all(18),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
@@ -927,10 +927,10 @@ class HelpPage extends StatelessWidget {
                   style: const TextStyle(
                       fontSize: 16, fontWeight: FontWeight.bold)),
             ]),
-            const SizedBox(height: 10),
+            const SizedBox(height: 12),
             for (final line in lines)
               Padding(
-                padding: const EdgeInsets.only(bottom: 6),
+                padding: const EdgeInsets.only(bottom: 8),
                 child: Text(line, style: const TextStyle(height: 1.45)),
               ),
           ],
@@ -944,7 +944,7 @@ class HelpPage extends StatelessWidget {
     return Scaffold(
       appBar: AppBar(title: const Text('도움말')),
       body: ListView(
-        padding: const EdgeInsets.all(16),
+        padding: const EdgeInsets.fromLTRB(16, 20, 16, 20),
         children: [
           _section('DropRadar 소개', Icons.radar, const [
             '경품 응모 이벤트 소식을 모아 보여주는 앱입니다.',
@@ -1082,7 +1082,7 @@ class EventCard extends StatelessWidget {
     return Opacity(
       opacity: expired ? 0.55 : 1,
       child: Container(
-        margin: const EdgeInsets.symmetric(horizontal: 12, vertical: 5),
+        margin: const EdgeInsets.symmetric(horizontal: 16, vertical: 6),
         decoration: BoxDecoration(
           color: Colors.white,
           borderRadius: BorderRadius.circular(18),
@@ -1152,7 +1152,7 @@ class EventCard extends StatelessWidget {
                             ),
                         ],
                       ),
-                      const SizedBox(height: 10),
+                      const SizedBox(height: 12),
                       Text(
                         e.displayName,
                         maxLines: 2,
@@ -1164,7 +1164,7 @@ class EventCard extends StatelessWidget {
                         ),
                       ),
                       if (prize != null) ...[
-                        const SizedBox(height: 4),
+                        const SizedBox(height: 6),
                         Text(
                           prize,
                           maxLines: 1,
@@ -1176,7 +1176,7 @@ class EventCard extends StatelessWidget {
                           ),
                         ),
                       ],
-                      const SizedBox(height: 6),
+                      const SizedBox(height: 8),
                       PeriodLines(event: e),
                     ],
                   ),
@@ -1273,7 +1273,7 @@ class _PrizeGridViewState extends State<PrizeGridView> {
         child: Column(
           children: [
             Padding(
-              padding: const EdgeInsets.fromLTRB(12, 12, 12, 8),
+              padding: const EdgeInsets.fromLTRB(16, 16, 16, 12),
               child: TextField(
                 decoration: const InputDecoration(
                   hintText: '이벤트명·경품 검색',
@@ -1306,8 +1306,9 @@ class _PrizeGridViewState extends State<PrizeGridView> {
                 });
               },
             ),
+            const SizedBox(height: 12),
             Padding(
-              padding: const EdgeInsets.symmetric(horizontal: 12),
+              padding: const EdgeInsets.symmetric(horizontal: 16),
               child: _gridHeader(),
             ),
             Expanded(
@@ -1330,7 +1331,7 @@ class _PrizeGridViewState extends State<PrizeGridView> {
                         ],
                       )
                     : ListView.builder(
-                        padding: const EdgeInsets.symmetric(horizontal: 12),
+                        padding: const EdgeInsets.symmetric(horizontal: 16),
                         itemCount: pageItems.length,
                         itemBuilder: (_, i) => _gridRow(pageItems[i]),
                       ),
@@ -1434,8 +1435,8 @@ class _PrizeGridViewState extends State<PrizeGridView> {
                 flex: 5,
                 child: Container(
                   padding: const EdgeInsets.symmetric(
-                    horizontal: 10,
-                    vertical: 10,
+                    horizontal: 12,
+                    vertical: 12,
                   ),
                   decoration: const BoxDecoration(
                     border: Border(right: BorderSide(color: Color(0xFFE3E3E6))),
@@ -1481,7 +1482,7 @@ class _PrizeGridViewState extends State<PrizeGridView> {
                           ],
                         ],
                       ),
-                      const SizedBox(height: 3),
+                      const SizedBox(height: 5),
                       Text(
                         sub,
                         maxLines: 2,
@@ -1500,8 +1501,8 @@ class _PrizeGridViewState extends State<PrizeGridView> {
                 flex: 4,
                 child: Padding(
                   padding: const EdgeInsets.symmetric(
-                    horizontal: 10,
-                    vertical: 10,
+                    horizontal: 12,
+                    vertical: 12,
                   ),
                   child: PeriodLines(event: e),
                 ),
@@ -1525,7 +1526,7 @@ class _PrizeGridViewState extends State<PrizeGridView> {
     Widget pageButton(int p) {
       final selected = p == page;
       return Padding(
-        padding: const EdgeInsets.symmetric(horizontal: 2),
+        padding: const EdgeInsets.symmetric(horizontal: 3),
         child: selected
             ? FilledButton(
                 onPressed: () => setState(() => _page = p),
@@ -1548,7 +1549,7 @@ class _PrizeGridViewState extends State<PrizeGridView> {
     }
 
     return Padding(
-      padding: const EdgeInsets.fromLTRB(12, 8, 12, 12),
+      padding: const EdgeInsets.fromLTRB(16, 12, 16, 16),
       child: Column(
         mainAxisSize: MainAxisSize.min,
         children: [
@@ -1572,7 +1573,7 @@ class _PrizeGridViewState extends State<PrizeGridView> {
               ),
             ],
           ),
-          const SizedBox(height: 2),
+          const SizedBox(height: 6),
           Text(
             total == 0
                 ? '총 0건 · 페이지당 $_pageSize개'
@@ -1681,7 +1682,7 @@ class _CalendarViewState extends State<CalendarView> {
     return Column(
           children: [
             Padding(
-              padding: const EdgeInsets.fromLTRB(12, 10, 12, 0),
+              padding: const EdgeInsets.fromLTRB(16, 14, 16, 0),
               child: Row(
                 children: [
                   SegmentedButton<bool>(
@@ -1715,7 +1716,7 @@ class _CalendarViewState extends State<CalendarView> {
               ),
             ),
             Padding(
-              padding: const EdgeInsets.fromLTRB(12, 8, 12, 0),
+              padding: const EdgeInsets.fromLTRB(16, 12, 16, 0),
               child: Row(
                 children: [
                   const DateLegend(),
@@ -1755,7 +1756,10 @@ class _CalendarViewState extends State<CalendarView> {
                 ],
               ),
             ),
-            Row(
+            const SizedBox(height: 8),
+            Padding(
+              padding: const EdgeInsets.symmetric(horizontal: 8),
+              child: Row(
               mainAxisAlignment: MainAxisAlignment.spaceBetween,
               children: [
                 IconButton(
@@ -1768,7 +1772,9 @@ class _CalendarViewState extends State<CalendarView> {
                   onPressed: () => _move(1),
                 ),
               ],
+              ),
             ),
+            const SizedBox(height: 4),
             Row(
               children: [
                 for (final d in ['일', '월', '화', '수', '목', '금', '토'])
@@ -1782,12 +1788,12 @@ class _CalendarViewState extends State<CalendarView> {
                   ),
               ],
             ),
-            const SizedBox(height: 4),
+            const SizedBox(height: 8),
             // 월간이 세로로 길게 넘치지 않게: 7열 격자 + 칸 높이 고정 비율
             GridView.builder(
               shrinkWrap: true,
               physics: const NeverScrollableScrollPhysics(),
-              padding: const EdgeInsets.symmetric(horizontal: 8),
+              padding: const EdgeInsets.symmetric(horizontal: 12),
               gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
                 crossAxisCount: 7,
                 mainAxisExtent: _weekly ? 64 : 50,
@@ -1853,6 +1859,7 @@ class _CalendarViewState extends State<CalendarView> {
                 );
               },
             ),
+            const SizedBox(height: 8),
             const Divider(height: 1),
             Expanded(
               child: dayEvents.isEmpty
@@ -1864,7 +1871,7 @@ class _CalendarViewState extends State<CalendarView> {
                       ),
                     )
                   : ListView.builder(
-                      padding: const EdgeInsets.symmetric(vertical: 6),
+                      padding: const EdgeInsets.symmetric(vertical: 10),
                       itemCount: dayEvents.length,
                       itemBuilder: (_, i) {
                         final e = dayEvents[i];
@@ -1872,7 +1879,7 @@ class _CalendarViewState extends State<CalendarView> {
                           crossAxisAlignment: CrossAxisAlignment.start,
                           children: [
                             Padding(
-                              padding: const EdgeInsets.fromLTRB(16, 6, 16, 0),
+                              padding: const EdgeInsets.fromLTRB(16, 8, 16, 2),
                               child: Wrap(
                                 spacing: 6,
                                 children: [
@@ -2406,7 +2413,7 @@ class _RadarViewState extends State<RadarView>
     return Column(
           children: [
             const Padding(
-              padding: EdgeInsets.fromLTRB(12, 12, 12, 8),
+              padding: EdgeInsets.fromLTRB(16, 16, 16, 12),
               child: Align(
                 alignment: Alignment.centerLeft,
                 child: DateLegend(),
@@ -2431,11 +2438,11 @@ class _RadarViewState extends State<RadarView>
                 });
               },
             ),
-            const SizedBox(height: 4),
+            const SizedBox(height: 12),
             // 레이더가 남은 화면을 최대한 채운다 (모바일은 너비, 태블릿/가로에서는 높이 기준)
             Expanded(
               child: Padding(
-                padding: const EdgeInsets.symmetric(horizontal: 8),
+                padding: const EdgeInsets.symmetric(horizontal: 12),
                 child: Center(
                   child: AspectRatio(
                     aspectRatio: 1,
@@ -2491,8 +2498,8 @@ class _RadarViewState extends State<RadarView>
                             ),
                             // 확대 버튼 (왼쪽 아래, 확대와 무관하게 고정)
                             Positioned(
-                              left: 8,
-                              bottom: 8,
+                              left: 12,
+                              bottom: 12,
                               child: Column(
                                 mainAxisSize: MainAxisSize.min,
                                 children: [
@@ -2501,13 +2508,13 @@ class _RadarViewState extends State<RadarView>
                                     tooltip: '확대',
                                     onTap: () => _zoomBy(1.4, size),
                                   ),
-                                  const SizedBox(height: 6),
+                                  const SizedBox(height: 8),
                                   _RadarOverlayButton(
                                     icon: Icons.remove,
                                     tooltip: '축소',
                                     onTap: () => _zoomBy(1 / 1.4, size),
                                   ),
-                                  const SizedBox(height: 6),
+                                  const SizedBox(height: 8),
                                   _RadarOverlayButton(
                                     icon: Icons.center_focus_strong,
                                     tooltip: '확대 초기화',
@@ -2518,8 +2525,8 @@ class _RadarViewState extends State<RadarView>
                             ),
                             // 날짜 필터 (오른쪽 아래, 확대와 무관하게 고정)
                             Positioned(
-                              right: 8,
-                              bottom: 8,
+                              right: 12,
+                              bottom: 12,
                               child: Container(
                                 decoration: BoxDecoration(
                                   color: Colors.black.withValues(alpha: 0.55),
@@ -2527,7 +2534,7 @@ class _RadarViewState extends State<RadarView>
                                     color: const Color(0xFF1E7A46),
                                   ),
                                 ),
-                                padding: const EdgeInsets.all(3),
+                                padding: const EdgeInsets.all(4),
                                 child: Row(
                                   mainAxisSize: MainAxisSize.min,
                                   children: [
@@ -2569,9 +2576,9 @@ class _RadarViewState extends State<RadarView>
                 ),
               ),
             ),
-            const SizedBox(height: 8),
+            const SizedBox(height: 12),
             SizedBox(
-              height: 148,
+              height: 156,
               child: _selected == null
                   ? Center(
                       child: Text(
@@ -2586,7 +2593,7 @@ class _RadarViewState extends State<RadarView>
                   : ListView(
                       children: [
                         Padding(
-                          padding: const EdgeInsets.fromLTRB(16, 4, 16, 0),
+                          padding: const EdgeInsets.fromLTRB(16, 6, 16, 2),
                           child: Row(
                             children: [
                               if (_selected!.isTracking)
