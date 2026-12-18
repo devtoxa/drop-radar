@@ -47,7 +47,10 @@ Python 표준 라이브러리만 사용하므로 외부 패키지 설치가 필�
 ## 피드 항목 컬럼
 
 각 RSS 항목 설명에 아래 컬럼이 항상 같은 순서로 표시됩니다.
-날짜·경품명 값이 아직 없으면 `추적중`으로 표기합니다(수집·의미분석으로 계속 채우는 중이라는 뜻).
+날짜·경품명 값이 아직 없으면 `추적중`으로 표기합니다(수집·의미분석으로 계속
+채우는 중이라는 뜻, 앱에서는 ? 표시). robots.txt로 크롤링이 막혀 확인이
+필요한 항목은 `직접 확인 필요`로 표기합니다(앱에서는 ! 표시).
+내부 값은 어느 쪽도 null/빈 값으로 유지합니다.
 
 ```
 이벤트명: ...
@@ -60,7 +63,8 @@ Python 표준 라이브러리만 사용하므로 외부 패키지 설치가 필�
 
 기계가 읽을 수 있도록 `dropradar:eventName`, `dropradar:startDate`,
 `dropradar:endDate`, `dropradar:announceDate`, `dropradar:prizeName`,
-`dropradar:searchTags`
+`dropradar:searchTags`, `dropradar:robotsBlocked`,
+`dropradar:status`(`tracking`/`robots_blocked`/`complete`)
 네임스페이스 요소도 함께 들어갑니다. `data.json`에는 `event_name`,
 `start_date`, `end_date`, `announce_date`, `prize_name`, `search_tags` 필드가 있습니다.
 날짜와 경품명은 문맥 패턴으로만 추출하고 추정해서 만들지 않습니다.
@@ -92,6 +96,16 @@ python3 -m unittest discover -s tests -v   # 단위 테스트
 
 한 소스가 실패해도 나머지는 계속 진행하고, 실패는 로그로 남습니다.
 요청 간에는 짧은 지연(`config.json`의 `delay`)을 두고 User-Agent를 명시합니다.
+
+**robots.txt 준수**: 크롤링과 링크 본문 fetch 전에 대상 사이트의
+robots.txt를 확인해 우리 User-Agent(`DropRadar`, 없으면 `*`)에 대해
+Disallow된 경로는 열지 않습니다. robots.txt를 못 읽으면(네트워크 오류/5xx)
+보수적으로 금지로 보고, 404/410이면 제한 없음으로 봅니다. 차단은 우회하지
+않습니다. robots로 막힌 항목은 날짜/상품명을 억지로 채우지 않고
+`robots_blocked` 상태로 남겨 "직접 확인 필요"로 표시합니다.
+참고로 구글 뉴스 검색 RSS 경로는 news.google.com robots.txt에서
+`*`에 대해 Disallow라, 이 기준에서는 구글 뉴스 수집이 막히고 다나와만
+수집됩니다.
 
 ## 소스/검색어 추가법
 
@@ -135,7 +149,8 @@ python3 -m unittest discover -s tests -v   # 단위 테스트
   원문에 실제로 있는 문자열일 때만 채택합니다. 기존 값은 덮지 않습니다.
 - **검색 태그 사전 분석**: 같은 프롬프트 출력에 `search_tags`(검색 태그,
   한국어 키워드 최대 8개: 상품 종류·브랜드·카테고리·동의어)를 함께 뽑아
-  아카이브와 RSS `dropradar:searchTags`에 실어 앱 의미 검색에 씁니다.
+  아카이브와 RSS `dropradar:searchTags`, `dropradar:robotsBlocked`,
+`dropradar:status`(`tracking`/`robots_blocked`/`complete`)에 실어 앱 의미 검색에 씁니다.
   일반어(경품/이벤트 등)와 중복은 거르고, 날짜/상품명이 다 차 있어도
   태그가 없으면 분석 대상이 됩니다. 임베딩 벡터는 아직 없고, 나중에
   `search_embedding` 필드를 같은 항목에 붙일 수 있게 분리해 뒀습니다.
@@ -171,7 +186,7 @@ docs/                   GitHub Pages 배포물 (rss.xml, feeds/*.xml, data.json,
 .github/workflows/      update.yml(수집 3시간), enrich.yml(의미분석 6시간)
 ```
 
-테스트는 2026-12-18 기준 85개가 통과합니다
+테스트는 2026-12-18 기준 90개가 통과합니다
 (`python3 -m unittest discover -s tests`).
 
 ## 비용

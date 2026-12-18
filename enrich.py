@@ -60,7 +60,7 @@ SEARCH_TAGS_MAX = 8
 GENERIC_SEARCH_TAGS = {"경품", "이벤트", "행사", "추첨", "응모", "증정", "당첨",
                        "선물", "혜택", "프로모션", "캠페인", "참여", "고객"}
 GENERIC_PRIZES = {"경품", "선물", "이벤트", "상품", "혜택", "쿠폰", "포인트",
-                  "미정", "추적중"}  # 빈 값 표시 문구는 경품명이 아니다
+                  "미정", "추적중", "직접 확인 필요"}  # 빈 값 표시 문구는 경품명이 아니다
 # 모델 컨텍스트(n_ctx=2048)를 넘지 않게 입력 길이를 제한한다.
 MAX_TITLES_CHARS = 600
 MAX_CONTENT_CHARS = 1500  # description+content 부분 상한
@@ -218,7 +218,7 @@ def fetch_link_content(url: str, fetch_fn=None) -> str:
 
 def _prize_acceptable(prize: str, body: str) -> bool:
     return (2 <= len(prize) <= 80 and prize not in GENERIC_PRIZES
-            and not re.fullmatch(r"(미정|추적중)(입니다|이에요|예요)?[.!]?", prize)
+            and not re.fullmatch(r"(미정|추적중|직접 확인 필요)(입니다|이에요|예요)?[.!]?", prize)
             and not re.search(r"체험단|이벤트|행사|프로모션|캠페인", prize)
             and _normalize(prize) in _normalize(body))
 
@@ -267,7 +267,7 @@ SYSTEM_PROMPT = """너는 경품 이벤트 제목과 내용에서 RSS 피드 항
 
 규칙:
 - 제목과 내용에 근거가 있는 값만 채우고, 근거가 없으면 null로 둬라. 추측하지 마라.
-- 빈 값 표시는 절대 쓰지 마라. "미정", "추적중" 같은 문구를 값에 넣지 말고 반드시 null로 둬라. 그런 표시는 RSS를 만들 때 따로 붙인다.
+- 빈 값 표시는 절대 쓰지 마라. "미정", "추적중", "직접 확인 필요" 같은 문구를 값에 넣지 말고 반드시 null로 둬라. 그런 표시는 RSS를 만들 때 따로 붙인다.
 - 날짜는 반드시 YYYY-MM-DD 형식으로만 써라. "12월 28일" 같은 표기를 그대로 쓰지 마라.
 - 상대 표현은 기준일 기준으로 변환해라: "연말까지"는 그 해 12월 31일, "크리스마스까지"는 12월 25일, "이달 말까지"는 기준일이 속한 달의 마지막 날, "다음 달 말까지"는 다음 달 마지막 날, "오늘/내일/모레"는 기준일/기준일+1일/기준일+2일.
 - "12월 28일까지"처럼 연도가 없으면 기준일과 같은 해로 보고, 이미 지난 달이면 다음 해로 봐라. "내년 1월 5일"은 기준일 다음 해 1월 5일이다.
@@ -293,7 +293,7 @@ def build_prompt(item: dict, today: date) -> str:
         f"이벤트 제목과 내용:\n{item_text(item)}\n\n"
         "위 제목과 내용에서 RSS 컬럼 값(시작일 start_date, 종료일/응모 마감일 end_date, "
         "발표일/당첨자 발표일 announce_date, 경품명 prize_name, 검색 태그 search_tags)을 추출해 "
-        "지정된 JSON 객체 하나로만 답해라. 빈 값은 \"미정\"/\"추적중\"이 아니라 null이다."
+        "지정된 JSON 객체 하나로만 답해라. 빈 값은 \"미정\"/\"추적중\"/\"직접 확인 필요\"가 아니라 null이다."
     )
 
 
@@ -441,7 +441,7 @@ def validate_result(result: dict, item: dict, today: date) -> dict:
                     continue
                 if name in GENERIC_PRIZES or name in names:
                     continue
-                if re.fullmatch(r"(미정|추적중)(입니다|이에요|예요)?[.!]?", name):
+                if re.fullmatch(r"(미정|추적중|직접 확인 필요)(입니다|이에요|예요)?[.!]?", name):
                     continue
                 if re.search(r"체험단|이벤트|행사|프로모션|캠페인", name):
                     continue
@@ -604,7 +604,13 @@ def prefetch_link_bodies(targets: list[tuple[int, dict]], fetch_link,
             if wait > 0:
                 sleep_fn(wait)
             try:
-                return index, fetch_link(url) or "", ""
+                body = fetch_link(url) or ""
+                item["robots_blocked"] = False
+                return index, body, ""
+            except crawler.RobotsDisallowedError as e:
+                # robots로 막힌 항목은 억지로 채우지 않고 직접 확인 필요로 남긴다.
+                item["robots_blocked"] = True
+                return index, "", str(e)
             except Exception as e:  # noqa: BLE001 - 차단 등은 우회 없이 기록만
                 status = _blocked_status(e)
                 if status:
@@ -815,7 +821,7 @@ def main(argv=None) -> int:
     if not targets:
         if stale_feed:
             # 분석할 게 없어도 옛 "미정" 표시는 "추적중"으로 재생성한다.
-            log("[enrich] 피드에 미정 표시가 남아 있어 재생성")
+            log("[enrich] 피드에 옛 빈 값 표시가 남아 있어 재생성")
             crawler.write_outputs(items, config, now)
         return 0
 

@@ -536,3 +536,68 @@ class ContentTest(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class RobotsTest(unittest.TestCase):
+    def setUp(self):
+        crawler._robots_cache.clear()
+        self._orig = crawler._fetch_robots_text
+
+    def tearDown(self):
+        crawler._robots_cache.clear()
+        crawler._fetch_robots_text = self._orig
+
+    def test_disallow_path_blocked_allow_path_ok(self):
+        crawler._fetch_robots_text = lambda url, timeout=10: (
+            200, "User-agent: *\nDisallow: /private/\nAllow: /\n")
+        self.assertFalse(crawler.robots_allows("https://example.com/private/x"))
+        self.assertTrue(crawler.robots_allows("https://example.com/event/x"))
+
+    def test_our_ua_rule_takes_precedence(self):
+        crawler._fetch_robots_text = lambda url, timeout=10: (
+            200, "User-agent: *\nDisallow: /\n\n"
+                 "User-agent: DropRadar\nAllow: /event/\nDisallow: /\n")
+        self.assertTrue(crawler.robots_allows("https://example.com/event/x"))
+        self.assertFalse(crawler.robots_allows("https://example.com/other"))
+
+    def test_missing_robots_allows_and_unreadable_blocks(self):
+        crawler._fetch_robots_text = lambda url, timeout=10: (404, "")
+        self.assertTrue(crawler.robots_allows("https://example.com/event/x"))
+        crawler._robots_cache.clear()
+        def boom(url, timeout=10):
+            raise OSError("network down")
+        crawler._fetch_robots_text = boom
+        # 못 읽으면 보수적으로 금지
+        self.assertFalse(crawler.robots_allows("https://example.com/event/x"))
+        crawler._robots_cache.clear()
+        crawler._fetch_robots_text = lambda url, timeout=10: (403, "")
+        self.assertFalse(crawler.robots_allows("https://example.com/event/x"))
+
+    def test_fetch_raises_without_request_when_disallowed(self):
+        crawler._fetch_robots_text = lambda url, timeout=10: (
+            200, "User-agent: *\nDisallow: /\n")
+        with self.assertRaises(crawler.RobotsDisallowedError):
+            crawler.fetch("https://example.com/event/x", delay=0)
+
+    def test_status_and_display_split(self):
+        tracking = make(announce=None, end=None)
+        tracking.update({"start_date": None, "prize": "", "prize_name": ""})
+        self.assertEqual(crawler.item_status(tracking), "tracking")
+        self.assertIn("경품명: 추적중", crawler.item_description(tracking))
+        blocked = dict(tracking, robots_blocked=True)
+        self.assertEqual(crawler.item_status(blocked), "robots_blocked")
+        self.assertIn("경품명: 직접 확인 필요", crawler.item_description(blocked))
+        complete = make()
+        self.assertEqual(crawler.item_status(complete), "complete")
+        # RSS에 robotsBlocked/status가 실린다
+        blocked.update({"first_seen": "2026-12-18", "last_seen": "2026-12-18"})
+        data = crawler.build_rss(
+            [crawler.ensure_item_fields(blocked)], "테스트",
+            "https://example.com/", "설명",
+            datetime(2026, 12, 18, 10, 0, tzinfo=crawler.KST))
+        root = ET.fromstring(data)
+        ns = {"dropradar": crawler.DROPRADAR_NS}
+        node = root.find("./channel/item")
+        self.assertEqual(node.findtext("dropradar:robotsBlocked", namespaces=ns), "true")
+        self.assertEqual(node.findtext("dropradar:status", namespaces=ns), "robots_blocked")
+        self.assertEqual(node.findtext("dropradar:prizeName", namespaces=ns), "직접 확인 필요")

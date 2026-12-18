@@ -5,7 +5,7 @@
     <link>https://devtoxa.github.io/drop_radar/feeds/travel.xml</link>
     <description>여행·숙박 경품 응모 이벤트</description>
     <language>ko-KR</language>
-    <lastBuildDate>Fri, 18 Dec 2026 15:32:28 +0900</lastBuildDate>
+    <lastBuildDate>Fri, 18 Dec 2026 15:34:17 +0900</lastBuildDate>
     <image>
       <url>https://devtoxa.github.io/drop_radar/icon.svg</url>
       <title>DropRadar</title>
@@ -33,6 +33,8 @@ https://news.google.com/rss/articles/CBMibkFVX3lxTFBoS2FsbWFZMllRTmJ2RURjN0xDTXV
       <dropradar:announceDate>추적중</dropradar:announceDate>
       <dropradar:prizeName>추적중</dropradar:prizeName>
       <dropradar:searchTags />
+      <dropradar:robotsBlocked>false</dropradar:robotsBlocked>
+      <dropradar:status>tracking</dropradar:status>
     </item>
     <item>
       <title>'아침마당' 이세영 "커플호텔권 경품 놓쳤다, 너무 아쉬워"</title>
@@ -54,6 +56,8 @@ https://news.google.com/rss/articles/CBMiT0FVX3lxTFB4cXZuNlJTZ2NqZ2dYU1hkRWJNZ0Z
       <dropradar:announceDate>추적중</dropradar:announceDate>
       <dropradar:prizeName>추적중</dropradar:prizeName>
       <dropradar:searchTags />
+      <dropradar:robotsBlocked>false</dropradar:robotsBlocked>
+      <dropradar:status>tracking</dropradar:status>
     </item>
   </channel>
 </rss>

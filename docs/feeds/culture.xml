@@ -5,7 +5,7 @@
     <link>https://devtoxa.github.io/drop_radar/feeds/culture.xml</link>
     <description>문화·티켓 경품 응모 이벤트</description>
     <language>ko-KR</language>
-    <lastBuildDate>Fri, 18 Dec 2026 15:32:28 +0900</lastBuildDate>
+    <lastBuildDate>Fri, 18 Dec 2026 15:34:17 +0900</lastBuildDate>
     <image>
       <url>https://devtoxa.github.io/drop_radar/icon.svg</url>
       <title>DropRadar</title>
@@ -33,6 +33,8 @@ https://news.google.com/rss/articles/CBMilAFBVV95cUxQaVVsM2FOczhqOU0zTDlRdFQ0ZFp
       <dropradar:announceDate>추적중</dropradar:announceDate>
       <dropradar:prizeName>추적중</dropradar:prizeName>
       <dropradar:searchTags />
+      <dropradar:robotsBlocked>false</dropradar:robotsBlocked>
+      <dropradar:status>tracking</dropradar:status>
     </item>
     <item>
       <title>제주신화월드, 연말 관광객 맞이…크리스마스 공연·쇼핑·경품 행사 다채</title>
@@ -54,6 +56,8 @@ https://news.google.com/rss/articles/CBMiakFVX3lxTFBHMDctamw2Ti0xTHBXbE5tRlExSHR
       <dropradar:announceDate>추적중</dropradar:announceDate>
       <dropradar:prizeName>추적중</dropradar:prizeName>
       <dropradar:searchTags />
+      <dropradar:robotsBlocked>false</dropradar:robotsBlocked>
+      <dropradar:status>tracking</dropradar:status>
     </item>
   </channel>
 </rss>

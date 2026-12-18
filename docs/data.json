@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-18T15:32:28.239834+09:00",
+  "generated_at": "2026-12-18T15:34:17.416507+09:00",
   "count": 83,
   "items": [
     {
@@ -25,7 +25,9 @@
       "updated_at": "2026-12-18",
       "first_seen": "2026-12-18",
       "last_seen": "2026-12-18",
-      "search_tags": []
+      "search_tags": [],
+      "robots_blocked": false,
+      "status": "tracking"
     },
     {
       "guid": "danawa:danawa2_261102",
@@ -50,7 +52,9 @@
       "updated_at": "2026-12-18",
       "first_seen": "2026-12-18",
       "last_seen": "2026-12-18",
-      "search_tags": []
+      "search_tags": [],
+      "robots_blocked": false,
+      "status": "tracking"
     },
     {
       "guid": "google_news:2cf8e2bd5e9dede1",
@@ -84,7 +88,9 @@
       "updated_at": "2026-12-18",
       "first_seen": "2026-12-18",
       "last_seen": "2026-12-18",
-      "search_tags": []
+      "search_tags": [],
+      "robots_blocked": false,
+      "status": "tracking"
     },
     {
       "guid": "google_news:fb617cedea8e0d2d",
@@ -107,7 +113,9 @@
       "updated_at": "2026-12-18",
       "first_seen": "2026-12-18",
       "last_seen": "2026-12-18",
-      "search_tags": []
+      "search_tags": [],
+      "robots_blocked": false,
+      "status": "tracking"
     },
     {
       "guid": "danawa:msi2_261215",
@@ -132,7 +140,9 @@
       "updated_at": "2026-12-18",
       "first_seen": "2026-12-18",
       "last_seen": "2026-12-18",
-      "search_tags": []
+      "search_tags": [],
+      "robots_blocked": false,
+      "status": "tracking"
     },
     {
       "guid": "danawa:pineinfoa_261215",
@@ -157,7 +167,9 @@
       "updated_at": "2026-12-18",
       "first_seen": "2026-12-18",
       "last_seen": "2026-12-18",
-      "search_tags": []
+      "search_tags": [],
+      "robots_blocked": false,
+      "status": "complete"
     },
     {
       "guid": "danawa:jch1_261215",
@@ -182,7 +194,9 @@
       "updated_at": "2026-12-18",
       "first_seen": "2026-12-18",
       "last_seen": "2026-12-18",
-      "search_tags": []
+      "search_tags": [],
+      "robots_blocked": false,
+      "status": "complete"
     },
     {
       "guid": "danawa:dwcts_261218",
@@ -207,7 +221,9 @@
       "updated_at": "2026-12-18",
       "first_seen": "2026-12-18",
       "last_seen": "2026-12-18",
-      "search_tags": []
+      "search_tags": [],
+      "robots_blocked": false,
+      "status": "tracking"
     },
     {
       "guid": "danawa:bravotec4_261216",
@@ -232,7 +248,9 @@
       "updated_at": "2026-12-18",
       "first_seen": "2026-12-18",
       "last_seen": "2026-12-18",
-      "search_tags": []
+      "search_tags": [],
+      "robots_blocked": false,
+      "status": "complete"
     },
     {
       "guid": "danawa:bravotec3_261216",
@@ -257,7 +275,9 @@
       "updated_at": "2026-12-18",
       "first_seen": "2026-12-18",
       "last_seen": "2026-12-18",
-      "search_tags": []
+      "search_tags": [],
+      "robots_blocked": false,
+      "status": "complete"
     },
     {
       "guid": "danawa:bravotec2_261216",
@@ -282,7 +302,9 @@
       "updated_at": "2026-12-18",
       "first_seen": "2026-12-18",
       "last_seen": "2026-12-18",
-      "search_tags": []
+      "search_tags": [],
+      "robots_blocked": false,
+      "status": "complete"
     },
     {
       "guid": "danawa:pineinfo1_261216",
@@ -307,7 +329,9 @@
       "updated_at": "2026-12-18",
       "first_seen": "2026-12-18",
       "last_seen": "2026-12-18",
-      "search_tags": []
+      "search_tags": [],
+      "robots_blocked": false,
+      "status": "complete"
     },
     {
       "guid": "danawa:bravotec1_261216",
@@ -332,7 +356,9 @@
       "updated_at": "2026-12-18",
       "first_seen": "2026-12-18",
       "last_seen": "2026-12-18",
-      "search_tags": []
+      "search_tags": [],
+      "robots_blocked": false,
+      "status": "complete"
     },
     {
       "guid": "danawa:stcomb_261216",
@@ -357,7 +383,9 @@
       "updated_at": "2026-12-18",
       "first_seen": "2026-12-18",
       "last_seen": "2026-12-18",
-      "search_tags": []
+      "search_tags": [],
+      "robots_blocked": false,
+      "status": "complete"
     },
     {
       "guid": "danawa:stcoma_261216",
@@ -382,7 +410,9 @@
       "updated_at": "2026-12-18",
       "first_seen": "2026-12-18",
       "last_seen": "2026-12-18",
-      "search_tags": []
+      "search_tags": [],
+      "robots_blocked": false,
+      "status": "complete"
     },
     {
       "guid": "danawa:jcha_261216",
@@ -407,7 +437,9 @@
       "updated_at": "2026-12-18",
       "first_seen": "2026-12-18",
       "last_seen": "2026-12-18",
-      "search_tags": []
+      "search_tags": [],
+      "robots_blocked": false,
+      "status": "complete"
     },
     {
       "guid": "danawa:seagate1_261217",
@@ -432,7 +464,9 @@
       "updated_at": "2026-12-18",
       "first_seen": "2026-12-18",
       "last_seen": "2026-12-18",
-      "search_tags": []
+      "search_tags": [],
+      "robots_blocked": false,
+      "status": "complete"
     },
     {
       "guid": "danawa:sandisk1_261217",
@@ -457,7 +491,9 @@
       "updated_at": "2026-12-18",
       "first_seen": "2026-12-18",
       "last_seen": "2026-12-18",
-      "search_tags": []
+      "search_tags": [],
+      "robots_blocked": false,
+      "status": "complete"
     },
     {
       "guid": "danawa:dndcoma_261217",
@@ -482,7 +518,9 @@
       "updated_at": "2026-12-18",
       "first_seen": "2026-12-18",
       "last_seen": "2026-12-18",
-      "search_tags": []
+      "search_tags": [],
+      "robots_blocked": false,
+      "status": "complete"
     },
     {
       "guid": "danawa:emteka_261218",
@@ -507,7 +545,9 @@
       "updated_at": "2026-12-18",
       "first_seen": "2026-12-18",
       "last_seen": "2026-12-18",
-      "search_tags": []
+      "search_tags": [],
+      "robots_blocked": false,
+      "status": "complete"
     },
     {
       "guid": "danawa:zalmanc_261218",
@@ -532,7 +572,9 @@
       "updated_at": "2026-12-18",
       "first_seen": "2026-12-18",
       "last_seen": "2026-12-18",
-      "search_tags": []
+      "search_tags": [],
+      "robots_blocked": false,
+      "status": "complete"
     },
     {
       "guid": "danawa:zalmanb_261218",
@@ -557,7 +599,9 @@
       "updated_at": "2026-12-18",
       "first_seen": "2026-12-18",
       "last_seen": "2026-12-18",
-      "search_tags": []
+      "search_tags": [],
+      "robots_blocked": false,
+      "status": "complete"
     },
     {
       "guid": "danawa:zalmana_261218",
@@ -582,7 +626,9 @@
       "updated_at": "2026-12-18",
       "first_seen": "2026-12-18",
       "last_seen": "2026-12-18",
-      "search_tags": []
+      "search_tags": [],
+      "robots_blocked": false,
+      "status": "complete"
     },
     {
       "guid": "danawa:seolina_261218",
@@ -607,7 +653,9 @@
       "updated_at": "2026-12-18",
       "first_seen": "2026-12-18",
       "last_seen": "2026-12-18",
-      "search_tags": []
+      "search_tags": [],
+      "robots_blocked": false,
+      "status": "complete"
     },
     {
       "guid": "danawa:msi_lotto_261218",
@@ -630,7 +678,9 @@
       "updated_at": "2026-12-18",
       "first_seen": "2026-12-18",
       "last_seen": "2026-12-18",
-      "search_tags": []
+      "search_tags": [],
+      "robots_blocked": false,
+      "status": "complete"
     },
     {
       "guid": "google_news:018806ff362e1b2c",
@@ -680,7 +730,9 @@
       "updated_at": "2026-12-18",
       "first_seen": "2026-12-18",
       "last_seen": "2026-12-18",
-      "search_tags": []
+      "search_tags": [],
+      "robots_blocked": false,
+      "status": "tracking"
     },
     {
       "guid": "danawa:micronics_261217",
@@ -705,7 +757,9 @@
       "updated_at": "2026-12-18",
       "first_seen": "2026-12-18",
       "last_seen": "2026-12-18",
-      "search_tags": []
+      "search_tags": [],
+      "robots_blocked": false,
+      "status": "tracking"
     },
     {
       "guid": "danawa:danawa1_261201",
@@ -728,7 +782,9 @@
       "updated_at": "2026-12-18",
       "first_seen": "2026-12-18",
       "last_seen": "2026-12-18",
-      "search_tags": []
+      "search_tags": [],
+      "robots_blocked": false,
+      "status": "tracking"
     },
     {
       "guid": "google_news:7b53ce13a546688d",
@@ -759,7 +815,9 @@
       "updated_at": "2026-12-18",
       "first_seen": "2026-12-18",
       "last_seen": "2026-12-18",
-      "search_tags": []
+      "search_tags": [],
+      "robots_blocked": false,
+      "status": "tracking"
     },
     {
       "guid": "danawa:2026hit3_261209",
@@ -784,7 +842,9 @@
       "updated_at": "2026-12-18",
       "first_seen": "2026-12-18",
       "last_seen": "2026-12-18",
-      "search_tags": []
+      "search_tags": [],
+      "robots_blocked": false,
+      "status": "complete"
     },
     {
       "guid": "danawa:2026hit2_261209",
@@ -807,7 +867,9 @@
       "updated_at": "2026-12-18",
       "first_seen": "2026-12-18",
       "last_seen": "2026-12-18",
-      "search_tags": []
+      "search_tags": [],
+      "robots_blocked": false,
+      "status": "complete"
     },
     {
       "guid": "google_news:6ef6b1dabcab9cfd",
@@ -830,7 +892,9 @@
       "updated_at": "2026-12-18",
       "first_seen": "2026-12-18",
       "last_seen": "2026-12-18",
-      "search_tags": []
+      "search_tags": [],
+      "robots_blocked": false,
+      "status": "tracking"
     },
     {
       "guid": "google_news:3d5b8e520b4a05bc",
@@ -853,7 +917,9 @@
       "updated_at": "2026-12-18",
       "first_seen": "2026-12-18",
       "last_seen": "2026-12-18",
-      "search_tags": []
+      "search_tags": [],
+      "robots_blocked": false,
+      "status": "tracking"
     },
     {
       "guid": "google_news:26f91e8c4331d57d",
@@ -878,7 +944,9 @@
       "updated_at": "2026-12-18",
       "first_seen": "2026-12-18",
       "last_seen": "2026-12-18",
-      "search_tags": []
+      "search_tags": [],
+      "robots_blocked": false,
+      "status": "tracking"
     },
     {
       "guid": "google_news:d9258faa4da7aea9",
@@ -901,7 +969,9 @@
       "updated_at": "2026-12-18",
       "first_seen": "2026-12-18",
       "last_seen": "2026-12-18",
-      "search_tags": []
+      "search_tags": [],
+      "robots_blocked": false,
+      "status": "tracking"
     },
     {
       "guid": "google_news:a17e1fcbbfa3b98c",
@@ -924,7 +994,9 @@
       "updated_at": "2026-12-18",
       "first_seen": "2026-12-18",
       "last_seen": "2026-12-18",
-      "search_tags": []
+      "search_tags": [],
+      "robots_blocked": false,
+      "status": "tracking"
     },
     {
       "guid": "google_news:a9cb9750c730e89e",
@@ -949,7 +1021,9 @@
       "updated_at": "2026-12-18",
       "first_seen": "2026-12-18",
       "last_seen": "2026-12-18",
-      "search_tags": []
+      "search_tags": [],
+      "robots_blocked": false,
+      "status": "tracking"
     },
     {
       "guid": "google_news:b3d15463b010358b",
@@ -972,7 +1046,9 @@
       "updated_at": "2026-12-18",
       "first_seen": "2026-12-18",
       "last_seen": "2026-12-18",
-      "search_tags": []
+      "search_tags": [],
+      "robots_blocked": false,
+      "status": "tracking"
     },
     {
       "guid": "google_news:e1da815e8172443e",
@@ -995,7 +1071,9 @@
       "updated_at": "2026-12-18",
       "first_seen": "2026-12-18",
       "last_seen": "2026-12-18",
-      "search_tags": []
+      "search_tags": [],
+      "robots_blocked": false,
+      "status": "tracking"
     },
     {
       "guid": "google_news:8312507ae863d1ac",
@@ -1018,7 +1096,9 @@
       "updated_at": "2026-12-18",
       "first_seen": "2026-12-18",
       "last_seen": "2026-12-18",
-      "search_tags": []
+      "search_tags": [],
+      "robots_blocked": false,
+      "status": "tracking"
     },
     {
       "guid": "google_news:95da389ece32edf4",
@@ -1045,7 +1125,9 @@
       "updated_at": "2026-12-18",
       "first_seen": "2026-12-18",
       "last_seen": "2026-12-18",
-      "search_tags": []
+      "search_tags": [],
+      "robots_blocked": false,
+      "status": "tracking"
     },
     {
       "guid": "google_news:66e6064fbb609eff",
@@ -1068,7 +1150,9 @@
       "updated_at": "2026-12-18",
       "first_seen": "2026-12-18",
       "last_seen": "2026-12-18",
-      "search_tags": []
+      "search_tags": [],
+      "robots_blocked": false,
+      "status": "tracking"
     },
     {
       "guid": "google_news:579994443309bf73",
@@ -1093,7 +1177,9 @@
       "updated_at": "2026-12-18",
       "first_seen": "2026-12-18",
       "last_seen": "2026-12-18",
-      "search_tags": []
+      "search_tags": [],
+      "robots_blocked": false,
+      "status": "tracking"
     },
     {
       "guid": "google_news:b0f388b25a24679a",
@@ -1116,7 +1202,9 @@
       "updated_at": "2026-12-18",
       "first_seen": "2026-12-18",
       "last_seen": "2026-12-18",
-      "search_tags": []
+      "search_tags": [],
+      "robots_blocked": false,
+      "status": "tracking"
     },
     {
       "guid": "google_news:6f3eeba99c572e63",
@@ -1139,7 +1227,9 @@
       "updated_at": "2026-12-18",
       "first_seen": "2026-12-18",
       "last_seen": "2026-12-18",
-      "search_tags": []
+      "search_tags": [],
+      "robots_blocked": false,
+      "status": "tracking"
     },
     {
       "guid": "google_news:da011eb8b3bd41a3",
@@ -1162,7 +1252,9 @@
       "updated_at": "2026-12-18",
       "first_seen": "2026-12-18",
       "last_seen": "2026-12-18",
-      "search_tags": []
+      "search_tags": [],
+      "robots_blocked": false,
+      "status": "tracking"
     },
     {
       "guid": "google_news:9f1a0bd62fbc21e9",
@@ -1185,7 +1277,9 @@
       "updated_at": "2026-12-18",
       "first_seen": "2026-12-18",
       "last_seen": "2026-12-18",
-      "search_tags": []
+      "search_tags": [],
+      "robots_blocked": false,
+      "status": "tracking"
     },
     {
       "guid": "google_news:e09f3a34d621da08",
@@ -1210,7 +1304,9 @@
       "updated_at": "2026-12-18",
       "first_seen": "2026-12-18",
       "last_seen": "2026-12-18",
-      "search_tags": []
+      "search_tags": [],
+      "robots_blocked": false,
+      "status": "tracking"
     },
     {
       "guid": "google_news:07dc8dbb8e96419b",
@@ -1233,7 +1329,9 @@
       "updated_at": "2026-12-18",
       "first_seen": "2026-12-18",
       "last_seen": "2026-12-18",
-      "search_tags": []
+      "search_tags": [],
+      "robots_blocked": false,
+      "status": "tracking"
     },
     {
       "guid": "google_news:6c4e123be8267992",
@@ -1258,7 +1356,9 @@
       "updated_at": "2026-12-18",
       "first_seen": "2026-12-18",
       "last_seen": "2026-12-18",
-      "search_tags": []
+      "search_tags": [],
+      "robots_blocked": false,
+      "status": "tracking"
     },
     {
       "guid": "google_news:0b0ae43b9f7b457d",
@@ -1281,7 +1381,9 @@
       "updated_at": "2026-12-18",
       "first_seen": "2026-12-18",
       "last_seen": "2026-12-18",
-      "search_tags": []
+      "search_tags": [],
+      "robots_blocked": false,
+      "status": "tracking"
     },
     {
       "guid": "google_news:ef51928d456490bc",
@@ -1304,7 +1406,9 @@
       "updated_at": "2026-12-18",
       "first_seen": "2026-12-18",
       "last_seen": "2026-12-18",
-      "search_tags": []
+      "search_tags": [],
+      "robots_blocked": false,
+      "status": "tracking"
     },
     {
       "guid": "google_news:29b162c7031fcccc",
@@ -1327,7 +1431,9 @@
       "updated_at": "2026-12-18",
       "first_seen": "2026-12-18",
       "last_seen": "2026-12-18",
-      "search_tags": []
+      "search_tags": [],
+      "robots_blocked": false,
+      "status": "tracking"
     },
     {
       "guid": "google_news:528bd21f202a802b",
@@ -1354,7 +1460,9 @@
       "updated_at": "2026-12-18",
       "first_seen": "2026-12-18",
       "last_seen": "2026-12-18",
-      "search_tags": []
+      "search_tags": [],
+      "robots_blocked": false,
+      "status": "tracking"
     },
     {
       "guid": "google_news:699aaf58618b468f",
@@ -1379,7 +1487,9 @@
       "updated_at": "2026-12-18",
       "first_seen": "2026-12-18",
       "last_seen": "2026-12-18",
-      "search_tags": []
+      "search_tags": [],
+      "robots_blocked": false,
+      "status": "tracking"
     },
     {
       "guid": "google_news:73c67b20bebad592",
@@ -1402,7 +1512,9 @@
       "updated_at": "2026-12-18",
       "first_seen": "2026-12-18",
       "last_seen": "2026-12-18",
-      "search_tags": []
+      "search_tags": [],
+      "robots_blocked": false,
+      "status": "tracking"
     },
     {
       "guid": "google_news:6767f8340307517c",
@@ -1425,7 +1537,9 @@
       "updated_at": "2026-12-18",
       "first_seen": "2026-12-18",
       "last_seen": "2026-12-18",
-      "search_tags": []
+      "search_tags": [],
+      "robots_blocked": false,
+      "status": "tracking"
     },
     {
       "guid": "google_news:7bb321b3af46f92c",
@@ -1458,7 +1572,9 @@
       "updated_at": "2026-12-18",
       "first_seen": "2026-12-18",
       "last_seen": "2026-12-18",
-      "search_tags": []
+      "search_tags": [],
+      "robots_blocked": false,
+      "status": "tracking"
     },
     {
       "guid": "google_news:99db10218ebd1f2b",
@@ -1485,7 +1601,9 @@
       "updated_at": "2026-12-18",
       "first_seen": "2026-12-18",
       "last_seen": "2026-12-18",
-      "search_tags": []
+      "search_tags": [],
+      "robots_blocked": false,
+      "status": "tracking"
     },
     {
       "guid": "google_news:1f3ca4bbbb0d51d1",
@@ -1508,7 +1626,9 @@
       "updated_at": "2026-12-18",
       "first_seen": "2026-12-18",
       "last_seen": "2026-12-18",
-      "search_tags": []
+      "search_tags": [],
+      "robots_blocked": false,
+      "status": "tracking"
     },
     {
       "guid": "google_news:930c1d42d64aa1f7",
@@ -1531,7 +1651,9 @@
       "updated_at": "2026-12-18",
       "first_seen": "2026-12-18",
       "last_seen": "2026-12-18",
-      "search_tags": []
+      "search_tags": [],
+      "robots_blocked": false,
+      "status": "tracking"
     },
     {
       "guid": "google_news:4d3e23b109fde683",
@@ -1554,7 +1676,9 @@
       "updated_at": "2026-12-18",
       "first_seen": "2026-12-18",
       "last_seen": "2026-12-18",
-      "search_tags": []
+      "search_tags": [],
+      "robots_blocked": false,
+      "status": "tracking"
     },
     {
       "guid": "google_news:6a69ea38305f05ad",
@@ -1577,7 +1701,9 @@
       "updated_at": "2026-12-18",
       "first_seen": "2026-12-18",
       "last_seen": "2026-12-18",
-      "search_tags": []
+      "search_tags": [],
+      "robots_blocked": false,
+      "status": "tracking"
     },
     {
       "guid": "google_news:e2a149544f7a4dcf",
@@ -1600,7 +1726,9 @@
       "updated_at": "2026-12-18",
       "first_seen": "2026-12-18",
       "last_seen": "2026-12-18",
-      "search_tags": []
+      "search_tags": [],
+      "robots_blocked": false,
+      "status": "tracking"
     },
     {
       "guid": "google_news:bef3855a2b34da26",
@@ -1625,7 +1753,9 @@
       "updated_at": "2026-12-18",
       "first_seen": "2026-12-18",
       "last_seen": "2026-12-18",
-      "search_tags": []
+      "search_tags": [],
+      "robots_blocked": false,
+      "status": "tracking"
     },
     {
       "guid": "google_news:fa6e1771d4ed5e64",
@@ -1648,7 +1778,9 @@
       "updated_at": "2026-12-18",
       "first_seen": "2026-12-18",
       "last_seen": "2026-12-18",
-      "search_tags": []
+      "search_tags": [],
+      "robots_blocked": false,
+      "status": "tracking"
     },
     {
       "guid": "google_news:6b7f67fd57498cd7",
@@ -1671,7 +1803,9 @@
       "updated_at": "2026-12-18",
       "first_seen": "2026-12-18",
       "last_seen": "2026-12-18",
-      "search_tags": []
+      "search_tags": [],
+      "robots_blocked": false,
+      "status": "tracking"
     },
     {
       "guid": "google_news:429a3310d15336df",
@@ -1694,7 +1828,9 @@
       "updated_at": "2026-12-18",
       "first_seen": "2026-12-18",
       "last_seen": "2026-12-18",
-      "search_tags": []
+      "search_tags": [],
+      "robots_blocked": false,
+      "status": "tracking"
     },
     {
       "guid": "google_news:b2a99232835eac7e",
@@ -1717,7 +1853,9 @@
       "updated_at": "2026-12-18",
       "first_seen": "2026-12-18",
       "last_seen": "2026-12-18",
-      "search_tags": []
+      "search_tags": [],
+      "robots_blocked": false,
+      "status": "tracking"
     },
     {
       "guid": "google_news:a037ec589858a1ec",
@@ -1742,7 +1880,9 @@
       "updated_at": "2026-12-18",
       "first_seen": "2026-12-18",
       "last_seen": "2026-12-18",
-      "search_tags": []
+      "search_tags": [],
+      "robots_blocked": false,
+      "status": "tracking"
     },
     {
       "guid": "google_news:d65e3625c398f37a",
@@ -1765,7 +1905,9 @@
       "updated_at": "2026-12-18",
       "first_seen": "2026-12-18",
       "last_seen": "2026-12-18",
-      "search_tags": []
+      "search_tags": [],
+      "robots_blocked": false,
+      "status": "tracking"
     },
     {
       "guid": "google_news:d947e4a9da026939",
@@ -1788,7 +1930,9 @@
       "updated_at": "2026-12-18",
       "first_seen": "2026-12-18",
       "last_seen": "2026-12-18",
-      "search_tags": []
+      "search_tags": [],
+      "robots_blocked": false,
+      "status": "tracking"
     },
     {
       "guid": "google_news:de5bd53ad6a059e7",
@@ -1811,7 +1955,9 @@
       "updated_at": "2026-12-18",
       "first_seen": "2026-12-18",
       "last_seen": "2026-12-18",
-      "search_tags": []
+      "search_tags": [],
+      "robots_blocked": false,
+      "status": "tracking"
     },
     {
       "guid": "google_news:c3cba7a5709ca34e",
@@ -1834,7 +1980,9 @@
       "updated_at": "2026-12-18",
       "first_seen": "2026-12-18",
       "last_seen": "2026-12-18",
-      "search_tags": []
+      "search_tags": [],
+      "robots_blocked": false,
+      "status": "tracking"
     },
     {
       "guid": "google_news:0516323ff460a7c3",
@@ -1859,7 +2007,9 @@
       "updated_at": "2026-12-18",
       "first_seen": "2026-12-18",
       "last_seen": "2026-12-18",
-      "search_tags": []
+      "search_tags": [],
+      "robots_blocked": false,
+      "status": "tracking"
     },
     {
       "guid": "google_news:e37fab7a3842f5c5",
@@ -1882,7 +2032,9 @@
       "updated_at": "2026-12-18",
       "first_seen": "2026-12-18",
       "last_seen": "2026-12-18",
-      "search_tags": []
+      "search_tags": [],
+      "robots_blocked": false,
+      "status": "tracking"
     },
     {
       "guid": "google_news:7abb5de391ba6883",
@@ -1905,7 +2057,9 @@
       "updated_at": "2026-12-18",
       "first_seen": "2026-12-18",
       "last_seen": "2026-12-18",
-      "search_tags": []
+      "search_tags": [],
+      "robots_blocked": false,
+      "status": "tracking"
     },
     {
       "guid": "google_news:579c56bb4b47918d",
@@ -1928,7 +2082,9 @@
       "updated_at": "2026-12-18",
       "first_seen": "2026-12-18",
       "last_seen": "2026-12-18",
-      "search_tags": []
+      "search_tags": [],
+      "robots_blocked": false,
+      "status": "tracking"
     },
     {
       "guid": "google_news:57d285d339b9e165",
@@ -1951,7 +2107,9 @@
       "updated_at": "2026-12-18",
       "first_seen": "2026-12-18",
       "last_seen": "2026-12-18",
-      "search_tags": []
+      "search_tags": [],
+      "robots_blocked": false,
+      "status": "tracking"
     },
     {
       "guid": "google_news:a1b8061733568013",
@@ -1974,7 +2132,9 @@
       "updated_at": "2026-12-18",
       "first_seen": "2026-12-18",
       "last_seen": "2026-12-18",
-      "search_tags": []
+      "search_tags": [],
+      "robots_blocked": false,
+      "status": "tracking"
     },
     {
       "guid": "google_news:2232da10c6ea5d7f",
@@ -1997,7 +2157,9 @@
       "updated_at": "2026-12-18",
       "first_seen": "2026-12-18",
       "last_seen": "2026-12-18",
-      "search_tags": []
+      "search_tags": [],
+      "robots_blocked": false,
+      "status": "tracking"
     },
     {
       "guid": "google_news:ddb308c682a09db0",
@@ -2020,7 +2182,9 @@
       "updated_at": "2026-12-18",
       "first_seen": "2026-12-18",
       "last_seen": "2026-12-18",
-      "search_tags": []
+      "search_tags": [],
+      "robots_blocked": false,
+      "status": "tracking"
     },
     {
       "guid": "google_news:71520b7a9dfb4985",
@@ -2043,7 +2207,9 @@
       "updated_at": "2026-12-18",
       "first_seen": "2026-12-18",
       "last_seen": "2026-12-18",
-      "search_tags": []
+      "search_tags": [],
+      "robots_blocked": false,
+      "status": "tracking"
     }
   ]
 }

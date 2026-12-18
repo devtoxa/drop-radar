@@ -26,6 +26,7 @@ import time
 import urllib.error
 import urllib.parse
 import urllib.request
+import urllib.robotparser
 import xml.etree.ElementTree as ET
 from datetime import date, datetime, timedelta, timezone
 from email.utils import format_datetime
@@ -35,6 +36,9 @@ ROOT = Path(__file__).resolve().parent
 KST = timezone(timedelta(hours=9))
 USER_AGENT = "DropRadar/1.0 (personal RSS aggregator; +https://github.com/devtoxa/drop_radar)"
 RETENTION_DAYS = 14
+EMPTY_DISPLAY = "추적중"  # 크롤링 가능하지만 아직 못 찾은 빈 값 표시 (? 표시)
+ROBOTS_DISPLAY = "직접 확인 필요"  # robots.txt로 막힌 항목의 빈 값 표시 (! 표시)
+ROBOTS_UA = "DropRadar"
 # 의미분석 입력용으로 저장하는 수집 내용의 길이 제한.
 # 공개 저장소 docs/data.json에 들어가므로 description+content 합쳐서 짧게 둔다.
 DESCRIPTION_MAX_CHARS = 300
@@ -175,8 +179,64 @@ def merge_content_text(existing: str, new: str, max_chars: int) -> str:
     return merged[:max_chars].rstrip() if max_chars > 0 else ""
 
 
+class RobotsDisallowedError(Exception):
+    """robots.txt가 우리 User-Agent(또는 *)에 대해 경로를 막은 경우."""
+
+
+_robots_cache: dict[str, urllib.robotparser.RobotFileParser | None] = {}
+
+
+def _fetch_robots_text(robots_url: str, timeout: int = 10) -> tuple[int, str]:
+    """robots.txt를 가져온다. (상태 코드, 본문) 반환, 네트워크 오류는 예외."""
+    req = urllib.request.Request(
+        robots_url, headers={"User-Agent": USER_AGENT,
+                             "Accept-Language": "ko-KR,ko;q=0.9"})
+    try:
+        with urllib.request.urlopen(req, timeout=timeout) as resp:
+            return resp.status, resp.read().decode("utf-8", errors="replace")
+    except urllib.error.HTTPError as e:
+        return e.code, ""
+
+
+def robots_allows(url: str) -> bool:
+    """대상 사이트 robots.txt가 이 경로의 크롤링을 허용하는지.
+
+    - 우리 User-Agent(DropRadar) 규칙을 먼저 보고, 없으면 * 규칙을 따른다
+      (urllib.robotparser가 처리).
+    - robots.txt가 없으면(404/410) 제한 없음으로 본다.
+    - 401/403이면 전체 금지로 본다.
+    - 네트워크 오류/5xx 등 못 읽으면 보수적으로 금지로 본다.
+    결과는 호스트별로 캐시한다. 차단은 우회하지 않는다.
+    """
+    parts = urllib.parse.urlsplit(url)
+    if parts.scheme not in ("http", "https") or not parts.netloc:
+        return False
+    origin = f"{parts.scheme}://{parts.netloc}"
+    if origin not in _robots_cache:
+        parser: urllib.robotparser.RobotFileParser | None = None
+        try:
+            status, text = _fetch_robots_text(origin + "/robots.txt")
+        except Exception:  # noqa: BLE001 - 못 읽으면 보수적으로 금지
+            status, text = 0, ""
+        if status == 200:
+            parser = urllib.robotparser.RobotFileParser()
+            parser.parse(text.splitlines())
+        elif status in (404, 410):
+            parser = urllib.robotparser.RobotFileParser()
+            parser.parse([])  # 제한 없음
+        # 그 외(401/403/5xx/네트워크 오류)는 parser=None -> 전체 금지
+        _robots_cache[origin] = parser
+    parser = _robots_cache[origin]
+    if parser is None:
+        return False
+    return parser.can_fetch(ROBOTS_UA, url)
+
+
 def fetch(url: str, delay: float = 0.4, timeout: int = 20) -> str:
-    """URL을 가져와 문자열로 반환. 403 등 차단은 우회하지 않고 예외를 던진다."""
+    """URL을 가져와 문자열로 반환. robots.txt 금지 경로와 403 등 차단은
+    우회하지 않고 예외를 던진다."""
+    if not robots_allows(url):
+        raise RobotsDisallowedError(f"robots.txt 금지 경로: {url}")
     if delay:
         time.sleep(delay)
     req = urllib.request.Request(url, headers={"User-Agent": USER_AGENT, "Accept-Language": "ko-KR,ko;q=0.9"})
@@ -474,6 +534,7 @@ def new_item(source, source_name, source_id, title, url, start=None, end=None,
         "merged_guids": [],
         "merged_titles": [],
         "search_tags": [],  # 의미분석이 채우는 검색용 태그 (최대 8개)
+        "robots_blocked": False,
         "updated_at": None,
     }
 
@@ -742,6 +803,7 @@ def collect_google_news(cfg: dict, existing: dict, today: date) -> list[dict]:
             prize = extract_prize_name(f"{title} {description}")
             old = existing.get(guid)
             content = ""
+            robots_blocked = bool(old.get("robots_blocked")) if old else False
             if old:
                 start = start or parse_date(old.get("start_date") or "")
                 end = end or parse_date(old.get("end_date") or "")
@@ -763,11 +825,16 @@ def collect_google_news(cfg: dict, existing: dict, today: date) -> list[dict]:
                     prize = prize or extract_prize_name(article)
                     content = merge_content_text(
                         content, content_excerpt(article), CONTENT_MAX_CHARS)
+                except RobotsDisallowedError:
+                    # robots로 막힌 항목은 억지로 채우지 않고 직접 확인 필요로 남긴다.
+                    robots_blocked = True
+                    log(f"[google_news] robots.txt 금지로 원본을 열지 않음 {link[:80]}")
                 except Exception as e:  # noqa: BLE001 - 원본 실패는 무시
                     log(f"[google_news] 원본 추출 실패 {link[:80]}: {e}")
             item = new_item("google_news", f"구글 뉴스({source_name})", "", title, link,
                             start, end, announce, prize=prize, default_category="etc",
                             description=description, content=content)
+            item["robots_blocked"] = robots_blocked
             items.append(item)
             count += 1
         log(f"[google_news] '{query}': {count}건")
@@ -1111,6 +1178,7 @@ def merge_group(items: list[dict]) -> dict:
             if tag not in search_tags:
                 search_tags.append(tag)
     rep["search_tags"] = search_tags[:8]
+    rep["robots_blocked"] = any(i.get("robots_blocked") for i in items)
     first_seen = [i["first_seen"] for i in items if i.get("first_seen")]
     if first_seen:
         rep["first_seen"] = min(first_seen)
@@ -1209,6 +1277,22 @@ def dedupe_items(items: list[dict]) -> tuple[list[dict], list[list[dict]]]:
     return deduped, dup_groups
 
 
+def item_status(item: dict) -> str:
+    """앱 표시용 상태: robots_blocked(!) / tracking(?) / complete."""
+    if item.get("robots_blocked"):
+        return "robots_blocked"
+    if not (item.get("start_date") and item.get("end_date")
+            and item.get("announce_date")
+            and (item.get("prize_name") or item.get("prize"))):
+        return "tracking"
+    return "complete"
+
+
+def empty_display(item: dict) -> str:
+    """빈 날짜/상품명 표시 문구. robots 차단이면 직접 확인 필요, 아니면 추적중."""
+    return ROBOTS_DISPLAY if item.get("robots_blocked") else EMPTY_DISPLAY
+
+
 def ensure_item_fields(item: dict) -> dict:
     """기존 아카이브 항목에 event_name/prize_name/merged_guids/updated_at을 채운다."""
     item = dict(item)
@@ -1228,6 +1312,8 @@ def ensure_item_fields(item: dict) -> dict:
         if tag and tag not in seen_tags:
             seen_tags.append(tag)
     item["search_tags"] = seen_tags[:8]
+    item["robots_blocked"] = bool(item.get("robots_blocked"))
+    item["status"] = item_status(item)
     item["updated_at"] = (item.get("updated_at") or item.get("last_seen")
                           or item.get("first_seen"))
     return item
@@ -1382,11 +1468,11 @@ def feed_guids(items: list[dict], today: date) -> set[str]:
 
 def item_description(item: dict) -> str:
     lines = [
-        f"이벤트명: {item.get('event_name') or item.get('title') or '추적중'}",
-        f"시작일: {item.get('start_date') or '추적중'}",
-        f"종료일: {item.get('end_date') or '추적중'}",
-        f"발표일: {item.get('announce_date') or '추적중'}",
-        f"경품명: {item.get('prize_name') or item.get('prize') or '추적중'}",
+        f"이벤트명: {item.get('event_name') or item.get('title') or empty_display(item)}",
+        f"시작일: {item.get('start_date') or empty_display(item)}",
+        f"종료일: {item.get('end_date') or empty_display(item)}",
+        f"발표일: {item.get('announce_date') or empty_display(item)}",
+        f"경품명: {item.get('prize_name') or item.get('prize') or empty_display(item)}",
         f"출처: {item.get('source', '')}",
     ]
     if item.get("tags"):
@@ -1428,14 +1514,17 @@ def build_rss(items: list[dict], title: str, link: str, description: str, now: d
         ET.SubElement(node, "description").text = item_description(item)
         ET.SubElement(node, "category").text = CATEGORIES.get(item.get("category", "etc"), "기타")
         ET.SubElement(node, f"{{{DROPRADAR_NS}}}eventName").text = (
-            item.get("event_name") or item.get("title") or "추적중")
-        ET.SubElement(node, f"{{{DROPRADAR_NS}}}startDate").text = item.get("start_date") or "추적중"
-        ET.SubElement(node, f"{{{DROPRADAR_NS}}}endDate").text = item.get("end_date") or "추적중"
-        ET.SubElement(node, f"{{{DROPRADAR_NS}}}announceDate").text = item.get("announce_date") or "추적중"
+            item.get("event_name") or item.get("title") or empty_display(item))
+        ET.SubElement(node, f"{{{DROPRADAR_NS}}}startDate").text = item.get("start_date") or empty_display(item)
+        ET.SubElement(node, f"{{{DROPRADAR_NS}}}endDate").text = item.get("end_date") or empty_display(item)
+        ET.SubElement(node, f"{{{DROPRADAR_NS}}}announceDate").text = item.get("announce_date") or empty_display(item)
         ET.SubElement(node, f"{{{DROPRADAR_NS}}}prizeName").text = (
-            item.get("prize_name") or item.get("prize") or "추적중")
+            item.get("prize_name") or item.get("prize") or empty_display(item))
         ET.SubElement(node, f"{{{DROPRADAR_NS}}}searchTags").text = (
             ", ".join(item.get("search_tags") or []))
+        ET.SubElement(node, f"{{{DROPRADAR_NS}}}robotsBlocked").text = (
+            "true" if item.get("robots_blocked") else "false")
+        ET.SubElement(node, f"{{{DROPRADAR_NS}}}status").text = item_status(item)
     ET.indent(rss, space="  ")
     return ET.tostring(rss, encoding="utf-8", xml_declaration=True)
 

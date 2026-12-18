@@ -248,7 +248,7 @@ class ContentInputTest(unittest.TestCase):
         self.assertIn("다른 키", system)
         self.assertIn("마크다운", system)
         # 빈 값 표시 문구는 모델이 내지 말고 null로 두라고 명시한다
-        self.assertIn('"미정", "추적중" 같은 문구를 값에 넣지 말고', system)
+        self.assertIn('"미정", "추적중", "직접 확인 필요" 같은 문구를 값에 넣지 말고', system)
         prompt = enrich.build_prompt(make("테스트 경품 이벤트"), TODAY)
         self.assertIn("RSS 컬럼 값", prompt)
         self.assertIn("null이다", prompt)
