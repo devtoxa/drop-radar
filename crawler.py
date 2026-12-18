@@ -35,6 +35,10 @@ ROOT = Path(__file__).resolve().parent
 KST = timezone(timedelta(hours=9))
 USER_AGENT = "DropRadar/1.0 (personal RSS aggregator; +https://github.com/devtoxa/drop-radar)"
 RETENTION_DAYS = 14
+# 의미분석 입력용으로 저장하는 수집 내용의 길이 제한.
+# 공개 저장소 docs/data.json에 들어가므로 description+content 합쳐서 짧게 둔다.
+DESCRIPTION_MAX_CHARS = 300
+CONTENT_MAX_CHARS = 800  # description과 합친 상한
 DROPRADAR_NS = "https://devtoxa.github.io/drop-radar/ns"
 ATOM_NS = "http://www.w3.org/2005/Atom"
 ET.register_namespace("dropradar", DROPRADAR_NS)
@@ -82,9 +86,76 @@ def log(msg: str) -> None:
 
 
 def clean_text(raw: str) -> str:
-    text = re.sub(r"<(script|style)[^>]*>.*?</\1>", " ", raw, flags=re.S | re.I)
+    text = re.sub(r"<(script|style)[^>]*>.*?</\1>", " ", raw or "", flags=re.S | re.I)
     text = re.sub(r"<[^>]+>", " ", text)
     return re.sub(r"\s+", " ", html.unescape(text)).strip()
+
+
+# 본문 발췌에서 찾을 신호: 날짜 표기와 기간/경품/발표 키워드.
+_EXCERPT_KEYWORD_RE = re.compile(
+    r"\d{4}\s*[.\-/년]\s*\d{1,2}\s*[.\-/월]\s*\d{1,2}"
+    r"|\d{1,2}\s*월\s*\d{1,2}\s*일"
+    r"|응모\s*기간|참여\s*기간|이벤트\s*기간|행사\s*기간|진행\s*기간"
+    r"|당첨자?\s*발표|발표일|마감|경품|증정|추첨|응모|당첨"
+)
+
+
+def content_excerpt(text: str, max_chars: int = CONTENT_MAX_CHARS) -> str:
+    """본문에서 날짜/경품 키워드 주변만 발췌한다 (의미분석 입력용).
+
+    전체 본문을 저장하지 않고 신호 주변 구간만 이어 붙여 max_chars 이내로
+    줄인다. 키워드가 없으면 빈 문자열.
+    """
+    text = re.sub(r"\s+", " ", text or "").strip()
+    if not text or max_chars <= 0:
+        return ""
+    windows: list[tuple[int, int]] = []
+    for m in _EXCERPT_KEYWORD_RE.finditer(text):
+        start = max(0, m.start() - 90)
+        end = min(len(text), m.end() + 90)
+        if windows and start <= windows[-1][1]:
+            windows[-1] = (windows[-1][0], max(windows[-1][1], end))
+        else:
+            windows.append((start, end))
+    parts: list[str] = []
+    total = 0
+    for start, end in windows:
+        part = text[start:end].strip()
+        if not part or any(part in kept for kept in parts):
+            continue
+        sep = 3 if parts else 0  # " … "
+        if total + sep + len(part) > max_chars:
+            room = max_chars - total - sep
+            if room >= 40:  # 너무 짧게 잘린 조각은 버린다
+                parts.append(part[:room].rstrip())
+            break
+        parts.append(part)
+        total += sep + len(part)
+    return " … ".join(parts)
+
+
+def trim_description_content(description: str, content: str) -> tuple[str, str]:
+    """description/content를 정리하고 합쳐서 CONTENT_MAX_CHARS 이내로 줄인다."""
+    description = re.sub(r"\s+", " ", description or "").strip()[:DESCRIPTION_MAX_CHARS]
+    content = re.sub(r"\s+", " ", content or "").strip()
+    room = max(0, CONTENT_MAX_CHARS - len(description))
+    return description, content[:room].rstrip()
+
+
+def merge_content_text(existing: str, new: str, max_chars: int) -> str:
+    """두 내용 텍스트를 합집합으로 병합한다 (중복 조각 제거, 길이 제한 유지)."""
+    parts: list[str] = []
+    for text in (existing or "", new or ""):
+        for part in text.split(" … "):
+            part = part.strip()
+            if not part:
+                continue
+            if any(part in kept for kept in parts):
+                continue
+            parts = [kept for kept in parts if kept not in part]
+            parts.append(part)
+    merged = " … ".join(parts)
+    return merged[:max_chars].rstrip() if max_chars > 0 else ""
 
 
 def fetch(url: str, delay: float = 0.4, timeout: int = 20) -> str:
@@ -329,9 +400,11 @@ def is_excluded(title: str) -> bool:
 
 
 def new_item(source, source_name, source_id, title, url, start=None, end=None,
-             announce=None, prize="", default_category="etc", extra_tags_text=""):
+             announce=None, prize="", default_category="etc", extra_tags_text="",
+             description="", content=""):
     title = re.sub(r"\s*\(새 창\)\s*$", "", title).strip()
     prize = (prize or "").strip()
+    description, content = trim_description_content(description, content)
     return {
         "guid": make_guid(source, source_id, url),
         "title": title,
@@ -346,6 +419,8 @@ def new_item(source, source_name, source_id, title, url, start=None, end=None,
         "prize_name": prize,
         "category": classify(title, prize, default_category),
         "tags": make_tags(title, extra_tags_text),
+        "description": description,
+        "content": content,
         "merged_guids": [],
         "merged_titles": [],
         "updated_at": None,
@@ -388,19 +463,30 @@ def collect_danawa(cfg: dict, existing: dict, today: date) -> list[dict]:
             break
         items.extend(page_items)
         log(f"[danawa] page {page}: {len(page_items)}건")
-    # 상세 페이지에서 경품 추출 (이미 아카이브에 경품이 있으면 건너뜀)
+    # 상세 페이지에서 경품과 내용 발췌를 추출한다.
+    # 이미 아카이브에 경품과 내용이 모두 있으면 상세 fetch를 건너뛴다.
     for item in items:
         old = existing.get(item["guid"])
-        if old and old.get("prize"):
-            item["prize"] = old["prize"]
-            item["category"] = classify(item["title"], item["prize"], "pc-it")
+        if old:
+            item["description"], item["content"] = trim_description_content(
+                old.get("description", ""), old.get("content", ""))
+            if old.get("prize"):
+                item["prize"] = old["prize"]
+                item["prize_name"] = old.get("prize_name") or old["prize"]
+                item["category"] = classify(item["title"], item["prize"], "pc-it")
+        if item["prize"] and item["content"]:
             continue
         try:
             detail = fetch(item["url"], delay=delay)
-            prize = extract_danawa_prize(detail)
-            if prize:
-                item["prize"] = prize
-                item["category"] = classify(item["title"], prize, "pc-it")
+            if not item["prize"]:
+                prize = extract_danawa_prize(detail)
+                if prize:
+                    item["prize"] = prize
+                    item["prize_name"] = prize
+                    item["category"] = classify(item["title"], prize, "pc-it")
+            if not item["content"]:
+                item["description"], item["content"] = trim_description_content(
+                    item["description"], content_excerpt(clean_text(detail)))
         except Exception as e:  # noqa: BLE001 - 한 건 실패해도 계속
             log(f"[danawa] 상세 실패 {item['url']}: {e}")
     return [i for i in items if not is_excluded(i["title"])]
@@ -472,7 +558,8 @@ def parse_quasarzone_detail(detail_html: str, post_id: str, url: str, today: dat
     announce = parse_korean_date(fields.get("당첨자발표", ""), today)
     prize = fields.get("경품", "")[:300]
     return new_item("quasarzone", "퀘이사존", post_id, title, url, start, end, announce,
-                    prize=prize, default_category="pc-it")
+                    prize=prize, default_category="pc-it",
+                    content=content_excerpt(text))
 
 
 # ---------------------------------------------------------------- 컴퓨존
@@ -502,7 +589,9 @@ def collect_compuzone(cfg: dict, existing: dict, today: date) -> list[dict]:
         if old and old.get("title"):
             item = new_item("compuzone", "컴퓨존", event_no, old["title"], url, start, end,
                             parse_date(old.get("announce_date") or ""), prize=old.get("prize", ""),
-                            default_category="pc-it", extra_tags_text=" ".join(old.get("tags", [])))
+                            default_category="pc-it", extra_tags_text=" ".join(old.get("tags", [])),
+                            description=old.get("description", ""),
+                            content=old.get("content", ""))
             item["tags"] = old.get("tags", item["tags"])
             items.append(item)
             continue
@@ -541,7 +630,8 @@ def parse_compuzone_detail(detail_html: str, event_no: str, url: str, start, end
     if m:
         announce = parse_date(m.group(1))
     item = new_item("compuzone", "컴퓨존", event_no, title, url, start, end, announce,
-                    default_category="pc-it", extra_tags_text=rule)
+                    default_category="pc-it", extra_tags_text=rule,
+                    content=content_excerpt(text))
     if rule and "후기" in rule and "구매필요" not in item["tags"]:
         item["tags"].append("구매필요")
     if rule and "구매왕" in rule and "구매필요" not in item["tags"]:
@@ -597,12 +687,17 @@ def collect_google_news(cfg: dict, existing: dict, today: date) -> list[dict]:
             start, end, announce = extract_event_dates(f"{title} {description}", today)
             prize = extract_prize_name(f"{title} {description}")
             old = existing.get(guid)
+            content = ""
             if old:
                 start = start or parse_date(old.get("start_date") or "")
                 end = end or parse_date(old.get("end_date") or "")
                 announce = announce or parse_date(old.get("announce_date") or "")
                 prize = prize or old.get("prize", "")
-            # 날짜/경품이 비어 있으면 원본 기사를 열어 본문에서 추출한다.
+                content = old.get("content", "")
+                if not description:
+                    description = old.get("description", "")
+            # 날짜/경품이 비어 있으면 원본 기사를 열어 본문에서 추출하고,
+            # 키워드 주변 발췌를 의미분석 입력용 content로 저장한다.
             if fetch_original and original_budget > 0 and (end is None or announce is None or not prize):
                 original_budget -= 1
                 try:
@@ -612,10 +707,13 @@ def collect_google_news(cfg: dict, existing: dict, today: date) -> list[dict]:
                     end = end or a_end
                     announce = announce or a_announce
                     prize = prize or extract_prize_name(article)
+                    content = merge_content_text(
+                        content, content_excerpt(article), CONTENT_MAX_CHARS)
                 except Exception as e:  # noqa: BLE001 - 원본 실패는 무시
                     log(f"[google_news] 원본 추출 실패 {link[:80]}: {e}")
             item = new_item("google_news", f"구글 뉴스({source_name})", "", title, link,
-                            start, end, announce, prize=prize, default_category="etc")
+                            start, end, announce, prize=prize, default_category="etc",
+                            description=description, content=content)
             items.append(item)
             count += 1
         log(f"[google_news] '{query}': {count}건")
@@ -902,11 +1000,15 @@ def _title_score(title: str) -> float:
 
 def _representative_key(item: dict) -> tuple:
     source_priority = 2 if item.get("source_key") == "danawa" else 1
-    return (_filled_count(item), source_priority, _title_score(item.get("title", "")))
+    content_len = len(item.get("description") or "") + len(item.get("content") or "")
+    return (_filled_count(item), source_priority,
+            min(content_len, CONTENT_MAX_CHARS) / CONTENT_MAX_CHARS,
+            _title_score(item.get("title", "")))
 
 
 CONTENT_FIELDS = ("title", "event_name", "url", "source", "start_date", "end_date",
-                  "announce_date", "prize", "prize_name", "category", "tags")
+                  "announce_date", "prize", "prize_name", "category", "tags",
+                  "description", "content")
 
 
 def merge_group(items: list[dict]) -> dict:
@@ -928,6 +1030,14 @@ def merge_group(items: list[dict]) -> dict:
     title_pool = danawa_items or items
     rep["title"] = max(title_pool, key=lambda i: _title_score(i.get("title", "")))["title"]
     rep["event_name"] = rep["title"]
+    # 수집 내용은 묶음 전체에서 합집합으로 모아 유실 없이 유지한다.
+    description = ""
+    content = ""
+    for item in ranked:
+        description = merge_content_text(
+            description, item.get("description", ""), DESCRIPTION_MAX_CHARS)
+        content = merge_content_text(content, item.get("content", ""), CONTENT_MAX_CHARS)
+    rep["description"], rep["content"] = trim_description_content(description, content)
     rep["prize_name"] = rep.get("prize_name") or rep.get("prize", "")
     rep["prize"] = rep.get("prize") or rep["prize_name"]
     if rep.get("category") in (None, "", "etc"):
@@ -1045,6 +1155,8 @@ def ensure_item_fields(item: dict) -> dict:
     item["event_name"] = item.get("event_name") or item.get("title", "")
     item["prize_name"] = item.get("prize_name") or item.get("prize", "")
     item["prize"] = item.get("prize") or item["prize_name"]
+    item["description"], item["content"] = trim_description_content(
+        item.get("description") or "", item.get("content") or "")
     item["merged_guids"] = sorted(set(item.get("merged_guids", [])) - {item.get("guid")})
     item["merged_titles"] = [t for t in item.get("merged_titles", [])
                              if t and t != item.get("title")][:30]
@@ -1101,6 +1213,14 @@ def _update_in_place(old: dict, new: dict, today: date, same_guid: bool) -> dict
             if tag not in tags:
                 tags.append(tag)
         updated["tags"] = tags
+    # 수집 내용은 새 수집분과 합집합으로 병합해 유실 없이 누적한다.
+    description = merge_content_text(
+        updated.get("description", ""), new.get("description", ""),
+        DESCRIPTION_MAX_CHARS)
+    content = merge_content_text(
+        updated.get("content", ""), new.get("content", ""), CONTENT_MAX_CHARS)
+    updated["description"], updated["content"] = trim_description_content(
+        description, content)
     updated["event_name"] = updated.get("title", "")
     merged_guids = set(updated.get("merged_guids", [])) | set(new.get("merged_guids", []))
     if new.get("guid") and new["guid"] != updated["guid"]:
@@ -1179,10 +1299,10 @@ def in_feed(item: dict, today: date) -> bool:
 def item_description(item: dict) -> str:
     lines = [
         f"이벤트명: {item.get('event_name') or item.get('title') or '미정'}",
-        f"시작일: {item.get('start_date') or '미정'}",
-        f"종료일: {item.get('end_date') or '미정'}",
-        f"발표일: {item.get('announce_date') or '미정'}",
-        f"경품명: {item.get('prize_name') or item.get('prize') or '미정'}",
+        f"시작일: {item.get('start_date') or '추적중'}",
+        f"종료일: {item.get('end_date') or '추적중'}",
+        f"발표일: {item.get('announce_date') or '추적중'}",
+        f"경품명: {item.get('prize_name') or item.get('prize') or '추적중'}",
         f"출처: {item.get('source', '')}",
     ]
     if item.get("tags"):
@@ -1215,11 +1335,11 @@ def build_rss(items: list[dict], title: str, link: str, description: str, now: d
         ET.SubElement(node, "category").text = CATEGORIES.get(item.get("category", "etc"), "기타")
         ET.SubElement(node, f"{{{DROPRADAR_NS}}}eventName").text = (
             item.get("event_name") or item.get("title") or "미정")
-        ET.SubElement(node, f"{{{DROPRADAR_NS}}}startDate").text = item.get("start_date") or "미정"
-        ET.SubElement(node, f"{{{DROPRADAR_NS}}}endDate").text = item.get("end_date") or "미정"
-        ET.SubElement(node, f"{{{DROPRADAR_NS}}}announceDate").text = item.get("announce_date") or "미정"
+        ET.SubElement(node, f"{{{DROPRADAR_NS}}}startDate").text = item.get("start_date") or "추적중"
+        ET.SubElement(node, f"{{{DROPRADAR_NS}}}endDate").text = item.get("end_date") or "추적중"
+        ET.SubElement(node, f"{{{DROPRADAR_NS}}}announceDate").text = item.get("announce_date") or "추적중"
         ET.SubElement(node, f"{{{DROPRADAR_NS}}}prizeName").text = (
-            item.get("prize_name") or item.get("prize") or "미정")
+            item.get("prize_name") or item.get("prize") or "추적중")
     ET.indent(rss, space="  ")
     return ET.tostring(rss, encoding="utf-8", xml_declaration=True)
 

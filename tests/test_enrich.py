@@ -23,6 +23,7 @@ def make(title="롯데칠성 경품 행사…이달 28일까지", **kw):
         "source_key": "google_news", "start_date": None, "end_date": None,
         "announce_date": None, "prize": "", "prize_name": "",
         "category": "etc", "tags": [], "merged_titles": [],
+        "description": "", "content": "",
         "first_seen": "2026-12-18", "last_seen": "2026-12-18",
     }
     item.update(kw)
@@ -147,6 +148,83 @@ class EnrichItemsTest(unittest.TestCase):
         item = make(start_date="2026-12-18", end_date="2026-12-24",
                     announce_date="2026-12-28", prize_name="네이버페이")
         self.assertFalse(enrich.needs_enrichment(item))
+
+
+class ContentInputTest(unittest.TestCase):
+    """수집 내용(description/content)이 의미분석 입력에 포함되는지."""
+
+    def test_item_text_includes_description_and_content(self):
+        item = make("테스트 경품 이벤트",
+                    description="RSS 설명 문장입니다.",
+                    content="응모 기간은 12월 28일까지, 경품은 네이버페이입니다.")
+        text = enrich.item_text(item)
+        self.assertIn("테스트 경품 이벤트", text)
+        self.assertIn("RSS 설명 문장입니다.", text)
+        self.assertIn("네이버페이", text)
+
+    def test_item_text_dedupes_and_limits_length(self):
+        item = make("테스트 경품 이벤트",
+                    description="테스트 경품 이벤트",
+                    content="내" * 3000)
+        text = enrich.item_text(item)
+        self.assertEqual(text.count("테스트 경품 이벤트"), 1)
+        self.assertLessEqual(len(text),
+                             enrich.MAX_TITLES_CHARS + enrich.MAX_CONTENT_CHARS + 2)
+
+    def test_content_change_makes_item_reanalyzable(self):
+        item = make("테스트 경품 이벤트")
+        item["semantic_hash"] = enrich.semantic_hash(item)
+        self.assertFalse(enrich.needs_enrichment(item))
+        # 다음 수집에서 내용이 채워지면 해시가 바뀌어 재분석 대상이 된다
+        item["content"] = "응모 기간은 12월 28일까지입니다."
+        self.assertTrue(enrich.needs_enrichment(item))
+
+    def test_evidence_can_come_from_content_only(self):
+        item = make("테스트 경품 이벤트",
+                    content="응모 기간은 12월 18일부터 12월 28일까지이며 "
+                            "경품은 네이버페이 1만원권, 당첨자 발표는 12월 30일입니다.")
+        accepted = enrich.validate_result(
+            {"start_date": "2026-12-18", "end_date": "2026-12-28",
+             "announce_date": "2026-12-30", "prize_name": "네이버페이 1만원권"},
+            item, TODAY)
+        self.assertEqual(accepted, {
+            "start_date": "2026-12-18", "end_date": "2026-12-28",
+            "announce_date": "2026-12-30", "prize_name": "네이버페이 1만원권"})
+
+    def test_prompt_mentions_title_and_content(self):
+        item = make("테스트 경품 이벤트", content="본문 발췌 내용")
+        prompt = enrich.build_prompt(item, TODAY)
+        self.assertIn("제목과 내용", prompt)
+        self.assertIn("본문 발췌 내용", prompt)
+        self.assertIn("제목과 내용", enrich.SYSTEM_PROMPT)
+
+    def test_prompt_specifies_rss_columns_and_null_for_empty(self):
+        system = enrich.SYSTEM_PROMPT
+        for token in ("start_date", "end_date", "announce_date", "prize_name",
+                      "시작일", "종료일", "발표일", "경품명",
+                      "응모 마감일", "당첨자 발표일", "YYYY-MM-DD", "null"):
+            self.assertIn(token, system)
+        self.assertIn("다른 키", system)
+        self.assertIn("마크다운", system)
+        # 빈 값 표시 문구는 모델이 내지 말고 null로 두라고 명시한다
+        self.assertIn('"미정", "추적중" 같은 문구를 값에 넣지 말고', system)
+        prompt = enrich.build_prompt(make("테스트 경품 이벤트"), TODAY)
+        self.assertIn("RSS 컬럼 값", prompt)
+        self.assertIn("null이다", prompt)
+
+    def test_placeholder_values_rejected_by_validation(self):
+        item = make("추적중 미정 경품 이벤트 12월 28일까지")
+        for bad in ("미정", "추적중", "추적중입니다", "미정이에요"):
+            self.assertEqual(
+                enrich.validate_result({"prize_name": bad}, item, TODAY), {},
+                bad)
+        # 날짜 필드에 표시 문구가 와도 형식 검증에서 거부된다
+        self.assertEqual(
+            enrich.validate_result(
+                {"start_date": "추적중", "end_date": "미정",
+                 "announce_date": "추적중", "prize_name": "추적중"},
+                item, TODAY),
+            {})
 
 
 if __name__ == "__main__":

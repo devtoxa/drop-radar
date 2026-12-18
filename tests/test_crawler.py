@@ -183,10 +183,10 @@ class ColumnTest(unittest.TestCase):
         desc = crawler.item_description(item)
         lines = desc.splitlines()
         self.assertEqual(lines[0], "이벤트명: 테스트 경품 이벤트")
-        self.assertEqual(lines[1], "시작일: 미정")
-        self.assertEqual(lines[2], "종료일: 미정")
-        self.assertEqual(lines[3], "발표일: 미정")
-        self.assertEqual(lines[4], "경품명: 미정")
+        self.assertEqual(lines[1], "시작일: 추적중")
+        self.assertEqual(lines[2], "종료일: 추적중")
+        self.assertEqual(lines[3], "발표일: 추적중")
+        self.assertEqual(lines[4], "경품명: 추적중")
         self.assertTrue(lines[5].startswith("출처: "))
 
     def test_namespace_elements_and_name_fields(self):
@@ -203,7 +203,7 @@ class ColumnTest(unittest.TestCase):
         ns = {"dropradar": crawler.DROPRADAR_NS}
         node = root.find("./channel/item")
         self.assertEqual(node.findtext("dropradar:eventName", namespaces=ns), "테스트 이벤트")
-        self.assertEqual(node.findtext("dropradar:startDate", namespaces=ns), "미정")
+        self.assertEqual(node.findtext("dropradar:startDate", namespaces=ns), "추적중")
         self.assertEqual(node.findtext("dropradar:prizeName", namespaces=ns), "상품권")
 
     def test_prune_disabled_sources(self):
@@ -368,6 +368,114 @@ class InPlaceUpdateTest(unittest.TestCase):
         merged = crawler.merge_items({"google_news:rep": rep}, collected, TODAY)
         self.assertEqual(len(merged), 1)
         self.assertIn("google_news:brand-new", merged["google_news:rep"]["merged_guids"])
+
+
+class ContentTest(unittest.TestCase):
+    """수집 내용(description/content) 저장·병합 테스트."""
+
+    def test_new_item_stores_description_and_content_within_limit(self):
+        item = crawler.new_item(
+            "google_news", "구글 뉴스(X)", "", "테스트 경품 이벤트",
+            "https://example.com/a", description="설" * 500,
+            content="내" * 900)
+        self.assertLessEqual(len(item["description"]),
+                             crawler.DESCRIPTION_MAX_CHARS)
+        self.assertLessEqual(len(item["description"]) + len(item["content"]),
+                             crawler.CONTENT_MAX_CHARS)
+
+    def test_content_excerpt_keeps_keyword_windows_only(self):
+        filler = "관련 없는 문장입니다. " * 60
+        text = (filler + "응모 기간은 2026년 12월 18일부터 12월 28일까지이며 "
+                "경품은 네이버페이 1만원권입니다. 당첨자 발표는 12월 30일입니다. "
+                + filler)
+        excerpt = crawler.content_excerpt(text)
+        self.assertIn("네이버페이 1만원권", excerpt)
+        self.assertIn("12월 30일", excerpt)
+        self.assertLess(len(excerpt), len(text) // 2)
+        self.assertLessEqual(len(excerpt), crawler.CONTENT_MAX_CHARS)
+        self.assertEqual(crawler.content_excerpt("아무 신호도 없는 글"), "")
+
+    def test_ensure_item_fields_defaults_description_content(self):
+        item = crawler.ensure_item_fields(make())
+        self.assertEqual(item["description"], "")
+        self.assertEqual(item["content"], "")
+
+    def test_merge_group_unions_content(self):
+        a = make_google("롯데칠성, 칠성몰서 크리스마스 경품 행사", "google_news:a",
+                        end="2026-12-28")
+        a["description"] = "칠성몰 크리스마스 행사 설명"
+        a["content"] = "응모 기간 12월 28일까지"
+        b = make_google("롯데칠성음료, 칠성몰서 크리스마스 경품 행사", "google_news:b",
+                        end="2026-12-28")
+        b["content"] = "경품은 네이버페이 1만원권 … 응모 기간 12월 28일까지"
+        deduped, _ = crawler.dedupe_items([a, b])
+        self.assertEqual(len(deduped), 1)
+        rep = deduped[0]
+        self.assertIn("칠성몰 크리스마스 행사 설명", rep["description"])
+        self.assertIn("네이버페이 1만원권", rep["content"])
+        self.assertIn("12월 28일까지", rep["content"])
+        self.assertLessEqual(len(rep["description"]) + len(rep["content"]),
+                             crawler.CONTENT_MAX_CHARS)
+
+    def test_update_in_place_adds_content_without_losing_existing(self):
+        existing = {"danawa:abc": {**make(first_seen="2026-12-10"),
+                                   "description": "기존 설명",
+                                   "content": "기존 발췌 응모 기간"}}
+        collected = [{k: v for k, v in make().items()
+                      if k not in ("first_seen", "last_seen")}]
+        collected[0]["description"] = "새 설명"
+        collected[0]["content"] = "새 발췌 경품 네이버페이"
+        merged = crawler.merge_items(existing, collected, TODAY)
+        item = merged["danawa:abc"]
+        self.assertIn("기존 설명", item["description"])
+        self.assertIn("새 설명", item["description"])
+        self.assertIn("기존 발췌", item["content"])
+        self.assertIn("새 발췌", item["content"])
+
+    def test_google_news_stores_description_and_article_excerpt(self):
+        rss = """<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0"><channel>
+<item><title>테스트 경품 이벤트 응모 - 테스트뉴스</title>
+<link>https://example.com/article</link>
+<source>테스트뉴스</source>
+<description>테스트 경품 이벤트 응모 안내입니다.</description></item>
+</channel></rss>"""
+        article = ("<html><body><p>" + "본문 앞부분입니다. " * 30 +
+                   "응모 기간은 12월 18일부터 12월 28일까지, 경품은 "
+                   "네이버페이 1만원권이며 당첨자 발표는 12월 30일입니다." +
+                   " 뒷부분입니다." * 30 + "</p></body></html>")
+        original_fetch = crawler.fetch
+        crawler.fetch = lambda url, **kw: rss if "news.google.com" in url else article
+        try:
+            items = crawler.collect_google_news(
+                {"queries": ["경품 이벤트"], "delay": 0, "fetch_original": True,
+                 "max_original_fetches": 5, "original_delay": 0},
+                {}, TODAY)
+        finally:
+            crawler.fetch = original_fetch
+        self.assertEqual(len(items), 1)
+        self.assertIn("응모 안내", items[0]["description"])
+        self.assertIn("네이버페이 1만원권", items[0]["content"])
+        self.assertLessEqual(
+            len(items[0]["description"]) + len(items[0]["content"]),
+            crawler.CONTENT_MAX_CHARS)
+
+    def test_danawa_stores_detail_excerpt(self):
+        list_html = """<table><tr><td>진행중</td><td>주최</td><td>이벤트</td>
+<td>테스트 경품 이벤트</td><td>2026-12-18 ~ 2026-12-28</td>
+<td>2026-12-30</td><td><a href="/event/123">보기</a></td></tr></table>"""
+        detail_html = ("<html><body>ㆍ 경품 네이버페이 1만원권 ㆍ 응모기간 "
+                       "2026-12-18 ~ 2026-12-28 당첨자발표일 2026-12-30</body></html>")
+        original_fetch = crawler.fetch
+        crawler.fetch = lambda url, **kw: list_html if "lists" in url else detail_html
+        try:
+            items = crawler.collect_danawa(
+                {"max_pages": 1, "delay": 0}, {}, TODAY)
+        finally:
+            crawler.fetch = original_fetch
+        self.assertEqual(len(items), 1)
+        self.assertIn("네이버페이", items[0]["prize"])
+        self.assertIn("네이버페이 1만원권", items[0]["content"])
 
 
 if __name__ == "__main__":

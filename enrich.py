@@ -6,13 +6,16 @@ docs/data.json 아카이브에서 시작일/종료일/발표일/경품명이 비
 프롬프트로 돌려 RSS 구조 JSON을 뽑는다. API가 아니라 모델 파일을 한 번
 다운로드해 캐시에서 재사용하므로 비용이 들지 않는다.
 
+분석 입력은 제목만이 아니라 수집 때 저장한 RSS 설명(description)과
+원본 본문 발췌(content)까지 포함한다.
+
 환각 방지:
-- 모델이 낸 날짜는 원문(제목들)에 월/일 숫자나 상대 표현(연말/크리스마스/
+- 모델이 낸 날짜는 원문(제목과 내용)에 월/일 숫자나 상대 표현(연말/크리스마스/
   이달 말 등) 근거가 있을 때만 채택한다.
 - 형식(YYYY-MM-DD)·범위(기준일 -1년 ~ +2년, 시작<=종료)를 검증한다.
 - 경품명은 원문에 부분 문자열로 존재할 때만 채택한다.
 - 기존 값은 덮지 않고 빈 칸만 채운다.
-- semantic_hash(제목 해시)가 같은 항목은 다시 분석하지 않는다.
+- semantic_hash(제목+내용 해시)가 같은 항목은 다시 분석하지 않는다.
 
 실행: python3 enrich.py [--limit N] [--dry-run] [--today YYYY-MM-DD]
 의존성: requirements-enrich.txt (llama-cpp-python, huggingface-hub)
@@ -38,7 +41,11 @@ MODEL_FILE = "qwen2.5-1.5b-instruct-q4_k_m.gguf"
 MODEL_DIR = Path(os.environ.get(
     "DROPRADAR_MODEL_DIR", Path.home() / ".cache" / "drop-radar" / "models"))
 FIELDS = ("start_date", "end_date", "announce_date", "prize_name")
-GENERIC_PRIZES = {"경품", "선물", "이벤트", "상품", "혜택", "쿠폰", "포인트"}
+GENERIC_PRIZES = {"경품", "선물", "이벤트", "상품", "혜택", "쿠폰", "포인트",
+                  "미정", "추적중"}  # 빈 값 표시 문구는 경품명이 아니다
+# 모델 컨텍스트(n_ctx=2048)를 넘지 않게 입력 길이를 제한한다.
+MAX_TITLES_CHARS = 600
+MAX_CONTENT_CHARS = 1500  # description+content 부분 상한
 
 
 def log(msg: str) -> None:
@@ -48,8 +55,40 @@ def log(msg: str) -> None:
 # ---------------------------------------------------------------- 대상 선정
 
 def item_text(item: dict) -> str:
+    """의미분석 입력 텍스트: 제목들 + 수집된 설명/본문 발췌.
+
+    중복 조각(제목이 설명에 그대로 들어 있는 경우 등)은 빼고,
+    제목 부분과 내용 부분에 각각 길이 상한을 둔다.
+    """
+    parts: list[str] = []
+
+    def add(text: str, budget: int) -> None:
+        text = re.sub(r"\s+", " ", text or "").strip()
+        if not text or budget <= 0:
+            return
+        normalized = _normalize(text)
+        if any(normalized in _normalize(kept) for kept in parts):
+            return
+        parts.append(text[:budget].rstrip())
+
     titles = [item.get("title", "")] + list(item.get("merged_titles", []))
-    return "\n".join(t for t in titles if t)
+    titles_budget = MAX_TITLES_CHARS
+    for title in titles:
+        before = len(parts)
+        add(title, titles_budget)
+        if len(parts) > before:
+            titles_budget -= len(parts[-1]) + 1
+        if titles_budget <= 0:
+            break
+    content_budget = MAX_CONTENT_CHARS
+    for field in ("description", "content"):
+        before = len(parts)
+        add(item.get(field, ""), content_budget)
+        if len(parts) > before:
+            content_budget -= len(parts[-1]) + 1
+        if content_budget <= 0:
+            break
+    return "\n".join(parts)
 
 
 def semantic_hash(item: dict) -> str:
@@ -61,7 +100,7 @@ def missing_fields(item: dict) -> list[str]:
 
 
 def needs_enrichment(item: dict) -> bool:
-    """빈 칸이 있고, 제목이 지난 분석 이후 바뀐(또는 처음인) 항목만."""
+    """빈 칸이 있고, 제목/내용이 지난 분석 이후 바뀐(또는 처음인) 항목만."""
     if not missing_fields(item):
         return False
     return item.get("semantic_hash") != semantic_hash(item)
@@ -69,22 +108,33 @@ def needs_enrichment(item: dict) -> bool:
 
 # ---------------------------------------------------------------- 프롬프트
 
-SYSTEM_PROMPT = """너는 경품 이벤트 제목에서 구조화된 정보를 추출하는 도구다.
-반드시 아래 JSON 형식 하나만 출력하고, 다른 설명은 쓰지 마라.
+SYSTEM_PROMPT = """너는 경품 이벤트 제목과 내용에서 RSS 피드 항목 필드를 추출하는 도구다.
+출력은 RSS 항목에 그대로 들어가는 아래 JSON 객체 하나뿐이다. 다른 키, 설명, 마크다운, 코드 블록을 절대 붙이지 마라.
 {"start_date": "YYYY-MM-DD" 또는 null, "end_date": "YYYY-MM-DD" 또는 null, "announce_date": "YYYY-MM-DD" 또는 null, "prize_name": "경품명" 또는 null}
 
+필드와 RSS 컬럼의 대응:
+- start_date: RSS "시작일" 컬럼. 이벤트/응모가 시작되는 날.
+- end_date: RSS "종료일" 컬럼. 응모 마감일. "~까지", "마감" 표현의 날짜가 여기 들어간다.
+- announce_date: RSS "발표일" 컬럼. 당첨자 발표일. 마감일과 혼동하지 마라.
+- prize_name: RSS "경품명" 컬럼에 그대로 표시될 짧은 경품 이름.
+
 규칙:
-- 제목에 근거가 있는 값만 채우고, 근거가 없으면 null로 둬라. 추측하지 마라.
-- "연말까지"는 그 해 12월 31일, "크리스마스까지"는 12월 25일, "이달 말까지"는 기준일이 속한 달의 마지막 날로 변환해라.
-- "12월 28일까지"처럼 연도가 없으면 기준일과 같은 해로 보고, 이미 지난 달이면 다음 해로 봐라.
-- prize_name은 제목에 실제로 적힌 경품 이름만 그대로 옮겨라. 이벤트 이름이나 체험단 모집 문구는 경품이 아니므로 null로 둬라.
-- 이미 알고 있는 값은 그대로 유지해라.
+- 제목과 내용에 근거가 있는 값만 채우고, 근거가 없으면 null로 둬라. 추측하지 마라.
+- 빈 값 표시는 절대 쓰지 마라. "미정", "추적중" 같은 문구를 값에 넣지 말고 반드시 null로 둬라. 그런 표시는 RSS를 만들 때 따로 붙인다.
+- 날짜는 반드시 YYYY-MM-DD 형식으로만 써라. "12월 28일" 같은 표기를 그대로 쓰지 마라.
+- 상대 표현은 기준일 기준으로 변환해라: "연말까지"는 그 해 12월 31일, "크리스마스까지"는 12월 25일, "이달 말까지"는 기준일이 속한 달의 마지막 날, "다음 달 말까지"는 다음 달 마지막 날, "오늘/내일/모레"는 기준일/기준일+1일/기준일+2일.
+- "12월 28일까지"처럼 연도가 없으면 기준일과 같은 해로 보고, 이미 지난 달이면 다음 해로 봐라. "내년 1월 5일"은 기준일 다음 해 1월 5일이다.
+- 기간이 "12월 18일~28일"처럼 적혀 있으면 start_date는 12월 18일, end_date는 12월 28일이다.
+- prize_name은 제목과 내용에 실제로 적힌 경품 이름만 짧게 그대로 옮겨라. 문장, 이벤트 이름, 체험단 모집 문구, 참여 방법은 경품명이 아니므로 넣지 마라. 경품이 여러 개면 대표 경품을 쉼표로 이어 짧게 써라.
+- 이미 알고 있는 값은 그대로 유지해라. 이미 있는 값을 다른 값으로 바꾸지 마라.
 
 예시:
-제목: "bhc, 크리스마스까지 매일 쿠폰 증정 이벤트" (기준일 2026-12-18)
-답: {"start_date": null, "end_date": "2026-12-25", "announce_date": null, "prize_name": "쿠폰"}
-제목: "연말까지 네이버페이 경품 응모, 당첨 발표는 내년 1월 5일" (기준일 2026-12-18)
-답: {"start_date": null, "end_date": "2026-12-31", "announce_date": "2027-01-05", "prize_name": "네이버페이"}"""
+제목과 내용: "bhc, 크리스마스까지 매일 치킨 쿠폰 증정 이벤트" (기준일 2026-12-18)
+답: {"start_date": null, "end_date": "2026-12-25", "announce_date": null, "prize_name": "치킨 쿠폰"}
+제목과 내용: "연말까지 네이버페이 경품 응모, 당첨 발표는 내년 1월 5일" (기준일 2026-12-18)
+답: {"start_date": null, "end_date": "2026-12-31", "announce_date": "2027-01-05", "prize_name": "네이버페이"}
+제목과 내용: "겨울 경품 이벤트 진행 중" (기준일 2026-12-18)
+답: {"start_date": null, "end_date": null, "announce_date": null, "prize_name": null}"""
 
 
 def build_prompt(item: dict, today: date) -> str:
@@ -93,8 +143,10 @@ def build_prompt(item: dict, today: date) -> str:
         f"기준일: {today.isoformat()}\n"
         f"처음 발견한 날: {item.get('first_seen') or today.isoformat()}\n"
         f"이미 알고 있는 값: {json.dumps(known, ensure_ascii=False)}\n"
-        f"이벤트 제목들:\n{item_text(item)}\n\n"
-        "위 제목들에서 시작일, 종료일(마감일), 당첨 발표일, 경품명을 추출해 JSON으로만 답해라."
+        f"이벤트 제목과 내용:\n{item_text(item)}\n\n"
+        "위 제목과 내용에서 RSS 컬럼 값(시작일 start_date, 종료일/응모 마감일 end_date, "
+        "발표일/당첨자 발표일 announce_date, 경품명 prize_name)을 추출해 "
+        "지정된 JSON 객체 하나로만 답해라. 빈 값은 \"미정\"/\"추적중\"이 아니라 null이다."
     )
 
 
@@ -234,6 +286,7 @@ def validate_result(result: dict, item: dict, today: date) -> dict:
         if isinstance(prize, str):
             prize = prize.strip()
             if (2 <= len(prize) <= 80 and prize not in GENERIC_PRIZES
+                    and not re.fullmatch(r"(미정|추적중)(입니다|이에요|예요)?[.!]?", prize)
                     and not re.search(r"체험단|이벤트|행사|프로모션|캠페인", prize)
                     and _normalize(prize) in _normalize(text)):
                 accepted["prize_name"] = prize
