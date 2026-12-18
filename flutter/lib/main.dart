@@ -1,0 +1,2091 @@
+import 'dart:convert';
+import 'dart:math' as math;
+
+import 'package:material_ui/material_ui.dart';
+import 'package:http/http.dart' as http;
+import 'package:supabase_flutter/supabase_flutter.dart';
+import 'package:url_launcher/url_launcher.dart';
+import 'package:xml/xml.dart';
+
+// ─────────────────────────────────────────────────────────────
+// DropRadar 설정: 아래 두 값만 본인 Supabase 프로젝트 값으로 교체
+// Supabase 대시보드 → Project Settings → API
+//   supabaseUrl        : Project URL (https://xxxx.supabase.co)
+//   supabasePublishableKey : publishable key (sb_publishable_...)
+// secret key(sb_secret_...)는 절대 앱에 넣지 마세요.
+// ─────────────────────────────────────────────────────────────
+const supabaseUrl = 'https://ydtkwwcukrfpyflkkoie.supabase.co';
+const supabasePublishableKey = 'sb_publishable_xMCnWxbZ0KrcBKDNxyXv0g_W2EaYvZG';
+
+const rssUrl = 'https://devtoxa.github.io/drop_radar/rss.xml';
+
+bool get supabaseConfigured =>
+    !supabaseUrl.startsWith('YOUR_') &&
+    !supabasePublishableKey.startsWith('YOUR_');
+
+bool _supabaseReady = false;
+
+/// Supabase 초기화 (한 번만). 키를 넣고 핫 리로드만 한 경우에도
+/// 로그인 시점에 초기화가 보장되도록 따로 분리해 둠.
+Future<void> ensureSupabase() async {
+  if (!supabaseConfigured || _supabaseReady) return;
+  await Supabase.initialize(
+    url: supabaseUrl,
+    publishableKey: supabasePublishableKey,
+  );
+  _supabaseReady = true;
+}
+
+Future<void> main() async {
+  WidgetsFlutterBinding.ensureInitialized();
+  await ensureSupabase();
+  runApp(const DropRadarApp());
+}
+
+SupabaseClient get supabase => Supabase.instance.client;
+
+// ─────────────────────────────────────────────────────────────
+// 모델: RSS item 하나 = 이벤트 하나
+// ─────────────────────────────────────────────────────────────
+class PrizeEvent {
+  const PrizeEvent({
+    required this.id,
+    required this.title,
+    required this.link,
+    required this.category,
+    this.eventName,
+    this.startDate,
+    this.endDate,
+    this.announceDate,
+    this.prizeName,
+    this.pubDate,
+  });
+
+  final String id; // RSS guid (고정 ID, 즐겨찾기 키)
+  final String title;
+  final String link;
+  final String category;
+  final String? eventName;
+  final DateTime? startDate;
+  final DateTime? endDate;
+  final DateTime? announceDate;
+  final String? prizeName;
+  final DateTime? pubDate;
+
+  String get displayName =>
+      (eventName != null && eventName!.isNotEmpty) ? eventName! : title;
+
+  /// prize_events 테이블 저장용 행 (이벤트 정보는 여기 한 곳에만)
+  Map<String, dynamic> toEventRow(int categoryId) => {
+    'id': id,
+    'title': title,
+    'event_name': eventName,
+    'link': link,
+    'category_id': categoryId,
+    'prize_name': prizeName,
+    'start_date': _dateOnly(startDate),
+    'end_date': _dateOnly(endDate),
+    'announce_date': _dateOnly(announceDate),
+  };
+
+  static String? _dateOnly(DateTime? d) => d == null
+      ? null
+      : '${d.year.toString().padLeft(4, '0')}-'
+            '${d.month.toString().padLeft(2, '0')}-'
+            '${d.day.toString().padLeft(2, '0')}';
+
+  /// prize_events 행(+조인된 카테고리 이름)에서 복원
+  factory PrizeEvent.fromEventRow(Map<String, dynamic> row) {
+    DateTime? parseDate(dynamic v) =>
+        v == null ? null : DateTime.tryParse(v.toString());
+    final cat = row['event_categories'];
+    return PrizeEvent(
+      id: row['id'] as String,
+      title: row['title'] as String? ?? '',
+      link: row['link'] as String? ?? '',
+      category: (cat is Map ? cat['name'] as String? : null) ?? '기타',
+      eventName: row['event_name'] as String?,
+      prizeName: row['prize_name'] as String?,
+      startDate: parseDate(row['start_date']),
+      endDate: parseDate(row['end_date']),
+      announceDate: parseDate(row['announce_date']),
+    );
+  }
+}
+
+// ─────────────────────────────────────────────────────────────
+// RSS 가져오기: XML → JSON 구조(List<Map>) → PrizeEvent
+// ─────────────────────────────────────────────────────────────
+Future<List<PrizeEvent>> fetchEvents() async {
+  final res = await http.get(Uri.parse(rssUrl));
+  if (res.statusCode != 200) {
+    throw Exception('RSS를 불러오지 못했습니다 (${res.statusCode})');
+  }
+  final doc = XmlDocument.parse(utf8.decode(res.bodyBytes));
+
+  String? textOf(XmlElement item, String localName) {
+    for (final el in item.childElements) {
+      if (el.name.local == localName) {
+        final t = el.innerText.trim();
+        return t.isEmpty ? null : t;
+      }
+    }
+    return null;
+  }
+
+  // 1) XML → JSON 구조로 변환
+  final jsonList = <Map<String, String?>>[
+    for (final item in doc.findAllElements('item'))
+      {
+        'guid': textOf(item, 'guid'),
+        'title': textOf(item, 'title'),
+        'link': textOf(item, 'link'),
+        'category': textOf(item, 'category'),
+        'eventName': textOf(item, 'eventName'),
+        'startDate': textOf(item, 'startDate'),
+        'endDate': textOf(item, 'endDate'),
+        'announceDate': textOf(item, 'announceDate'),
+        'prizeName': textOf(item, 'prizeName'),
+        'pubDate': textOf(item, 'pubDate'),
+      },
+  ];
+
+  // 2) JSON 구조 → 모델
+  final events = jsonList
+      .where((j) => j['guid'] != null && j['title'] != null)
+      .map(
+        (j) => PrizeEvent(
+          id: j['guid']!,
+          title: j['title']!,
+          link: j['link'] ?? '',
+          category: j['category'] ?? '기타',
+          eventName: j['eventName'],
+          prizeName: j['prizeName'],
+          startDate: DateTime.tryParse(j['startDate'] ?? ''),
+          endDate: DateTime.tryParse(j['endDate'] ?? ''),
+          announceDate: DateTime.tryParse(j['announceDate'] ?? ''),
+          pubDate: _parseRfc822(j['pubDate']),
+        ),
+      )
+      .toList();
+
+  // 마감 임박 순 (날짜 없는 건 뒤로)
+  events.sort((a, b) {
+    final ae = a.endDate, be = b.endDate;
+    if (ae == null && be == null) return 0;
+    if (ae == null) return 1;
+    if (be == null) return -1;
+    return ae.compareTo(be);
+  });
+  return events;
+}
+
+DateTime? _parseRfc822(String? s) {
+  if (s == null) return null;
+  // 예: Fri, 18 Dec 2026 11:27:18 +0900
+  const months = {
+    'Jan': 1,
+    'Feb': 2,
+    'Mar': 3,
+    'Apr': 4,
+    'May': 5,
+    'Jun': 6,
+    'Jul': 7,
+    'Aug': 8,
+    'Sep': 9,
+    'Oct': 10,
+    'Nov': 11,
+    'Dec': 12,
+  };
+  final m = RegExp(r'(\d{1,2}) (\w{3}) (\d{4})').firstMatch(s);
+  if (m == null) return null;
+  return DateTime(
+    int.parse(m.group(3)!),
+    months[m.group(2)] ?? 1,
+    int.parse(m.group(1)!),
+  );
+}
+
+String fmtDate(DateTime? d) => d == null
+    ? '추적중'
+    : '${d.year}.${d.month.toString().padLeft(2, '0')}.'
+          '${d.day.toString().padLeft(2, '0')}';
+
+String dDay(DateTime? end) {
+  if (end == null) return '';
+  final now = DateTime.now();
+  final today = DateTime(now.year, now.month, now.day);
+  final diff = DateTime(end.year, end.month, end.day).difference(today).inDays;
+  if (diff < 0) return '마감';
+  if (diff == 0) return '오늘 마감';
+  return 'D-$diff';
+}
+
+// ─────────────────────────────────────────────────────────────
+// 공통: 시작일/마감일/발표일 3색 + 사각형 점 마커
+// ─────────────────────────────────────────────────────────────
+const startColor = Color(0xFF03C75A); // 시작일 초록
+const endColor = Color(0xFFE5484D); // 마감일 빨강
+const announceColor = Color(0xFF2F6FED); // 발표일 파랑
+const headerGreen = Color(0xFFDFF5E7); // Grid 헤더 연녹색
+
+/// 사각형 점 마커 (범례·기간·캘린더·레이더 공용)
+class SquareDot extends StatelessWidget {
+  const SquareDot({super.key, required this.color, this.size = 9});
+
+  final Color color;
+  final double size;
+
+  @override
+  Widget build(BuildContext context) =>
+      Container(width: size, height: size, color: color);
+}
+
+/// ■ 시작일 ■ 마감일 ■ 발표일 범례
+class DateLegend extends StatelessWidget {
+  const DateLegend({super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    Widget item(Color c, String label) => Row(
+      mainAxisSize: MainAxisSize.min,
+      children: [
+        SquareDot(color: c),
+        const SizedBox(width: 5),
+        Text(label, style: const TextStyle(fontSize: 13)),
+      ],
+    );
+    return Wrap(
+      spacing: 16,
+      runSpacing: 4,
+      children: [
+        item(startColor, '시작일'),
+        item(endColor, '마감일'),
+        item(announceColor, '발표일'),
+      ],
+    );
+  }
+}
+
+/// 기간 한 칸: ■ 시작: 날짜 / ■ 마감: 날짜 / ■ 발표: 날짜 3줄
+class PeriodLines extends StatelessWidget {
+  const PeriodLines({super.key, required this.event, this.fontSize = 13});
+
+  final PrizeEvent event;
+  final double fontSize;
+
+  @override
+  Widget build(BuildContext context) {
+    Widget line(Color c, String label, DateTime? d) => Padding(
+      padding: const EdgeInsets.symmetric(vertical: 1.5),
+      child: Row(
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          SquareDot(color: c, size: 8),
+          const SizedBox(width: 5),
+          Flexible(
+            child: Text(
+              '$label: ${fmtDate(d)}',
+              maxLines: 1,
+              overflow: TextOverflow.ellipsis,
+              style: TextStyle(fontSize: fontSize, height: 1.3, color: c),
+            ),
+          ),
+        ],
+      ),
+    );
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      mainAxisSize: MainAxisSize.min,
+      children: [
+        line(startColor, '시작', event.startDate),
+        line(endColor, '마감', event.endDate),
+        line(announceColor, '발표', event.announceDate),
+      ],
+    );
+  }
+}
+
+/// 경품명이 있으면 경품명, 없거나 '추적중'이면 이벤트명
+String prizeLabel(PrizeEvent e) {
+  final p = e.prizeName;
+  if (p != null && p.isNotEmpty && p != '추적중') return p;
+  return e.displayName;
+}
+
+Future<void> openEventLink(PrizeEvent e) async {
+  final uri = Uri.tryParse(e.link);
+  if (uri != null && uri.hasScheme) {
+    await launchUrl(uri, mode: LaunchMode.externalApplication);
+  }
+}
+
+int compareByEnd(PrizeEvent a, PrizeEvent b) {
+  final ae = a.endDate, be = b.endDate;
+  if (ae == null && be == null) return 0;
+  if (ae == null) return 1;
+  if (be == null) return -1;
+  return ae.compareTo(be);
+}
+
+// ─────────────────────────────────────────────────────────────
+// 앱
+// ─────────────────────────────────────────────────────────────
+class DropRadarApp extends StatelessWidget {
+  const DropRadarApp({super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    return MaterialApp(
+      title: 'DropRadar',
+      debugShowCheckedModeBanner: false,
+      theme: ThemeData(
+        colorSchemeSeed: const Color(0xFF03C75A),
+        useMaterial3: true,
+        scaffoldBackgroundColor: const Color(0xFFF6F6F7),
+        appBarTheme: const AppBarTheme(
+          backgroundColor: Colors.white,
+          surfaceTintColor: Colors.white,
+        ),
+        // 라벨 글자가 위아래로 잘리지 않게 줄 높이를 넉넉히
+        chipTheme: const ChipThemeData(
+          labelStyle: TextStyle(height: 1.35),
+          padding: EdgeInsets.symmetric(horizontal: 8, vertical: 6),
+        ),
+        navigationBarTheme: const NavigationBarThemeData(
+          height: 76,
+          labelTextStyle: WidgetStatePropertyAll(
+            TextStyle(fontSize: 13, height: 1.35),
+          ),
+        ),
+        segmentedButtonTheme: const SegmentedButtonThemeData(
+          style: ButtonStyle(
+            textStyle: WidgetStatePropertyAll(TextStyle(height: 1.35)),
+            padding: WidgetStatePropertyAll(
+              EdgeInsets.symmetric(horizontal: 16, vertical: 10),
+            ),
+          ),
+        ),
+      ),
+      home: const HomePage(),
+    );
+  }
+}
+
+class HomePage extends StatefulWidget {
+  const HomePage({super.key});
+
+  @override
+  State<HomePage> createState() => _HomePageState();
+}
+
+class _HomePageState extends State<HomePage> {
+  int _tab = 0;
+  late Future<List<PrizeEvent>> _eventsFuture;
+  Set<String> _favoriteIds = {};
+  User? _user;
+
+  @override
+  void initState() {
+    super.initState();
+    _eventsFuture = fetchEvents();
+    if (supabaseConfigured) {
+      _user = supabase.auth.currentUser;
+      supabase.auth.onAuthStateChange.listen((state) {
+        if (!mounted) return;
+        setState(() => _user = state.session?.user);
+        _loadFavoriteIds();
+      });
+      _loadFavoriteIds();
+    }
+  }
+
+  Future<void> _loadFavoriteIds() async {
+    if (!supabaseConfigured || _user == null) {
+      setState(() => _favoriteIds = {});
+      return;
+    }
+    try {
+      final rows = await supabase
+          .from('prize_favorites')
+          .select('event_id')
+          .eq('user_id', _user!.id);
+      if (!mounted) return;
+      setState(() {
+        _favoriteIds = {
+          for (final r in rows as List) (r as Map)['event_id'] as String,
+        };
+      });
+    } catch (_) {
+      // 테이블이 아직 없으면 조용히 넘어감 (README의 SQL 실행 필요)
+    }
+  }
+
+  Future<void> _refresh() async {
+    setState(() => _eventsFuture = fetchEvents());
+    await _eventsFuture;
+    await _loadFavoriteIds();
+  }
+
+  Future<void> _toggleFavorite(PrizeEvent e) async {
+    if (!supabaseConfigured) {
+      _snack('main.dart 상단에 Supabase URL과 publishable key를 먼저 넣어주세요.');
+      return;
+    }
+    if (_user == null) {
+      await _showAuthDialog();
+      return;
+    }
+    final isFav = _favoriteIds.contains(e.id);
+    try {
+      await ensureSupabase();
+      if (isFav) {
+        await supabase
+            .from('prize_favorites')
+            .delete()
+            .eq('user_id', _user!.id)
+            .eq('event_id', e.id);
+      } else {
+        // 정규화 구조: 카테고리 → 이벤트 → 즐겨찾기(연결) 순서로 저장
+        final cat = await supabase
+            .from('event_categories')
+            .upsert({'name': e.category}, onConflict: 'name')
+            .select('id')
+            .single();
+        await supabase
+            .from('prize_events')
+            .upsert(e.toEventRow(cat['id'] as int), onConflict: 'id');
+        await supabase
+            .from('prize_favorites')
+            .upsert(
+              {'user_id': _user!.id, 'event_id': e.id},
+              onConflict: 'user_id,event_id',
+              ignoreDuplicates: true,
+            );
+      }
+      setState(() {
+        if (isFav) {
+          _favoriteIds.remove(e.id);
+        } else {
+          _favoriteIds.add(e.id);
+        }
+      });
+    } catch (err) {
+      _snack('즐겨찾기 처리 실패: $err');
+    }
+  }
+
+  void _snack(String msg) {
+    ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(msg)));
+  }
+
+  Future<void> _showAuthDialog() async {
+    if (!supabaseConfigured) {
+      _snack('main.dart 상단에 Supabase URL과 publishable key를 먼저 넣어주세요.');
+      return;
+    }
+    final emailCtrl = TextEditingController();
+    final pwCtrl = TextEditingController();
+    var isSignUp = false;
+    var busy = false;
+    String? error;
+
+    await showDialog<void>(
+      context: context,
+      builder: (ctx) => StatefulBuilder(
+        builder: (ctx, setLocal) => AlertDialog(
+          title: Text(isSignUp ? '회원가입' : '로그인'),
+          content: Column(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              TextField(
+                controller: emailCtrl,
+                keyboardType: TextInputType.emailAddress,
+                decoration: const InputDecoration(labelText: '이메일'),
+              ),
+              TextField(
+                controller: pwCtrl,
+                obscureText: true,
+                decoration: const InputDecoration(labelText: '비밀번호'),
+              ),
+              if (error != null) ...[
+                const SizedBox(height: 8),
+                Text(error!, style: const TextStyle(color: Colors.red)),
+              ],
+              const SizedBox(height: 16),
+              const Row(
+                children: [
+                  Expanded(child: Divider()),
+                  Padding(
+                    padding: EdgeInsets.symmetric(horizontal: 10),
+                    child: Text('또는',
+                        style: TextStyle(color: Colors.grey, fontSize: 12)),
+                  ),
+                  Expanded(child: Divider()),
+                ],
+              ),
+              const SizedBox(height: 12),
+              SizedBox(
+                width: double.infinity,
+                child: OutlinedButton.icon(
+                  onPressed: busy
+                      ? null
+                      : () async {
+                          setLocal(() {
+                            busy = true;
+                            error = null;
+                          });
+                          try {
+                            await ensureSupabase();
+                            // 구글 로그인 후 지금 접속한 주소로 돌아오게 함.
+                            // 로컬: http://localhost:8080/
+                            // 온라인: https://devtoxa.github.io/drop_radar/app/
+                            // Supabase Redirect URLs에 두 주소 모두 /** 로 등록 필요.
+                            await supabase.auth.signInWithOAuth(
+                              OAuthProvider.google,
+                              redirectTo:
+                                  '${Uri.base.origin}${Uri.base.path}',
+                            );
+                          } on AuthException catch (e) {
+                            setLocal(() => error = e.message);
+                          } catch (e) {
+                            setLocal(() => error = '$e');
+                          } finally {
+                            if (ctx.mounted) setLocal(() => busy = false);
+                          }
+                        },
+                  icon: const Icon(Icons.login, size: 18),
+                  label: const Text('Google로 로그인'),
+                ),
+              ),
+            ],
+          ),
+          actions: [
+            TextButton(
+              onPressed: busy
+                  ? null
+                  : () => setLocal(() {
+                      isSignUp = !isSignUp;
+                      error = null;
+                    }),
+              child: Text(isSignUp ? '로그인으로' : '회원가입으로'),
+            ),
+            FilledButton(
+              onPressed: busy
+                  ? null
+                  : () async {
+                      setLocal(() {
+                        busy = true;
+                        error = null;
+                      });
+                      try {
+                        await ensureSupabase();
+                        if (isSignUp) {
+                          final res = await supabase.auth.signUp(
+                            email: emailCtrl.text.trim(),
+                            password: pwCtrl.text,
+                            // 인증 메일 링크가 지금 접속한 주소로 돌아오게 함.
+                            // 로컬: http://localhost:8080/
+                            // 온라인: https://devtoxa.github.io/drop_radar/app/
+                            // Supabase Redirect URLs에 두 주소 모두 /** 로 등록 필요.
+                            emailRedirectTo:
+                                '${Uri.base.origin}${Uri.base.path}',
+                          );
+                          if (res.session == null && ctx.mounted) {
+                            Navigator.pop(ctx);
+                            _snack('가입 완료. 이메일 인증 후 로그인해주세요.');
+                            return;
+                          }
+                        } else {
+                          await supabase.auth.signInWithPassword(
+                            email: emailCtrl.text.trim(),
+                            password: pwCtrl.text,
+                          );
+                        }
+                        if (ctx.mounted) Navigator.pop(ctx);
+                      } on AuthException catch (e) {
+                        setLocal(() => error = e.message);
+                      } catch (e) {
+                        setLocal(() => error = '$e');
+                      } finally {
+                        if (ctx.mounted) setLocal(() => busy = false);
+                      }
+                    },
+              child: Text(busy ? '처리 중…' : (isSignUp ? '가입하기' : '로그인')),
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return Scaffold(
+      appBar: AppBar(
+        title: Row(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            ClipRRect(
+              borderRadius: BorderRadius.circular(7),
+              child: Image.asset(
+                'assets/icon.png',
+                width: 30,
+                height: 30,
+                fit: BoxFit.cover,
+              ),
+            ),
+            const SizedBox(width: 9),
+            const Text('DropRadar'),
+          ],
+        ),
+        actions: [
+          IconButton(
+            icon: const Icon(Icons.refresh),
+            tooltip: '새로고침',
+            onPressed: _refresh,
+          ),
+          if (_user == null)
+            TextButton.icon(
+              onPressed: _showAuthDialog,
+              icon: const Icon(Icons.login),
+              label: const Text('로그인'),
+            )
+          else
+            PopupMenuButton<String>(
+              icon: const Icon(Icons.account_circle),
+              tooltip: _user!.email ?? '',
+              onSelected: (v) async {
+                if (v == 'logout') await supabase.auth.signOut();
+              },
+              itemBuilder: (_) => [
+                PopupMenuItem(enabled: false, child: Text(_user!.email ?? '')),
+                const PopupMenuItem(value: 'logout', child: Text('로그아웃')),
+              ],
+            ),
+        ],
+      ),
+      body: FutureBuilder<List<PrizeEvent>>(
+        future: _eventsFuture,
+        builder: (context, snap) {
+          if (snap.connectionState == ConnectionState.waiting) {
+            return const Center(child: CircularProgressIndicator());
+          }
+          if (snap.hasError) {
+            return Center(
+              child: Column(
+                mainAxisSize: MainAxisSize.min,
+                children: [
+                  Text('불러오기 실패\n${snap.error}', textAlign: TextAlign.center),
+                  const SizedBox(height: 12),
+                  FilledButton(onPressed: _refresh, child: const Text('다시 시도')),
+                ],
+              ),
+            );
+          }
+          final events = snap.data ?? [];
+          return IndexedStack(
+            index: _tab,
+            children: [
+              PrizeGridView(
+                events: events,
+                favoriteIds: _favoriteIds,
+                onToggleFavorite: _toggleFavorite,
+                onRefresh: _refresh,
+              ),
+              CalendarView(
+                events: events,
+                favoriteIds: _favoriteIds,
+                onToggleFavorite: _toggleFavorite,
+              ),
+              RadarView(
+                events: events,
+                favoriteIds: _favoriteIds,
+                onToggleFavorite: _toggleFavorite,
+                active: _tab == 2,
+              ),
+              FavoritesView(
+                user: _user,
+                favoriteIds: _favoriteIds,
+                feedIds: events.map((e) => e.id).toSet(),
+                onToggleFavorite: _toggleFavorite,
+                onLogin: _showAuthDialog,
+              ),
+            ],
+          );
+        },
+      ),
+      bottomNavigationBar: NavigationBar(
+        selectedIndex: _tab,
+        onDestinationSelected: (i) => setState(() => _tab = i),
+        destinations: const [
+          NavigationDestination(icon: Icon(Icons.table_chart), label: 'Grid'),
+          NavigationDestination(icon: Icon(Icons.calendar_month), label: '캘린더'),
+          NavigationDestination(icon: Icon(Icons.radar), label: '레이더'),
+          NavigationDestination(icon: Icon(Icons.star), label: '즐겨찾기'),
+        ],
+      ),
+    );
+  }
+}
+
+// ─────────────────────────────────────────────────────────────
+// 이벤트 카드 (캘린더/레이더/즐겨찾기 공용)
+// ─────────────────────────────────────────────────────────────
+/// 카테고리별 아이콘/색상 (상품군 느낌)
+(IconData, Color) categoryStyle(String category) {
+  if (category.contains('PC') || category.contains('IT')) {
+    return (Icons.computer, const Color(0xFF4F7CFF));
+  }
+  if (category.contains('가전') || category.contains('디지털')) {
+    return (Icons.tv, const Color(0xFF7C5CFF));
+  }
+  if (category.contains('생활') || category.contains('식품')) {
+    return (Icons.fastfood, const Color(0xFFFF8A3D));
+  }
+  if (category.contains('여행')) {
+    return (Icons.flight_takeoff, const Color(0xFF00A8A8));
+  }
+  if (category.contains('뷰티') || category.contains('패션')) {
+    return (Icons.spa, const Color(0xFFFF5C8A));
+  }
+  if (category.contains('문화')) {
+    return (Icons.movie, const Color(0xFF9B59D0));
+  }
+  if (category.contains('자동차')) {
+    return (Icons.directions_car, const Color(0xFF3D8BFD));
+  }
+  return (Icons.card_giftcard, const Color(0xFF00B578));
+}
+
+class EventCard extends StatelessWidget {
+  const EventCard({
+    super.key,
+    required this.event,
+    required this.isFavorite,
+    required this.onToggleFavorite,
+    this.expired = false,
+  });
+
+  final PrizeEvent event;
+  final bool isFavorite;
+  final bool expired;
+  final VoidCallback onToggleFavorite;
+
+  @override
+  Widget build(BuildContext context) {
+    final e = event;
+    final dd = dDay(e.endDate);
+    final (icon, color) = categoryStyle(e.category);
+    final prize =
+        (e.prizeName != null && e.prizeName!.isNotEmpty && e.prizeName != '추적중')
+        ? '경품 ${e.prizeName}'
+        : null;
+
+    return Opacity(
+      opacity: expired ? 0.55 : 1,
+      child: Container(
+        margin: const EdgeInsets.symmetric(horizontal: 12, vertical: 5),
+        decoration: BoxDecoration(
+          color: Colors.white,
+          borderRadius: BorderRadius.circular(18),
+          border: Border.all(color: const Color(0xFFE8E8EB)),
+        ),
+        child: InkWell(
+          borderRadius: BorderRadius.circular(18),
+          onTap: () => openEventLink(e),
+          child: Padding(
+            padding: const EdgeInsets.fromLTRB(16, 14, 10, 14),
+            child: Row(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Expanded(
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Row(
+                        children: [
+                          Container(
+                            width: 28,
+                            height: 28,
+                            decoration: BoxDecoration(
+                              color: color.withValues(alpha: 0.14),
+                              shape: BoxShape.circle,
+                            ),
+                            child: Icon(icon, size: 16, color: color),
+                          ),
+                          const SizedBox(width: 8),
+                          Text(
+                            e.category,
+                            style: const TextStyle(
+                              fontWeight: FontWeight.bold,
+                              fontSize: 14,
+                            ),
+                          ),
+                          const Spacer(),
+                          if (expired)
+                            Container(
+                              padding: const EdgeInsets.symmetric(
+                                horizontal: 8,
+                                vertical: 3,
+                              ),
+                              decoration: BoxDecoration(
+                                color: Colors.grey.shade200,
+                                borderRadius: BorderRadius.circular(999),
+                              ),
+                              child: Text(
+                                '만료됨',
+                                style: TextStyle(
+                                  fontSize: 12,
+                                  fontWeight: FontWeight.w600,
+                                  color: Colors.grey.shade600,
+                                ),
+                              ),
+                            )
+                          else if (dd.isNotEmpty)
+                            Text(
+                              dd,
+                              style: TextStyle(
+                                fontSize: 13,
+                                fontWeight: FontWeight.w600,
+                                color: dd == '오늘 마감' || dd == '마감'
+                                    ? Colors.red
+                                    : Colors.grey.shade600,
+                              ),
+                            ),
+                        ],
+                      ),
+                      const SizedBox(height: 10),
+                      Text(
+                        e.displayName,
+                        maxLines: 2,
+                        overflow: TextOverflow.ellipsis,
+                        style: const TextStyle(
+                          fontSize: 16,
+                          height: 1.35,
+                          fontWeight: FontWeight.w600,
+                        ),
+                      ),
+                      if (prize != null) ...[
+                        const SizedBox(height: 4),
+                        Text(
+                          prize,
+                          maxLines: 1,
+                          overflow: TextOverflow.ellipsis,
+                          style: TextStyle(
+                            fontSize: 13.5,
+                            height: 1.4,
+                            color: Colors.grey.shade600,
+                          ),
+                        ),
+                      ],
+                      const SizedBox(height: 6),
+                      PeriodLines(event: e),
+                    ],
+                  ),
+                ),
+                const SizedBox(width: 10),
+                Column(
+                  children: [
+                    Container(
+                      width: 58,
+                      height: 58,
+                      decoration: BoxDecoration(
+                        color: color.withValues(alpha: 0.10),
+                        borderRadius: BorderRadius.circular(14),
+                      ),
+                      child: Icon(icon, size: 30, color: color),
+                    ),
+                    IconButton(
+                      icon: Icon(
+                        isFavorite ? Icons.star : Icons.star_border,
+                        color: isFavorite ? Colors.amber : Colors.grey,
+                      ),
+                      tooltip: isFavorite ? '즐겨찾기 삭제' : '즐겨찾기 추가',
+                      onPressed: onToggleFavorite,
+                    ),
+                  ],
+                ),
+              ],
+            ),
+          ),
+        ),
+      ),
+    );
+  }
+}
+
+// ─────────────────────────────────────────────────────────────
+// 1) Grid 뷰: 엑셀 표 느낌 격자 + 페이징 (페이지당 10개)
+//    컬럼: ★ | 경품명/이벤트명 | 기간(■ 시작/마감/발표 3줄)
+// ─────────────────────────────────────────────────────────────
+class PrizeGridView extends StatefulWidget {
+  const PrizeGridView({
+    super.key,
+    required this.events,
+    required this.favoriteIds,
+    required this.onToggleFavorite,
+    required this.onRefresh,
+  });
+
+  final List<PrizeEvent> events;
+  final Set<String> favoriteIds;
+  final void Function(PrizeEvent) onToggleFavorite;
+  final Future<void> Function() onRefresh;
+
+  @override
+  State<PrizeGridView> createState() => _PrizeGridViewState();
+}
+
+class _PrizeGridViewState extends State<PrizeGridView> {
+  static const _pageSize = 10;
+  String _query = '';
+  int _page = 0;
+
+  @override
+  Widget build(BuildContext context) {
+    final q = _query.trim();
+    final filtered =
+        widget.events.where((e) {
+          return q.isEmpty ||
+              e.displayName.contains(q) ||
+              (e.prizeName?.contains(q) ?? false);
+        }).toList()..sort((a, b) {
+          final af = widget.favoriteIds.contains(a.id) ? 0 : 1;
+          final bf = widget.favoriteIds.contains(b.id) ? 0 : 1;
+          if (af != bf) return af - bf; // 즐겨찾기 우선
+          return compareByEnd(a, b); // 그다음 마감 임박순
+        });
+
+    final total = filtered.length;
+    final totalPages = total == 0 ? 1 : (total + _pageSize - 1) ~/ _pageSize;
+    final page = _page.clamp(0, totalPages - 1);
+    final start = page * _pageSize;
+    final pageItems = filtered.skip(start).take(_pageSize).toList();
+
+    return Center(
+      child: ConstrainedBox(
+        constraints: const BoxConstraints(maxWidth: 900),
+        child: Column(
+          children: [
+            Padding(
+              padding: const EdgeInsets.fromLTRB(12, 12, 12, 8),
+              child: TextField(
+                decoration: const InputDecoration(
+                  hintText: '이벤트명·경품 검색',
+                  prefixIcon: Icon(Icons.search),
+                  border: OutlineInputBorder(),
+                  isDense: true,
+                ),
+                onChanged: (v) => setState(() {
+                  _query = v;
+                  _page = 0;
+                }),
+              ),
+            ),
+            Padding(
+              padding: const EdgeInsets.symmetric(horizontal: 12),
+              child: _gridHeader(),
+            ),
+            Expanded(
+              child: RefreshIndicator(
+                onRefresh: widget.onRefresh,
+                child: pageItems.isEmpty
+                    ? ListView(
+                        children: const [
+                          Padding(
+                            padding: EdgeInsets.all(32),
+                            child: Center(child: Text('표시할 이벤트가 없습니다.')),
+                          ),
+                        ],
+                      )
+                    : ListView.builder(
+                        padding: const EdgeInsets.symmetric(horizontal: 12),
+                        itemCount: pageItems.length,
+                        itemBuilder: (_, i) => _gridRow(pageItems[i]),
+                      ),
+              ),
+            ),
+            _pagingBar(total, page, totalPages, start, pageItems.length),
+          ],
+        ),
+      ),
+    );
+  }
+
+  Widget _headerCell(String text, {int flex = 1, bool center = false}) {
+    return Expanded(
+      flex: flex,
+      child: Container(
+        padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 9),
+        decoration: const BoxDecoration(
+          color: headerGreen,
+          border: Border(right: BorderSide(color: Color(0xFFBFE6CF))),
+        ),
+        child: Text(
+          text,
+          textAlign: center ? TextAlign.center : TextAlign.left,
+          style: const TextStyle(fontWeight: FontWeight.bold, fontSize: 13.5),
+        ),
+      ),
+    );
+  }
+
+  Widget _gridHeader() {
+    return Container(
+      decoration: BoxDecoration(
+        color: headerGreen,
+        border: Border.all(color: const Color(0xFFBFE6CF)),
+      ),
+      child: Row(
+        children: [
+          SizedBox(
+            width: 46,
+            child: Container(
+              padding: const EdgeInsets.symmetric(vertical: 9),
+              decoration: const BoxDecoration(
+                color: headerGreen,
+                border: Border(right: BorderSide(color: Color(0xFFBFE6CF))),
+              ),
+              child: const Icon(Icons.star, size: 17, color: Color(0xFF0B7A3E)),
+            ),
+          ),
+          _headerCell('경품명 / 이벤트명', flex: 5),
+          _headerCell('기간', flex: 4),
+        ],
+      ),
+    );
+  }
+
+  Widget _gridRow(PrizeEvent e) {
+    final isFav = widget.favoriteIds.contains(e.id);
+    final name = prizeLabel(e);
+    final sub = e.displayName != name ? e.displayName : e.category;
+    return Container(
+      decoration: BoxDecoration(
+        color: isFav ? const Color(0xFFFFF6D6) : Colors.white,
+        border: const Border(
+          left: BorderSide(color: Color(0xFFE3E3E6)),
+          right: BorderSide(color: Color(0xFFE3E3E6)),
+          bottom: BorderSide(color: Color(0xFFE3E3E6)),
+        ),
+      ),
+      child: InkWell(
+        onTap: () => openEventLink(e),
+        child: IntrinsicHeight(
+          child: Row(
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            children: [
+              SizedBox(
+                width: 46,
+                child: Container(
+                  alignment: Alignment.center,
+                  decoration: const BoxDecoration(
+                    border: Border(right: BorderSide(color: Color(0xFFE3E3E6))),
+                  ),
+                  child: IconButton(
+                    icon: Icon(
+                      isFav ? Icons.star : Icons.star_border,
+                      color: isFav ? Colors.amber : Colors.grey,
+                    ),
+                    tooltip: isFav ? '즐겨찾기 삭제' : '즐겨찾기 추가',
+                    onPressed: () => widget.onToggleFavorite(e),
+                  ),
+                ),
+              ),
+              Expanded(
+                flex: 5,
+                child: Container(
+                  padding: const EdgeInsets.symmetric(
+                    horizontal: 10,
+                    vertical: 10,
+                  ),
+                  decoration: const BoxDecoration(
+                    border: Border(right: BorderSide(color: Color(0xFFE3E3E6))),
+                  ),
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    mainAxisAlignment: MainAxisAlignment.center,
+                    children: [
+                      Text(
+                        name,
+                        maxLines: 2,
+                        overflow: TextOverflow.ellipsis,
+                        style: const TextStyle(
+                          fontSize: 15,
+                          height: 1.3,
+                          fontWeight: FontWeight.w600,
+                        ),
+                      ),
+                      const SizedBox(height: 3),
+                      Text(
+                        sub,
+                        maxLines: 2,
+                        overflow: TextOverflow.ellipsis,
+                        style: TextStyle(
+                          fontSize: 12.5,
+                          height: 1.3,
+                          color: Colors.grey.shade600,
+                        ),
+                      ),
+                    ],
+                  ),
+                ),
+              ),
+              Expanded(
+                flex: 4,
+                child: Padding(
+                  padding: const EdgeInsets.symmetric(
+                    horizontal: 10,
+                    vertical: 10,
+                  ),
+                  child: PeriodLines(event: e),
+                ),
+              ),
+            ],
+          ),
+        ),
+      ),
+    );
+  }
+
+  Widget _pagingBar(int total, int page, int totalPages, int start, int count) {
+    // 현재 페이지 주변 최대 5개 번호만 표시
+    var first = page - 2;
+    if (first < 0) first = 0;
+    var last = first + 4;
+    if (last > totalPages - 1) last = totalPages - 1;
+    if (last - first < 4) first = math.max(0, last - 4);
+
+    Widget pageButton(int p) {
+      final selected = p == page;
+      return Padding(
+        padding: const EdgeInsets.symmetric(horizontal: 2),
+        child: selected
+            ? FilledButton(
+                onPressed: () => setState(() => _page = p),
+                style: FilledButton.styleFrom(
+                  backgroundColor: const Color(0xFF03C75A),
+                  minimumSize: const Size(38, 38),
+                  padding: EdgeInsets.zero,
+                ),
+                child: Text('${p + 1}'),
+              )
+            : OutlinedButton(
+                onPressed: () => setState(() => _page = p),
+                style: OutlinedButton.styleFrom(
+                  minimumSize: const Size(38, 38),
+                  padding: EdgeInsets.zero,
+                ),
+                child: Text('${p + 1}'),
+              ),
+      );
+    }
+
+    return Padding(
+      padding: const EdgeInsets.fromLTRB(12, 8, 12, 12),
+      child: Column(
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          Row(
+            mainAxisAlignment: MainAxisAlignment.center,
+            children: [
+              IconButton(
+                icon: const Icon(Icons.chevron_left),
+                tooltip: '이전 페이지',
+                onPressed: page > 0
+                    ? () => setState(() => _page = page - 1)
+                    : null,
+              ),
+              for (var p = first; p <= last; p++) pageButton(p),
+              IconButton(
+                icon: const Icon(Icons.chevron_right),
+                tooltip: '다음 페이지',
+                onPressed: page < totalPages - 1
+                    ? () => setState(() => _page = page + 1)
+                    : null,
+              ),
+            ],
+          ),
+          const SizedBox(height: 2),
+          Text(
+            total == 0
+                ? '총 0건 · 페이지당 $_pageSize개'
+                : '총 $total건 · ${start + 1}-${start + count} / $total · 페이지당 $_pageSize개',
+            style: TextStyle(fontSize: 12.5, color: Colors.grey.shade600),
+          ),
+        ],
+      ),
+    );
+  }
+}
+
+// ─────────────────────────────────────────────────────────────
+// 2) 캘린더 뷰: 주간/월간 토글, 시작/마감/발표 사각형 점 마커
+// ─────────────────────────────────────────────────────────────
+class CalendarView extends StatefulWidget {
+  const CalendarView({
+    super.key,
+    required this.events,
+    required this.favoriteIds,
+    required this.onToggleFavorite,
+  });
+
+  final List<PrizeEvent> events;
+  final Set<String> favoriteIds;
+  final void Function(PrizeEvent) onToggleFavorite;
+
+  @override
+  State<CalendarView> createState() => _CalendarViewState();
+}
+
+class _CalendarViewState extends State<CalendarView> {
+  late DateTime _selected;
+  bool _weekly = false; // false=월간, true=주간
+
+  @override
+  void initState() {
+    super.initState();
+    final now = DateTime.now();
+    _selected = DateTime(now.year, now.month, now.day);
+  }
+
+  bool _sameDay(DateTime? a, DateTime b) =>
+      a != null && a.year == b.year && a.month == b.month && a.day == b.day;
+
+  void _move(int dir) {
+    setState(() {
+      _selected = _weekly
+          ? _selected.add(Duration(days: 7 * dir))
+          : DateTime(
+              _selected.year,
+              _selected.month + dir,
+              _selected.day.clamp(1, 28),
+            );
+    });
+  }
+
+  /// 화면에 보여줄 날짜 칸 목록 (null = 빈 칸)
+  List<DateTime?> _visibleDays() {
+    if (_weekly) {
+      final sunday = _selected.subtract(Duration(days: _selected.weekday % 7));
+      return [for (var i = 0; i < 7; i++) sunday.add(Duration(days: i))];
+    }
+    final first = DateTime(_selected.year, _selected.month, 1);
+    final daysInMonth = DateTime(_selected.year, _selected.month + 1, 0).day;
+    final leadBlanks = first.weekday % 7;
+    return [
+      for (var i = 0; i < leadBlanks; i++) null,
+      for (var d = 1; d <= daysInMonth; d++)
+        DateTime(_selected.year, _selected.month, d),
+    ];
+  }
+
+  String get _title {
+    if (!_weekly) return '${_selected.year}년 ${_selected.month}월';
+    final days = _visibleDays();
+    final a = days.first!, b = days.last!;
+    return '${a.month}월 ${a.day}일 ~ ${b.month}월 ${b.day}일';
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final days = _visibleDays();
+    final dayEvents =
+        widget.events
+            .where(
+              (e) =>
+                  _sameDay(e.startDate, _selected) ||
+                  _sameDay(e.endDate, _selected) ||
+                  _sameDay(e.announceDate, _selected),
+            )
+            .toList()
+          ..sort((a, b) {
+            final af = widget.favoriteIds.contains(a.id) ? 0 : 1;
+            final bf = widget.favoriteIds.contains(b.id) ? 0 : 1;
+            if (af != bf) return af - bf; // 즐겨찾기 우선
+            return compareByEnd(a, b);
+          });
+
+    return Center(
+      child: ConstrainedBox(
+        constraints: const BoxConstraints(maxWidth: 760),
+        child: Column(
+          children: [
+            Padding(
+              padding: const EdgeInsets.fromLTRB(12, 10, 12, 0),
+              child: Row(
+                children: [
+                  SegmentedButton<bool>(
+                    segments: const [
+                      ButtonSegment(value: true, label: Text('주간')),
+                      ButtonSegment(value: false, label: Text('월간')),
+                    ],
+                    selected: {_weekly},
+                    onSelectionChanged: (s) =>
+                        setState(() => _weekly = s.first),
+                  ),
+                  const Spacer(),
+                  TextButton(
+                    onPressed: () => setState(() {
+                      final now = DateTime.now();
+                      _selected = DateTime(now.year, now.month, now.day);
+                    }),
+                    child: const Text('오늘'),
+                  ),
+                ],
+              ),
+            ),
+            const Padding(
+              padding: EdgeInsets.fromLTRB(12, 8, 12, 0),
+              child: Align(
+                alignment: Alignment.centerLeft,
+                child: DateLegend(),
+              ),
+            ),
+            Row(
+              mainAxisAlignment: MainAxisAlignment.spaceBetween,
+              children: [
+                IconButton(
+                  icon: const Icon(Icons.chevron_left),
+                  onPressed: () => _move(-1),
+                ),
+                Text(_title, style: Theme.of(context).textTheme.titleMedium),
+                IconButton(
+                  icon: const Icon(Icons.chevron_right),
+                  onPressed: () => _move(1),
+                ),
+              ],
+            ),
+            Row(
+              children: [
+                for (final d in ['일', '월', '화', '수', '목', '금', '토'])
+                  Expanded(
+                    child: Center(
+                      child: Text(
+                        d,
+                        style: const TextStyle(fontWeight: FontWeight.bold),
+                      ),
+                    ),
+                  ),
+              ],
+            ),
+            const SizedBox(height: 4),
+            // 월간이 세로로 길게 넘치지 않게: 7열 격자 + 칸 높이 고정 비율
+            GridView.builder(
+              shrinkWrap: true,
+              physics: const NeverScrollableScrollPhysics(),
+              padding: const EdgeInsets.symmetric(horizontal: 8),
+              gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
+                crossAxisCount: 7,
+                childAspectRatio: _weekly ? 1.05 : 1.55,
+              ),
+              itemCount: days.length,
+              itemBuilder: (_, i) {
+                final day = days[i];
+                if (day == null) return const SizedBox.shrink();
+                final hasStart = widget.events.any(
+                  (e) => _sameDay(e.startDate, day),
+                );
+                final hasEnd = widget.events.any(
+                  (e) => _sameDay(e.endDate, day),
+                );
+                final hasAnnounce = widget.events.any(
+                  (e) => _sameDay(e.announceDate, day),
+                );
+                final isSelected = _sameDay(day, _selected);
+                final isToday = _sameDay(day, DateTime.now());
+                final dimmed = _weekly && day.month != _selected.month;
+                return InkWell(
+                  onTap: () => setState(() => _selected = day),
+                  child: Container(
+                    margin: const EdgeInsets.all(2),
+                    decoration: BoxDecoration(
+                      color: isSelected
+                          ? Theme.of(context).colorScheme.primaryContainer
+                          : null,
+                      border: isToday
+                          ? Border.all(
+                              color: Theme.of(context).colorScheme.primary,
+                            )
+                          : null,
+                    ),
+                    child: Column(
+                      mainAxisAlignment: MainAxisAlignment.center,
+                      mainAxisSize: MainAxisSize.min,
+                      children: [
+                        Text(
+                          '${day.day}',
+                          style: TextStyle(
+                            color: dimmed ? Colors.grey : null,
+                            fontWeight: isToday
+                                ? FontWeight.bold
+                                : FontWeight.normal,
+                          ),
+                        ),
+                        const SizedBox(height: 3),
+                        SizedBox(
+                          height: 7,
+                          child: Row(
+                            mainAxisAlignment: MainAxisAlignment.center,
+                            children: [
+                              if (hasStart) _marker(startColor),
+                              if (hasEnd) _marker(endColor),
+                              if (hasAnnounce) _marker(announceColor),
+                            ],
+                          ),
+                        ),
+                      ],
+                    ),
+                  ),
+                );
+              },
+            ),
+            const Divider(height: 1),
+            Expanded(
+              child: dayEvents.isEmpty
+                  ? Center(
+                      child: Text(
+                        '${_selected.month}월 ${_selected.day}일 시작/마감/발표 이벤트가 없습니다.',
+                      ),
+                    )
+                  : ListView.builder(
+                      padding: const EdgeInsets.symmetric(vertical: 6),
+                      itemCount: dayEvents.length,
+                      itemBuilder: (_, i) {
+                        final e = dayEvents[i];
+                        return Column(
+                          crossAxisAlignment: CrossAxisAlignment.start,
+                          children: [
+                            Padding(
+                              padding: const EdgeInsets.fromLTRB(16, 6, 16, 0),
+                              child: Wrap(
+                                spacing: 6,
+                                children: [
+                                  if (_sameDay(e.startDate, _selected))
+                                    _typeChip(startColor, '시작'),
+                                  if (_sameDay(e.endDate, _selected))
+                                    _typeChip(endColor, '마감'),
+                                  if (_sameDay(e.announceDate, _selected))
+                                    _typeChip(announceColor, '발표'),
+                                ],
+                              ),
+                            ),
+                            EventCard(
+                              event: e,
+                              isFavorite: widget.favoriteIds.contains(e.id),
+                              onToggleFavorite: () =>
+                                  widget.onToggleFavorite(e),
+                            ),
+                          ],
+                        );
+                      },
+                    ),
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+
+  Widget _marker(Color c) => Container(
+    width: 7,
+    height: 7,
+    margin: const EdgeInsets.symmetric(horizontal: 1.5),
+    color: c,
+  );
+
+  Widget _typeChip(Color c, String label) {
+    return Container(
+      padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 3),
+      decoration: BoxDecoration(
+        color: c.withValues(alpha: 0.12),
+        border: Border.all(color: c.withValues(alpha: 0.5)),
+      ),
+      child: Row(
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          SquareDot(color: c, size: 8),
+          const SizedBox(width: 5),
+          Text(
+            label,
+            style: TextStyle(
+              fontSize: 12,
+              fontWeight: FontWeight.w600,
+              color: c,
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+}
+
+// ─────────────────────────────────────────────────────────────
+// 3) 레이더 뷰: 각진 사각형 패널 + 동심 사각형 링(7일/15일/한달/그외)
+//    스캐너 회전 애니메이션, 사각형 점 3색 마커 + 상품명 레이블
+// ─────────────────────────────────────────────────────────────
+enum _RadarKind { start, end, announce }
+
+class _RadarMarker {
+  const _RadarMarker({
+    required this.event,
+    required this.kind,
+    required this.daysLeft,
+    required this.angle,
+    required this.fraction,
+  });
+
+  final PrizeEvent event;
+  final _RadarKind kind;
+  final int daysLeft;
+  final double angle; // 라디안
+  final double fraction; // 중심에서 사각형 경계까지의 비율 0~1
+
+  Color get color => switch (kind) {
+    _RadarKind.start => startColor,
+    _RadarKind.end => endColor,
+    _RadarKind.announce => announceColor,
+  };
+
+  String get kindLabel => switch (kind) {
+    _RadarKind.start => '시작일',
+    _RadarKind.end => '마감일',
+    _RadarKind.announce => '발표일',
+  };
+
+  /// 사각형 링 위에 놓이도록 각도 방향으로 스케일한 위치
+  Offset position(Offset center, double half) {
+    final dx = math.cos(angle);
+    final dy = math.sin(angle);
+    final scale = fraction * half / math.max(dx.abs(), dy.abs());
+    return center + Offset(dx * scale, dy * scale);
+  }
+}
+
+List<_RadarMarker> buildRadarMarkers(List<PrizeEvent> events) {
+  final now = DateTime.now();
+  final today = DateTime(now.year, now.month, now.day);
+  final markers = <_RadarMarker>[];
+
+  double fractionFor(int days) {
+    // 링 경계: 7일=0.34, 15일=0.57, 한달=0.79, 그외=1.0
+    if (days <= 7) return 0.10 + (days / 7) * 0.24;
+    if (days <= 15) return 0.37 + ((days - 7) / 8) * 0.20;
+    if (days <= 30) return 0.60 + ((days - 15) / 15) * 0.19;
+    final extra = math.min(days - 30, 60) / 60;
+    return 0.82 + extra * 0.15;
+  }
+
+  double angleFor(String seed) {
+    // guid 해시로 결정적으로 각도 분산 (새로고침해도 같은 위치)
+    var h = 2166136261;
+    for (final c in seed.codeUnits) {
+      h = ((h ^ c) * 16777619) & 0x7fffffff;
+    }
+    return (h % 3600) / 3600 * 2 * math.pi;
+  }
+
+  for (final e in events) {
+    final dates = <(_RadarKind, DateTime?)>[
+      (_RadarKind.start, e.startDate),
+      (_RadarKind.end, e.endDate),
+      (_RadarKind.announce, e.announceDate),
+    ];
+    for (final (kind, date) in dates) {
+      if (date == null) continue;
+      final days = DateTime(
+        date.year,
+        date.month,
+        date.day,
+      ).difference(today).inDays;
+      if (days < 0) continue; // 지난 날짜는 표시하지 않음
+      markers.add(
+        _RadarMarker(
+          event: e,
+          kind: kind,
+          daysLeft: days,
+          angle: angleFor('${e.id}-${kind.name}'),
+          fraction: fractionFor(days),
+        ),
+      );
+    }
+  }
+  return markers;
+}
+
+class RadarView extends StatefulWidget {
+  const RadarView({
+    super.key,
+    required this.events,
+    required this.favoriteIds,
+    required this.onToggleFavorite,
+    required this.active,
+  });
+
+  final List<PrizeEvent> events;
+  final Set<String> favoriteIds;
+  final void Function(PrizeEvent) onToggleFavorite;
+  final bool active;
+
+  @override
+  State<RadarView> createState() => _RadarViewState();
+}
+
+class _RadarViewState extends State<RadarView>
+    with SingleTickerProviderStateMixin {
+  late final AnimationController _scan;
+  _RadarMarker? _selected;
+
+  @override
+  void initState() {
+    super.initState();
+    _scan = AnimationController(
+      vsync: this,
+      duration: const Duration(seconds: 6),
+    );
+    if (widget.active) _scan.repeat();
+  }
+
+  @override
+  void didUpdateWidget(RadarView oldWidget) {
+    super.didUpdateWidget(oldWidget);
+    if (widget.active && !_scan.isAnimating) {
+      _scan.repeat();
+    } else if (!widget.active && _scan.isAnimating) {
+      _scan.stop(); // 탭을 벗어나면 애니메이션 정리
+    }
+  }
+
+  @override
+  void dispose() {
+    _scan.dispose();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final markers = buildRadarMarkers(widget.events);
+    return Center(
+      child: ConstrainedBox(
+        constraints: const BoxConstraints(maxWidth: 680),
+        child: Column(
+          children: [
+            const Padding(
+              padding: EdgeInsets.fromLTRB(12, 12, 12, 8),
+              child: Align(
+                alignment: Alignment.centerLeft,
+                child: DateLegend(),
+              ),
+            ),
+            Flexible(
+              flex: 3,
+              child: Padding(
+                padding: const EdgeInsets.symmetric(horizontal: 12),
+                child: Center(
+                  child: AspectRatio(
+                    aspectRatio: 1,
+                    child: LayoutBuilder(
+                      builder: (context, constraints) {
+                        final size = Size(
+                          constraints.maxWidth,
+                          constraints.maxHeight,
+                        );
+                        final center = Offset(size.width / 2, size.height / 2);
+                        final half = size.width / 2;
+                        return GestureDetector(
+                          onTapDown: (details) {
+                            _RadarMarker? nearest;
+                            var best = 28.0;
+                            for (final m in markers) {
+                              final d =
+                                  (m.position(center, half) -
+                                          details.localPosition)
+                                      .distance;
+                              if (d < best) {
+                                best = d;
+                                nearest = m;
+                              }
+                            }
+                            setState(() => _selected = nearest);
+                          },
+                          child: AnimatedBuilder(
+                            animation: _scan,
+                            builder: (_, __) => CustomPaint(
+                              size: size,
+                              painter: _RadarPainter(
+                                markers: markers,
+                                favoriteIds: widget.favoriteIds,
+                                selected: _selected,
+                                sweepAngle:
+                                    _scan.value * 2 * math.pi - math.pi / 2,
+                              ),
+                            ),
+                          ),
+                        );
+                      },
+                    ),
+                  ),
+                ),
+              ),
+            ),
+            const SizedBox(height: 8),
+            Expanded(
+              flex: 2,
+              child: _selected == null
+                  ? Center(
+                      child: Text(
+                        markers.isEmpty
+                            ? '탐지된 이벤트가 없습니다.'
+                            : '마커 ${markers.length}개 탐지 중 · 마커를 눌러보세요.',
+                        style: TextStyle(color: Colors.grey.shade600),
+                      ),
+                    )
+                  : ListView(
+                      children: [
+                        Padding(
+                          padding: const EdgeInsets.fromLTRB(16, 4, 16, 0),
+                          child: Row(
+                            children: [
+                              SquareDot(color: _selected!.color),
+                              const SizedBox(width: 6),
+                              Text(
+                                '${_selected!.kindLabel} · '
+                                '${_selected!.daysLeft == 0 ? '오늘' : 'D-${_selected!.daysLeft}'}',
+                                style: TextStyle(
+                                  fontWeight: FontWeight.w600,
+                                  color: _selected!.color,
+                                ),
+                              ),
+                            ],
+                          ),
+                        ),
+                        EventCard(
+                          event: _selected!.event,
+                          isFavorite: widget.favoriteIds.contains(
+                            _selected!.event.id,
+                          ),
+                          onToggleFavorite: () =>
+                              widget.onToggleFavorite(_selected!.event),
+                        ),
+                      ],
+                    ),
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+}
+
+class _RadarPainter extends CustomPainter {
+  const _RadarPainter({
+    required this.markers,
+    required this.favoriteIds,
+    required this.selected,
+    required this.sweepAngle,
+  });
+
+  final List<_RadarMarker> markers;
+  final Set<String> favoriteIds;
+  final _RadarMarker? selected;
+  final double sweepAngle;
+
+  static const _rings = <(double, String)>[
+    (0.34, '7일'),
+    (0.57, '15일'),
+    (0.79, '한달'),
+    (1.0, '그외'),
+  ];
+
+  @override
+  void paint(Canvas canvas, Size size) {
+    final rect = Offset.zero & size;
+    final center = rect.center;
+    final half = size.width / 2;
+
+    // 각진 사각형 패널 (rounded 금지)
+    canvas.drawRect(rect, Paint()..color = const Color(0xFF062B18));
+    canvas.clipRect(rect);
+
+    // 십자 그리드
+    final gridPaint = Paint()
+      ..color = const Color(0xFF14532D)
+      ..strokeWidth = 1;
+    canvas.drawLine(
+      Offset(center.dx, 0),
+      Offset(center.dx, size.height),
+      gridPaint,
+    );
+    canvas.drawLine(
+      Offset(0, center.dy),
+      Offset(size.width, center.dy),
+      gridPaint,
+    );
+
+    // 동심 사각형 링 + 라벨
+    final ringPaint = Paint()
+      ..color = const Color(0xFF1E7A46)
+      ..style = PaintingStyle.stroke
+      ..strokeWidth = 1.2;
+    for (final (fraction, label) in _rings) {
+      final r = Rect.fromCenter(
+        center: center,
+        width: size.width * fraction,
+        height: size.height * fraction,
+      );
+      canvas.drawRect(r, ringPaint);
+      final tp = TextPainter(
+        text: TextSpan(
+          text: label,
+          style: const TextStyle(color: Color(0xFF7FE3A8), fontSize: 11),
+        ),
+        textDirection: TextDirection.ltr,
+      )..layout();
+      tp.paint(canvas, Offset(r.right - tp.width - 4, r.top + 3));
+    }
+
+    // 스캐너: 회전하는 빛줄기 + 잔상 부채꼴
+    final sweepRect = Rect.fromCircle(center: center, radius: half * 1.45);
+    final trailPaint = Paint()
+      ..shader = SweepGradient(
+        startAngle: 0,
+        endAngle: 2 * math.pi,
+        colors: const [
+          Color(0x0003C75A),
+          Color(0x0003C75A),
+          Color(0x6603C75A),
+          Color(0xCC03C75A),
+        ],
+        stops: const [0.0, 0.72, 0.94, 1.0],
+        transform: GradientRotation(sweepAngle),
+      ).createShader(sweepRect);
+    canvas.drawRect(rect, trailPaint);
+    final leadEnd =
+        center +
+        Offset(math.cos(sweepAngle), math.sin(sweepAngle)) * half * 1.45;
+    canvas.drawLine(
+      center,
+      leadEnd,
+      Paint()
+        ..color = const Color(0xFF4DFF9D)
+        ..strokeWidth = 2,
+    );
+
+    // 중심 마커 (오늘)
+    canvas.drawRect(
+      Rect.fromCenter(center: center, width: 9, height: 9),
+      Paint()..color = const Color(0xFF4DFF9D),
+    );
+
+    // 이벤트 마커: 사각형 점 3색, 스캔이 지나갈 때 진하게
+    for (final m in markers) {
+      final pos = m.position(center, half);
+      var diff = (sweepAngle - m.angle) % (2 * math.pi);
+      if (diff < 0) diff += 2 * math.pi;
+      final glow = math.exp(-diff * 1.1); // 스윕 직후 1, 멀어지면 0
+      final isFav = favoriteIds.contains(m.event.id);
+      final isSelected = identical(m, selected);
+      final alpha = (0.30 + 0.70 * glow).clamp(0.0, 1.0);
+      final markerSize = 7.0 + 4.0 * glow + (isFav ? 2.0 : 0.0);
+
+      if (isSelected) {
+        canvas.drawRect(
+          Rect.fromCenter(
+            center: pos,
+            width: markerSize + 10,
+            height: markerSize + 10,
+          ),
+          Paint()
+            ..color = Colors.white
+            ..style = PaintingStyle.stroke
+            ..strokeWidth = 1.5,
+        );
+      }
+      canvas.drawRect(
+        Rect.fromCenter(center: pos, width: markerSize, height: markerSize),
+        Paint()..color = m.color.withValues(alpha: alpha),
+      );
+
+      // 상품명 레이블: 스캔 범위 안이거나 즐겨찾기/선택일 때 진하게
+      if (glow > 0.45 || isFav || isSelected) {
+        var label = prizeLabel(m.event);
+        if (label.length > 9) label = '${label.substring(0, 9)}…';
+        final labelAlpha = isFav || isSelected ? 1.0 : (0.35 + 0.65 * glow);
+        final tp = TextPainter(
+          text: TextSpan(
+            text: label,
+            style: TextStyle(
+              color: Colors.white.withValues(alpha: labelAlpha),
+              fontSize: 11,
+              fontWeight: FontWeight.w600,
+            ),
+          ),
+          textDirection: TextDirection.ltr,
+        )..layout(maxWidth: half);
+        final labelPos = Offset(
+          (pos.dx + 8).clamp(2.0, size.width - tp.width - 2),
+          (pos.dy - tp.height / 2).clamp(2.0, size.height - tp.height - 2),
+        );
+        canvas.drawRect(
+          Rect.fromLTWH(
+            labelPos.dx - 3,
+            labelPos.dy - 1,
+            tp.width + 6,
+            tp.height + 2,
+          ),
+          Paint()..color = Colors.black.withValues(alpha: 0.45 * labelAlpha),
+        );
+        tp.paint(canvas, labelPos);
+      }
+    }
+
+    // 패널 테두리
+    canvas.drawRect(
+      rect.deflate(0.75),
+      Paint()
+        ..color = const Color(0xFF1E7A46)
+        ..style = PaintingStyle.stroke
+        ..strokeWidth = 1.5,
+    );
+  }
+
+  @override
+  bool shouldRepaint(_RadarPainter old) =>
+      old.sweepAngle != sweepAngle ||
+      old.markers != markers ||
+      old.selected != selected ||
+      old.favoriteIds != favoriteIds;
+}
+
+// ─────────────────────────────────────────────────────────────
+// 4) 즐겨찾기 뷰: Supabase favorites 조회 (마감일 순)
+// ─────────────────────────────────────────────────────────────
+class FavoritesView extends StatefulWidget {
+  const FavoritesView({
+    super.key,
+    required this.user,
+    required this.favoriteIds,
+    required this.feedIds,
+    required this.onToggleFavorite,
+    required this.onLogin,
+  });
+
+  final User? user;
+  final Set<String> favoriteIds;
+  final Set<String> feedIds;
+  final void Function(PrizeEvent) onToggleFavorite;
+  final VoidCallback onLogin;
+
+  @override
+  State<FavoritesView> createState() => _FavoritesViewState();
+}
+
+class _FavoritesViewState extends State<FavoritesView> {
+  Future<List<PrizeEvent>>? _future;
+  String? _loadedForUserId;
+  int _loadedCount = -1;
+
+  Future<List<PrizeEvent>> _load() async {
+    final rows = await supabase
+        .from('prize_favorites')
+        .select('created_at, prize_events(*, event_categories(name))')
+        .eq('user_id', widget.user!.id);
+    final items = [
+      for (final r in rows as List)
+        if ((r as Map)['prize_events'] is Map)
+          PrizeEvent.fromEventRow(
+            (r['prize_events'] as Map).cast<String, dynamic>(),
+          ),
+    ];
+    // 마감 임박 순 (날짜 없는 건 뒤로)
+    items.sort((a, b) {
+      final ae = a.endDate, be = b.endDate;
+      if (ae == null && be == null) return 0;
+      if (ae == null) return 1;
+      if (be == null) return -1;
+      return ae.compareTo(be);
+    });
+    return items;
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    if (!supabaseConfigured) {
+      return const Center(
+        child: Padding(
+          padding: EdgeInsets.all(24),
+          child: Text(
+            'main.dart 상단에 Supabase URL과 publishable key를 넣으면\n즐겨찾기를 쓸 수 있습니다.',
+            textAlign: TextAlign.center,
+          ),
+        ),
+      );
+    }
+    if (widget.user == null) {
+      return Center(
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            const Text('로그인하면 즐겨찾기를 저장할 수 있습니다.'),
+            const SizedBox(height: 12),
+            FilledButton(onPressed: widget.onLogin, child: const Text('로그인')),
+          ],
+        ),
+      );
+    }
+    // 사용자나 즐겨찾기 개수가 바뀌면 다시 조회
+    if (_future == null ||
+        _loadedForUserId != widget.user!.id ||
+        _loadedCount != widget.favoriteIds.length) {
+      _loadedForUserId = widget.user!.id;
+      _loadedCount = widget.favoriteIds.length;
+      _future = _load();
+    }
+    return FutureBuilder<List<PrizeEvent>>(
+      future: _future,
+      builder: (context, snap) {
+        if (snap.connectionState == ConnectionState.waiting) {
+          return const Center(child: CircularProgressIndicator());
+        }
+        if (snap.hasError) {
+          return Center(
+            child: Padding(
+              padding: const EdgeInsets.all(24),
+              child: Text(
+                '즐겨찾기 조회 실패\n${snap.error}\n\nsupabase.sql을 실행했는지 확인해주세요.',
+                textAlign: TextAlign.center,
+              ),
+            ),
+          );
+        }
+        final items = snap.data ?? [];
+        if (items.isEmpty) {
+          return const Center(
+            child: Text(
+              '아직 즐겨찾기가 없습니다.\nGrid에서 별을 눌러보세요.',
+              textAlign: TextAlign.center,
+            ),
+          );
+        }
+        return ListView.builder(
+          itemCount: items.length,
+          itemBuilder: (_, i) {
+            final e = items[i];
+            final now = DateTime.now();
+            final today = DateTime(now.year, now.month, now.day);
+            final expired =
+                !widget.feedIds.contains(e.id) ||
+                (e.endDate != null && e.endDate!.isBefore(today));
+            return EventCard(
+              event: e,
+              isFavorite: true,
+              expired: expired,
+              onToggleFavorite: () => widget.onToggleFavorite(e),
+            );
+          },
+        );
+      },
+    );
+  }
+}

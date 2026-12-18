@@ -1,0 +1,135 @@
+# DropRadar Flutter 앱
+
+![DropRadar 로고](assets/logo.png)
+
+RSS 피드(`https://devtoxa.github.io/drop_radar/rss.xml`)를 가져와
+Flutter 안에서 JSON 구조로 변환해 보여주는 학습용 앱입니다.
+
+> 2026-12-18 기준 정리. 이후 기능이 바뀌면 이 문서를 함께 업데이트합니다.
+> 수집·의미분석·RSS 생성은 [devtoxa/drop-radar](https://github.com/devtoxa/drop_radar)
+> 저장소가 담당하고, 이 저장소는 앱 화면과 즐겨찾기를 담당합니다.
+> 앱 주소: https://devtoxa.github.io/drop_radar/app/
+
+- **Grid 뷰**: 엑셀 표 느낌 격자(★ | 경품명/이벤트명 | 기간), 즐겨찾기 우선·마감 임박 순, 페이지당 10개 페이징, 검색
+- **캘린더 뷰**: 주간/월간 토글, 시작일(초록 ■)·마감일(빨강 ■)·발표일(파랑 ■) 사각형 점 마커, 날짜를 누르면 그날 이벤트만
+- **레이더 뷰**: 각진 사각형 패널 + 동심 사각형 링(7일/15일/한달/그외), 스캐너 회전 애니메이션, 사각형 점 3색 마커와 상품명 레이블
+- **즐겨찾기 뷰**: Supabase 정규화 테이블에 회원별로 저장 (RLS로 본인 것만)
+- 즐겨찾기한 이벤트는 게시판·캘린더 목록에서 먼저 보이고, 피드에서
+  사라졌거나 종료일이 지난 즐겨찾기는 회색 **만료됨** 배지와 함께 흐리게 표시
+- 날짜 색 규칙은 전 뷰 공통 3색: 시작일 초록 / 마감일 빨강 / 발표일 파랑
+- 빈 날짜·경품명은 "미정"이 아니라 **추적중**으로 표시
+- 로그인: Supabase 이메일/비밀번호 직접 입력 + Google 로그인
+- 테마: 네이버 느낌 연두·초록(`#03C75A`) + 검은 pill 카테고리 탭,
+  카테고리별 아이콘/색상 카드
+
+## 실행 순서
+
+### 1. Supabase 준비 (한 번만)
+1. Supabase 대시보드 → **SQL Editor** → `supabase.sql` 내용을 붙여넣고 **Run**
+2. **Authentication → Sign In/Providers**에서 **Email 켜기**, **Google도 켜기**
+   - Google을 켜려면 Google Cloud Console에서 OAuth 클라이언트 ID를 만들어야 합니다.
+     1. [Google Cloud Console](https://console.cloud.google.com/apis/credentials) → **사용자 인증 정보 만들기 → OAuth 클라이언트 ID → 웹 애플리케이션**
+     2. **승인된 리디렉션 URI**에 Supabase 콜백 주소 입력:
+        `https://<본인 프로젝트>.supabase.co/auth/v1/callback`
+        (정확한 주소는 Supabase Google Provider 설정 화면에 표시됩니다)
+     3. 발급된 **Client ID**와 **Client Secret**을 Supabase Google Provider 설정에 입력하고 저장
+   - Client Secret은 Supabase 설정 화면에만 넣고, 코드나 저장소에는 넣지 마세요.
+3. **Authentication → URL Configuration → Redirect URLs**에 아래 두 주소 추가
+   - `http://localhost:8080/**` (로컬 실행)
+   - `https://devtoxa.github.io/drop_radar/app/**` (온라인 배포)
+   (기존 `http://localhost:3000/**`은 Next.js용이라 지우지 마세요. Site URL도 그대로 둡니다.)
+4. **Project Settings → API**에서 Project URL과 publishable key 확인
+
+### 2. 키 넣기
+`lib/main.dart` 맨 위 두 줄을 본인 값으로 교체하세요.
+
+```dart
+const supabaseUrl = 'https://xxxx.supabase.co';
+const supabasePublishableKey = 'sb_publishable_...';
+```
+
+> secret key(`sb_secret_...`)는 앱에 넣으면 안 됩니다. publishable key만 넣으세요.
+> 키를 안 넣어도 Grid·캘린더·레이더는 동작하고, 즐겨찾기만 비활성화됩니다.
+
+### 3. Flutter 프로젝트에 넣고 실행
+새 프로젝트를 만들고 이 폴더의 `lib/main.dart`와 `pubspec.yaml`을 덮어쓰세요.
+
+```bash
+flutter create drop_radar
+# 이 폴더의 lib/main.dart, pubspec.yaml 복사
+flutter pub get
+flutter run -d chrome --web-port=8080
+```
+
+## 구조 메모 (학습 포인트)
+
+- `fetchEvents()`: RSS XML → `List<Map<String, String?>>`(JSON 구조) → `PrizeEvent` 모델.
+  JSON 파일을 따로 만들지 않고 매번 변환합니다.
+- 테이블은 정규화해서 3개로 나뉩니다. 회원 테이블은 따로 만들지 않고 `auth.users`를 그대로 씁니다.
+
+  ```
+  auth.users ─1:N─ prize_favorites ─N:1─ prize_events ─N:1─ event_categories
+  ```
+
+  - `auth.users`: 회원 (Supabase Auth 관리, 이메일·비밀번호·가입일)
+  - `event_categories`: 카테고리 이름만 (중복 없음)
+  - `prize_events`: 이벤트 정보는 여기 한 곳에만 (RSS guid가 PK)
+  - `prize_favorites`: 회원↔이벤트 연결만 (`user_id`, `event_id`, 추가일)
+  - 같은 이벤트를 여러 회원이 즐겨찾기해도 이벤트 정보는 1행만 저장됩니다.
+  - 별을 누르면 카테고리 → 이벤트 → 즐겨찾기 순서로 upsert하고,
+    즐겨찾기 목록은 조인(`prize_events(*, event_categories(name))`)으로 가져옵니다.
+- 즐겨찾기 키는 RSS `guid`(`event_id`)라서, 피드에서 항목이 사라져도
+  `prize_events`에 정보가 남아 즐겨찾기 목록에 계속 보입니다.
+- 별 토글은 `upsert(onConflict: 'user_id,event_id')` / `delete`로 처리합니다.
+- 캘린더는 패키지 없이 직접 그린 월 달력입니다.
+
+## GitHub Pages 배포 (온라인 동작)
+
+`.github/workflows/deploy-pages.yml`이 들어 있어, 저장소에 푸시하면
+GitHub Actions가 Flutter Web을 빌드해 Pages에 배포합니다.
+
+1. GitHub에 `drop_radar_flutter` 저장소를 만들고 이 프로젝트를 푸시
+   (VS Code 왼쪽 소스 제어 아이콘 → **Publish to GitHub**로도 가능)
+2. 저장소 **Settings → Pages → Build and deployment → Source**를
+   **GitHub Actions**로 선택
+3. `main`(또는 `master`)에 푸시하면 자동 배포.
+   주소는 `https://devtoxa.github.io/drop_radar/app/`
+
+주의:
+
+- `main.dart`의 Supabase URL/publishable key를 넣은 상태로 푸시해야
+  온라인에서도 즐겨찾기가 동작합니다. publishable key는 공개돼도 되는 키이고,
+  secret key는 절대 넣지 마세요.
+- Supabase **Authentication → URL Configuration → Redirect URLs**에
+  `https://devtoxa.github.io/drop_radar/app/**`도 추가하세요.
+  (로컬용 `http://localhost:8080/**`와 함께 둘 다 유지)
+- RSS 피드는 이미 공개 주소에서 가져오므로 온라인에서도 그대로 동작합니다.
+
+## 파일 구조
+
+```
+lib/main.dart                    앱 전체 (뷰·모델·RSS 변환·Supabase 연동)
+pubspec.yaml                     패키지 (material_ui, supabase_flutter, http, xml, url_launcher)
+supabase.sql                     테이블·RLS·GRANT·마이그레이션 (SQL Editor에서 실행)
+assets/                          로고/아이콘 PNG
+web/                             Flutter Web 스캐폴드 (파비콘·매니페스트 포함)
+.vscode/launch.json              로컬 실행 포트 8080 고정
+.github/workflows/deploy-pages.yml  푸시 시 Flutter Web 빌드 → GitHub Pages 배포
+.gitignore                       로컬 빌드 산출물·비밀값 파일 제외
+```
+
+## 남은 설정 (2026-12-18 기준)
+
+- Google 로그인을 실제로 쓰려면 위 "실행 순서"의 Google Cloud OAuth
+  클라이언트 생성과 Supabase Google Provider 활성화가 필요합니다.
+- Supabase Redirect URLs에 로컬(`http://localhost:8080/**`)과
+  온라인(`https://devtoxa.github.io/drop_radar/app/**`) 주소를
+  모두 추가해야 회원가입 인증·Google 로그인이 제자리로 돌아옵니다.
+- `supabase.sql` 실행 여부와 회원가입·즐겨찾기 동작은 본인 프로젝트에서
+  한 번 확인이 필요합니다.
+
+## 비용
+
+전부 무료 범위에서 동작합니다. 공개 저장소 GitHub Actions/Pages와
+Supabase 무료 플랜만 사용하며, 유료 플랜 전환이나 결제수단 등록은
+없습니다.

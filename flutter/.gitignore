@@ -1,0 +1,41 @@
+# Flutter / Dart
+.dart_tool/
+.flutter-plugins
+.flutter-plugins-dependencies
+.packages
+.pub-cache/
+.pub/
+build/
+coverage/
+
+# IDE / 에디터
+.idea/
+*.iml
+.vscode/*
+!.vscode/launch.json
+*.swp
+*~
+
+# OS
+.DS_Store
+Thumbs.db
+Desktop.ini
+
+# 환경 변수 / 비밀값
+.env
+.env.*
+!.env.example
+*.keystore
+*.jks
+key.properties
+
+# 로그 / 임시
+*.log
+tmp/
+temp/
+
+# 플랫폼 로컬 설정
+android/local.properties
+ios/Pods/
+ios/.symlinks/
+macos/Pods/

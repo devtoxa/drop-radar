@@ -33,13 +33,13 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent
 KST = timezone(timedelta(hours=9))
-USER_AGENT = "DropRadar/1.0 (personal RSS aggregator; +https://github.com/devtoxa/drop-radar)"
+USER_AGENT = "DropRadar/1.0 (personal RSS aggregator; +https://github.com/devtoxa/drop_radar)"
 RETENTION_DAYS = 14
 # 의미분석 입력용으로 저장하는 수집 내용의 길이 제한.
 # 공개 저장소 docs/data.json에 들어가므로 description+content 합쳐서 짧게 둔다.
 DESCRIPTION_MAX_CHARS = 300
 CONTENT_MAX_CHARS = 800  # description과 합친 상한
-DROPRADAR_NS = "https://devtoxa.github.io/drop-radar/ns"
+DROPRADAR_NS = "https://devtoxa.github.io/drop_radar/ns"
 ATOM_NS = "http://www.w3.org/2005/Atom"
 ET.register_namespace("dropradar", DROPRADAR_NS)
 ET.register_namespace("atom", ATOM_NS)

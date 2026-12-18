@@ -1,15 +1,15 @@
 <?xml version='1.0' encoding='utf-8'?>
-<rss xmlns:atom="http://www.w3.org/2005/Atom" xmlns:dropradar="https://devtoxa.github.io/drop-radar/ns" version="2.0">
+<rss xmlns:atom="http://www.w3.org/2005/Atom" xmlns:dropradar="https://devtoxa.github.io/drop_radar/ns" version="2.0">
   <channel>
     <title>DropRadar - 여행·숙박</title>
-    <link>https://devtoxa.github.io/drop-radar/feeds/travel.xml</link>
+    <link>https://devtoxa.github.io/drop_radar/feeds/travel.xml</link>
     <description>여행·숙박 경품 응모 이벤트</description>
     <language>ko-KR</language>
-    <lastBuildDate>Fri, 18 Dec 2026 14:35:50 +0900</lastBuildDate>
+    <lastBuildDate>Fri, 18 Dec 2026 14:44:29 +0900</lastBuildDate>
     <image>
-      <url>https://devtoxa.github.io/drop-radar/icon.svg</url>
+      <url>https://devtoxa.github.io/drop_radar/icon.svg</url>
       <title>DropRadar</title>
-      <link>https://devtoxa.github.io/drop-radar/</link>
+      <link>https://devtoxa.github.io/drop_radar/</link>
       <width>144</width>
       <height>144</height>
     </image>

@@ -1,11 +1,12 @@
 # DropRadar
 
-경품 이벤트 RSS 피드입니다.
+경품 이벤트 RSS 피드와 Flutter 앱을 담은 단일 저장소입니다.
 
 > 2026-12-18 기준 정리. 이후 규칙이 바뀌면 이 문서를 함께 업데이트합니다.
-> 이 저장소는 수집·의미분석·RSS 생성을 담당하고, 화면은 Flutter 앱 저장소
-> [devtoxa/drop_radar_flutter](https://github.com/devtoxa/drop_radar_flutter)
-> (앱 주소 https://devtoxa.github.io/drop_radar_flutter/)가 담당합니다.
+> 수집·의미분석·RSS 생성은 저장소 루트에서, 앱 소스는 `flutter/` 폴더에서 관리합니다.
+> RSS 주소 https://devtoxa.github.io/drop_radar/rss.xml ·
+> 앱 주소 https://devtoxa.github.io/drop_radar/app/
+> Pages는 `main` 브랜치 `/docs`에서 배포되며, 앱 빌드 결과는 `docs/app/`에 커밋됩니다.
 
 사람들이 좋아할 만한 경품 응모 이벤트를 여러 웹에서 모아 RSS 피드로 만드는 프로젝트입니다.
 GitHub Actions가 3시간마다 수집해 GitHub Pages(`docs/`)에 정적 파일로 배포합니다.
@@ -15,7 +16,7 @@ Python 표준 라이브러리만 사용하므로 외부 패키지 설치가 필�
 
 배포 후 아래 주소로 구독할 수 있습니다.
 
-- 통합: https://devtoxa.github.io/drop-radar/rss.xml
+- 통합: https://devtoxa.github.io/drop_radar/rss.xml
 - 카테고리별: `feeds/pc-it.xml`, `feeds/home-digital.xml`, `feeds/life-food.xml`,
   `feeds/travel.xml`, `feeds/auto.xml`, `feeds/culture.xml`,
   `feeds/beauty-fashion.xml`, `feeds/etc.xml`

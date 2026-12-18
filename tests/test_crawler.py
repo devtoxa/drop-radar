@@ -140,17 +140,17 @@ class RssTest(unittest.TestCase):
 
     def test_rss_channel_image(self):
         data = crawler.build_rss(
-            [make()], "DropRadar", "https://devtoxa.github.io/drop-radar/", "설명",
+            [make()], "DropRadar", "https://devtoxa.github.io/drop_radar/", "설명",
             datetime(2026, 12, 18, 10, 0, tzinfo=crawler.KST),
-            image_url="https://devtoxa.github.io/drop-radar/icon.svg",
-            image_link="https://devtoxa.github.io/drop-radar/")
+            image_url="https://devtoxa.github.io/drop_radar/icon.svg",
+            image_link="https://devtoxa.github.io/drop_radar/")
         image = ET.fromstring(data).find("./channel/image")
         self.assertIsNotNone(image)
         self.assertEqual(image.findtext("url"),
-                         "https://devtoxa.github.io/drop-radar/icon.svg")
+                         "https://devtoxa.github.io/drop_radar/icon.svg")
         self.assertEqual(image.findtext("title"), "DropRadar")
         self.assertEqual(image.findtext("link"),
-                         "https://devtoxa.github.io/drop-radar/")
+                         "https://devtoxa.github.io/drop_radar/")
 
 
 class DateExtractTest(unittest.TestCase):
