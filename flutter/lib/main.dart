@@ -2414,10 +2414,10 @@ class HelpPage extends StatelessWidget {
             '로그인하면 나타나는 "즐겨찾기만" 토글을 켜면 즐겨찾기 이벤트만 칸과 목록에 표시됩니다.',
           ]),
           _section('레이더 사용법', Icons.radar, const [
-            '레이더는 화면 전체를 채우는 직사각형 패널로 표시됩니다. 점 하나가 이벤트 하나입니다. 날짜가 속한 링 구간이 가까울수록 날짜가 가깝고, 같은 구간 안에서는 점들이 구간 전체에 골고루 퍼져 표시됩니다. 카테고리·날짜 필터와 확대 버튼은 패널 가장자리 오버레이로 떠 있어 점을 가리지 않습니다.',
+            '레이더는 화면 전체를 채우는 직사각형 패널로 표시됩니다. 점 하나가 이벤트 하나입니다. 날짜가 속한 링 구간이 가까울수록 날짜가 가깝고, 같은 구간 안에서는 점들이 구간 전체에 골고루 퍼져 표시됩니다. 필터는 오른쪽 위 아이콘 하나로 합쳐져 있어, 누르면 카테고리·즐겨찾기·상태·날짜 종류·탐지 범위·확대를 한 패널에서 바꿀 수 있고 평소에는 접혀 있어 점을 가리지 않습니다. 기본값과 다른 필터가 있으면 아이콘에 개수가 표시됩니다.',
             '레이더에는 점만 표시됩니다. 상품명·이벤트명은 점을 눌렀을 때 모달에서 확인하세요.',
-            '오른쪽 아래 필터로 날짜 종류(전체/시작/마감/발표), 탐지 범위(7일/한달/전체), 상태(전체/?/!)를 함께 바꿀 수 있습니다. 화면 위쪽 범례에 ?는 추적중, !는 직접 확인 필요라고 표시됩니다. 날짜 종류를 고르면 그 날짜 기준으로 점이 표시되고, ?를 고르면 추적중 마커만, !를 고르면 직접 확인 필요 마커만 보여줍니다(?/!를 고르면 범위는 전체로 맞춰집니다).',
-            '핀치·마우스 휠·+/- 버튼으로 확대/축소하고, 드래그로 이동, 초기화 버튼으로 원래대로 돌립니다. 확대·이동 중에도 패널 배경색이 화면 전체를 채워 흰 여백이 드러나지 않습니다.',
+            '오른쪽 위 필터 아이콘을 눌러 날짜 종류(전체/시작/마감/발표), 탐지 범위(7일/한달/전체), 상태(전체/?/!)를 함께 바꿀 수 있습니다. 화면 위쪽 범례에 ?는 추적중, !는 직접 확인 필요라고 표시됩니다. 날짜 종류를 고르면 그 날짜 기준으로 점이 표시되고, ?를 고르면 추적중 마커만, !를 고르면 직접 확인 필요 마커만 보여줍니다(?/!를 고르면 범위는 전체로 맞춰집니다).',
+            '핀치·마우스 휠로 확대/축소하고 드래그로 이동하며, 필터 패널 안의 +/-·초기화 버튼으로도 확대를 조절할 수 있습니다. 확대·이동 중에도 패널 배경색이 화면 전체를 채워 흰 여백이 드러나지 않습니다.',
             '점을 누르면 모달로 이벤트 상세가 열립니다. 오른쪽 위 X 버튼이나 바깥 영역을 눌러 닫을 수 있고, 모달에서 즐겨찾기와 이벤트 페이지 이동도 할 수 있습니다.',
           ]),
           _dateColorSection(),
@@ -4702,10 +4702,9 @@ class _CalendarViewState extends State<CalendarView> {
 
 // ─────────────────────────────────────────────────────────────
 // 1) 레이더 뷰 (메인): 화면 전체를 꽉 채우는 각진 직사각형 패널 + 동심 사각형 링
-//    필터·범례·확대 버튼은 패널 가장자리 오버레이로 띄우고, 점이 찍히는
-//    영역(plotRect)은 오버레이만큼 안쪽으로 잡아 컨트롤이 점을 가리지 않는다.
-//    오른쪽 아래 날짜 필터(7일/한달/전체, 기본 7일)로 탐지 범위를 바꾸고,
-//    핀치/휠/버튼으로 확대·이동할 수 있다. 날짜가 없는 이벤트는
+//    필터·확대 컨트롤은 오른쪽 위 아이콘 하나로 합쳐 눌렀을 때만 패널로
+//    펼치고, 범례·탐지 상태만 위쪽 오버레이로 남긴다. 탐지 범위 기본값은
+//    7일이며, 핀치/휠/패널 버튼으로 확대·이동할 수 있다. 날짜가 없는 이벤트는
 //    "전체" 범위에서 ?(추적중)/!(robots 차단, 직접 확인 필요) 마커로 표시한다.
 //    스캐너 회전 애니메이션, 사각형 점 3색 마커 (레이블 텍스트 없음, 상세는 점 탭)
 // ─────────────────────────────────────────────────────────────
@@ -5205,6 +5204,7 @@ class _RadarViewState extends State<RadarView>
   _RadarRange _range = _RadarRange.week;
   _RadarKind? _kindFilter; // null = 전체 날짜 종류
   _RadarStatus _statusFilter = _RadarStatus.all;
+  bool _filtersOpen = false; // 필터 아이콘 하나로 펼치는 통합 패널
 
   void _zoomBy(double factor, Size size) {
     final current = _zoom.value.getMaxScaleOnAxis();
@@ -5466,15 +5466,11 @@ class _RadarViewState extends State<RadarView>
   /// 오버레이 컨트롤이 점을 가리지 않도록, 점이 찍히는 영역을
   /// 패널 가장자리에서 안쪽으로 잡는다. 패널 배경 자체는 화면 전체를 채운다.
   Rect _plotRect(Size size) {
-    // ?/! 설명 범례가 보이도록 아주 낮은 화면을 빼고는 범례 줄 높이를 확보한다.
+    // 필터는 오른쪽 위 아이콘 하나로 합쳐 평소에는 접혀 있으므로,
+    // 위쪽 범례·탐지 상태 줄만 피하고 아래는 패널 끝까지 점을 찍는다.
     final compactHeight = size.height < 400;
-    final top = compactHeight ? 56.0 : 94.0;
-    // 좁은 화면에서는 확대 버튼 줄과 필터 두 줄이 겹치지 않게
-    // 아래 오버레이 영역을 더 높게 잡는다. 상태·날짜 종류·기간
-    // 필터 세 개가 한 줄로 들어가는 너비(900 이상)에서만 한 줄 높이로 줄인다.
-    final bottom = size.width >= 900
-        ? 56.0
-        : (size.width >= 430 ? 100.0 : 148.0);
+    final top = compactHeight ? 56.0 : 62.0;
+    const bottom = 14.0;
     final rect = Rect.fromLTRB(10, top, size.width - 10, size.height - bottom);
     // 아주 낮은 화면에서도 영역이 뒤집히지 않게 최소 높이를 보장한다.
     if (rect.height < 120) {
@@ -5512,7 +5508,6 @@ class _RadarViewState extends State<RadarView>
       builder: (context, constraints) {
         final size = Size(constraints.maxWidth, constraints.maxHeight);
         final plotRect = _plotRect(size);
-        final wide = size.width >= 700;
         final showLegendRow = size.height >= 400;
         final markers = buildRadarMarkers(
           filtered,
@@ -5587,6 +5582,35 @@ class _RadarViewState extends State<RadarView>
               }),
             ),
         ]);
+        // 기본값과 다른 필터 수: 접힌 필터 아이콘 배지로 표시한다.
+        final activeFilterCount =
+            (_category != null ? 1 : 0) +
+            (_favoritesOnly ? 1 : 0) +
+            (_kindFilter != null ? 1 : 0) +
+            (_statusFilter != _RadarStatus.all ? 1 : 0) +
+            (_range != _RadarRange.week ? 1 : 0);
+        Widget filterSection(String label, Widget child) {
+          return Padding(
+            padding: const EdgeInsets.only(top: 10),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                Text(
+                  label,
+                  style: const TextStyle(
+                    color: Color(0xFF7FE3A8),
+                    fontSize: 12,
+                    fontWeight: FontWeight.w700,
+                  ),
+                ),
+                const SizedBox(height: 6),
+                child,
+              ],
+            ),
+          );
+        }
+
         return Stack(
           children: [
             // 확대·이동 중에도 패널과 같은 배경색이 화면 전체를 채운다.
@@ -5634,56 +5658,34 @@ class _RadarViewState extends State<RadarView>
                 ),
               ),
             ),
-            // 카테고리·즐겨찾기 필터 (위쪽 오버레이, 점 영역 밖)
-            Positioned(
-              left: 8,
-              right: 8,
-              top: 8,
-              child: Container(
-                decoration: BoxDecoration(
-                  color: Colors.black.withValues(alpha: 0.55),
-                  border: Border.all(color: const Color(0xFF1E7A46)),
-                ),
-                child: EventFilterBar(
-                  dark: true,
-                  categories: categoriesOf(widget.events),
-                  category: _category,
-                  favoritesOnly: _favoritesOnly,
-                  showFavorites: widget.isLoggedIn,
-                  onCategory: (c) => setState(() {
-                    _category = c;
-                    _selected = null;
-                  }),
-                  onFavoritesOnly: (v) {
-                    if (v && !widget.isLoggedIn) {
-                      widget.onLogin();
-                      return;
-                    }
-                    setState(() {
-                      _favoritesOnly = v;
-                      _selected = null;
-                    });
-                  },
-                ),
-              ),
-            ),
-            // 범례 + 탐지 상태 (필터 아래 오버레이, 점 영역 밖)
+            // 범례 + 탐지 상태 (위쪽 오버레이, 오른쪽 필터 아이콘 자리 확보)
             if (showLegendRow)
               Positioned(
                 left: 12,
-                right: 12,
-                top: 60,
+                right: 68,
+                top: 8,
                 child: Row(
                   children: [
-                    _overlayPill(
-                      Wrap(
-                        spacing: size.width < 520 ? 10 : 16,
-                        runSpacing: 4,
-                        crossAxisAlignment: WrapCrossAlignment.center,
-                        children: [
-                          DateLegend(dark: true, compact: size.width < 520),
-                          StatusLegend(dark: true, compact: size.width < 520),
-                        ],
+                    Flexible(
+                      child: Align(
+                        alignment: Alignment.centerLeft,
+                        child: _overlayPill(
+                          Wrap(
+                            spacing: size.width < 520 ? 10 : 16,
+                            runSpacing: 4,
+                            crossAxisAlignment: WrapCrossAlignment.center,
+                            children: [
+                              DateLegend(
+                                dark: true,
+                                compact: size.width < 520,
+                              ),
+                              StatusLegend(
+                                dark: true,
+                                compact: size.width < 520,
+                              ),
+                            ],
+                          ),
+                        ),
                       ),
                     ),
                     const SizedBox(width: 8),
@@ -5706,67 +5708,173 @@ class _RadarViewState extends State<RadarView>
                   ],
                 ),
               ),
-            // 확대 버튼 (왼쪽 아래 가로 배치, 확대와 무관하게 고정)
-            Positioned(
-              left: 12,
-              bottom: 12,
-              child: Row(
-                mainAxisSize: MainAxisSize.min,
-                children: [
-                  _RadarOverlayButton(
-                    icon: Icons.add,
-                    tooltip: '확대',
-                    onTap: () => _zoomBy(1.4, size),
-                  ),
-                  const SizedBox(width: 8),
-                  _RadarOverlayButton(
-                    icon: Icons.remove,
-                    tooltip: '축소',
-                    onTap: () => _zoomBy(1 / 1.4, size),
-                  ),
-                  const SizedBox(width: 8),
-                  _RadarOverlayButton(
-                    icon: Icons.center_focus_strong,
-                    tooltip: '확대 초기화',
-                    onTap: _resetZoom,
-                  ),
-                ],
-              ),
-            ),
-            // 상태·날짜 종류·기간 필터 (오른쪽 아래, 확대와 무관하게 고정)
-            // 넓은 화면에서는 한 줄, 좁은 화면에서는 두 줄로 쌓는다.
+            // 통합 필터 아이콘: 카테고리·즐겨찾기·상태·날짜 종류·기간·확대를
+            // 이 버튼 하나로 합쳐 눌렀을 때만 아래 패널로 펼친다.
             Positioned(
               right: 12,
-              // 좁은 화면에서는 확대 버튼 줄 위에 쌓아 겹치지 않게 한다.
-              bottom: size.width < 430 ? 56 : 12,
-              child: wide
-                  ? Row(
-                      mainAxisSize: MainAxisSize.min,
+              top: 8,
+              child: Tooltip(
+                message: _filtersOpen ? '필터 닫기' : '필터',
+                child: InkWell(
+                  onTap: () => setState(() => _filtersOpen = !_filtersOpen),
+                  child: Container(
+                    width: 44,
+                    height: 44,
+                    decoration: BoxDecoration(
+                      color: _filtersOpen
+                          ? const Color(0xFF03C75A)
+                          : Colors.black.withValues(alpha: 0.55),
+                      border: Border.all(color: const Color(0xFF1E7A46)),
+                    ),
+                    child: Stack(
+                      alignment: Alignment.center,
                       children: [
-                        statusFilterBox,
-                        const SizedBox(width: 8),
-                        kindFilterBox,
-                        const SizedBox(width: 8),
-                        rangeFilterBox,
-                      ],
-                    )
-                  : Column(
-                      crossAxisAlignment: CrossAxisAlignment.end,
-                      mainAxisSize: MainAxisSize.min,
-                      children: [
-                        Row(
-                          mainAxisSize: MainAxisSize.min,
-                          children: [
-                            statusFilterBox,
-                            const SizedBox(width: 8),
-                            rangeFilterBox,
-                          ],
+                        Icon(
+                          _filtersOpen ? Icons.close : Icons.tune,
+                          size: 22,
+                          color: _filtersOpen
+                              ? Colors.white
+                              : const Color(0xFF7FE3A8),
                         ),
-                        const SizedBox(height: 8),
-                        kindFilterBox,
+                        if (activeFilterCount > 0 && !_filtersOpen)
+                          Positioned(
+                            right: 4,
+                            top: 4,
+                            child: Container(
+                              width: 16,
+                              height: 16,
+                              alignment: Alignment.center,
+                              decoration: const BoxDecoration(
+                                color: Color(0xFFFFD54F),
+                                shape: BoxShape.circle,
+                              ),
+                              child: Text(
+                                '$activeFilterCount',
+                                style: const TextStyle(
+                                  color: Colors.black,
+                                  fontSize: 10,
+                                  fontWeight: FontWeight.w900,
+                                ),
+                              ),
+                            ),
+                          ),
                       ],
                     ),
+                  ),
+                ),
+              ),
             ),
+            if (_filtersOpen)
+              Positioned(
+                right: 12,
+                top: 60,
+                child: GestureDetector(
+                  behavior: HitTestBehavior.opaque,
+                  onTap: () {},
+                  child: Container(
+                    width: math.min(380.0, size.width - 24),
+                    constraints: BoxConstraints(
+                      maxHeight: math.max(160.0, size.height - 76),
+                    ),
+                    decoration: BoxDecoration(
+                      color: Colors.black.withValues(alpha: 0.82),
+                      border: Border.all(color: const Color(0xFF1E7A46)),
+                    ),
+                    child: SingleChildScrollView(
+                      padding: const EdgeInsets.fromLTRB(12, 10, 12, 12),
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        mainAxisSize: MainAxisSize.min,
+                        children: [
+                          Row(
+                            children: [
+                              const Icon(
+                                Icons.tune,
+                                size: 18,
+                                color: Color(0xFF7FE3A8),
+                              ),
+                              const SizedBox(width: 6),
+                              const Text(
+                                '필터',
+                                style: TextStyle(
+                                  color: Color(0xFFD9F7E5),
+                                  fontSize: 15,
+                                  fontWeight: FontWeight.w800,
+                                ),
+                              ),
+                              const Spacer(),
+                              TextButton(
+                                onPressed: () => setState(() {
+                                  _category = null;
+                                  _favoritesOnly = false;
+                                  _kindFilter = null;
+                                  _statusFilter = _RadarStatus.all;
+                                  _range = _RadarRange.week;
+                                  _selected = null;
+                                  _resetZoom();
+                                }),
+                                child: const Text('초기화'),
+                              ),
+                            ],
+                          ),
+                          filterSection(
+                            '카테고리 · 즐겨찾기',
+                            EventFilterBar(
+                              dark: true,
+                              categories: categoriesOf(widget.events),
+                              category: _category,
+                              favoritesOnly: _favoritesOnly,
+                              showFavorites: widget.isLoggedIn,
+                              onCategory: (c) => setState(() {
+                                _category = c;
+                                _selected = null;
+                              }),
+                              onFavoritesOnly: (v) {
+                                if (v && !widget.isLoggedIn) {
+                                  widget.onLogin();
+                                  return;
+                                }
+                                setState(() {
+                                  _favoritesOnly = v;
+                                  _selected = null;
+                                });
+                              },
+                            ),
+                          ),
+                          filterSection('상태', statusFilterBox),
+                          filterSection('날짜 종류', kindFilterBox),
+                          filterSection('탐지 범위', rangeFilterBox),
+                          filterSection(
+                            '확대',
+                            Row(
+                              mainAxisSize: MainAxisSize.min,
+                              children: [
+                                _RadarOverlayButton(
+                                  icon: Icons.add,
+                                  tooltip: '확대',
+                                  onTap: () => _zoomBy(1.4, size),
+                                ),
+                                const SizedBox(width: 8),
+                                _RadarOverlayButton(
+                                  icon: Icons.remove,
+                                  tooltip: '축소',
+                                  onTap: () => _zoomBy(1 / 1.4, size),
+                                ),
+                                const SizedBox(width: 8),
+                                _RadarOverlayButton(
+                                  icon: Icons.center_focus_strong,
+                                  tooltip: '확대 초기화',
+                                  onTap: _resetZoom,
+                                ),
+                              ],
+                            ),
+                          ),
+                        ],
+                      ),
+                    ),
+                  ),
+                ),
+              ),
           ],
         );
       },
