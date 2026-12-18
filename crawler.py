@@ -982,6 +982,53 @@ def _news_source_name(node) -> str:
     return ""
 
 
+# 국내만 수집: 구글 뉴스는 해외 기사를 한국어로 번역해 제목에 한글이
+# 있어도 섞어 준다(Vietnam.vn 등). 출처 도메인·해외 한인 매체·외국
+# 통화 같은 강한 신호로 거른다. 해외여행 경품처럼 국내 이벤트가 외국을
+# 언급하는 경우는 지명만으로 거르지 않는다.
+_FOREIGN_TLDS = {
+    "vn", "cn", "jp", "tw", "hk", "th", "id", "my", "sg", "ph", "in",
+    "us", "ca", "au", "nz", "uk", "de", "fr", "es", "it", "ru", "br",
+    "mx", "ae", "sa", "tr", "pl", "nl", "se", "no", "dk", "fi",
+}
+_FOREIGN_SOURCE_HINTS = (
+    "vietnam", "토론토", "라디오코리아", "미주", "뉴욕일보", "la중앙",
+    "캐나다", "호주일보", "재외", "교포신문",
+)
+_FOREIGN_CURRENCY_RE = re.compile(
+    r"\bVND\b|베트남\s*동|위안화|홍콩\s*달러|싱가포르\s*달러|"
+    r"태국\s*바트|인도네시아\s*루피아|필리핀\s*페소", re.I)
+
+
+def is_foreign_news(source_name: str, title: str, description: str = "",
+                    link: str = "") -> bool:
+    """해외 매체/해외 현지 이벤트로 보이면 True (국내 수집 범위 밖)."""
+    source = (source_name or "").lower()
+    if any(hint in source for hint in _FOREIGN_SOURCE_HINTS):
+        return True
+    # 출처명이 도메인 형태면 국가 코드로 판단한다. .kr/.co.kr은 국내,
+    # .com 등 범용 도메인은 국내 매체도 많아 판단하지 않는다.
+    for token in re.findall(r"[a-z0-9-]+(?:\.[a-z0-9-]+)+", source):
+        tld = token.rsplit(".", 1)[-1]
+        if tld in _FOREIGN_TLDS:
+            return True
+    host = (urllib.parse.urlsplit(link).hostname or "").lower()
+    if host and not host.endswith((".kr", "google.com", "bing.com",
+                                   "msn.com", "naver.com")):
+        if host.rsplit(".", 1)[-1] in _FOREIGN_TLDS:
+            return True
+    if _FOREIGN_CURRENCY_RE.search(f"{title} {description}"):
+        return True
+    return False
+
+
+def is_foreign_item(item: dict) -> bool:
+    if item.get("source_key") not in ("google_news", "bing_news"):
+        return False
+    return is_foreign_news(item.get("source", ""), item.get("title", ""),
+                           item.get("description", ""), item.get("url", ""))
+
+
 def collect_news_rss(cfg: dict, existing: dict, today: date, source_key: str,
                      label: str, feed_url) -> list[dict]:
     """뉴스 검색 RSS(구글/빙) 공통 수집기. robots·간격·필터 규칙 동일."""
@@ -1026,6 +1073,9 @@ def collect_news_rss(cfg: dict, existing: dict, today: date, source_key: str,
                 continue
             # 수집 범위는 국내만: 한글 제목이 아닌 해외 기사는 받지 않는다.
             if not re.search(r"[가-힣]", title):
+                continue
+            # 번역돼 한글이 있어도 해외 매체/현지 이벤트면 받지 않는다.
+            if is_foreign_news(source_name, title, description, link):
                 continue
             # 상품명(리스트)이 나올 수 있는 항목만 받는다.
             # 강한 경품 신호나 상품 후보어가 없는 일반 행사 기사는 거른다.
@@ -2088,8 +2138,12 @@ def write_outputs(all_items: list[dict], config: dict, now: datetime,
     today = now.date()
     # 출력 직전에도 중복을 병합한다. 의미분석(enrich)으로 상품명·날짜가
     # 채워진 뒤에야 드러나는 중복까지 아카이브·피드에서 하나로 만든다.
+    # 국내만: 기존 아카이브에 섞인 해외 항목도 출력 때 정리한다.
+    domestic = [i for i in all_items if not is_foreign_item(i)]
+    if len(domestic) != len(all_items):
+        log(f"[filter] 해외 항목 {len(all_items) - len(domestic)}건 제거 (국내만 수집)")
     deduped, dup_groups = dedupe_items(
-        [ensure_item_fields(i) for i in all_items])
+        [ensure_item_fields(i) for i in domestic])
     if dup_groups:
         removed = sum(len(g) - 1 for g in dup_groups)
         log(f"[dedupe] 출력 전 중복 {removed}건 병합 ({len(dup_groups)}묶음)")

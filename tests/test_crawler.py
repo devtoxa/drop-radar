@@ -824,3 +824,21 @@ class BingNewsBotTest(unittest.TestCase):
         self.assertFalse(off["sources"]["bing_news"]["enabled"])
         self.assertTrue(off["sources"]["danawa"]["enabled"])
         self.assertTrue(config["sources"]["bing_news"]["enabled"])  # 원본 유지
+
+
+class DomesticOnlyTest(unittest.TestCase):
+    def test_foreign_translated_news_filtered(self):
+        self.assertTrue(crawler.is_foreign_news(
+            "Vietnam.vn", "냉동식품 10만 VND 이상 구매 시 경품 추첨"))
+        self.assertTrue(crawler.is_foreign_news(
+            "토론토 중앙일보", "항공권 경품 이벤트"))
+        self.assertTrue(crawler.is_foreign_news(
+            "라디오코리아", "GTA 6 무료 증정…캘리포니아 경품 이벤트"))
+
+    def test_domestic_kept(self):
+        self.assertFalse(crawler.is_foreign_news(
+            "m.thepowernews.co.kr", "국내 경품 이벤트 응모"))
+        self.assertFalse(crawler.is_foreign_news(
+            "머니투데이", "베트남 여행 항공권 경품 이벤트 응모"))
+        self.assertFalse(crawler.is_foreign_item(
+            {"source_key": "danawa", "source": "다나와", "title": "룰렛"}))
