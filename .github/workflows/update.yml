@@ -18,6 +18,8 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
 
       - uses: actions/setup-python@v5
         with:
@@ -28,12 +30,6 @@ jobs:
 
       - name: 변경분 커밋/푸시
         run: |
-          git config user.name "github-actions[bot]"
-          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add docs/
-          if git diff --cached --quiet; then
-            echo "변경 없음"
-          else
-            git commit -m "DropRadar RSS 업데이트 $(date -u +%Y-%m-%dT%H:%M:%SZ)"
-            git push
-          fi
+          git reset -q -- docs/app
+          bash .github/scripts/commit-push.sh "DropRadar RSS 업데이트 $(date -u +%Y-%m-%dT%H:%M:%SZ)" data
