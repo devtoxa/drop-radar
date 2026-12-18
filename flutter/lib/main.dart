@@ -1699,11 +1699,59 @@ class _CalendarViewState extends State<CalendarView> {
 }
 
 // ─────────────────────────────────────────────────────────────
-// 3) 레이더 뷰: 화면을 채우는 각진 사각형 패널 + 동심 사각형 링(오늘/1일/3일/5일/7일)
-//    가장 가까운 날짜가 7일 이내인 이벤트만 탐지한다.
+// 3) 레이더 뷰: 화면을 채우는 각진 사각형 패널 + 동심 사각형 링
+//    오른쪽 아래 날짜 필터(7일/한달/그외, 기본 7일)로 탐지 범위를 바꾸고,
+//    핀치/휠/버튼으로 확대·이동할 수 있다. 날짜가 없어 추적중인 이벤트는
+//    "그외" 범위에서 ? 마커로 표시한다.
 //    스캐너 회전 애니메이션, 사각형 점 3색 마커 + 상품명 레이블
 // ─────────────────────────────────────────────────────────────
 enum _RadarKind { start, end, announce }
+
+/// 레이더 날짜 범위 필터
+enum _RadarRange {
+  week('7일'),
+  month('한달'),
+  all('그외');
+
+  const _RadarRange(this.label);
+  final String label;
+
+  /// 범위별 링 (비율, 라벨). 거리 계산(fractionFor)과 같은 기준을 쓴다.
+  List<(double, String)> get rings => switch (this) {
+    _RadarRange.week => const [
+      (0.24, '1일'),
+      (0.48, '3일'),
+      (0.71, '5일'),
+      (0.95, '7일'),
+    ],
+    _RadarRange.month => const [
+      (0.30, '7일'),
+      (0.53, '15일'),
+      (0.95, '한달'),
+    ],
+    _RadarRange.all => const [(0.40, '7일'), (0.70, '한달'), (0.95, '그외')],
+  };
+
+  /// 남은 일수 → 중심에서 경계까지의 비율 0~1
+  double fractionFor(int days) => switch (this) {
+    _RadarRange.week => 0.12 + (days / 7) * 0.83,
+    _RadarRange.month => 0.10 + (days / 30) * 0.85,
+    // 구간별 압축: 7일 이내 안쪽, 한달 이내 중간, 그외 바깥쪽
+    _RadarRange.all =>
+      days <= 7
+          ? 0.08 + (days / 7) * 0.32
+          : days <= 30
+          ? 0.40 + ((days - 7) / 23) * 0.30
+          : 0.72 + math.min((days - 30) / 90, 1.0) * 0.23,
+  };
+
+  bool includes(int? days) => switch (this) {
+    _RadarRange.week => days != null && days <= 7,
+    _RadarRange.month => days != null && days <= 30,
+    // 그외: 날짜 없음(추적중)과 30일 초과까지 전부
+    _RadarRange.all => true,
+  };
+}
 
 class _RadarMarker {
   const _RadarMarker({
@@ -1715,21 +1763,25 @@ class _RadarMarker {
   });
 
   final PrizeEvent event;
-  final _RadarKind kind;
-  final int daysLeft;
+  final _RadarKind? kind; // null이면 날짜 없음(추적중)
+  final int? daysLeft; // null이면 추적중
   final double angle; // 라디안
   final double fraction; // 중심에서 사각형 경계까지의 비율 0~1
+
+  bool get isTracking => kind == null;
 
   Color get color => switch (kind) {
     _RadarKind.start => startColor,
     _RadarKind.end => endColor,
     _RadarKind.announce => announceColor,
+    null => const Color(0xFFFFC107), // 추적중 ?
   };
 
   String get kindLabel => switch (kind) {
     _RadarKind.start => '시작일',
     _RadarKind.end => '마감일',
     _RadarKind.announce => '발표일',
+    null => '추적중',
   };
 
   /// 사각형 링 위에 놓이도록 각도 방향으로 스케일한 위치
@@ -1741,15 +1793,13 @@ class _RadarMarker {
   }
 }
 
-List<_RadarMarker> buildRadarMarkers(List<PrizeEvent> events) {
+List<_RadarMarker> buildRadarMarkers(
+  List<PrizeEvent> events,
+  _RadarRange range,
+) {
   final now = DateTime.now();
   final today = DateTime(now.year, now.month, now.day);
   final markers = <_RadarMarker>[];
-
-  double fractionFor(int days) {
-    // 7일 이내만 탐지: 오늘=중심 근처, 1일/3일/5일/7일 링에 선형 배치
-    return 0.12 + (days / 7) * 0.83;
-  }
 
   double angleFor(String seed) {
     // guid 해시로 결정적으로 각도 분산 (새로고침해도 같은 위치)
@@ -1770,8 +1820,10 @@ List<_RadarMarker> buildRadarMarkers(List<PrizeEvent> events) {
     ];
     _RadarKind? bestKind;
     int? bestDays;
+    var hasAnyDate = false;
     for (final (kind, date) in dates) {
       if (date == null) continue;
+      hasAnyDate = true;
       final days = DateTime(
         date.year,
         date.month,
@@ -1783,14 +1835,28 @@ List<_RadarMarker> buildRadarMarkers(List<PrizeEvent> events) {
         bestDays = days;
       }
     }
-    if (bestKind == null || bestDays == null || bestDays > 7) continue;
+    if (bestDays == null) {
+      // 날짜가 전혀 없으면 추적중(?)으로, 날짜가 전부 지났으면 제외
+      if (hasAnyDate || !range.includes(null)) continue;
+      markers.add(
+        _RadarMarker(
+          event: e,
+          kind: null,
+          daysLeft: null,
+          angle: angleFor(e.id),
+          fraction: 0.88, // 그외 구간 안쪽
+        ),
+      );
+      continue;
+    }
+    if (!range.includes(bestDays)) continue;
     markers.add(
       _RadarMarker(
         event: e,
         kind: bestKind,
         daysLeft: bestDays,
         angle: angleFor(e.id),
-        fraction: fractionFor(bestDays),
+        fraction: range.fractionFor(bestDays),
       ),
     );
   }
@@ -1822,16 +1888,34 @@ class RadarView extends StatefulWidget {
 class _RadarViewState extends State<RadarView>
     with SingleTickerProviderStateMixin {
   late final AnimationController _scan;
+  final TransformationController _zoom = TransformationController();
   _RadarMarker? _selected;
   String? _category;
   bool _favoritesOnly = false;
+  _RadarRange _range = _RadarRange.week;
+
+  void _zoomBy(double factor, Size size) {
+    final current = _zoom.value.getMaxScaleOnAxis();
+    final target = (current * factor).clamp(1.0, 4.0);
+    if (target == current) return;
+    final ratio = target / current;
+    final center = Offset(size.width / 2, size.height / 2);
+    // 화면 중심 기준으로 확대/축소
+    _zoom.value =
+        Matrix4.translationValues(center.dx, center.dy, 0) *
+        Matrix4.diagonal3Values(ratio, ratio, 1) *
+        Matrix4.translationValues(-center.dx, -center.dy, 0) *
+        _zoom.value;
+  }
+
+  void _resetZoom() => _zoom.value = Matrix4.identity();
 
   @override
   void initState() {
     super.initState();
     _scan = AnimationController(
       vsync: this,
-      duration: const Duration(seconds: 6),
+      duration: const Duration(seconds: 8), // 한 바퀴 8초로 천천히
     );
     if (widget.active) _scan.repeat();
   }
@@ -1849,6 +1933,7 @@ class _RadarViewState extends State<RadarView>
   @override
   void dispose() {
     _scan.dispose();
+    _zoom.dispose();
     super.dispose();
   }
 
@@ -1859,7 +1944,7 @@ class _RadarViewState extends State<RadarView>
       if (_favoritesOnly && !widget.favoriteIds.contains(e.id)) return false;
       return true;
     }).toList();
-    final markers = buildRadarMarkers(filtered);
+    final markers = buildRadarMarkers(filtered, _range);
     return Column(
           children: [
             const Padding(
@@ -1904,35 +1989,122 @@ class _RadarViewState extends State<RadarView>
                         );
                         final center = Offset(size.width / 2, size.height / 2);
                         final half = size.width / 2;
-                        return GestureDetector(
-                          onTapDown: (details) {
-                            _RadarMarker? nearest;
-                            var best = 28.0;
-                            for (final m in markers) {
-                              final d =
-                                  (m.position(center, half) -
-                                          details.localPosition)
-                                      .distance;
-                              if (d < best) {
-                                best = d;
-                                nearest = m;
-                              }
-                            }
-                            setState(() => _selected = nearest);
-                          },
-                          child: AnimatedBuilder(
-                            animation: _scan,
-                            builder: (_, __) => CustomPaint(
-                              size: size,
-                              painter: _RadarPainter(
-                                markers: markers,
-                                favoriteIds: widget.favoriteIds,
-                                selected: _selected,
-                                sweepAngle:
-                                    _scan.value * 2 * math.pi - math.pi / 2,
+                        return Stack(
+                          children: [
+                            // 확대/축소/이동: 핀치·마우스 휠·드래그
+                            Positioned.fill(
+                              child: InteractiveViewer(
+                                transformationController: _zoom,
+                                minScale: 1,
+                                maxScale: 4,
+                                boundaryMargin: const EdgeInsets.all(80),
+                                child: GestureDetector(
+                                  onTapDown: (details) {
+                                    _RadarMarker? nearest;
+                                    var best = 28.0;
+                                    for (final m in markers) {
+                                      final d =
+                                          (m.position(center, half) -
+                                                  details.localPosition)
+                                              .distance;
+                                      if (d < best) {
+                                        best = d;
+                                        nearest = m;
+                                      }
+                                    }
+                                    setState(() => _selected = nearest);
+                                  },
+                                  child: AnimatedBuilder(
+                                    animation: _scan,
+                                    builder: (_, __) => CustomPaint(
+                                      size: size,
+                                      painter: _RadarPainter(
+                                        markers: markers,
+                                        favoriteIds: widget.favoriteIds,
+                                        selected: _selected,
+                                        rings: _range.rings,
+                                        sweepAngle:
+                                            _scan.value * 2 * math.pi -
+                                            math.pi / 2,
+                                      ),
+                                    ),
+                                  ),
+                                ),
                               ),
                             ),
-                          ),
+                            // 확대 버튼 (왼쪽 아래, 확대와 무관하게 고정)
+                            Positioned(
+                              left: 8,
+                              bottom: 8,
+                              child: Column(
+                                mainAxisSize: MainAxisSize.min,
+                                children: [
+                                  _RadarOverlayButton(
+                                    icon: Icons.add,
+                                    tooltip: '확대',
+                                    onTap: () => _zoomBy(1.4, size),
+                                  ),
+                                  const SizedBox(height: 6),
+                                  _RadarOverlayButton(
+                                    icon: Icons.remove,
+                                    tooltip: '축소',
+                                    onTap: () => _zoomBy(1 / 1.4, size),
+                                  ),
+                                  const SizedBox(height: 6),
+                                  _RadarOverlayButton(
+                                    icon: Icons.center_focus_strong,
+                                    tooltip: '확대 초기화',
+                                    onTap: _resetZoom,
+                                  ),
+                                ],
+                              ),
+                            ),
+                            // 날짜 필터 (오른쪽 아래, 확대와 무관하게 고정)
+                            Positioned(
+                              right: 8,
+                              bottom: 8,
+                              child: Container(
+                                decoration: BoxDecoration(
+                                  color: Colors.black.withValues(alpha: 0.55),
+                                  border: Border.all(
+                                    color: const Color(0xFF1E7A46),
+                                  ),
+                                ),
+                                padding: const EdgeInsets.all(3),
+                                child: Row(
+                                  mainAxisSize: MainAxisSize.min,
+                                  children: [
+                                    for (final r in _RadarRange.values)
+                                      InkWell(
+                                        onTap: () => setState(() {
+                                          _range = r;
+                                          _selected = null;
+                                        }),
+                                        child: Container(
+                                          padding: const EdgeInsets.symmetric(
+                                            horizontal: 12,
+                                            vertical: 7,
+                                          ),
+                                          color: _range == r
+                                              ? const Color(0xFF03C75A)
+                                              : Colors.transparent,
+                                          child: Text(
+                                            r.label,
+                                            style: TextStyle(
+                                              color: _range == r
+                                                  ? Colors.black
+                                                  : const Color(0xFF7FE3A8),
+                                              fontSize: 13,
+                                              fontWeight: FontWeight.w700,
+                                            ),
+                                          ),
+                                        ),
+                                      ),
+                                  ],
+                                ),
+                              ),
+                            ),
+                          ],
                         );
                       },
                     ),
@@ -1948,9 +2120,9 @@ class _RadarViewState extends State<RadarView>
                       child: Text(
                         markers.isEmpty
                             ? (_favoritesOnly
-                                  ? '7일 이내 즐겨찾기 이벤트가 없습니다.'
-                                  : '7일 이내 탐지된 이벤트가 없습니다.')
-                            : '7일 이내 이벤트 ${markers.length}개 탐지 중 · 점을 눌러보세요.',
+                                  ? '${_range.label} 범위 즐겨찾기 이벤트가 없습니다.'
+                                  : '${_range.label} 범위 탐지된 이벤트가 없습니다.')
+                            : '${_range.label} 범위 이벤트 ${markers.length}개 탐지 중 · 점을 눌러보세요.',
                         style: TextStyle(color: Colors.grey.shade600),
                       ),
                     )
@@ -1960,11 +2132,22 @@ class _RadarViewState extends State<RadarView>
                           padding: const EdgeInsets.fromLTRB(16, 4, 16, 0),
                           child: Row(
                             children: [
-                              SquareDot(color: _selected!.color),
+                              if (_selected!.isTracking)
+                                Text(
+                                  '?',
+                                  style: TextStyle(
+                                    fontWeight: FontWeight.w900,
+                                    color: _selected!.color,
+                                  ),
+                                )
+                              else
+                                SquareDot(color: _selected!.color),
                               const SizedBox(width: 6),
                               Text(
-                                '${_selected!.kindLabel} · '
-                                '${_selected!.daysLeft == 0 ? '오늘' : 'D-${_selected!.daysLeft}'}',
+                                _selected!.isTracking
+                                    ? '추적중 · 날짜 확인 중'
+                                    : '${_selected!.kindLabel} · '
+                                          '${_selected!.daysLeft == 0 ? '오늘' : 'D-${_selected!.daysLeft}'}',
                                 style: TextStyle(
                                   fontWeight: FontWeight.w600,
                                   color: _selected!.color,
@@ -1989,25 +2172,52 @@ class _RadarViewState extends State<RadarView>
   }
 }
 
+/// 레이더 위에 고정되는 작은 오버레이 버튼 (확대/축소/초기화)
+class _RadarOverlayButton extends StatelessWidget {
+  const _RadarOverlayButton({
+    required this.icon,
+    required this.tooltip,
+    required this.onTap,
+  });
+
+  final IconData icon;
+  final String tooltip;
+  final VoidCallback onTap;
+
+  @override
+  Widget build(BuildContext context) {
+    return Tooltip(
+      message: tooltip,
+      child: InkWell(
+        onTap: onTap,
+        child: Container(
+          width: 36,
+          height: 36,
+          decoration: BoxDecoration(
+            color: Colors.black.withValues(alpha: 0.55),
+            border: Border.all(color: const Color(0xFF1E7A46)),
+          ),
+          child: Icon(icon, size: 20, color: const Color(0xFF7FE3A8)),
+        ),
+      ),
+    );
+  }
+}
+
 class _RadarPainter extends CustomPainter {
   const _RadarPainter({
     required this.markers,
     required this.favoriteIds,
     required this.selected,
+    required this.rings,
     required this.sweepAngle,
   });
 
   final List<_RadarMarker> markers;
   final Set<String> favoriteIds;
   final _RadarMarker? selected;
+  final List<(double, String)> rings;
   final double sweepAngle;
-
-  static const _rings = <(double, String)>[
-    (0.24, '1일'),
-    (0.48, '3일'),
-    (0.71, '5일'),
-    (0.95, '7일'),
-  ];
 
   @override
   void paint(Canvas canvas, Size size) {
@@ -2039,7 +2249,7 @@ class _RadarPainter extends CustomPainter {
       ..color = const Color(0xFF1E7A46)
       ..style = PaintingStyle.stroke
       ..strokeWidth = 1.2;
-    for (final (fraction, label) in _rings) {
+    for (final (fraction, label) in rings) {
       final r = Rect.fromCenter(
         center: center,
         width: size.width * fraction,
@@ -2113,15 +2323,34 @@ class _RadarPainter extends CustomPainter {
             ..strokeWidth = 1.5,
         );
       }
-      canvas.drawRect(
-        Rect.fromCenter(center: pos, width: markerSize, height: markerSize),
-        Paint()..color = m.color.withValues(alpha: alpha),
-      );
+      if (m.isTracking) {
+        // 추적중: 사각형 점 대신 ? 마커
+        final qtp = TextPainter(
+          text: TextSpan(
+            text: '?',
+            style: TextStyle(
+              color: m.color.withValues(alpha: alpha),
+              fontSize: 15 + 5 * glow + (isFav ? 2 : 0),
+              fontWeight: FontWeight.w900,
+              height: 1,
+            ),
+          ),
+          textDirection: TextDirection.ltr,
+        )..layout();
+        qtp.paint(canvas, pos - Offset(qtp.width / 2, qtp.height / 2));
+      } else {
+        canvas.drawRect(
+          Rect.fromCenter(center: pos, width: markerSize, height: markerSize),
+          Paint()..color = m.color.withValues(alpha: alpha),
+        );
+      }
 
       // 상품명 그룹 레이블: 최대 3개를 한 덩어리 박스에 쌓아 표시.
       // 스캔 범위 안이거나 즐겨찾기/선택일 때 진하게.
       if (glow > 0.45 || isFav || isSelected) {
-        final labels = radarPrizeLabels(m.event);
+        final labels = radarPrizeLabels(m.event)
+            .map((t) => t.length > 16 ? '${t.substring(0, 16)}…' : t)
+            .toList();
         final labelAlpha = isFav || isSelected ? 1.0 : (0.35 + 0.65 * glow);
         final (catIcon, catColor) = categoryStyle(m.event.category);
         final tp = TextPainter(
@@ -2133,7 +2362,7 @@ class _RadarPainter extends CustomPainter {
                   text: String.fromCharCode(catIcon.codePoint),
                   style: TextStyle(
                     color: catColor.withValues(alpha: labelAlpha),
-                    fontSize: labels.length > 1 ? 12 : 12.5,
+                    fontSize: labels.length > 1 ? 9 : 9.5,
                     fontFamily: catIcon.fontFamily,
                     package: catIcon.fontPackage,
                     height: 1.3,
@@ -2142,7 +2371,7 @@ class _RadarPainter extends CustomPainter {
                 TextSpan(
                   text: ' ',
                   style: TextStyle(
-                    fontSize: labels.length > 1 ? 10.5 : 11,
+                    fontSize: labels.length > 1 ? 9 : 9.5,
                     height: 1.3,
                   ),
                 ),
@@ -2150,7 +2379,7 @@ class _RadarPainter extends CustomPainter {
                   text: i == labels.length - 1 ? labels[i] : '${labels[i]}\n',
                   style: TextStyle(
                     color: Colors.white.withValues(alpha: labelAlpha),
-                    fontSize: labels.length > 1 ? 10.5 : 11,
+                    fontSize: labels.length > 1 ? 9 : 9.5,
                     fontWeight: FontWeight.w600,
                     height: 1.3,
                   ),
@@ -2159,9 +2388,9 @@ class _RadarPainter extends CustomPainter {
             ],
           ),
           textDirection: TextDirection.ltr,
-        )..layout(maxWidth: half * 0.72);
-        const padX = 6.0;
-        const padY = 4.0;
+        )..layout(maxWidth: math.min(half * 0.58, 170));
+        const padX = 5.0;
+        const padY = 3.0;
         final boxW = tp.width + padX * 2;
         final boxH = tp.height + padY * 2;
         // 오른쪽 공간이 부족하면 마커 왼쪽에 붙인다.
@@ -2202,5 +2431,6 @@ class _RadarPainter extends CustomPainter {
       old.sweepAngle != sweepAngle ||
       old.markers != markers ||
       old.selected != selected ||
+      old.rings != rings ||
       old.favoriteIds != favoriteIds;
 }
