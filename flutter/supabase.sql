@@ -183,8 +183,8 @@ create policy "bot_settings_select" on public.bot_settings
 drop policy if exists "bot_settings_admin_write" on public.bot_settings;
 create policy "bot_settings_admin_write" on public.bot_settings
   for all to authenticated
-  using ((auth.jwt() ->> 'email') = 'louis.develog@gmail.com')
-  with check ((auth.jwt() ->> 'email') = 'louis.develog@gmail.com');
+  using ((auth.jwt() ->> 'email') in ('louis.develog@gmail.com', 'toxa-dev@naver.com'))
+  with check ((auth.jwt() ->> 'email') in ('louis.develog@gmail.com', 'toxa-dev@naver.com'));
 
 grant select on public.bot_settings to anon, authenticated;
 grant insert, update, delete on public.bot_settings to authenticated;

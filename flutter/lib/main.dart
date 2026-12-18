@@ -22,7 +22,13 @@ import 'package:xml/xml.dart';
 // secret key(sb_secret_...)는 절대 앱에 넣지 마세요.
 // ─────────────────────────────────────────────────────────────
 const supabaseUrl = 'https://vsnxiflwjdhrkofzvejc.supabase.co';
-const adminEmail = 'louis.develog@gmail.com'; // 관리자 본인 계정만 관리자 메뉴 표시
+const adminEmails = {
+  'louis.develog@gmail.com',
+  'toxa-dev@naver.com',
+}; // 관리자 본인 계정만 관리자 메뉴 표시
+
+bool isAdminEmail(String? email) =>
+    email != null && adminEmails.contains(email);
 const supabasePublishableKey = 'sb_publishable_GBqSRLqtw5Wp_6wTE1GFNQ_JZ6Uz0VX';
 
 const rssUrl = 'https://devtoxa.github.io/drop_radar/rss.xml';
@@ -1246,7 +1252,7 @@ class _HomePageState extends State<HomePage> {
                     ],
                   ),
                 ),
-              if (_user?.email == adminEmail)
+              if (isAdminEmail(_user?.email))
                 const PopupMenuItem(
                   value: 'admin',
                   child: Row(
@@ -2178,7 +2184,7 @@ class _SearchAutocompleteFieldState extends State<SearchAutocompleteField> {
 // 도움말 페이지
 // ─────────────────────────────────────────────────────────────
 
-/// 관리자 페이지: 본인 계정(adminEmail)으로 로그인했을 때만 메뉴에 보인다.
+/// 관리자 페이지: 본인 계정(adminEmails)으로 로그인했을 때만 메뉴에 보인다.
 /// 봇 on/off는 Supabase bot_settings에 저장되고, 수집 봇(crawler.py)이
 /// 실행 시작 때 읽어 반영한다. 쓰기는 RLS로 관리자 이메일만 허용된다.
 class AdminPage extends StatefulWidget {
@@ -2249,7 +2255,7 @@ class _AdminPageState extends State<AdminPage> {
   @override
   Widget build(BuildContext context) {
     final user = supabase.auth.currentUser;
-    if (user?.email != adminEmail) {
+    if (!isAdminEmail(user?.email)) {
       return Scaffold(
         appBar: AppBar(title: const Text('관리자')),
         body: const Center(child: Text('관리자만 접근할 수 있습니다.')),
