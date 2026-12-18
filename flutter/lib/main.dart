@@ -1555,10 +1555,27 @@ class _SearchAutocompleteFieldState extends State<SearchAutocompleteField> {
     _focus.addListener(() {
       if (mounted) setState(() {});
     });
+    // 부모가 onTextChanged에서 setState하지 않는 화면(Grid)에서도
+    // 입력할 때마다 추천 박스가 다시 그려지게 컨트롤러를 직접 듣는다.
+    widget.controller.addListener(_onControllerChanged);
+  }
+
+  void _onControllerChanged() {
+    if (mounted) setState(() {});
+  }
+
+  @override
+  void didUpdateWidget(SearchAutocompleteField oldWidget) {
+    super.didUpdateWidget(oldWidget);
+    if (oldWidget.controller != widget.controller) {
+      oldWidget.controller.removeListener(_onControllerChanged);
+      widget.controller.addListener(_onControllerChanged);
+    }
   }
 
   @override
   void dispose() {
+    widget.controller.removeListener(_onControllerChanged);
     _focus.dispose();
     super.dispose();
   }
