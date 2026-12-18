@@ -2408,7 +2408,7 @@ class HelpPage extends StatelessWidget {
             '아래 페이지 번호로 넘기며 봅니다(페이지당 8개). 행을 누르면 이동 확인 후 원본 이벤트 페이지가 열립니다. 모바일에서는 기간이 범례 색(■ 시작 ■ 마감 ■ 발표)과 짧은 날짜(예: 12.18)로 표시됩니다.',
           ]),
           _section('캘린더 사용법', Icons.calendar_month, const [
-            '상단 탭에서 주간/월간/오늘/연간으로 나눠 볼 수 있습니다. 오늘 탭은 오늘 시작·마감·발표 이벤트 목록을 바로 보여줍니다. 연간 탭은 연도를 골라 한 해를 GitHub 잔디처럼 칸으로 보여주며, 시작(초록)·마감(빨강)·발표(파랑) 세 표로 나뉘고 칸 색이 진할수록 그날 이벤트가 많습니다. 칸을 누르면 그날 이벤트 모달이 해당 종류 필터로 열립니다.',
+            '상단 탭에서 오늘/주간/월간/연간으로 나눠 볼 수 있습니다. 모든 보기는 잔디 형태로, 칸 색이 진할수록 그날 이벤트가 많습니다. 시작(초록)·마감(빨강)·발표(파랑) 세 종류로 나뉘며, 오늘 탭은 오늘 이벤트 목록을 바로 보여주고 연간 탭은 연도를 골라 한 해를 세 표로 보여줍니다. 칸을 누르면 그날 이벤트 모달이 해당 종류 필터로 열립니다.',
             '날짜 칸 안에는 이벤트명 글자 없이 색 아이콘만 표시됩니다. 초록은 시작, 빨강은 마감, 파랑은 발표이고, 아이콘이 많으면 "+N건"으로 축약됩니다. 어떤 이벤트인지는 날짜를 눌러 모달에서 확인하세요.',
             '날짜를 누르면 그날의 이벤트가 표 형태 모달로 열립니다. 모달 위쪽 시작/마감/발표 칩을 눌러 종류별로 걸러 볼 수 있고 목록은 페이지당 8개로 나눠 보며, 오른쪽 위 X 버튼이나 바깥 영역을 눌러 닫을 수 있습니다.',
             '로그인하면 나타나는 "즐겨찾기만" 토글을 켜면 즐겨찾기 이벤트만 칸과 목록에 표시됩니다.',
@@ -3458,10 +3458,10 @@ class FavoritesView extends StatelessWidget {
 }
 
 // ─────────────────────────────────────────────────────────────
-// 3) 캘린더 뷰: 주간/월간/오늘/연간 탭, 셀 안에는 색 아이콘만 표시
-//    연간은 GitHub 잔디 형태를 시작/마감/발표 세 표로 나눠 보여준다.
+// 3) 캘린더 뷰: 오늘/주간/월간/연간 탭. 모든 보기를 잔디 형태로 통일한다.
+//    칸 색이 진할수록 그날 이벤트가 많고, 시작/마감/발표 세 종류로 나눠 보여준다.
 // ─────────────────────────────────────────────────────────────
-enum _CalendarMode { weekly, monthly, today, yearly }
+enum _CalendarMode { today, weekly, monthly, yearly }
 
 class CalendarView extends StatefulWidget {
   const CalendarView({
@@ -3616,7 +3616,7 @@ class _CalendarViewState extends State<CalendarView> {
     );
   }
 
-  /// 컨트롤(제목/이동/주간·월간·오늘 탭/즐겨찾기/범례)과 날짜 격자를 한 카드에 모은다.
+  /// 컨트롤(제목/이동/오늘·주간·월간·연간 탭/즐겨찾기/범례)과 날짜 격자를 한 카드에 모은다.
   Widget _calendarPanel(
     BuildContext context,
     List<DateTime?> days,
@@ -3635,7 +3635,7 @@ class _CalendarViewState extends State<CalendarView> {
               children: [
                 IconButton(
                   icon: const Icon(Icons.chevron_left),
-                  tooltip: _yearly ? '지난해' : _weekly ? '지난주' : '지난달',
+                  tooltip: _yearly ? '지난 해' : _weekly ? '지난주' : '지난 달',
                   visualDensity: VisualDensity.compact,
                   onPressed: _todayMode ? null : () => _move(-1),
                 ),
@@ -3650,7 +3650,7 @@ class _CalendarViewState extends State<CalendarView> {
                 ),
                 IconButton(
                   icon: const Icon(Icons.chevron_right),
-                  tooltip: _yearly ? '다음해' : _weekly ? '다음주' : '다음달',
+                  tooltip: _yearly ? '다음 해' : _weekly ? '다음주' : '다음 달',
                   visualDensity: VisualDensity.compact,
                   onPressed: _todayMode ? null : () => _move(1),
                 ),
@@ -3671,16 +3671,16 @@ class _CalendarViewState extends State<CalendarView> {
                   ),
                   segments: const [
                     ButtonSegment(
+                      value: _CalendarMode.today,
+                      label: Text('오늘', softWrap: false),
+                    ),
+                    ButtonSegment(
                       value: _CalendarMode.weekly,
                       label: Text('주간', softWrap: false),
                     ),
                     ButtonSegment(
                       value: _CalendarMode.monthly,
                       label: Text('월간', softWrap: false),
-                    ),
-                    ButtonSegment(
-                      value: _CalendarMode.today,
-                      label: Text('오늘', softWrap: false),
                     ),
                     ButtonSegment(
                       value: _CalendarMode.yearly,
@@ -3764,6 +3764,21 @@ class _CalendarViewState extends State<CalendarView> {
     );
   }
 
+
+  /// 잔디 칸 색: 건수가 많을수록 진해진다 (오늘/주간/월간/연간 공통).
+  Color _grassColor(BuildContext context, Color color, int n) {
+    if (n == 0) {
+      return Theme.of(context).colorScheme.surfaceContainerHighest;
+    }
+    final alpha = n == 1
+        ? 0.28
+        : n == 2
+        ? 0.48
+        : n <= 4
+        ? 0.72
+        : 1.0;
+    return color.withValues(alpha: alpha);
+  }
 
   /// 연간 보기 연도 필터: 이벤트 날짜에 있는 연도 + 올해를 고를 수 있다.
   Widget _yearFilter(List<PrizeEvent> visibleEvents) {
@@ -3852,17 +3867,7 @@ class _CalendarViewState extends State<CalendarView> {
     final firstSunday = jan1.subtract(Duration(days: jan1.weekday % 7));
     final dec31 = DateTime(_year, 12, 31);
     final weeks = (dec31.difference(firstSunday).inDays ~/ 7) + 1;
-    Color cellColor(int n) {
-      if (n == 0) return theme.colorScheme.surfaceContainerHighest;
-      final alpha = n == 1
-          ? 0.28
-          : n == 2
-          ? 0.48
-          : n <= 4
-          ? 0.72
-          : 1.0;
-      return color.withValues(alpha: alpha);
-    }
+    Color cellColor(int n) => _grassColor(context, color, n);
 
     return Column(
       mainAxisSize: MainAxisSize.min,
@@ -4052,7 +4057,7 @@ class _CalendarViewState extends State<CalendarView> {
             const SizedBox(height: 8),
             Text(
               _favoritesOnly
-                  ? '오늘 즐겨찾기 이벤트가 없습니다.'
+                  ? '오늘은 즐겨찾기 이벤트가 없습니다.'
                   : '오늘 시작/마감/발표 이벤트가 없습니다.',
               style: TextStyle(color: theme.colorScheme.onSurfaceVariant),
             ),
@@ -4065,21 +4070,60 @@ class _CalendarViewState extends State<CalendarView> {
     final announceCount = dayEvents
         .where((e) => _sameDay(e.announceDate, today))
         .length;
+    Widget grassCell(String type, String label, Color color, int n) {
+      return Expanded(
+        child: Tooltip(
+          message: '오늘 $label $n건',
+          child: InkWell(
+            onTap: () =>
+                _openDayModal(today, visibleEvents, initialType: type),
+            borderRadius: BorderRadius.circular(6),
+            child: Container(
+              height: 56,
+              decoration: BoxDecoration(
+                color: _grassColor(context, color, n),
+                borderRadius: BorderRadius.circular(6),
+                border: Border.all(
+                  color: theme.colorScheme.onSurface,
+                  width: 1.2,
+                ),
+              ),
+              alignment: Alignment.center,
+              child: Text(
+                '$label $n건',
+                style: TextStyle(
+                  fontWeight: FontWeight.bold,
+                  color: n >= 3
+                      ? Colors.white
+                      : theme.colorScheme.onSurface,
+                ),
+              ),
+            ),
+          ),
+        ),
+      );
+    }
+
     return Column(
       mainAxisSize: MainAxisSize.min,
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
-        Wrap(
-          spacing: 6,
-          runSpacing: 6,
+        Row(
           children: [
-            if (startCount > 0) _typeChip(startColor, '시작 $startCount건'),
-            if (endCount > 0) _typeChip(endColor, '마감 $endCount건'),
-            if (announceCount > 0)
-              _typeChip(announceColor, '발표 $announceCount건'),
-            if (_favoritesOnly) _typeChip(Colors.amber.shade700, '즐겨찾기만'),
+            grassCell('start', '시작', startColor, startCount),
+            const SizedBox(width: 6),
+            grassCell('end', '마감', endColor, endCount),
+            const SizedBox(width: 6),
+            grassCell('announce', '발표', announceColor, announceCount),
           ],
         ),
+        if (_favoritesOnly) ...[
+          const SizedBox(height: 8),
+          Align(
+            alignment: Alignment.centerLeft,
+            child: _typeChip(Colors.amber.shade700, '즐겨찾기만'),
+          ),
+        ],
         const SizedBox(height: 10),
         _modalListHeader(),
         for (final e in dayEvents)
@@ -4144,13 +4188,14 @@ class _CalendarViewState extends State<CalendarView> {
         : day.weekday == DateTime.saturday
         ? announceColor
         : null;
-    // 셀 안에는 이벤트명 없이 색 아이콘만 표시한다. 상세는 날짜 모달에서 확인.
-    final iconSize = cellW < 58 ? 9.0 : 11.0;
-    final perRow = ((cellW - 10) / (iconSize + 3)).floor().clamp(2, 8);
-    final maxRows = ((cellH - 34) / (iconSize + 3)).floor().clamp(1, 6);
-    final maxIcons = perRow * maxRows;
-    final overflow = entries.length > maxIcons;
-    final shown = overflow ? maxIcons - 1 : entries.length;
+    // 잔디 형태: 시작/마감/발표 세 줄의 색 농도로 건수를 보여준다.
+    int countOf(Color c) => entries.where((e) => e.$2 == c).length;
+    final counts = <(String, Color, int)>[
+      ('시작', startColor, countOf(startColor)),
+      ('마감', endColor, countOf(endColor)),
+      ('발표', announceColor, countOf(announceColor)),
+    ];
+    final stripH = _weekly ? 15.0 : 11.0;
     return Padding(
       padding: const EdgeInsets.all(2),
       child: InkWell(
@@ -4170,7 +4215,7 @@ class _CalendarViewState extends State<CalendarView> {
                 ? Border.all(color: theme.colorScheme.primary)
                 : null,
           ),
-          padding: EdgeInsets.fromLTRB(cellW < 58 ? 3 : 5, 4, 2, 4),
+          padding: EdgeInsets.fromLTRB(cellW < 58 ? 3 : 5, 4, cellW < 58 ? 3 : 5, 4),
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
@@ -4189,29 +4234,38 @@ class _CalendarViewState extends State<CalendarView> {
                       : FontWeight.normal,
                 ),
               ),
-              const SizedBox(height: 4),
-              if (entries.isNotEmpty)
-                Wrap(
-                  spacing: 3,
-                  runSpacing: 3,
-                  children: [
-                    for (final (_, color) in entries.take(shown))
-                      SquareDot(
-                        color: dimmed ? color.withValues(alpha: 0.45) : color,
-                        size: iconSize,
-                      ),
-                    if (overflow)
-                      Text(
-                        '+${entries.length - shown}',
-                        style: TextStyle(
-                          fontSize: 10.5,
-                          height: 1.1,
-                          fontWeight: FontWeight.w700,
-                          color: theme.colorScheme.onSurfaceVariant,
-                        ),
-                      ),
-                  ],
+              const Spacer(),
+              for (final (label, color, n) in counts) ...[
+                Tooltip(
+                  message: '${day.month}월 ${day.day}일 $label $n건',
+                  child: Container(
+                    height: stripH,
+                    decoration: BoxDecoration(
+                      color: dimmed
+                          ? _grassColor(context, color, n)
+                                .withValues(alpha: 0.45)
+                          : _grassColor(context, color, n),
+                      borderRadius: BorderRadius.circular(2),
+                    ),
+                    alignment: Alignment.centerRight,
+                    padding: const EdgeInsets.only(right: 3),
+                    child: n > 0
+                        ? Text(
+                            '$n',
+                            style: TextStyle(
+                              fontSize: 9.5,
+                              height: 1,
+                              fontWeight: FontWeight.w700,
+                              color: n >= 3
+                                  ? Colors.white
+                                  : theme.colorScheme.onSurfaceVariant,
+                            ),
+                          )
+                        : null,
+                  ),
                 ),
+                const SizedBox(height: 2),
+              ],
             ],
           ),
         ),
@@ -4380,8 +4434,8 @@ class _CalendarViewState extends State<CalendarView> {
                         typeFilter.isNotEmpty
                             ? '선택한 종류의 이벤트가 없습니다.'
                             : _favoritesOnly
-                            ? '이 날짜 즐겨찾기 이벤트가 없습니다.'
-                            : '이 날짜 시작/마감/발표 이벤트가 없습니다.',
+                            ? '이 날짜에는 즐겨찾기 이벤트가 없습니다.'
+                            : '이 날짜에는 시작/마감/발표 이벤트가 없습니다.',
                         style: TextStyle(
                           color: theme.colorScheme.onSurfaceVariant,
                         ),
