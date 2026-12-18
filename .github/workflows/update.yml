@@ -3,7 +3,7 @@ name: DropRadar RSS 업데이트
 on:
   schedule:
     # 3시간 간격 (UTC 기준, GitHub Actions 무료 범위)
-    - cron: "17 */3 * * *"
+    - cron: "17 19 * * *"
   workflow_dispatch:
 
 permissions:
