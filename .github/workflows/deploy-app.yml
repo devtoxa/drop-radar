@@ -1,0 +1,62 @@
+name: DropRadar 앱 배포 (docs/app)
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "flutter/**"
+      - ".github/workflows/deploy-app.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+# 수집/의미분석 워크플로와 같은 그룹이라 동시에 푸시하지 않는다.
+concurrency:
+  group: update-rss
+  cancel-in-progress: false
+
+jobs:
+  deploy-app:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: subosito/flutter-action@v2
+        with:
+          channel: stable
+          cache: true
+
+      # 바이너리 PNG는 b64로 보관하므로 빌드 전에 복원한다.
+      - name: 아이콘/로고 복원
+        working-directory: flutter
+        run: |
+          base64 -d assets/icon.png.b64 > assets/icon.png
+          base64 -d assets/logo.png.b64 > assets/logo.png
+          mkdir -p web/icons
+          cp assets/icon.png web/favicon.png
+          cp assets/icon.png web/icons/Icon-512.png
+          cp assets/icon.png web/icons/Icon-maskable-512.png
+          cp assets/icon.png web/icons/Icon-192.png
+          cp assets/icon.png web/icons/Icon-maskable-192.png
+
+      - run: flutter pub get
+        working-directory: flutter
+
+      - run: flutter build web --release --base-href "/drop_radar/app/"
+        working-directory: flutter
+
+      - name: docs/app에 커밋
+        run: |
+          rm -rf docs/app
+          mkdir -p docs/app
+          cp -r flutter/build/web/. docs/app/
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add docs/app
+          if git diff --cached --quiet; then
+            echo "변경 없음"
+          else
+            git commit -m "DropRadar 앱 배포 $(date -u +%Y-%m-%dT%H:%M:%SZ)"
+            git push
+          fi
