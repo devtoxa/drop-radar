@@ -960,7 +960,7 @@ class HelpPage extends StatelessWidget {
             '날짜를 누르면 아래에 그날의 이벤트만 목록으로 나옵니다.',
           ]),
           _section('레이더 사용법', Icons.radar, const [
-            '점 하나가 이벤트 하나입니다. 중심에 가까울수록 날짜가 가깝습니다.',
+            '점 하나가 이벤트 하나입니다. 날짜가 속한 링 구간이 가까울수록 날짜가 가깝고, 같은 구간 안에서는 점들이 구간 전체에 골고루 퍼져 표시됩니다.',
             '레이더에는 점만 표시됩니다. 상품명·이벤트명은 점을 눌렀을 때 아래 상세에서 확인하세요.',
             '오른쪽 아래 날짜 필터로 탐지 범위를 7일 / 한달 / 그외로 바꿀 수 있습니다.',
             '핀치·마우스 휠·+/- 버튼으로 확대/축소하고, 드래그로 이동, 초기화 버튼으로 원래대로 돌립니다.',
@@ -1906,7 +1906,7 @@ enum _RadarRange {
   const _RadarRange(this.label);
   final String label;
 
-  /// 범위별 링 (비율, 라벨). 거리 계산(fractionFor)과 같은 기준을 쓴다.
+  /// 범위별 링 (비율, 라벨). 구간 배치(bandFor)와 같은 경계를 쓴다.
   List<(double, String)> get rings => switch (this) {
     _RadarRange.week => const [
       (0.24, '1일'),
@@ -1922,18 +1922,45 @@ enum _RadarRange {
     _RadarRange.all => const [(0.40, '7일'), (0.70, '한달'), (0.95, '그외')],
   };
 
-  /// 남은 일수 → 중심에서 경계까지의 비율 0~1
-  double fractionFor(int days) => switch (this) {
-    _RadarRange.week => 0.12 + (days / 7) * 0.83,
-    _RadarRange.month => 0.10 + (days / 30) * 0.85,
-    // 구간별 압축: 7일 이내 안쪽, 한달 이내 중간, 그외 바깥쪽
-    _RadarRange.all =>
-      days <= 7
-          ? 0.08 + (days / 7) * 0.32
-          : days <= 30
-          ? 0.40 + ((days - 7) / 23) * 0.30
-          : 0.72 + math.min((days - 30) / 90, 1.0) * 0.23,
-  };
+  /// 남은 일수가 속한 날짜 링 구간.
+  ///
+  /// 반환값은 (구간 번호, 안쪽 비율, 바깥쪽 비율, 구간 안 날짜 위치 0~1)이다.
+  /// 점은 정확한 날짜 위치 한 줄에만 놓지 않고, 이 구간 전체 면적에
+  /// 골고루 퍼지도록 배치한다. 날짜 위치는 구간 안에서 바깥쪽일수록
+  /// 날짜가 먼 경향을 약하게 남기는 데만 쓴다.
+  (int, double, double, double) bandFor(int? days) {
+    if (days == null) {
+      // 날짜 없음(추적중)은 "그외" 바깥 구간에 ? 마커로 퍼뜨린다.
+      return (2, 0.70, 0.95, 0.5);
+    }
+    return switch (this) {
+      _RadarRange.week =>
+        days <= 1
+            ? (0, 0.07, 0.24, (days + 0.5) / 2)
+            : days <= 3
+            ? (1, 0.24, 0.48, (days - 2 + 0.5) / 2)
+            : days <= 5
+            ? (2, 0.48, 0.71, (days - 4 + 0.5) / 2)
+            : (3, 0.71, 0.95, (days - 6 + 0.5) / 2),
+      _RadarRange.month =>
+        days <= 7
+            ? (0, 0.07, 0.30, (days + 0.5) / 8)
+            : days <= 15
+            ? (1, 0.30, 0.53, (days - 8 + 0.5) / 8)
+            : (2, 0.53, 0.95, (days - 16 + 0.5) / 15),
+      _RadarRange.all =>
+        days <= 7
+            ? (0, 0.07, 0.40, (days + 0.5) / 8)
+            : days <= 30
+            ? (1, 0.40, 0.70, (days - 8 + 0.5) / 23)
+            : (
+                2,
+                0.70,
+                0.95,
+                0.1 + math.min((days - 31) / 60, 1.0) * 0.8,
+              ),
+    };
+  }
 
   bool includes(int? days) => switch (this) {
     _RadarRange.week => days != null && days <= 7,
@@ -1983,26 +2010,87 @@ class _RadarMarker {
   }
 }
 
+class _RadarCandidate {
+  const _RadarCandidate({
+    required this.event,
+    required this.kind,
+    required this.daysLeft,
+    required this.band,
+    required this.inner,
+    required this.outer,
+    required this.dateUnit,
+    required this.originalIndex,
+  });
+
+  final PrizeEvent event;
+  final _RadarKind? kind;
+  final int? daysLeft;
+  final int band;
+  final double inner;
+  final double outer;
+  final double dateUnit;
+  final int originalIndex;
+}
+
+class _RadarPlacement {
+  _RadarPlacement({
+    required this.candidate,
+    required this.x,
+    required this.y,
+    required this.minDistance,
+  });
+
+  final _RadarCandidate candidate;
+  double x;
+  double y;
+  final double minDistance;
+
+  double get innerLimit => candidate.inner + 0.018;
+  double get outerLimit => candidate.outer - 0.018;
+
+  void clampToBand() {
+    final radius = math.max(x.abs(), y.abs());
+    if (radius < 0.0001) {
+      x = innerLimit;
+      y = 0;
+      return;
+    }
+    if (radius < innerLimit) {
+      final scale = innerLimit / radius;
+      x *= scale;
+      y *= scale;
+    } else if (radius > outerLimit) {
+      final scale = outerLimit / radius;
+      x *= scale;
+      y *= scale;
+    }
+  }
+}
+
 List<_RadarMarker> buildRadarMarkers(
   List<PrizeEvent> events,
   _RadarRange range,
 ) {
   final now = DateTime.now();
   final today = DateTime(now.year, now.month, now.day);
-  final markers = <_RadarMarker>[];
+  final candidates = <_RadarCandidate>[];
 
-  double angleFor(String seed) {
-    // guid 해시로 결정적으로 각도 분산 (새로고침해도 같은 위치)
-    var h = 2166136261;
-    for (final c in seed.codeUnits) {
-      h = ((h ^ c) * 16777619) & 0x7fffffff;
+  // guid와 용도(salt)를 섞은 결정적 해시. 새로고침해도 같은 값이 나온다.
+  double hash01(String seed, String salt) {
+    var h = 0x2545f491;
+    for (final c in '$seed:$salt'.codeUnits) {
+      h = ((h * 31) + c) & 0x7fffffff;
     }
-    return (h % 3600) / 3600 * 2 * math.pi;
+    h ^= (h << 13) & 0x7fffffff;
+    h ^= h >> 17;
+    h ^= (h << 5) & 0x7fffffff;
+    return (h & 0x7fffffff) / 0x80000000;
   }
 
   // 점 하나 = 이벤트 하나. 시작/마감/발표 중 가장 가까운 다가오는 날짜가
-  // 링 위치와 색을 정하고, 스캔 강조도 이벤트 단위로 일어난다.
-  for (final e in events) {
+  // 속한 링 구간과 색을 정하고, 스캔 강조도 이벤트 단위로 일어난다.
+  for (var index = 0; index < events.length; index++) {
+    final e = events[index];
     final dates = <(_RadarKind, DateTime?)>[
       (_RadarKind.start, e.startDate),
       (_RadarKind.end, e.endDate),
@@ -2028,29 +2116,164 @@ List<_RadarMarker> buildRadarMarkers(
     if (bestDays == null) {
       // 날짜가 전혀 없으면 추적중(?)으로, 날짜가 전부 지났으면 제외
       if (hasAnyDate || !range.includes(null)) continue;
-      markers.add(
-        _RadarMarker(
+      final (band, inner, outer, _) = range.bandFor(null);
+      candidates.add(
+        _RadarCandidate(
           event: e,
           kind: null,
           daysLeft: null,
-          angle: angleFor(e.id),
-          fraction: 0.88, // 그외 구간 안쪽
+          band: band,
+          inner: inner,
+          outer: outer,
+          dateUnit: hash01(e.id, 'tracking-radius'),
+          originalIndex: index,
         ),
       );
       continue;
     }
     if (!range.includes(bestDays)) continue;
-    markers.add(
-      _RadarMarker(
+    final (band, inner, outer, dateUnit) = range.bandFor(bestDays);
+    candidates.add(
+      _RadarCandidate(
         event: e,
         kind: bestKind,
         daysLeft: bestDays,
-        angle: angleFor(e.id),
-        fraction: range.fractionFor(bestDays),
+        band: band,
+        inner: inner,
+        outer: outer,
+        dateUnit: dateUnit,
+        originalIndex: index,
       ),
     );
   }
-  return markers;
+
+  // 같은 날짜 구간 안에서는 중심 근처 한 줄에 몰지 않고 구간 전체 면적에
+  // 퍼뜨린다. 각도는 황금각 순서로, 반경은 해시 순위의 면적 분위수로 정해
+  // guid 기준 결정성을 유지하면서 구간을 고르게 채운다.
+  final byBand = <int, List<_RadarCandidate>>{};
+  for (final candidate in candidates) {
+    byBand.putIfAbsent(candidate.band, () => []).add(candidate);
+  }
+
+  final placements = <_RadarPlacement>[];
+  for (final entry in byBand.entries) {
+    final bandCandidates = [...entry.value]
+      ..sort((a, b) {
+        final byHash = hash01(
+          a.event.id,
+          'angle-order',
+        ).compareTo(hash01(b.event.id, 'angle-order'));
+        return byHash != 0 ? byHash : a.event.id.compareTo(b.event.id);
+      });
+    final radiusRank = <String, int>{};
+    final byRadius = [...bandCandidates]
+      ..sort((a, b) {
+        final byHash = hash01(
+          a.event.id,
+          'radius-order',
+        ).compareTo(hash01(b.event.id, 'radius-order'));
+        return byHash != 0 ? byHash : a.event.id.compareTo(b.event.id);
+      });
+    for (var i = 0; i < byRadius.length; i++) {
+      radiusRank[byRadius[i].event.id] = i;
+    }
+
+    final count = bandCandidates.length;
+    final bandArea =
+        4 *
+        (bandCandidates.first.outer * bandCandidates.first.outer -
+            bandCandidates.first.inner * bandCandidates.first.inner);
+    final minDistance = (math.sqrt(bandArea / count) * 0.72).clamp(
+      0.026,
+      0.058,
+    );
+    final angleOffset = hash01('band-${entry.key}', range.name);
+
+    for (var i = 0; i < count; i++) {
+      final candidate = bandCandidates[i];
+      final jitter =
+          (hash01(candidate.event.id, 'angle-jitter') - 0.5) *
+          math.min(0.35 / count, 0.08);
+      final angle =
+          ((angleOffset + i * 0.61803398875 + jitter) % 1.0) *
+          2 *
+          math.pi;
+      final areaUnit = ((radiusRank[candidate.event.id] ?? i) + 0.5) / count;
+      // 날짜가 먼 쪽이 조금 더 바깥에 오는 경향만 약하게 남긴다.
+      final blendedUnit = (0.72 * areaUnit + 0.28 * candidate.dateUnit).clamp(
+        0.0,
+        1.0,
+      );
+      final inner = candidate.inner + 0.018;
+      final outer = candidate.outer - 0.018;
+      final fraction = math.sqrt(
+        inner * inner + blendedUnit * (outer * outer - inner * inner),
+      );
+      final dx = math.cos(angle);
+      final dy = math.sin(angle);
+      final scale = fraction / math.max(dx.abs(), dy.abs());
+      placements.add(
+        _RadarPlacement(
+          candidate: candidate,
+          x: dx * scale,
+          y: dy * scale,
+          minDistance: minDistance,
+        ),
+      );
+    }
+  }
+
+  // 점끼리 겹치지 않게 서로 밀어내되, 각 점은 자기 날짜 구간 안에 머문다.
+  for (var iteration = 0; iteration < 90; iteration++) {
+    var moved = false;
+    for (var i = 0; i < placements.length; i++) {
+      for (var j = i + 1; j < placements.length; j++) {
+        final a = placements[i];
+        final b = placements[j];
+        final wanted = math.min(a.minDistance, b.minDistance);
+        var dx = b.x - a.x;
+        var dy = b.y - a.y;
+        var distance = math.sqrt(dx * dx + dy * dy);
+        if (distance >= wanted) continue;
+        if (distance < 0.0001) {
+          final angle =
+              hash01('${a.candidate.event.id}:${b.candidate.event.id}', 'push') *
+              2 *
+              math.pi;
+          dx = math.cos(angle);
+          dy = math.sin(angle);
+          distance = 0.0001;
+        }
+        final push = (wanted - distance) * 0.28;
+        final ux = dx / distance;
+        final uy = dy / distance;
+        a.x -= ux * push;
+        a.y -= uy * push;
+        b.x += ux * push;
+        b.y += uy * push;
+        moved = true;
+      }
+    }
+    for (final placement in placements) {
+      placement.clampToBand();
+    }
+    if (!moved) break;
+  }
+
+  placements.sort(
+    (a, b) =>
+        a.candidate.originalIndex.compareTo(b.candidate.originalIndex),
+  );
+  return [
+    for (final placement in placements)
+      _RadarMarker(
+        event: placement.candidate.event,
+        kind: placement.candidate.kind,
+        daysLeft: placement.candidate.daysLeft,
+        angle: math.atan2(placement.y, placement.x),
+        fraction: math.max(placement.x.abs(), placement.y.abs()),
+      ),
+  ];
 }
 
 class RadarView extends StatefulWidget {
