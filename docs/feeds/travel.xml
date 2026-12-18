@@ -5,7 +5,7 @@
     <link>https://devtoxa.github.io/drop_radar/feeds/travel.xml</link>
     <description>여행·숙박 경품 응모 이벤트</description>
     <language>ko-KR</language>
-    <lastBuildDate>Fri, 18 Dec 2026 18:27:05 +0900</lastBuildDate>
+    <lastBuildDate>Fri, 18 Dec 2026 18:34:20 +0900</lastBuildDate>
     <image>
       <url>https://devtoxa.github.io/drop_radar/icon.svg</url>
       <title>DropRadar</title>
@@ -13,6 +13,32 @@
       <width>144</width>
       <height>144</height>
     </image>
+    <item>
+      <title>“연말연시 여행객 잡아라”…면세업계, 연말 쇼핑 경쟁</title>
+      <link>https://www.newsian.co.kr/news/articleView.html</link>
+      <guid isPermaLink="false">bing_news:215556fe4dc6ce61</guid>
+      <pubDate>Fri, 18 Dec 2026 09:00:00 +0900</pubDate>
+      <atom:updated>2026-12-18T09:00:00+09:00</atom:updated>
+      <description>이벤트명: “연말연시 여행객 잡아라”…면세업계, 연말 쇼핑 경쟁
+시작일: 추적중
+종료일: 2027-01-03
+발표일: 추적중
+경품명: 추적중
+출처: 빙 뉴스(뉴시안)
+https://www.newsian.co.kr/news/articleView.html</description>
+      <category>여행·숙박</category>
+      <dropradar:eventName>“연말연시 여행객 잡아라”…면세업계, 연말 쇼핑 경쟁</dropradar:eventName>
+      <dropradar:startDate>추적중</dropradar:startDate>
+      <dropradar:endDate>2027-01-03</dropradar:endDate>
+      <dropradar:announceDate>추적중</dropradar:announceDate>
+      <dropradar:prizeName>추적중</dropradar:prizeName>
+      <dropradar:searchTags />
+      <dropradar:robotsBlocked>false</dropradar:robotsBlocked>
+      <dropradar:status>tracking</dropradar:status>
+      <dropradar:isEvent />
+      <dropradar:eventSignals />
+      <dropradar:mergedGuids />
+    </item>
     <item>
       <title>서울·시모노세키·코타키나발루...호텔서 즐기는 특별한 연말연시</title>
       <link>https://www.slist.kr/news/articleView.html</link>
@@ -54,32 +80,6 @@ https://www.slist.kr/news/articleView.html</description>
 https://www.msn.com/ko-kr/news/other/ai%EA%B0%80-%EB%A7%A4%EA%B8%B0%EB%8A%94-%ED%95%AD%EA%B3%B5%EA%B6%8C-%EA%B0%80%EA%B2%A9-%ED%95%AD%EA%B3%B5%EC%82%AC-%EC%88%98%EC%9D%B5-%EB%8A%98%EB%A6%AC%EA%B3%A0-%EC%86%8C%EB%B9%84%EC%9E%90-%EB%B6%80%EB%8B%B4-%ED%82%A4%EC%9A%B0%EB%82%98/ar-AA2jPp0H</description>
       <category>여행·숙박</category>
       <dropradar:eventName>AI가 매기는 항공권 가격…항공사 수익 늘리고 소비자 부담 키우나</dropradar:eventName>
-      <dropradar:startDate>추적중</dropradar:startDate>
-      <dropradar:endDate>추적중</dropradar:endDate>
-      <dropradar:announceDate>추적중</dropradar:announceDate>
-      <dropradar:prizeName>추적중</dropradar:prizeName>
-      <dropradar:searchTags />
-      <dropradar:robotsBlocked>false</dropradar:robotsBlocked>
-      <dropradar:status>tracking</dropradar:status>
-      <dropradar:isEvent />
-      <dropradar:eventSignals />
-      <dropradar:mergedGuids />
-    </item>
-    <item>
-      <title>항공권 '일찍 사면 싸다' 공식 흔들…웨스트젯도 AI 요금 시험</title>
-      <link>https://www.cktimes.net/news/60021</link>
-      <guid isPermaLink="false">bing_news:38bc7df00d32c3e5</guid>
-      <pubDate>Fri, 18 Dec 2026 09:00:00 +0900</pubDate>
-      <atom:updated>2026-12-18T09:00:00+09:00</atom:updated>
-      <description>이벤트명: 항공권 '일찍 사면 싸다' 공식 흔들…웨스트젯도 AI 요금 시험
-시작일: 추적중
-종료일: 추적중
-발표일: 추적중
-경품명: 추적중
-출처: 빙 뉴스(토론토 중앙일보)
-https://www.cktimes.net/news/60021</description>
-      <category>여행·숙박</category>
-      <dropradar:eventName>항공권 '일찍 사면 싸다' 공식 흔들…웨스트젯도 AI 요금 시험</dropradar:eventName>
       <dropradar:startDate>추적중</dropradar:startDate>
       <dropradar:endDate>추적중</dropradar:endDate>
       <dropradar:announceDate>추적중</dropradar:announceDate>

@@ -1,11 +1,11 @@
 <?xml version='1.0' encoding='utf-8'?>
-<rss version="2.0">
+<rss xmlns:atom="http://www.w3.org/2005/Atom" xmlns:dropradar="https://devtoxa.github.io/drop_radar/ns" version="2.0">
   <channel>
     <title>DropRadar - 자동차·모빌리티</title>
     <link>https://devtoxa.github.io/drop_radar/feeds/auto.xml</link>
     <description>자동차·모빌리티 경품 응모 이벤트</description>
     <language>ko-KR</language>
-    <lastBuildDate>Fri, 18 Dec 2026 18:27:05 +0900</lastBuildDate>
+    <lastBuildDate>Fri, 18 Dec 2026 18:34:20 +0900</lastBuildDate>
     <image>
       <url>https://devtoxa.github.io/drop_radar/icon.svg</url>
       <title>DropRadar</title>
@@ -13,5 +13,31 @@
       <width>144</width>
       <height>144</height>
     </image>
+    <item>
+      <title>자동차 전문 견적, 가격비교 NO.1 플랫폼</title>
+      <link>https://news.google.com/rss/articles/CBMiaEFVX3lxTFBxNmlqY3kwNUZiTXM3Ry1yV0l1MTl5R0VucGRGcTFWUGZ1TW1LNF91Q0lxNGhuSG8waWdVaXEyYUVrUnR6d0xQaG1HcmVPZThTS3R4UGV2ZEktOFhxbjFKbGlGbThMWVY1</link>
+      <guid isPermaLink="false">google_news:259a3b64853de942</guid>
+      <pubDate>Fri, 18 Dec 2026 09:00:00 +0900</pubDate>
+      <atom:updated>2026-12-18T09:00:00+09:00</atom:updated>
+      <description>이벤트명: 자동차 전문 견적, 가격비교 NO.1 플랫폼
+시작일: 직접 확인 필요
+종료일: 직접 확인 필요
+발표일: 직접 확인 필요
+경품명: 직접 확인 필요
+출처: 구글 뉴스(다나와 자동차)
+https://news.google.com/rss/articles/CBMiaEFVX3lxTFBxNmlqY3kwNUZiTXM3Ry1yV0l1MTl5R0VucGRGcTFWUGZ1TW1LNF91Q0lxNGhuSG8waWdVaXEyYUVrUnR6d0xQaG1HcmVPZThTS3R4UGV2ZEktOFhxbjFKbGlGbThMWVY1</description>
+      <category>자동차·모빌리티</category>
+      <dropradar:eventName>자동차 전문 견적, 가격비교 NO.1 플랫폼</dropradar:eventName>
+      <dropradar:startDate>직접 확인 필요</dropradar:startDate>
+      <dropradar:endDate>직접 확인 필요</dropradar:endDate>
+      <dropradar:announceDate>직접 확인 필요</dropradar:announceDate>
+      <dropradar:prizeName>직접 확인 필요</dropradar:prizeName>
+      <dropradar:searchTags />
+      <dropradar:robotsBlocked>true</dropradar:robotsBlocked>
+      <dropradar:status>robots_blocked</dropradar:status>
+      <dropradar:isEvent />
+      <dropradar:eventSignals />
+      <dropradar:mergedGuids />
+    </item>
   </channel>
 </rss>
