@@ -4308,25 +4308,32 @@ class _CalendarViewState extends State<CalendarView> {
           ],
         ),
         const SizedBox(height: 8),
+        // 내부 탭(시작/마감/발표)은 모달을 열지 않고 아래 표만 그 종류로 바꾼다.
         if (shown.isEmpty)
-          Padding(
-            padding: const EdgeInsets.symmetric(vertical: 32),
-            child: Column(
-              mainAxisSize: MainAxisSize.min,
-              children: [
-                Icon(
-                  Icons.event_busy,
-                  size: 36,
-                  color: theme.colorScheme.onSurfaceVariant,
-                ),
-                const SizedBox(height: 8),
-                Text(
-                  _favoritesOnly
-                      ? '오늘 $selectedLabel 즐겨찾기 이벤트가 없습니다.'
-                      : '오늘 $selectedLabel 이벤트가 없습니다.',
-                  style: TextStyle(color: theme.colorScheme.onSurfaceVariant),
-                ),
-              ],
+          ClipRRect(
+            borderRadius: BorderRadius.circular(10),
+            child: Container(
+              decoration: BoxDecoration(
+                border: Border.all(color: const Color(0xFFBFE6CF)),
+                borderRadius: BorderRadius.circular(10),
+              ),
+              child: Column(
+                mainAxisSize: MainAxisSize.min,
+                children: [
+                  _modalListHeader(),
+                  Padding(
+                    padding: const EdgeInsets.symmetric(vertical: 28),
+                    child: Text(
+                      _favoritesOnly
+                          ? '오늘 $selectedLabel 즐겨찾기 이벤트가 없습니다.'
+                          : '오늘 $selectedLabel 이벤트가 없습니다.',
+                      style: TextStyle(
+                        color: theme.colorScheme.onSurfaceVariant,
+                      ),
+                    ),
+                  ),
+                ],
+              ),
             ),
           )
         else ...[
