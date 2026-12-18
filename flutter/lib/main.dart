@@ -2551,10 +2551,10 @@ class HelpPage extends StatelessWidget {
             '로그인하면 나타나는 "즐겨찾기만" 토글을 켜면 즐겨찾기 이벤트만 칸과 목록에 표시됩니다.',
           ]),
           _section('레이더 사용법', Icons.radar, const [
-            '레이더는 화면 전체를 채우는 직사각형 패널로 표시됩니다. 점 하나가 이벤트 하나입니다. 날짜가 속한 링 구간이 가까울수록 날짜가 가깝고, 같은 구간 안에서는 점들이 구간 전체에 골고루 퍼져 표시됩니다. 필터는 오른쪽 위 아이콘 하나로 합쳐져 있어, 누르면 카테고리·즐겨찾기·상태·날짜 종류·탐지 범위·확대를 한 패널에서 바꿀 수 있고 평소에는 접혀 있어 점을 가리지 않습니다. 기본값과 다른 필터가 있으면 아이콘에 개수가 표시됩니다.',
+            '레이더는 화면 전체를 채우는 직사각형 패널로 표시됩니다. 점 하나가 이벤트 하나입니다. 날짜가 속한 링 구간이 가까울수록 날짜가 가깝고, 같은 구간 안에서는 점들이 구간 전체에 골고루 퍼져 표시됩니다. 필터는 왼쪽 위 아이콘 하나로 합쳐져 있어, 누르면 카테고리·즐겨찾기·상태·날짜 종류·탐지 범위·확대를 한 패널에서 바꿀 수 있고 평소에는 접혀 있어 점을 가리지 않습니다. 기본값과 다른 필터가 있으면 아이콘에 개수가 표시됩니다.',
             '레이더 배경은 검은색이고, 점 색상은 상태 색상(시작 초록·마감 빨강·발표 파랑·지난 회색·?/! 노란색)을 따릅니다. 레이더에는 점만 표시됩니다. 상품명·이벤트명은 점을 눌렀을 때 모달에서 확인하세요.',
-            '탐지 범위를 "전체"로 두면 지난 이벤트도 바깥 구간에 회색 점으로 표시됩니다. 오른쪽 위 필터 아이콘을 눌러 날짜 종류(전체/시작/마감/발표), 탐지 범위(7일/한달/전체), 상태(전체/?/!)를 함께 바꿀 수 있습니다. 화면 위쪽 범례에 ?는 추적중, !는 직접 확인 필요라고 표시됩니다. 날짜 종류를 고르면 그 날짜 기준으로 점이 표시되고, ?를 고르면 추적중 마커만, !를 고르면 직접 확인 필요 마커만 보여줍니다(?/!를 고르면 범위는 전체로 맞춰집니다).',
-            '핀치·마우스 휠로 확대/축소하고 드래그로 이동하며, 필터 패널 안의 +/-·초기화 버튼으로도 확대를 조절할 수 있습니다. 확대·이동 중에도 패널 배경색이 화면 전체를 채워 흰 여백이 드러나지 않습니다.',
+            '탐지 범위를 "전체"로 두면 지난 이벤트도 바깥 구간에 회색 점으로 표시됩니다. 왼쪽 위 필터 아이콘을 눌러 날짜 종류(전체/시작/마감/발표), 탐지 범위(7일/한달/전체), 상태(전체/?/!)를 함께 바꿀 수 있습니다. 화면 위쪽 범례에 ?는 추적중, !는 직접 확인 필요라고 표시됩니다. 날짜 종류를 고르면 그 날짜 기준으로 점이 표시되고, ?를 고르면 추적중 마커만, !를 고르면 직접 확인 필요 마커만 보여줍니다(?/!를 고르면 범위는 전체로 맞춰집니다).',
+            '핀치·마우스 휠로 확대/축소하고 드래그로 이동하며, 필터 토글 안의 +/-·초기화 버튼으로도 확대를 조절할 수 있습니다. 확대·이동 중에도 패널 배경색이 화면 전체를 채워 흰 여백이 드러나지 않습니다.',
             '점을 누르면 모달로 이벤트 상세가 열립니다. 오른쪽 위 X 버튼이나 바깥 영역을 눌러 닫을 수 있고, 모달에서 즐겨찾기와 이벤트 페이지 이동도 할 수 있습니다.',
           ]),
           _dateColorSection(),
@@ -5896,7 +5896,7 @@ class _RadarViewState extends State<RadarView>
   /// 오버레이 컨트롤이 점을 가리지 않도록, 점이 찍히는 영역을
   /// 패널 가장자리에서 안쪽으로 잡는다. 패널 배경 자체는 화면 전체를 채운다.
   Rect _plotRect(Size size) {
-    // 필터는 오른쪽 위 아이콘 하나로 합쳐 평소에는 접혀 있으므로,
+    // 필터는 왼쪽 위 아이콘 하나로 합쳐 평소에는 접혀 있으므로,
     // 위쪽 범례·탐지 상태 줄만 피하고 아래는 패널 끝까지 점을 찍는다.
     final compactHeight = size.height < 400;
     final top = compactHeight ? 56.0 : 62.0;
@@ -6091,11 +6091,11 @@ class _RadarViewState extends State<RadarView>
                 ),
               ),
             ),
-            // 범례 + 탐지 상태 (위쪽 오버레이, 오른쪽 필터 아이콘 자리 확보)
+            // 범례 + 탐지 상태 (위쪽 오버레이, 왼쪽 필터 아이콘 자리 확보)
             if (showLegendRow)
               Positioned(
-                left: 12,
-                right: 68,
+                left: 68,
+                right: 12,
                 top: 8,
                 child: Row(
                   children: [
@@ -6141,10 +6141,10 @@ class _RadarViewState extends State<RadarView>
                   ],
                 ),
               ),
-            // 통합 필터 아이콘: 카테고리·즐겨찾기·상태·날짜 종류·기간·확대를
-            // 이 버튼 하나로 합쳐 눌렀을 때만 아래 패널로 펼친다.
+            // 통합 필터 아이콘: 왼쪽 위 아이콘 토글로만 켜고 끈다.
+            // 별도 필터 박스 없이 아이콘 아래로 필터 항목이 펼쳐진다.
             Positioned(
-              right: 12,
+              left: 12,
               top: 8,
               child: Tooltip(
                 message: _filtersOpen ? '필터 닫기' : '필터',
@@ -6199,7 +6199,7 @@ class _RadarViewState extends State<RadarView>
             ),
             if (_filtersOpen)
               Positioned(
-                right: 12,
+                left: 12,
                 top: 60,
                 child: GestureDetector(
                   behavior: HitTestBehavior.opaque,
@@ -6209,12 +6209,9 @@ class _RadarViewState extends State<RadarView>
                     constraints: BoxConstraints(
                       maxHeight: math.max(160.0, size.height - 76),
                     ),
-                    decoration: BoxDecoration(
-                      color: Colors.black.withValues(alpha: 0.92),
-                      border: Border.all(color: const Color(0xFF1E7A46)),
-                    ),
+                    // 박스 없이 투명하게: 항목 칩만 레이더 위에 떠서 보인다.
                     child: SingleChildScrollView(
-                      padding: const EdgeInsets.fromLTRB(12, 10, 12, 12),
+                      padding: const EdgeInsets.fromLTRB(0, 2, 0, 12),
                       child: Column(
                         crossAxisAlignment: CrossAxisAlignment.start,
                         mainAxisSize: MainAxisSize.min,
