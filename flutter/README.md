@@ -5,9 +5,10 @@
 RSS 피드(`https://devtoxa.github.io/drop_radar/rss.xml`)를 가져와
 Flutter 안에서 JSON 구조로 변환해 보여주는 학습용 앱입니다.
 
-> 2026-12-18 기준 정리. 이후 기능이 바뀌면 이 문서를 함께 업데이트합니다.
-> 수집·의미분석·RSS 생성은 [devtoxa/drop-radar](https://github.com/devtoxa/drop_radar)
-> 저장소가 담당하고, 이 저장소는 앱 화면과 즐겨찾기를 담당합니다.
+> 2026-12-19 기준 정리. 이후 기능이 바뀌면 이 문서를 함께 업데이트합니다.
+> 수집·의미분석·RSS와 이 앱은 단일 저장소
+> [devtoxa/drop_radar](https://github.com/devtoxa/drop_radar)에서 함께
+> 관리합니다. 앱 소스는 저장소의 `flutter/` 폴더입니다.
 > 앱 주소: https://devtoxa.github.io/drop_radar/app/
 
 - 앱을 열면 **레이더가 메인**으로 먼저 나옵니다. Search 탭은 검색과 목록을 하나로 합쳐, 상단
@@ -174,15 +175,13 @@ flutter run -d chrome --web-port=8080
 
 ## GitHub Pages 배포 (온라인 동작)
 
-`.github/workflows/deploy-pages.yml`이 들어 있어, 저장소에 푸시하면
-GitHub Actions가 Flutter Web을 빌드해 Pages에 배포합니다.
+단일 저장소 `devtoxa/drop_radar`의 `.github/workflows/deploy-app.yml`이
+`flutter/` 변경 푸시 시 Flutter Web을 빌드해 `docs/app/`에 커밋하고,
+GitHub Pages(`main` 브랜치 `/docs`)로 배포합니다.
+주소: `https://devtoxa.github.io/drop_radar/app/`
 
-1. GitHub에 `drop_radar_flutter` 저장소를 만들고 이 프로젝트를 푸시
-   (VS Code 왼쪽 소스 제어 아이콘 → **Publish to GitHub**로도 가능)
-2. 저장소 **Settings → Pages → Build and deployment → Source**를
-   **GitHub Actions**로 선택
-3. `main`(또는 `master`)에 푸시하면 자동 배포.
-   주소는 `https://devtoxa.github.io/drop_radar/app/`
+별도 저장소를 만들거나 Pages Source를 바꿀 필요는 없습니다. 옛
+`drop_radar_flutter` 저장소는 삭제됐고 현재 주소가 아닙니다.
 
 주의:
 
@@ -203,19 +202,18 @@ supabase.sql                     테이블·RLS·GRANT·마이그레이션 (SQL 
 assets/                          로고/아이콘 PNG
 web/                             Flutter Web 스캐폴드 (파비콘·매니페스트 포함)
 .vscode/launch.json              로컬 실행 포트 8080 고정
-.github/workflows/deploy-pages.yml  푸시 시 Flutter Web 빌드 → GitHub Pages 배포
+(저장소 루트) .github/workflows/deploy-app.yml  flutter/ 푸시 시 Flutter Web 빌드 → docs/app 배포
 .gitignore                       로컬 빌드 산출물·비밀값 파일 제외
 ```
 
-## 남은 설정 (2026-12-18 기준)
+## 설정 상태 (2026-12-19 기준)
 
-- Google 로그인을 실제로 쓰려면 위 "실행 순서"의 Google Cloud OAuth
-  클라이언트 생성과 Supabase Google Provider 활성화가 필요합니다.
+- Google 로그인: OAuth 클라이언트 생성·Supabase Google Provider
+  활성화·동의 화면 게시까지 완료돼 일반 사용자도 로그인할 수 있습니다.
 - Supabase Redirect URLs에 로컬(`http://localhost:8080/**`)과
-  온라인(`https://devtoxa.github.io/drop_radar/app/**`) 주소를
-  모두 추가해야 회원가입 인증·Google 로그인이 제자리로 돌아옵니다.
-- `supabase.sql` 실행 여부와 회원가입·즐겨찾기 동작은 본인 프로젝트에서
-  한 번 확인이 필요합니다.
+  온라인(`https://devtoxa.github.io/drop_radar/app/**`) 주소가
+  등록돼 있습니다.
+- 서울 리전 프로젝트에서 Google 로그인과 즐겨찾기 쓰기를 확인했습니다.
 
 ## 비용
 
